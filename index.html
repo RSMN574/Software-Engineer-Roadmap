@@ -8305,6 +8305,111 @@ terraform: [
 ["有人在雲端主控台手動改了設定，下次 terraform plan 會？", ["自動把手動變更寫回 .tf 檔案中", "忽略變更，因為狀態檔並沒有改變", "偵測到漂移，並提議改回程式碼的設定", "直接失敗，需要先刪除該項雲端資源"], 2, "plan 會先更新實際狀態再與設定比較，差異就是漂移。"],
 ["要避免正式資料庫被誤刪，哪些做法有效？", ["lifecycle 設定 prevent_destroy", "在 CI 中審查 plan 輸出", "在 apply 時一律使用 -auto-approve", "啟用雲端資源本身的刪除保護"], [0, 1, 3], "未經審查就自動核准，會讓誤刪直接發生。", "m"],
 ["重新命名資源但不想銷毀重建，可在設定中加入哪一種區塊？", [], ["moved"], "moved { from = ... to = ... } 讓 Terraform 更新狀態中的位址。", "f"]
+],
+htmx: [
+["<button hx-post=\"/like\"> 沒有設定其他屬性，伺服器回傳的 HTML 會放到哪裡？", ["取代整個頁面的 body 內容", "取代按鈕自己的內部內容", "附加在按鈕後面成為兄弟節點", "只存在記憶體，需要手動插入"], 1, "預設 target 是發出請求的元素，swap 方式是 innerHTML。可用 hx-target 與 hx-swap 調整。"],
+["伺服器端點給 htmx 使用時，通常應該回傳什麼？", ["HTML 片段", "JSON 資料物件", "可執行的 JavaScript", "XML 格式的差異檔"], 0, "htmx 直接把回應放進 DOM，畫面由伺服器產生，不需要前端再轉換 JSON。"],
+["即時搜尋每按一個鍵就發送請求。要等使用者停頓才送出，hx-trigger 應怎麼寫？", ["keyup throttle:500ms once", "load delay:500ms", "keyup changed delay:500ms", "submit from:body queue:all"], 2, "delay 會在每次觸發時重新計時，changed 則忽略內容沒變的按鍵。"],
+["使用 htmx 時，哪些安全做法正確？", ["伺服器端跳脫使用者輸入再輸出 HTML", "改變狀態的請求加上 CSRF 防護", "因為沒有寫 JavaScript，所以不會有 XSS", "伺服器逐一檢查每個端點的權限"], [0, 1, 3], "回應會被插入 DOM，未跳脫的輸入一樣會造成 XSS。", "m"],
+["一次回應中，要同時更新頁面上另一個指定 id 的元素，回應片段應加上哪個屬性？", [], ["hx-swap-oob", "hx-swap-oob=\"true\"", "hx-swap-oob=true"], "out-of-band swap 會依 id 找到對應元素並更新，適合同步購物車數量等。", "f"]
+],
+sveltekit: [
+["load 需要用到資料庫密碼。應該寫在哪個檔案？", ["+page.svelte", "+page.js", "+page.server.js", "+layout.svelte"], 2, "+page.js 會同時在伺服器與瀏覽器執行；含機密的邏輯必須放在 .server 檔案。"],
+["表單 action 驗證失敗，要把錯誤與已填內容交還頁面，應使用？", ["return fail(400, { errors, values })", "throw new Error('驗證失敗')", "redirect(303, '/error')", "console.error(errors)"], 0, "fail 會帶狀態碼並把資料放進頁面的 form，讓使用者保留輸入。"],
+["表單加上 use:enhance 之後，差別是什麼？", ["沒有 JavaScript 時表單會完全失效", "送出後不重新載入整頁，失去 JS 仍可用", "表單資料會先在瀏覽器端加密再送出", "action 會改到瀏覽器端執行以加快速度"], 1, "這是漸進增強：有 JavaScript 時體驗更好，沒有時仍以一般表單送出。"],
+["關於 load 函式中的 fetch 參數，哪些敘述正確？", ["伺服器渲染時的回應會內嵌，避免 hydration 重抓", "在伺服器上可以使用相對網址", "它會自動把所有回應永久快取", "同源請求會帶上使用者的 cookie"], [0, 1, 3], "應使用 load 提供的 fetch，而不是全域的 fetch，才有這些行為。", "m"],
+["要建立回傳 JSON 的 API 端點，路由資料夾中的檔案應命名為 +____.js？", [], ["server", "+server", "+server.js"], "+server.js 匯出 GET、POST 等函式處理請求。", "f"]
+],
+shadcn: [
+["shadcn/ui 與一般元件庫最大的差別是？", ["元件只能在 Figma 裡面使用", "元件原始碼複製到你的專案中", "元件由遠端伺服器即時載入", "元件不支援任何鍵盤操作功能"], 1, "你擁有程式碼，可以直接修改，但上游的修正也需要自己合併。"],
+["常見的 cn() 工具函式合併了哪兩件事？", ["條件式組合類別，並解決 Tailwind 衝突", "壓縮 CSS 檔案，並移除未使用的樣式", "載入字型，並計算每個文字的寬度", "產生隨機類別名稱，並避免全域污染"], 0, "它通常以 clsx 組合條件類別，再用 tailwind-merge 讓後面的衝突類別勝出。"],
+["Dialog 等互動元件的焦點管理與鍵盤操作，主要由什麼提供？", ["Tailwind CSS 的工具類別", "瀏覽器內建的 alert 視窗", "底層的無樣式元件函式庫", "Next.js 的伺服器端元件"], 2, "例如 Radix 等無樣式元件負責無障礙行為，shadcn/ui 主要提供樣式與組合。"],
+["要調整整個網站的主題，哪些做法合適？", ["修改 CSS 變數，例如 --primary", "使用語意化類別，例如 bg-primary", "在每個頁面把顏色寫死成 #hex", "在 .dark 範圍覆寫變數支援深色模式"], [0, 1, 3], "語意化變數讓淺色、深色與品牌色能集中調整。", "m"],
+["元件用來定義 variant 與 size 樣式組合的函式庫縮寫是？", [], ["cva", "class-variance-authority"], "class-variance-authority 以物件宣告變體，並產生對應的型別。", "f"]
+],
+pinia: [
+["const { count } = useCounterStore() 之後 count 不會更新。應如何修正？", ["把 count 改用 let 重新宣告", "用 storeToRefs(store) 再解構", "在解構後呼叫 store.$reset()", "把 store 移到元件的 template"], 1, "store 是 reactive 物件，直接解構會失去響應性。actions 則可以直接解構。"],
+["在 setup store 中，computed() 對應到 option store 的哪個部分？", ["getters", "state", "actions", "plugins"], 0, "ref 對應 state，computed 對應 getters，函式對應 actions。"],
+["在 router 模組的最上層直接呼叫 useAuthStore()，出現 no active Pinia 錯誤。原因是？", ["router 檔案不能使用任何 store", "store 名稱與路由的名稱互相衝突", "此時 app.use(pinia) 尚未執行", "useAuthStore 只能在 template 呼叫"], 2, "把呼叫移進導航守衛函式中，執行時 Pinia 已安裝完成。"],
+["關於 Pinia，哪些敘述正確？", ["actions 可以是非同步函式", "可以用 $patch 一次修改多個狀態", "修改狀態一定要透過 mutations", "一個 store 可以使用另一個 store"], [0, 1, 3], "Pinia 沒有 mutations，這是它與 Vuex 的主要差別。", "m"],
+["建立 store 時呼叫的 Pinia 函式名稱是？", [], ["defineStore", "defineStore()"], "第一個參數是唯一的 id，用於開發工具與狀態還原。", "f"]
+],
+expo: [
+["安裝了含自訂原生程式碼的套件後，在 Expo Go 中無法使用。應如何處理？", ["把套件改放到 devDependencies", "清除 Metro 快取後重新掃描", "建立 development build 來執行", "把手機的作業系統降回舊版本"], 2, "Expo Go 只包含固定的原生模組，自訂原生程式碼需要自己的開發版本。"],
+["EAS Update 可以直接更新哪一類變更？", ["JavaScript 與圖片等資源", "新增加的原生相機權限", "React Native 的版本升級", "應用程式的套件識別碼"], 0, "原生部分改變時必須重新建置並送審，且 runtimeVersion 要相符。"],
+["使用 Expo Router 時，app/user/[id].tsx 代表什麼？", ["名稱固定為 id 的單一靜態頁面", "可對應 /user/42 的動態路由", "只有開發模式才會載入的頁面", "需要登入之後才可以看的頁面"], 1, "方括號代表動態參數，以 useLocalSearchParams 讀取。"],
+["關於設定與機密，哪些敘述正確？", ["EXPO_PUBLIC_ 變數會被打包進應用", "登入憑證適合存在 SecureStore", "寫在 app.json 的金鑰使用者無法取得", "需要保密的 API 金鑰應留在伺服器"], [0, 1, 3], "安裝檔可以被解開，任何打包進去的內容都視為公開。", "m"],
+["依 app.json 與 config plugins 產生 android、ios 目錄的指令是 npx expo ____？", [], ["prebuild"], "原生目錄可由設定重新產生，稱為 Continuous Native Generation。", "f"]
+],
+polars: [
+["用 scan_csv 建立查詢，但印出來不是資料。需要做什麼才會執行？", ["呼叫 .collect()", "呼叫 .to_list()", "呼叫 .reset_index()", "呼叫 .commit()"], 0, "scan_ 系列回傳 LazyFrame，只建立查詢計畫，collect 才執行。"],
+["惰性模式通常比立即模式快，主要原因是？", ["它會自動把資料全部存進 GPU 中", "它只處理資料表的前一千列內容", "最佳化器能把篩選與選欄位往前推", "它會跳過所有資料型別的檢查步驟"], 2, "predicate 與 projection pushdown 讓讀檔時就略過不需要的資料。"],
+["想保留每一列，同時加上該部門的平均薪資，應使用？", ["group_by('dept').agg(pl.mean('salary'))", "pl.col('salary').mean().over('dept')", "filter(pl.col('dept').is_not_null())", "pivot(on='dept', values='salary')"], 1, "over 類似 SQL 的視窗函式；group_by 則會把每組縮成一列。"],
+["從 pandas 轉到 Polars，哪些敘述正確？", ["Polars 沒有列索引", "應以運算式取代 map_elements", "Polars 的 null 與浮點數 NaN 是同一個值", "同一個 with_columns 內的運算式可平行執行"], [0, 1, 3], "null 表示缺值，NaN 是浮點數值，要分別用 fill_null 與 fill_nan 處理。", "m"],
+["在 with_columns 中參照名為 price 的欄位，寫法是 pl.____('price')？", [], ["col", "pl.col"], "pl.col 建立欄位運算式，可以串接運算並由引擎最佳化。", "f"]
+],
+"openai-agents": [
+["handoff 與把 agent 當成工具（as_tool）的差別是？", ["handoff 只能用於語音，as_tool 只能用於文字", "handoff 移交對話，as_tool 由原 agent 保留主導", "handoff 會平行執行，as_tool 則會依序執行", "兩者完全相同，只是舊版與新版的名稱不同"], 1, "需要由專家接手對話用 handoff；只需要子任務結果再彙整時用 as_tool。"],
+["輸入護欄觸發 tripwire 時，SDK 預設會怎樣？", ["丟出例外並中止這次執行", "自動改寫使用者的輸入內容", "切換成較便宜的模型再試", "只記錄警告，然後繼續執行"], 0, "會丟出 InputGuardrailTripwireTriggered，應用程式要捕捉並回覆適當訊息。"],
+["agent 不斷呼叫工具停不下來，SDK 用什麼機制限制？", ["temperature 降到零就會停止", "工具只能被呼叫一次的限制", "max_turns，超過就丟出例外", "對話超過一分鐘就自動斷線"], 2, "超過時丟出 MaxTurnsExceeded，可在 Runner 執行時設定上限。"],
+["用 @function_tool 定義工具時，哪些敘述正確？", ["參數 schema 由函式簽章產生", "docstring 會成為工具說明", "工具一定要回傳 JSON 字串", "工具內應驗證權限與參數"], [0, 1, 3], "回傳值會轉成字串給模型，不必自己產生 JSON。模型給的參數不可直接信任。", "m"],
+["負責執行 agent 迴圈的類別名稱是？（例如 await ____.run(agent, input)）", [], ["Runner"], "Runner 提供 run、run_sync 與 run_streamed。", "f"]
+],
+"claude-agent-sdk": [
+["只設定 allowed_tools=[\"Read\"]，其他工具會如何？", ["從工具清單移除，Claude 完全看不到", "仍然存在，依權限模式與回呼決定", "全部自動核准，不會再要求任何確認", "執行後回傳空的內容，但不顯示錯誤"], 1, "allowed_tools 是自動核准清單，並不移除其他工具。要封鎖工具需使用 disallowed_tools。"],
+["在 Python 應用中加入自訂工具，又不想另開行程，應如何做？", ["用 create_sdk_mcp_server 建立行程內伺服器", "把函式寫進系統提示讓模型自行執行內容", "先部署成公開網站再讓 agent 以瀏覽器操作", "把工具編譯成執行檔並放進系統 PATH 目錄"], 0, "以 @tool 定義函式，再包成行程內的 MCP server 交給 agent。"],
+["query() 與 ClaudeSDKClient 應如何選擇？", ["query() 只能在測試環境中使用", "兩者只差在使用的模型版本不同", "雙向、多輪互動時用 ClaudeSDKClient", "需要讀取檔案時才能用 query()"], 2, "query() 適合一次性任務；ClaudeSDKClient 支援持續的雙向對話。"],
+["讓 agent 在 CI 自動修改程式碼，哪些限制合理？", ["在隔離的容器中執行", "以 max_turns 限制回合數", "把正式環境的管理員金鑰放進環境變數", "用 hooks 檢查並阻擋危險指令"], [0, 1, 3], "agent 能執行指令，也可能受提示注入影響，只應給予最小權限。", "m"],
+["明確封鎖某些工具的 ClaudeAgentOptions 選項名稱是？", [], ["disallowed_tools"], "它會阻擋列出的工具，優先於自動核准清單。", "f"]
+],
+"pydantic-ai": [
+["設定 output_type=Invoice，模型回傳的資料缺少必填欄位。框架會如何處理？", ["直接回傳缺欄位的原始字典內容", "把驗證錯誤交給模型並要求重試", "自動用空字串補上所有缺少欄位", "忽略 schema 並改成回傳純文字"], 1, "驗證失敗會帶著錯誤訊息重試，超過次數上限才丟出例外。"],
+["工具函式需要資料庫連線，建議如何取得？", ["透過 RunContext 的 deps 注入", "在提示中寫入連線字串內容", "於模組頂層建立全域的連線", "由模型在呼叫時提供連線物件"], 0, "以 deps_type 宣告依賴，執行時傳入，測試時可以替換成假物件。"],
+["工具發現參數不合理，希望模型修正後再呼叫一次，應該？", ["回傳 None 讓模型自行猜測", "呼叫 sys.exit 結束整個程式", "丟出 ModelRetry 並附上說明", "把溫度參數調高後重新執行"], 2, "ModelRetry 的訊息會傳回模型，成為下一次嘗試的依據。"],
+["測試 Pydantic AI 應用時，哪些做法合適？", ["用 TestModel 避免真的呼叫 API", "用 agent.override 替換模型或依賴", "在單元測試中斷言模型的逐字輸出", "用 FunctionModel 控制模型回應"], [0, 1, 3], "真實模型的文字並不固定；品質應以評估資料集衡量。", "m"],
+["需要存取執行情境時，標註工具函式的裝飾器是 @agent.____？", [], ["tool", "agent.tool", "@agent.tool"], "不需要情境的工具用 @agent.tool_plain。", "f"]
+],
+"testing-library": [
+["測試按鈕時，為什麼優先用 getByRole('button', { name: '送出' })？", ["它的執行速度是所有查詢中最快的", "它能找到畫面上被隱藏的所有元素", "它貼近使用者與輔助科技的感知方式", "它不需要先把元件渲染到畫面上"], 2, "若以角色找不到元素，常代表元件本身的無障礙有問題。"],
+["要斷言錯誤訊息「不存在」，應使用哪個查詢？", ["queryByText", "getByText", "findByText", "getAllByText"], 0, "queryBy 找不到時回傳 null；getBy 會直接丟出錯誤。"],
+["點擊後資料非同步出現，應如何等待？", ["用 getByText 立刻取得該元素", "用 await screen.findByText()", "用 setTimeout 固定等待兩秒", "用 container.innerHTML 比對"], 1, "findBy 等於 waitFor 加上 getBy，會重試到出現或逾時。"],
+["哪些做法符合 Testing Library 的理念？", ["用 user-event 模擬真實的輸入", "斷言使用者看得到的結果", "直接檢查元件的內部 state", "以標籤文字查詢表單欄位"], [0, 1, 3], "測試越像真實使用方式，重構時越不容易誤報。", "m"],
+["以上查詢都不適用時，最後才用的自訂屬性查詢是 getBy____？", [], ["TestId", "getByTestId"], "它對應 data-testid 屬性，使用者看不到，所以優先順序最低。", "f"]
+],
+k6: [
+["想以固定每秒 200 個請求測試，不受回應變慢影響，應使用哪種 executor？", ["constant-vus", "constant-arrival-rate", "shared-iterations", "per-vu-iterations"], 1, "VU 模式下系統變慢時，發送量也會跟著下降，掩蓋問題。固定到達率屬於開放模型。"],
+["check() 失敗時，k6 測試的結束碼會如何？", ["不受影響，要靠 thresholds 判定失敗", "立刻中止測試並回傳非零的結束碼", "自動重試該請求，直到檢查通過為止", "該 VU 會停止，其他 VU 則繼續執行"], 0, "check 只記錄通過率。要讓 CI 失敗，需對 checks 等指標設定 threshold。"],
+["登入取得 token 只需做一次，再給所有 VU 使用。應寫在哪裡？", ["default 函式的第一行", "每個 VU 的迴圈結尾處", "setup() 函式並回傳結果", "handleSummary() 函式中"], 2, "setup 只執行一次，回傳值會傳給 default 與 teardown。"],
+["負載測試結果的解讀，哪些正確？", ["應看 p95、p99，不只看平均", "要確認瓶頸不在產生負載的機器", "平均延遲低就代表所有使用者體驗良好", "應同時觀察錯誤率"], [0, 1, 3], "少數非常慢的請求會被平均掩蓋；快速失敗也會讓延遲看似良好。", "m"],
+["在 options 中設定通過標準（例如 p(95)<500）的欄位名稱是？", [], ["thresholds"], "例如 thresholds: { http_req_duration: ['p(95)<500'] }。", "f"]
+],
+unreal: [
+["UObject 指標沒有加 UPROPERTY()，也沒有其他參考，可能發生什麼？", ["編譯器會拒絕產生可執行檔", "物件被垃圾回收，留下懸空指標", "物件會自動複製到所有用戶端", "藍圖會自動接管該物件的生命"], 1, "垃圾回收只追蹤 UPROPERTY 等已知參考。可用 TObjectPtr 搭配 UPROPERTY。"],
+["多人遊戲中，傷害計算應在哪裡執行？", ["伺服器，再把結果複製給用戶端", "發動攻擊的用戶端，再通知伺服器", "所有用戶端各自計算後取平均值", "被攻擊的用戶端，再廣播給其他人"], 0, "用戶端可被竄改，權威邏輯要放在伺服器，並以 HasAuthority 判斷。"],
+["許多 Actor 的 Tick 造成 CPU 負擔，應優先如何改善？", ["把所有的 Actor 都合併成同一個類別", "把畫面解析度降低成原本的一半", "關閉不需要的 Tick，改用事件或計時器", "把所有的 Tick 邏輯都改寫在藍圖裡面"], 2, "多數邏輯不需要每幀執行。也可調低 TickInterval。"],
+["關於 C++ 與藍圖的分工，哪些做法合適？", ["效能敏感的核心邏輯放 C++", "以 BlueprintCallable 公開函式給藍圖", "每幀大量迴圈運算放在藍圖中", "讓設計師在藍圖調整數值"], [0, 1, 3], "藍圖的虛擬機有額外開銷，不適合高頻率的大量運算。", "m"],
+["把變數由伺服器同步到用戶端，UPROPERTY 應加上哪個指定詞？", [], ["Replicated", "ReplicatedUsing"], "還需要在 GetLifetimeReplicatedProps 中註冊；ReplicatedUsing 可在更新時呼叫函式。", "f"]
+],
+argocd: [
+["有人用 kubectl 直接改了副本數，應用啟用自動同步與 selfHeal。結果是？", ["Argo CD 把修改寫回 Git 儲存庫", "設定會被還原成 Git 中的內容", "應用被標記為失敗並停止服務", "修改會保留，直到下一次發布"], 1, "GitOps 以 Git 為唯一來源，selfHeal 會修正叢集的漂移。"],
+["從 Git 刪除一個資源檔案，叢集中的資源卻還在。原因可能是？", ["沒有啟用 prune 自動清除", "Git 儲存庫的權限設定太寬", "叢集節點的時間沒有同步", "映像檔標籤使用了 latest"], 0, "自動同步預設不刪除資源，需要啟用 prune 或手動同步時勾選。"],
+["Secret 要納入 GitOps 流程，正確的做法是？", ["以 Base64 編碼後直接提交到 Git", "把內容寫在 Application 的註解裡", "提交加密內容或外部密鑰的參照", "提交後立刻刪除該次 commit 紀錄"], 2, "Base64 不是加密。可用 Sealed Secrets、SOPS 或 External Secrets。"],
+["關於 Argo CD 狀態，哪些敘述正確？", ["OutOfSync 表示叢集與 Git 不一致", "Synced 的應用仍可能是 Degraded", "Healthy 就代表與 Git 完全一致", "Progressing 表示資源尚未就緒"], [0, 1, 3], "同步狀態與健康狀態是兩個獨立的面向。", "m"],
+["要讓 CRD 先於使用它的資源套用，可用 annotation 設定 sync-____？", [], ["wave", "sync-wave"], "argocd.argoproj.io/sync-wave 的數字越小越先套用。", "f"]
+],
+prometheus: [
+["計算每秒請求數時，counter 為什麼要用 rate()，而不是直接相減？", ["rate 會把 counter 轉換成百分比值", "rate 會處理重啟歸零並換算為每秒", "直接相減的語法在 PromQL 中不支援", "rate 會自動移除數值中的所有標籤"], 1, "服務重啟時 counter 會歸零，rate 能偵測並修正。"],
+["把 user_id 當成標籤，會造成什麼問題？", ["時間序列數量暴增，耗盡記憶體", "Prometheus 會拒絕抓取該服務", "使用者資料會自動公開在網路上", "查詢結果會自動合併成同一條線"], 0, "每種標籤組合就是一條時間序列，高基數的值應放在日誌或追蹤中。"],
+["多個實例各有 histogram，要算整體 p95，正確順序是？", ["先算各實例的 p95，再取平均值", "先算各實例的 p95，再取最大值", "先加總各 bucket 的 rate，再算分位數", "先算各實例平均，再乘上 0.95"], 2, "histogram_quantile(0.95, sum by (le) (rate(..._bucket[5m])))。百分位數不能平均。"],
+["設計告警時，哪些做法合適？", ["以使用者感受到的症狀告警", "用 for 避免短暫波動觸發", "每個指標都設一個告警", "告警附上處理手冊連結"], [0, 1, 3], "過多告警會造成疲勞，真正重要的反而被忽略。", "m"],
+["只會增加、重啟時歸零的指標類型英文名稱是？", [], ["counter"], "可上下變動的是 gauge，例如記憶體用量。", "f"]
+],
+opentelemetry: [
+["服務 A 呼叫 B，但追蹤顯示成兩條不相關的 trace。最可能的原因是？", ["兩個服務使用了不同的程式語言", "trace context 沒有隨請求標頭傳遞", "兩個服務的日誌等級設定不一致", "B 服務的回應時間超過一秒鐘"], 1, "預設以 W3C traceparent 標頭傳遞。自製的 HTTP client 或佇列常漏掉這一步。"],
+["在應用與後端之間加上 Collector 的主要好處是？", ["集中處理、過濾並轉送到不同後端", "讓應用不需要加入任何儀器化程式", "自動修正應用程式中的效能問題", "取代後端，永久保存所有遙測資料"], 0, "更換後端只需改 Collector 設定，批次、重試與遮罩敏感資料也能集中處理。"],
+["想保留所有錯誤與慢請求的 trace，但只抽樣正常請求，應使用？", ["head sampling，在請求開始時決定", "把取樣率固定為百分之一", "tail sampling，在 trace 完成後決定", "關閉取樣，改成只保留日誌"], 2, "只有看到完整 trace 才知道是否出錯或過慢，代價是 Collector 需要暫存。"],
+["關於 span 與屬性，哪些做法正確？", ["使用語意慣例的標準屬性名稱", "發生例外時記錄並設定錯誤狀態", "把密碼與完整請求內容存成屬性", "在日誌中加入 trace id 方便關聯"], [0, 1, 3], "遙測資料常有許多人可存取，不應包含機密或個資。", "m"],
+["OpenTelemetry 傳送遙測資料的原生協定縮寫是？", [], ["OTLP"], "OTLP 支援 gRPC 與 HTTP，涵蓋 traces、metrics 與 logs。", "f"]
 ]
 };
 </script>
@@ -8312,6 +8417,7 @@ terraform: [
 /* 版本紀錄：最新的放最上面，頁尾與匯出檔會自動使用第一筆。
    第一碼：通過規則或資料格式改變；第二碼：新增功能或內容；第三碼：修正錯誤 */
 RM.versions = [
+{ v: "3.2.0", day: "2026-12-23", t: "錯題本與更多框架", items: ["新增錯題本：集中列出還沒訂正的題目，可依領域篩選並重練", "框架測驗擴充到 58 個框架、290 題，涵蓋圖鑑中所有標為主流的框架", "職涯路線列出對應的框架測驗"] },
 { v: "3.1.0", day: "2026-12-23", t: "版本號、診斷建議與框架測驗", items: ["新增框架測驗：43 個熱門框架、215 題，全對才通過，並在框架圖鑑標示", "頁尾顯示版本號，並新增更新紀錄頁", "快速診斷完成後列出學習建議：先補哪些領域、從哪個節點開始、原因、預估時數與教材", "診斷結果會保存，下次打開測驗頁仍看得到，並可一鍵排入本週計畫"] },
 { v: "3.0.0", day: "2026-12-23", t: "35 個領域與更嚴格的通過規則", items: ["新增 12 個領域、60 個節點，題庫增加到 1,745 題，含複選與填答難題", "節點的每一題都答對過才算完成，只附作品連結不再算完成", "新增 GitHub 熱門專案、作業系統與硬體圖鑑", "新增 7 條職涯路線、知識圖譜、能力評估、評分標準與學習分析"] },
 { v: "2.0.0", day: "2026-12-23", t: "圖鑑與新版面", items: ["新增程式語言、框架與工具、設計模式圖鑑", "導覽改為五大分組，手機版加入底部選單", "以 GitHub Pages 上線"] },
@@ -8676,7 +8782,7 @@ setInterval(() => { if (S.timer) renderTimer(); }, 1000);
 const NAV = [
   ["路線", "M4 5h6v5H4zM14 14h6v5h-6zM7 10v6.5h7", [["map", "知識樹"], ["careers", "職涯路線"], ["route", "我的路線"], ["graph", "知識圖譜"], ["paths", "學習路徑"]]],
   ["圖鑑", "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", [["langs", "程式語言"], ["fws", "框架與工具"], ["pats", "設計模式"], ["repos", "GitHub 熱門"], ["oses", "作業系統"], ["hws", "硬體"], ["arch", "系統架構"], ["stack", "技術棧總覽"]]],
-  ["練習", "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16", [["quiz", "測驗"], ["fwquiz", "框架測驗"], ["assess", "能力評估"], ["cards", "知識卡"], ["dsa", "競程"], ["security", "資安"], ["projects", "專案"]]],
+  ["練習", "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16", [["quiz", "測驗"], ["fwquiz", "框架測驗"], ["wrong", "錯題本"], ["assess", "能力評估"], ["cards", "知識卡"], ["dsa", "競程"], ["security", "資安"], ["projects", "專案"]]],
   ["進度", "M4 20V11h4v9M10 20V4h4v16M16 20v-6h4v6", [["plan", "本週計畫"], ["progress", "我的進度"], ["analytics", "學習分析"], ["certs", "證照"], ["proof", "學習證明"]]],
   ["資源", "M5 4h14v16H5zM9 8h6M9 12h6", [["learn", "學習資源"], ["changelog", "更新紀錄"], ["spec", "規格"]]]
 ];
@@ -9601,7 +9707,7 @@ function viewProgress() {
   </div>
   <div class="sec"><h3>弱點分析</h3><div class="grid2">
     <div><h4>正確率最低的領域</h4>${weakDom.length ? weakDom.map(x => hbar(esc(x.d.zh), x.a, Math.round(x.a * 100) + "%", true)).join("") : "<p>作答數量還不夠（每領域至少 4 題）。</p>"}</div>
-    <div><h4>最常答錯的節點</h4>${wrongNodes.length ? `<ul>${wrongNodes.map(x => `<li>${nlink(x.n.id)}：錯 ${x.w} 次</li>`).join("")}</ul>` : "<p>目前沒有錯題紀錄。</p>"}</div>
+    <div><h4>最常答錯的節點</h4>${wrongNodes.length ? `<ul>${wrongNodes.map(x => `<li>${nlink(x.n.id)}：錯 ${x.w} 次</li>`).join("")}</ul>` : "<p>目前沒有錯題紀錄。</p>"}<p><a href="#wrong">打開錯題本</a></p></div>
     <div><h4>先修未完成卻已開始</h4>${blocked.length ? `<ul>${blocked.map(n => `<li>${nlink(n.id)}，缺：${n.pre.filter(p => !isDone(p)).map(nlink).join("、")}</li>`).join("")}</ul>` : "<p>沒有。</p>"}</div>
     <div><h4>超過 14 天沒有進展</h4>${stale.length ? `<ul>${stale.map(n => `<li>${nlink(n.id)}</li>`).join("")}</ul>` : "<p>沒有。</p>"}</div>
   </div></div>
@@ -9792,6 +9898,40 @@ function bindFwQuiz(id) {
   };
   $("#fq-go").onclick = () => { if (!coolLeft(k)) run("nq", examItems(k), "交卷", (n, t) => n === t ? `<b>通過了！</b>${esc(FW[id].t)} 已在框架圖鑑標示為已學會。` : `<b>還沒通過，錯了 ${t - n} 題。</b>先看官方文件或用練習模式看解析，${COOL_MIN} 分鐘後可以再考。`); };
   $("#fq-pr").onclick = () => run("pq", examItems(k).map(x => ({ nid: x.nid, qi: x.qi })), "看解析", (n, t) => `答對 ${n}/${t}。因為看過解析，${COOL_MIN} 分鐘後才能參加正式測驗。`);
+}
+
+/* ---------------- 錯題本：最近一次作答為錯的題目 ---------------- */
+const WR = { d: "" };
+function wrongList() {
+  const one = id => QS(id).q.map((_, qi) => qi).filter(qi => okMap(id)[qi] === 0).map(qi => ({ nid: id, qi, c: (P(id).wrong || {})[qi] || 1 }));
+  return [...NODES.map(n => n.id), ...FQ.map(f => "fw:" + f.id)].flatMap(one);
+}
+const wrongDom = x => isFw(x.nid) ? "fw" : byId[x.nid].d;
+function viewWrong() {
+  const all = wrongList(), ds = [...new Set(all.map(wrongDom))], dn = d => d === "fw" ? "框架測驗" : D[d].zh;
+  if (WR.d && !ds.includes(WR.d)) WR.d = "";
+  const list = all.filter(x => !WR.d || wrongDom(x) === WR.d), by = {};
+  list.forEach(x => (by[x.nid] = by[x.nid] || []).push(x));
+  return `<h2>錯題本</h2>
+  <p class="lead">${all.length ? `還有 ${all.length} 題沒有訂正。` : "目前沒有待訂正的題目。"}這裡收錄最近一次答錯的題目，在正式測驗答對後才會移出。</p>
+  ${all.length ? `<div class="tool"><div class="field"><label for="wr-d">範圍</label><select id="wr-d" class="sel"><option value="">全部（${all.length} 題）</option>${ds.map(d => `<option value="${d}" ${WR.d === d ? "selected" : ""}>${esc(dn(d))}（${all.filter(x => wrongDom(x) === d).length} 題）</option>`).join("")}</select></div>
+    <button class="btn pri" type="button" id="wr-go">重練 ${Math.min(10, list.length)} 題（有解析）</button></div>
+  <p class="muted">重練會優先出錯最多次的題目。因為會看到解析，相關的節點與框架要等 ${COOL_MIN} 分鐘才能正式測驗。</p>
+  <div id="wr-area">${Object.entries(by).map(([id, xs]) => `<div class="sec"><h3><a href="#${isFw(id) ? "fwq-" + id.slice(3) : "n-" + id}">${esc(isFw(id) ? FW[id.slice(3)].t : byId[id].t)}</a></h3><p class="muted" style="margin:2px 0">${esc(QS(id).src)}</p><ul>${xs.map(x => `<li>${esc(QS(id).q[x.qi][0])} <span class="muted">（錯 ${x.c} 次）</span></li>`).join("")}</ul></div>`).join("")}</div>`
+    : `<p><a class="btn" href="#quiz" style="text-decoration:none;display:inline-flex;align-items:center">前往測驗</a></p>`}`;
+}
+function bindWrong() {
+  if (!$("#wr-d")) return;
+  $("#wr-d").onchange = e => { WR.d = e.target.value; render(); $("#wr-d").focus(); };
+  $("#wr-go").onclick = () => {
+    const key = "pq-wr-" + Date.now();
+    const pick = wrongList().filter(x => !WR.d || wrongDom(x) === WR.d).sort((a, b) => b.c - a.c).slice(0, 10).map(x => ({ nid: x.nid, qi: x.qi }));
+    QDONE[key] = (res, f) => {
+      f.insertAdjacentHTML("beforeend", `<div class="note" role="status"><b>答對 ${res.filter(r => r.ok).length}/${res.length}。</b>${COOL_MIN} 分鐘後到正式測驗答對，題目就會移出錯題本。</div>`);
+      const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = "回到錯題本"; b.onclick = () => { render(); scrollTo(0, 0); }; f.append(b);
+    };
+    $(".tool").remove(); $("#wr-area").innerHTML = quizForm(key, pick, "錯題重練", "看解析"); $("#wr-area").scrollIntoView();
+  };
 }
 
 function viewChangelog() {
@@ -10117,6 +10257,15 @@ const cataKey = v => { const b = v.split("-")[0]; return CNAV[b] || (CATA[b] ? b
 /* ---------------- 職涯路線 ---------------- */
 const CAR = {}; RM.careers.forEach(c => (CAR[c.id] = c));
 const stageDone = s => s[2].filter(isDone).length;
+const CFW = {                                             /* 職涯路線對應的框架測驗 */
+  fullstack: ["react", "nextjs", "tailwind", "tanstack-query", "nestjs", "prisma", "vitest", "playwright", "docker"],
+  security: ["docker", "kubernetes", "terraform", "mcp", "django", "spring-boot"],
+  devops: ["docker", "kubernetes", "terraform", "argocd", "prometheus", "opentelemetry", "k6"],
+  ai: ["pytorch", "sklearn", "transformers", "polars", "langgraph", "mcp", "pydantic-ai", "fastapi"],
+  iot: ["docker", "kafka", "pytest", "tauri"],
+  data: ["kafka", "dbt", "polars", "pytest", "docker", "terraform"],
+  architect: ["kafka", "kubernetes", "terraform", "opentelemetry", "spring-boot", "nestjs"]
+};
 function viewCareers(id) {
   const c = CAR[id];
   if (!c) return `<h2>職涯路線</h2><p class="lead">七個方向，各自拆成有順序的階段。每個階段都說明為什麼排在這裡、要通過哪些節點、做出哪個作品。不確定方向時，可以先做<a href="#assess">能力評估</a>。</p>
@@ -10135,6 +10284,7 @@ function viewCareers(id) {
     <p><b>階段作品：</b>${s[3].map(p => { const q = RM.projects.find(y => y.id === p); return `<a href="#p-${p}">${esc(q.t)}</a>${projAccepted(q) ? "（已驗收）" : ""}`; }).join("、")}</p>
     <p><b>完成後：</b>${esc(s[4])}。<span class="muted">本階段節點約 ${h} 小時。</span></p></section>`; }).join("")}
   <p class="muted">階段只列出主要節點。加上所有先修，整條路線共 ${r.length} 個節點、約 ${r.reduce((a, x) => a + byId[x].h, 0)} 小時，設為我的路線後可看到完整順序與預計完成日。</p>
+  <p><b>建議通過的框架測驗：</b>${CFW[id].map(x => `<a href="#fwq-${x}">${esc(FW[x].t)}</a>${quizOK("fw:" + x) ? "（已通過）" : ""}`).join("、")}。<span class="muted">依團隊實際使用的技術挑選即可。</span></p>
   ${certs.length ? `<p><b>可以搭配的證照：</b>${certs.map(y => `<a href="#cert-${y.x.id}">${esc(y.x.name)}</a>`).join("、")}</p>` : ""}`;
 }
 function bindCareers() { const b = $("#cgoal"); if (b) b.onclick = () => { put("meta", { ...META(), goal: b.dataset.g }); toast("已設為我的路線"); }; }
@@ -10312,6 +10462,7 @@ function render() {
   else if (v === "progress") { el.innerHTML = viewProgress(); bindProgress(); }
   else if (v === "quiz") { el.innerHTML = viewQuiz(); bindQuiz(); }
   else if (v === "fwquiz" || v.startsWith("fwq-")) { el.innerHTML = viewFwQuiz(v.slice(4)); bindFwQuiz(v.slice(4)); }
+  else if (v === "wrong") { el.innerHTML = viewWrong(); bindWrong(); }
   else if (v === "spec") el.innerHTML = viewSpec();
   else if (v === "changelog") el.innerHTML = viewChangelog();
   else if (cataKey(v)) { el.innerHTML = viewCata(cataKey(v)); bindCata(cataKey(v)); }
@@ -10362,7 +10513,7 @@ function route() {
   const isStack = h === "stack" || /^stack-[\w-]+$/.test(h);
   if (isStack && (S.view === "stack" || S.view.startsWith("stack-")) && RM.stackHTML && $("#stack-doc")) { S.view = S.lastHash = h; render(); stJump(); return; }
   const isArch = h === "arch" || /^arch-[\w-]+$/.test(h) || h === "learn" || /^learn-\w+$/.test(h) || h === "account";
-  const valid = isStack || isArch || ["map", "paths", "dsa", "security", "projects", "progress", "quiz", "fwquiz", "spec", "changelog", "plan", "route", "cards", "certs", "proof", "langs", "fws", "pats", "repos", "oses", "hws", "careers", "graph", "assess", "analytics"].includes(h) || /^((?:lang|fws|fwq|fw|pat|repos|gh|oses|os|hws|hw|career|graph)-[\w-]+|d-(\w+)|dsa-[\w-]+|sec-[\w-]+|p-[\w-]+|cert-[\w-]+)$/.test(h);
+  const valid = isStack || isArch || ["map", "paths", "dsa", "security", "projects", "progress", "quiz", "fwquiz", "wrong", "spec", "changelog", "plan", "route", "cards", "certs", "proof", "langs", "fws", "pats", "repos", "oses", "hws", "careers", "graph", "assess", "analytics"].includes(h) || /^((?:lang|fws|fwq|fw|pat|repos|gh|oses|os|hws|hw|career|graph)-[\w-]+|d-(\w+)|dsa-[\w-]+|sec-[\w-]+|p-[\w-]+|cert-[\w-]+)$/.test(h);
   if (h === "fws") CF.fwc = ""; else if (h.startsWith("fws-")) CF.fwc = RM.fwCats[h.slice(4)] ? h.slice(4) : "";
   else if (h.startsWith("fw-")) Object.assign(CF, { fwc: "", fwl: "", fwt: "", fwq: "" });
   if (h === "graph") GR.d = "";
