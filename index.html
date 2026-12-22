@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- 單一檔案版：所有資料與程式都在這個檔案中；進度存在瀏覽器（localStorage）。 -->
 <title>軟體工程師學習地圖</title>
-<meta name="claude:search" content="互動式軟體工程師學習路線圖：16 個核心領域加 7 條專精路線、5 個等級共 115 個知識節點與近 500 個子節點，依職涯目標產生個人路線，以知識樹顯示先修、相關、進階與跨領域關係。可搜尋與篩選、閱讀每個節點的目標與實作練習，以測驗或作品驗收才能標記完成，並追蹤學習時間、間隔複習、知識卡、筆記、每週計畫、證照對照、技能雷達圖、成就與可下載的學習證明。另含競程演算法 C++ 範例、資安實驗模組、專案清單與系統規格，類似 roadmap.sh 的學習地圖與進度追蹤器。">
+<meta name="claude:search" content="互動式軟體工程師學習路線圖：16 個核心領域加 7 條專精路線、5 個等級共 115 個知識節點，以知識樹顯示先修與跨領域關係。另有 26 種程式語言、111 個框架與工具、69 個設計模式的圖鑑，附範例程式與選用建議。可搜尋、測驗、間隔複習、追蹤進度並產生學習證明。黑白底配紅色的瑞士風格版面，類似 roadmap.sh。">
+<meta name="description" content="繁體中文的互動式軟體工程師學習路線圖：知識樹、程式語言、框架、設計模式、測驗與進度追蹤。">
+<meta property="og:title" content="軟體工程師學習地圖">
+<meta property="og:description" content="115 個知識節點、26 種語言、111 個框架與工具、69 個設計模式，附測驗與進度追蹤。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4002b'/%3E%3Cpath d='M7 9h8v5H7zM17 18h8v5h-8zM11 14v6.5h6' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -30,70 +35,138 @@ html{scroll-padding-top:72px}
 <body>
 
 <style>
-.top{border-top:10px solid var(--ink);padding:18px clamp(16px,3vw,32px) 0;max-width:1480px;margin:0 auto}
-.brand{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
-.brand h1{font-size:clamp(32px,5vw,52px)}
-.brand p{margin:6px 0 0;color:var(--grey);max-width:62ch}
-.kpis{display:flex;gap:28px;flex-wrap:wrap}
-.kpi .num{font-size:clamp(34px,5vw,56px);display:block}
-.kpi .num.red{color:var(--red)}
-.kpi span{font-size:13px;color:var(--grey)}
-.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;border-top:2px solid var(--ink);margin-top:16px;padding:10px 0}
-.tabs{display:flex;gap:4px;flex-wrap:wrap}
-.tabs a{text-decoration:none;padding:8px 12px;font-weight:600;border:2px solid transparent;min-height:44px;display:inline-flex;align-items:center}
-.tabs a[aria-current=page]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.search{position:relative;flex:1 1 220px;max-width:420px;margin-left:auto}
-.search input{width:100%;font-size:16px;padding:10px 12px;border:2px solid var(--ink);background:var(--bg);min-height:44px}
+.skip{position:absolute;left:-999px;top:0;z-index:90;background:var(--ink);color:var(--bg);padding:12px 16px}.skip:focus{left:0}
+.top{position:sticky;top:0;z-index:30;background:var(--bg);border-top:6px solid var(--ink);border-bottom:2px solid var(--ink)}
+.topin{max-width:1480px;margin:0 auto;padding:0 clamp(16px,3vw,32px);display:flex;align-items:center;gap:8px 20px;min-height:60px}
+.logo{font-weight:900;font-size:19px;text-decoration:none;white-space:nowrap}
+.groups{display:flex;gap:2px;align-self:stretch}
+.groups a{display:flex;align-items:center;padding:0 14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.groups a svg{display:none}
+.groups a[aria-current]{background:var(--ink);color:var(--bg)}
+.search{position:relative;flex:1 1 200px;max-width:360px;margin-left:auto}
+.search input{width:100%;font-size:16px;padding:8px 12px;border:2px solid var(--ink);background:var(--bg);min-height:44px;border-radius:0}
 .results{position:absolute;z-index:30;left:0;right:0;top:100%;background:var(--bg);border:2px solid var(--ink);border-top:0;max-height:60vh;overflow:auto;display:none}
 .results.on{display:block}
 .results a{display:block;padding:8px 12px;text-decoration:none;border-top:1px solid var(--soft2)}
 .results a small{color:var(--grey);margin-left:6px}
 .results a.hl{background:var(--soft)}
-.theme{border:2px solid var(--ink);background:none;min-height:44px;padding:0 12px}
-.sync{font-size:13px;color:var(--grey)}
-@media (max-width:700px){.brand{grid-template-columns:minmax(0,1fr)}.kpis{gap:18px}.search{max-width:none;margin-left:0}}
+.theme{border:2px solid var(--ink);background:none;min-height:44px;padding:0 12px;white-space:nowrap}
+.tabs{max-width:1480px;margin:0 auto;padding:10px clamp(16px,3vw,32px) 0;display:flex;gap:4px 22px;overflow-x:auto}
+.tabs a{flex:none;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center;color:var(--grey);border-bottom:4px solid transparent}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{border-color:var(--red);color:var(--ink)}
+.hero{max-width:1480px;margin:0 auto;padding:clamp(20px,3vw,40px) clamp(16px,3vw,32px) 8px;display:none;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end}
+body[data-view=map] .hero{display:grid}
+.hero h1{font-size:clamp(34px,5vw,60px)}
+.hero p{margin:12px 0 0;max-width:60ch;font-size:17px}
+.kpis{display:flex;gap:28px;flex-wrap:wrap}
+.kpi .num{font-size:clamp(34px,4.4vw,56px);display:block}
+.kpi .num.red{color:var(--red)}
+.kpi span{font-size:13px;color:var(--grey)}
+.foot{max-width:1480px;margin:0 auto;padding:20px clamp(16px,3vw,32px) 40px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;color:var(--grey)}
+@media (max-width:1100px){.logo{font-size:17px}.groups a{padding:0 9px}.topin{gap:8px 12px}}
+@media (max-width:900px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  .topin{flex-wrap:wrap;padding-block:8px}.logo{flex:1}.search{order:5;flex:1 0 100%;max-width:none;margin:0}
+  .top{position:static}
+  .groups{position:fixed;left:0;right:0;bottom:0;z-index:32;background:var(--bg);border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px);gap:0}
+  .groups a{flex:1 1 0;flex-direction:column;justify-content:center;gap:3px;min-height:60px;padding:4px 2px;font-size:13px}
+  .groups a svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+  .hero{grid-template-columns:minmax(0,1fr)}
+}
 </style>
-<header class="top">
-  <div class="brand">
-    <div>
-      <h1>軟體工程師學習地圖</h1>
-      <p>16 個核心領域與 7 條專精路線，每個領域 5 個等級、每個節點再細分子題。通過測驗或作品驗收才算完成。</p>
-    </div>
-    <div class="kpis" aria-live="polite">
-      <div class="kpi"><b class="num red" id="k-pct">0%</b><span>整體進度</span></div>
-      <div class="kpi"><b class="num" id="k-done">0</b><span id="k-done-l">完成節點</span></div>
-      <div class="kpi"><b class="num" id="k-hrs">0</b><span>學習時數</span></div>
-    </div>
+<a class="skip" href="#view" id="skip">跳到主要內容</a>
+<header class="top"><div class="topin">
+  <a class="logo" href="#map">軟體工程師學習地圖</a>
+  <nav class="groups" id="groups" aria-label="主要導覽"></nav>
+  <div class="search">
+    <label class="sr" for="q">搜尋技術與知識點</label>
+    <input id="q" type="search" placeholder="搜尋：React、Rust、Saga…" autocomplete="off">
+    <div class="results" id="results" role="listbox"></div>
   </div>
-  <nav class="bar" aria-label="主要導覽">
-    <div class="tabs" id="tabs">
-      <a href="#map">知識樹</a><a href="#route">我的路線</a><a href="#paths">學習路徑</a><a href="#dsa">競程</a><a href="#security">資安</a><a href="#projects">專案</a><a href="#cards">知識卡</a><a href="#plan">本週計畫</a><a href="#progress">我的進度</a><a href="#quiz">測驗</a><a href="#certs">證照</a><a href="#proof">學習證明</a><a href="#learn">學習資源</a><a href="#arch">系統架構</a><a href="#stack">技術棧</a><a href="#spec">規格</a>
-    </div>
-    <div class="search">
-      <label class="sr" for="q">搜尋技術與知識點</label>
-      <input id="q" type="search" placeholder="搜尋：React、索引、Dijkstra、XSS…" autocomplete="off">
-      <div class="results" id="results" role="listbox"></div>
-    </div>
-    <a class="theme" id="acct" href="#account">登入／保存</a>
-    <button class="theme" id="theme" type="button" aria-label="切換深淺色">深淺色</button>
-    <span class="sync" id="sync">載入中…</span>
-  </nav>
-</header>
+  <a class="theme" id="acct" href="#account">登入／保存</a>
+  <button class="theme" id="theme" type="button" aria-label="切換深淺色">深淺色</button>
+</div></header>
+<nav class="tabs" id="tabs" aria-label="次要導覽"></nav>
+<section class="hero">
+  <div>
+    <h1>軟體工程師學習地圖</h1>
+    <p>16 個核心領域與 7 條專精路線，再加上語言、框架與設計模式圖鑑。通過測驗或作品驗收才算完成。</p>
+  </div>
+  <div class="kpis" aria-live="polite">
+    <div class="kpi"><b class="num red" id="k-pct">0%</b><span>整體進度</span></div>
+    <div class="kpi"><b class="num" id="k-done">0</b><span id="k-done-l">完成節點</span></div>
+    <div class="kpi"><b class="num" id="k-hrs">0</b><span>學習時數</span></div>
+  </div>
+</section>
 
 <style>
-.wrap{max-width:1480px;margin:0 auto;padding:0 clamp(16px,3vw,32px) 48px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px}
-.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:12px 0}
+.wrap{max-width:1480px;margin:0 auto;padding:0 clamp(16px,3vw,32px) 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.side{display:none;position:sticky;top:74px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;padding:12px 0}
+body[data-view=domain] .side{display:block}
+@media (min-width:901px){body[data-view=domain] .wrap{grid-template-columns:250px minmax(0,1fr)}}
 .side h2{font-size:15px;font-stretch:100%;margin:6px 0 8px;color:var(--grey);font-weight:600}
 .dl{list-style:none;margin:0;padding:0}
 .dl a{display:grid;grid-template-columns:30px minmax(0,1fr) 34px;gap:6px;align-items:center;text-decoration:none;padding:7px 6px;border-top:1px solid var(--soft2);min-height:44px}
 .dl a .n{font-family:var(--f);font-stretch:112%;font-weight:800;font-size:18px}
-.dl a .c{font-size:12px;color:var(--grey);text-align:right}
+.dl a .c{font-size:13px;color:var(--grey);text-align:right}
 .dl a .m{grid-column:2/4;height:4px;background:var(--soft2)}
 .dl a .m i{display:block;height:100%;background:var(--ink)}
 .side h2.tr{margin-top:16px}
 .dl a[aria-current=page]{background:var(--ink);color:var(--bg)}.dl a[aria-current=page] .c{color:var(--bg)}.dl a[aria-current=page] .m i{background:var(--red)}
-#view{padding-top:12px;min-height:70vh}
-@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none;overflow:visible}.dl{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}.dl li{flex:none}.dl a{grid-template-columns:auto auto;border:2px solid var(--soft2);padding:6px 10px}.dl a .m,.dl a .c{display:none}}
+#view{padding-top:16px;min-height:70vh}#view:focus{outline:none}
+#view>p,.dsec>p,.dsec>ul,.dsec>ol,.card>p,.stdoc>p,.stdoc>ul,.stdoc>ol{max-width:76ch}
+@media (max-width:900px){.side{position:static;max-height:none;overflow:visible;padding-bottom:0}.side h2{margin:4px 0}.side h2.tr{margin-top:8px}.dl{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}.dl li{flex:none}.dl a{grid-template-columns:auto auto;border:2px solid var(--soft2);padding:6px 10px}.dl a .m,.dl a .c{display:none}}
+/* 知識樹：寬螢幕跟著頁面捲動，窄螢幕改成清單 */
+.lvh{position:sticky;top:68px;z-index:3;background:var(--bg);border-bottom:2px solid var(--ink);height:44px}
+.lvh span{position:absolute;top:5px;font-weight:800;font-size:14px;line-height:1.2}.lvh small{display:block;font-weight:400;font-size:12px;color:var(--grey)}
+.mlist{display:none}
+@media (min-width:1401px){.mapbox.fit{overflow:visible;max-height:none}}
+@media (max-width:1400px){.lvh{top:0}}
+@media (max-width:900px){.mapbox,.key,.wide{display:none!important}.mlist{display:block;border-top:2px solid var(--ink)}
+  .tool .field{flex:1 1 40%}.tool .field select{width:100%}}
+.mlist details{border-bottom:2px solid var(--ink)}
+.mlist summary{display:flex;gap:10px;padding:10px 0;font-weight:700;min-height:52px;list-style:none}.mlist summary::-webkit-details-marker{display:none}
+.mlist summary b{font-size:20px;font-weight:800;width:32px}.mlist summary i{margin-left:auto;font-style:normal;font-weight:400;font-size:14px;color:var(--grey)}
+.mlist summary::after{content:"＋";width:20px;text-align:center}.mlist details[open] summary::after{content:"－"}
+.mlist ol{list-style:none;margin:0 0 12px;padding:0}
+.mlist li a{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--soft2);text-decoration:none;min-height:48px}
+.mlist li a>b{color:var(--red);font-weight:800}.mlist li small{display:block;color:var(--grey);font-size:13px}
+/* 圖鑑 */
+.xt{font-size:18px;line-height:1.3}.cs{font-size:14px;line-height:1.55}.acard .pill{align-self:flex-start}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}.dots i{width:8px;height:8px;border:1.5px solid var(--ink)}.dots i.on{background:var(--ink)}
+.trend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px 48px;margin-top:10px}
+.trend .hbar .t i{background:var(--red)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin-top:12px}
+.cats a{flex:none;border:2px solid var(--ink);padding:0 12px;min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none}
+.cats a[aria-current]{background:var(--ink);color:var(--bg)}
+@media (min-width:901px){.cats{flex-wrap:wrap;overflow:visible}}
+.grow{flex:1 1 220px}.grow input{width:100%}
+.fgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.fcard{border:2px solid var(--ink);padding:14px;display:flex;flex-direction:column;gap:6px;scroll-margin-top:90px}
+.fcard p{margin:0;font-size:15px;line-height:1.55}.fcard .xt a{text-decoration:none}.fcard .xt a:hover{text-decoration:underline}
+.fcard.hit{outline:4px solid var(--red);outline-offset:2px}
+.ffoot{margin-top:auto;justify-content:space-between}.ck2{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-size:14px}
+.pill.t-hot{background:var(--ink);color:var(--bg)}.pill.t-new{border-color:var(--red);color:var(--red)}
+.entry{max-width:940px}.ehead{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:end}.ehead h2{font-size:clamp(34px,5vw,56px)}.ehead p{margin:8px 0 0}
+.seg{display:flex;border:2px solid var(--ink)}.seg button{border:0;background:none;min-height:44px;padding:0 14px;font-weight:600}.seg button+button{border-left:2px solid var(--ink)}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;margin-top:20px}.two p{margin:6px 0 0}
+.pathline{list-style:none;counter-reset:p;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.pathline li{counter-increment:p;border-top:4px solid var(--ink);padding-top:8px;font-weight:600;line-height:1.45}.pathline li::before{content:counter(p);display:block;font:800 26px/1.1 var(--f);color:var(--red)}
+.pdl{margin:20px 0 0;display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px 16px;font-size:18px;line-height:1.6}.pdl dt{font-weight:800}.pdl dd{margin:0}
+.pager{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:36px;border-top:2px solid var(--ink);padding-top:16px}.pager .btn{text-decoration:none;display:inline-flex;align-items:center}
+.hbar .t{height:14px}
+.cb{position:relative}.cb .copy{position:absolute;top:8px;right:8px;float:none;z-index:1}.cb pre.code{padding-right:76px}
+/* 技術棧 */
+.stwrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:40px;margin-top:20px}
+.stnav ol{list-style:none;margin:0;padding:0;position:sticky;top:78px;max-height:calc(100vh - 90px);overflow:auto}
+.stnav a{display:block;padding:8px 6px;border-top:1px solid var(--soft2);text-decoration:none;font-size:15px}.stnav a[aria-current]{background:var(--ink);color:var(--bg)}
+.sth{font-size:13px;color:var(--grey);font-weight:700;padding:16px 6px 6px}
+.field.stsel{display:none}.stsel select{width:100%}
+.stdoc{max-width:980px}.stdoc h2{font-size:clamp(26px,3vw,36px);margin:0 0 16px}.stdoc h3{margin-top:32px}.stdoc blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--red);background:var(--soft)}
+.stdoc [id]{scroll-margin-top:80px}.stdoc pre{overflow:auto}.stdoc img{max-width:100%}.stmeta{margin:0 0 10px;font-size:14px}
+@media (max-width:900px){.stwrap{grid-template-columns:minmax(0,1fr)}.stnav{display:none}.field.stsel{display:grid}}
+@media (max-width:700px){.combo thead{display:none}.combo tr{display:block;border-bottom:2px solid var(--ink);padding:10px 0}.combo td{display:block;position:relative;border:0;padding:3px 0 3px 6.5em}.combo td::before{content:attr(data-l);position:absolute;left:0;color:var(--grey);font-size:14px}}
 </style>
 <div class="wrap">
   <aside class="side" aria-label="領域">
@@ -104,6 +177,7 @@ html{scroll-padding-top:72px}
   </aside>
   <main id="view" tabindex="-1"></main>
 </div>
+<footer class="foot"><span id="sync">載入中…</span><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a><a href="#spec">規格</a></footer>
 
 <style>
 /* 共用元件 */
@@ -150,7 +224,7 @@ label.ck{display:flex;gap:10px;align-items:flex-start;padding:6px 0;min-height:4
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--grey);margin:6px 0 10px}
 .key svg{vertical-align:middle;margin-right:4px}
 .mapbox{overflow:auto;border:2px solid var(--ink);max-height:78vh;background:var(--bg)}
-#map svg{display:block}
+#mapsvg{display:block}
 .nd{cursor:pointer}
 .nd rect{fill:var(--bg);stroke:var(--ink);stroke-width:2}
 .nd.opt rect{stroke-dasharray:6 4}
@@ -6438,6 +6512,708 @@ RM.learn.items.push(
 
 </script>
 
+<script>/* data/langs.js */
+/* 程式語言圖鑑
+   t 名稱｜y 首次發表年｜g 分類｜ty 型別系統｜lv 上手難度 1–5｜s 說明｜use 主要用途｜pick 什麼時候選它｜no 什麼時候不適合
+   path 學習順序｜code 範例（都解同一題：統計單字出現次數，領域專用語言除外）｜url 官方文件｜nodes 對應知識節點 */
+RM.langGroups = { web: "Web 與全端", sys: "系統與高效能", ent: "企業與通用後端", app: "行動與桌面 App", data: "資料與科學", fn: "函數式與高併發", ops: "腳本與查詢", chain: "區塊鏈" };
+RM.langs = [
+{ id: "javascript", t: "JavaScript", y: 1995, g: "web", ty: "動態、弱型別", lv: 2, s: "瀏覽器唯一原生支援的通用語言，也能用 Node.js、Bun、Deno 在伺服器執行。前端的必修。", use: ["網頁互動", "Node.js 後端", "瀏覽器擴充功能"], pick: "想最快看到成果、或任何需要在瀏覽器執行的功能。", no: "CPU 密集運算，或大型專案又不想要型別檢查時（改用 TypeScript）。", path: ["變數、函式、陣列與物件", "DOM 與事件", "Promise 與 async/await", "模組與 npm", "閉包、this 與事件迴圈"],
+  code: `const text = "to be or not to be";
+const count = {};
+for (const w of text.split(" ")) count[w] = (count[w] ?? 0) + 1;
+console.log(count); // { to: 2, be: 2, or: 1, not: 1 }`, url: "https://developer.mozilla.org/zh-TW/docs/Web/JavaScript", nodes: ["fe-1", "be-1"] },
+{ id: "typescript", t: "TypeScript", y: 2012, g: "web", ty: "靜態、結構化型別", lv: 3, s: "在 JavaScript 上加入型別，編譯前就抓到錯誤，編輯器提示也更準。現代前端與全端專案的預設選擇。", use: ["大型前端", "全端應用", "型別安全的 API"], pick: "任何會維護超過幾週、或多人合作的 JavaScript 專案。", no: "只有幾十行的一次性腳本。", path: ["基本型別與推論", "interface 與 type", "聯集、窄化與可辨識聯集", "泛型", "工具型別與嚴格模式"],
+  code: `function countWords(text: string): Map<string, number> {
+  const count = new Map<string, number>();
+  for (const w of text.split(" ")) count.set(w, (count.get(w) ?? 0) + 1);
+  return count;
+}
+console.log(countWords("to be or not to be"));`, url: "https://www.typescriptlang.org/docs/", nodes: ["fe-2", "be-1"] },
+{ id: "php", t: "PHP", y: 1995, g: "web", ty: "動態，可加型別宣告", lv: 2, s: "為網頁而生的後端語言，虛擬主機支援最廣。現代 PHP 有型別宣告、列舉與 JIT，搭配 Laravel 開發效率很高。", use: ["網站後端", "WordPress", "電商"], pick: "接案網站、WordPress 生態、想用 Laravel 快速做產品。", no: "需要長時間執行的即時服務或資料科學。", path: ["語法與陣列", "表單與 PDO", "Composer 與自動載入", "型別、列舉與例外", "Laravel"],
+  code: `<?php
+$count = array_count_values(explode(" ", "to be or not to be"));
+print_r($count);`, url: "https://www.php.net/manual/zh/", nodes: ["be-1", "be-2"] },
+{ id: "ruby", t: "Ruby", y: 1995, g: "web", ty: "動態、強型別", lv: 2, s: "語法優雅、重視開發者的愉悅感。Ruby on Rails 的「慣例優於設定」影響了後來幾乎所有 Web 框架。", use: ["Web 產品", "自動化腳本", "新創 MVP"], pick: "小團隊要快速做出完整 Web 產品。", no: "CPU 密集或需要極低延遲的服務。", path: ["物件與區塊", "Enumerable", "Gem 與 Bundler", "測試（RSpec、Minitest）", "Ruby on Rails"],
+  code: `text = "to be or not to be"
+p text.split.tally`, url: "https://www.ruby-lang.org/zh_tw/documentation/", nodes: ["be-1"] },
+{ id: "python", t: "Python", y: 1991, g: "data", ty: "動態、強型別，可加型別提示", lv: 1, s: "語法接近英文、套件極豐富。AI、資料分析、自動化與後端都用得到，最適合當第一個語言。", use: ["AI 與機器學習", "資料分析", "後端 API", "自動化"], pick: "初學程式、做 AI 或資料、寫自動化腳本。", no: "手機 App、瀏覽器前端，或極度重視單執行緒效能的程式。", path: ["語法、串列與字典", "函式、例外與檔案", "虛擬環境與套件（uv、pip）", "型別提示與測試", "選一條路：FastAPI／Pandas／PyTorch"],
+  code: `from collections import Counter
+
+print(Counter("to be or not to be".split()))`, url: "https://docs.python.org/zh-tw/3/", nodes: ["cs-1", "ai-0", "data-1"] },
+{ id: "r", t: "R", y: 1993, g: "data", ty: "動態", lv: 3, s: "統計學家設計的語言，統計檢定、實驗分析與學術圖表非常強。", use: ["統計分析", "生物資訊", "學術圖表"], pick: "統計、公衛、生物資訊等研究領域。", no: "開發網站後端或一般應用程式。", path: ["向量與資料框", "tidyverse", "ggplot2", "統計檢定與迴歸", "Quarto 報告"],
+  code: `text <- "to be or not to be"
+table(strsplit(text, " ")[[1]])`, url: "https://cran.r-project.org/manuals.html", nodes: ["datasci-0", "datasci-1"] },
+{ id: "julia", t: "Julia", y: 2012, g: "data", ty: "動態、JIT 編譯、多重分派", lv: 3, s: "寫起來像 Python、跑起來接近 C 的科學計算語言。", use: ["數值模擬", "最佳化", "科學計算"], pick: "模擬與數值計算，Python 太慢又不想寫 C++。", no: "需要龐大現成套件或一般 Web 開發。", path: ["陣列與廣播", "多重分派", "套件環境", "效能與型別穩定", "DifferentialEquations.jl"],
+  code: `count = Dict{String,Int}()
+for w in split("to be or not to be")
+    count[w] = get(count, w, 0) + 1
+end
+println(count)`, url: "https://docs.julialang.org/", nodes: ["ai-0", "datasci-2"] },
+{ id: "c", t: "C", y: 1972, g: "sys", ty: "靜態、弱型別", lv: 4, s: "作業系統、韌體與多數語言執行環境的基礎。學 C 能真正理解記憶體與指標。", use: ["作業系統", "嵌入式韌體", "驅動程式"], pick: "嵌入式、核心開發、想搞懂電腦底層。", no: "快速開發商業應用，記憶體錯誤的代價太高。", path: ["指標與陣列", "struct 與動態記憶體", "編譯、連結與 Makefile", "除錯：gdb、Sanitizer", "系統呼叫"],
+  code: `#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char text[] = "to be or not to be";
+    char *w[16]; int n[16] = {0}, k = 0;
+    for (char *p = strtok(text, " "); p; p = strtok(NULL, " ")) {
+        int i = 0;
+        while (i < k && strcmp(w[i], p)) i++;
+        if (i == k) w[k++] = p;
+        n[i]++;
+    }
+    for (int i = 0; i < k; i++) printf("%s %d\\n", w[i], n[i]);
+}`, url: "https://en.cppreference.com/w/c", nodes: ["cs-2", "iot-1", "linux-4"] },
+{ id: "cpp", t: "C++", y: 1985, g: "sys", ty: "靜態、強型別", lv: 5, s: "兼具高階抽象與底層控制。競程、遊戲引擎、瀏覽器與高頻交易的主力。", use: ["競技程式", "遊戲引擎", "高效能運算"], pick: "競程、Unreal、需要榨乾硬體效能。", no: "一般商業系統，開發與維護成本偏高。", path: ["語法與 STL", "參考、指標與 RAII", "智慧指標與移動語意", "樣板與 concepts", "CMake 與並行"],
+  code: `#include <iostream>
+#include <map>
+#include <sstream>
+
+int main() {
+    std::istringstream in("to be or not to be");
+    std::map<std::string, int> count;
+    for (std::string w; in >> w;) count[w]++;
+    for (const auto& [w, n] : count) std::cout << w << ' ' << n << '\\n';
+}`, url: "https://en.cppreference.com/w/", nodes: ["cp-0", "dsa-1", "game-3"] },
+{ id: "rust", t: "Rust", y: 2015, g: "sys", ty: "靜態、所有權與借用檢查", lv: 5, s: "不用垃圾回收也能保證記憶體安全，速度與 C++ 同級。許多新一代開發工具都改用 Rust 撰寫。", use: ["系統程式", "WebAssembly", "CLI 與開發工具", "高效能後端"], pick: "既要效能又不能接受記憶體漏洞。", no: "要快速試錯的早期原型，學習曲線較陡。", path: ["所有權與借用", "enum、match 與 Result", "trait 與泛型", "生命週期", "async 與 Tokio"],
+  code: `use std::collections::HashMap;
+
+fn main() {
+    let mut count = HashMap::new();
+    for w in "to be or not to be".split_whitespace() {
+        *count.entry(w).or_insert(0) += 1;
+    }
+    println!("{count:?}");
+}`, url: "https://doc.rust-lang.org/book/", nodes: ["cs-4", "linux-4"] },
+{ id: "go", t: "Go", y: 2009, g: "sys", ty: "靜態、強型別", lv: 2, s: "語法少、編譯快、內建並行，編出單一執行檔就能部署。Docker 與 Kubernetes 都用它寫成。", use: ["微服務", "雲原生工具", "CLI"], pick: "後端微服務、基礎設施工具、團隊要一致的寫法。", no: "GUI、資料科學或需要大量抽象的領域模型。", path: ["基本語法與 slice", "struct 與 interface", "錯誤處理", "goroutine 與 channel", "net/http 與測試"],
+  code: `package main
+
+import (
+	"fmt"
+	"strings"
+)
+
+func main() {
+	count := map[string]int{}
+	for _, w := range strings.Fields("to be or not to be") {
+		count[w]++
+	}
+	fmt.Println(count)
+}`, url: "https://go.dev/doc/", nodes: ["be-3", "devops-3"] },
+{ id: "zig", t: "Zig", y: 2016, g: "sys", ty: "靜態、強型別", lv: 4, s: "想取代 C 的新系統語言：沒有隱藏的控制流程與記憶體配置，也能直接編譯 C。仍未到 1.0，語法可能變動。", use: ["系統工具", "C 專案的建置", "嵌入式"], pick: "喜歡 C 的直接，但想要更好的工具與編譯期運算。", no: "需要長期穩定 API 的正式產品。", path: ["錯誤聯集與 optional", "配置器（allocator）", "comptime", "與 C 互通", "build.zig"],
+  code: `const std = @import("std");
+
+pub fn main() void {
+    var it = std.mem.tokenizeScalar(u8, "to be or not to be", ' ');
+    var n: usize = 0;
+    while (it.next()) |w| {
+        if (std.mem.eql(u8, w, "be")) n += 1;
+    }
+    std.debug.print("be {d}\\n", .{n});
+}`, url: "https://ziglang.org/learn/", nodes: ["cs-4"] },
+{ id: "java", t: "Java", y: 1995, g: "ent", ty: "靜態、強型別", lv: 3, s: "企業後端的長青樹，生態成熟、向後相容極佳。新版有 record、模式比對與虛擬執行緒。", use: ["企業後端", "金融系統", "大數據平台"], pick: "銀行、電商等大型系統，或 Spring 職缺。", no: "小腳本或需要瞬間啟動的工具。", path: ["類別、介面與集合", "例外、泛型與 Stream", "Maven／Gradle 與 JUnit", "並行與虛擬執行緒", "Spring Boot"],
+  code: `import java.util.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        var count = Arrays.stream("to be or not to be".split(" "))
+            .collect(Collectors.groupingBy(w -> w, Collectors.counting()));
+        System.out.println(count);
+    }
+}`, url: "https://dev.java/learn/", nodes: ["be-1", "be-3", "se-3"] },
+{ id: "csharp", t: "C#", y: 2000, g: "ent", ty: "靜態、強型別", lv: 3, s: "微軟主導的現代語言，.NET 已開源且跨平台。Web 後端、桌面與 Unity 遊戲都用它。", use: ["ASP.NET Core 後端", "Unity 遊戲", "Windows 桌面"], pick: "Unity 開發或使用微軟技術的公司。", no: "團隊完全沒有 .NET 經驗的小型前端專案。", path: ["型別、類別與屬性", "LINQ", "async/await", "相依注入與測試", "ASP.NET Core 或 Unity"],
+  code: `using System.Linq;
+
+var count = "to be or not to be".Split(' ')
+    .GroupBy(w => w)
+    .ToDictionary(g => g.Key, g => g.Count());
+foreach (var (w, n) in count) Console.WriteLine($"{w} {n}");`, url: "https://learn.microsoft.com/zh-tw/dotnet/csharp/", nodes: ["game-1", "be-1"] },
+{ id: "kotlin", t: "Kotlin", y: 2011, g: "app", ty: "靜態、空值安全", lv: 3, s: "Android 官方首選語言，與 Java 完全互通。Kotlin Multiplatform 可在 iOS 與 Android 共用邏輯。", use: ["Android App", "後端服務", "跨平台共用邏輯"], pick: "Android 開發，或想改善既有 Java 專案。", no: "只做 iOS 或純前端。", path: ["空值安全與 data class", "集合與 lambda", "協程與 Flow", "Jetpack Compose", "Kotlin Multiplatform"],
+  code: `fun main() {
+    val count = "to be or not to be".split(" ").groupingBy { it }.eachCount()
+    println(count)
+}`, url: "https://kotlinlang.org/docs/home.html", nodes: ["mobile-1", "mobile-2"] },
+{ id: "swift", t: "Swift", y: 2014, g: "app", ty: "靜態、空值安全", lv: 3, s: "Apple 平台的主力語言，語法簡潔且重視安全，並行模型在編譯期檢查資料競爭。", use: ["iOS、iPadOS", "macOS、watchOS", "伺服器端（Vapor）"], pick: "要做原生 Apple 平台 App。", no: "只有 Windows 電腦，或只做 Android。", path: ["Optional 與 struct", "協定與泛型", "SwiftUI", "async/await 與 actor", "上架 App Store"],
+  code: `let words = "to be or not to be".split(separator: " ")
+let count = Dictionary(words.map { ($0, 1) }, uniquingKeysWith: +)
+print(count)`, url: "https://docs.swift.org/swift-book/", nodes: ["mobile-1", "mobile-3"] },
+{ id: "dart", t: "Dart", y: 2011, g: "app", ty: "靜態、空值安全", lv: 2, s: "Flutter 使用的語言，一份程式碼可輸出 iOS、Android、Web 與桌面。", use: ["Flutter App"], pick: "小團隊要同時做 iOS 與 Android。", no: "不使用 Flutter 的專案。", path: ["語法與空值安全", "Future 與 Stream", "Widget 組合", "狀態管理", "平台通道"],
+  code: `void main() {
+  final count = <String, int>{};
+  for (final w in 'to be or not to be'.split(' ')) {
+    count[w] = (count[w] ?? 0) + 1;
+  }
+  print(count);
+}`, url: "https://dart.dev/language", nodes: ["mobile-1"] },
+{ id: "scala", t: "Scala", y: 2004, g: "fn", ty: "靜態、強型別", lv: 4, s: "在 JVM 上結合物件導向與函數式，Apache Spark 就是用 Scala 寫的。", use: ["大數據（Spark）", "高併發後端"], pick: "Spark 資料平台或想在 JVM 上寫函數式。", no: "團隊沒有函數式經驗、又需要快速招募。", path: ["case class 與模式比對", "不可變集合", "Option、Either", "given 與型別類別", "Spark 或 Pekko"],
+  code: `@main def run() =
+  val count = "to be or not to be".split(" ").groupMapReduce(identity)(_ => 1)(_ + _)
+  println(count)`, url: "https://docs.scala-lang.org/", nodes: ["data-3"] },
+{ id: "elixir", t: "Elixir", y: 2012, g: "fn", ty: "動態、函數式", lv: 3, s: "跑在 Erlang 虛擬機上，擅長大量連線與容錯：行程當掉由監督者自動重啟。", use: ["即時聊天", "IoT 後端", "高可用服務"], pick: "大量長連線、即時更新、不能停機。", no: "CPU 密集運算。", path: ["模式比對", "管線運算子", "行程與訊息", "OTP 與 Supervisor", "Phoenix LiveView"],
+  code: `"to be or not to be"
+|> String.split()
+|> Enum.frequencies()
+|> IO.inspect()`, url: "https://elixir-lang.org/docs/", nodes: ["be-3", "sd-3"] },
+{ id: "haskell", t: "Haskell", y: 1990, g: "fn", ty: "靜態、純函數式、惰性求值", lv: 5, s: "純函數式語言的代表。學過之後，對型別、副作用與抽象的理解會完全不同。", use: ["編譯器", "金融建模", "程式語言研究"], pick: "想深入函數式程式設計與型別理論。", no: "一般商業專案，人才與套件較少。", path: ["純函數與遞迴", "代數資料型別", "型別類別", "Functor、Applicative、Monad", "Cabal／Stack 專案"],
+  code: `import qualified Data.Map as M
+
+main :: IO ()
+main = print (M.fromListWith (+) [(w, 1 :: Int) | w <- words "to be or not to be"])`, url: "https://www.haskell.org/documentation/", nodes: ["cs-3", "cs-4"] },
+{ id: "clojure", t: "Clojure", y: 2007, g: "fn", ty: "動態、函數式（Lisp）", lv: 4, s: "JVM 上的現代 Lisp，以不可變資料與 REPL 互動開發著稱。", use: ["資料處理", "後端服務"], pick: "喜歡 REPL 驅動開發與資料導向設計。", no: "團隊排斥括號語法或需要靜態型別。", path: ["REPL 與資料結構", "map、filter、reduce", "atom 與狀態", "巨集", "Ring／Reitit"],
+  code: `(println (frequencies (clojure.string/split "to be or not to be" #" ")))`, url: "https://clojure.org/guides/getting_started", nodes: ["cs-4"] },
+{ id: "sql", t: "SQL", y: 1974, g: "ops", ty: "宣告式", lv: 2, s: "描述「要什麼資料」而不是「怎麼拿」。不管用什麼語言，幾乎每個工程師都會用到。", use: ["查詢與報表", "資料建模", "資料分析"], pick: "只要資料存在關聯式資料庫就需要。", no: "一般流程控制，交給應用程式語言。", path: ["SELECT、WHERE、ORDER BY", "JOIN 與 GROUP BY", "子查詢與 CTE", "視窗函數", "索引與 EXPLAIN"],
+  code: `-- PostgreSQL
+SELECT word, COUNT(*) AS n
+FROM regexp_split_to_table('to be or not to be', ' ') AS word
+GROUP BY word
+ORDER BY n DESC;`, url: "https://www.postgresql.org/docs/current/tutorial.html", nodes: ["db-1", "db-3"] },
+{ id: "bash", t: "Bash", y: 1989, g: "ops", ty: "無型別（字串為主）", lv: 2, s: "Linux 與 macOS 終端機的腳本語言，把小工具用管線串起來完成工作。", use: ["自動化", "CI/CD 腳本", "伺服器維運"], pick: "串接命令列工具、部署腳本。", no: "超過百行或需要資料結構時，改用 Python。", path: ["管線與重新導向", "變數與引號", "條件與迴圈", "set -euo pipefail", "ShellCheck"],
+  code: `echo "to be or not to be" | tr ' ' '\\n' | sort | uniq -c | sort -rn`, url: "https://www.gnu.org/software/bash/manual/", nodes: ["linux-1", "devops-2"] },
+{ id: "powershell", t: "PowerShell", y: 2006, g: "ops", ty: "動態、物件導向", lv: 2, s: "管線傳的是物件而不是文字，Windows 與 Azure 管理的標準工具，也能在 Linux、macOS 執行。", use: ["Windows 管理", "Azure 自動化"], pick: "管理 Windows、Microsoft 365 或 Azure。", no: "純 Linux 環境的簡單腳本。", path: ["Cmdlet 與 Get-Help", "物件管線", "函式與模組", "遠端管理", "Pester 測試"],
+  code: `"to be or not to be" -split " " | Group-Object -NoElement | Sort-Object Count -Descending`, url: "https://learn.microsoft.com/zh-tw/powershell/", nodes: ["linux-1"] },
+{ id: "lua", t: "Lua", y: 1993, g: "ops", ty: "動態", lv: 1, s: "極小、易嵌入的腳本語言。Roblox（Luau）、Neovim 與許多遊戲模組都用它。", use: ["遊戲腳本", "編輯器設定", "嵌入式腳本"], pick: "Roblox、遊戲模組或 Neovim 設定。", no: "獨立的大型應用程式。", path: ["table 是一切", "函式與閉包", "metatable", "coroutine", "嵌入宿主程式"],
+  code: `local count = {}
+for w in ("to be or not to be"):gmatch("%a+") do
+  count[w] = (count[w] or 0) + 1
+end
+for w, n in pairs(count) do print(w, n) end`, url: "https://www.lua.org/manual/", nodes: ["game-1"] },
+{ id: "solidity", t: "Solidity", y: 2015, g: "chain", ty: "靜態", lv: 4, s: "以太坊與 EVM 相容鏈的智慧合約語言。部署後很難修改，安全審計是必要步驟。", use: ["智慧合約", "代幣", "DeFi"], pick: "開發 EVM 鏈上應用。", no: "不需要去中心化的一般應用。", path: ["狀態變數與函式", "mapping、event、modifier", "ERC-20 與 ERC-721", "Foundry 測試", "重入攻擊與審計"],
+  code: `// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Counter {
+    mapping(string => uint256) public count;
+    event Counted(string word, uint256 total);
+
+    function add(string calldata word) external {
+        count[word] += 1;
+        emit Counted(word, count[word]);
+    }
+}`, url: "https://docs.soliditylang.org/", nodes: ["web3-2", "web3-4"] }
+];
+/* 2026 年使用率：Stack Overflow Developer Survey 2026（語言使用率 %） */
+RM.langTrend = {
+  bars: [["JavaScript", 62, "javascript"], ["SQL", 58.4, "sql"], ["HTML/CSS", 58.2, ""], ["Python", 58, "python"], ["Bash/Shell", 51.3, "bash"], ["TypeScript", 43.8, "typescript"], ["Rust", 18, "rust"], ["PHP", 17.7, "php"], ["Go", 16.5, "go"]],
+  notes: [
+    ["GitHub 上貢獻者最多的前三名是 TypeScript、Python、JavaScript；Rust 年增 162%，成長最快。", "GitHub Octoverse 2026（TechRepublic 整理）", "https://www.techrepublic.com/article/news-github-octoverse-2026-typescript-rust/"],
+    ["TIOBE 2026 年 12 月：Python 第 1（22.49%）、C 第 2（12.13%）；Rust 與 PHP 回到前十。", "TechRepublic", "https://www.techrepublic.com/article/news-tiobe-december-2026-rust-php/"]
+  ],
+  src: ["Stack Overflow Developer Survey 2026（TechRepublic 整理）", "https://www.techrepublic.com/article/news-stack-overflow-2026-javascript-rust-python/"]
+};
+
+</script>
+<script>/* data/frameworks.js */
+/* 框架圖鑑：[id, 名稱, 分類, 語言, 說明, 什麼時候選, 官方網址, 起步建議 hot|solid|new|legacy] */
+RM.fwCats = {
+  fe: ["前端框架", "在瀏覽器建構互動介面", "fe"], meta: ["全端與網站框架", "路由、伺服器渲染與部署一次到位", "fe"], ui: ["樣式與元件庫", "快速做出一致的介面", "fe"], state: ["狀態與資料", "管理前端狀態、快取與表單", "fe"],
+  node: ["後端：JavaScript／TypeScript", "Node.js、Bun 與邊緣環境", "be"], py: ["後端：Python", "API 與完整網站", "be"], jvm: ["後端：Java／Kotlin", "企業級服務", "be"], be: ["後端：其他語言", "Go、Rust、C#、PHP、Ruby、Elixir", "be"],
+  app: ["行動與桌面 App", "跨平台與原生 UI", "mobile"], ml: ["機器學習與深度學習", "訓練、推論與資料處理", "ai"], agent: ["LLM 應用與 AI Agent", "RAG、工具呼叫與多代理流程", "ai"],
+  data: ["資料工程", "批次、串流與轉換", "data"], test: ["測試框架", "單元、元件、E2E 與負載", "qa"], game: ["遊戲引擎與圖形", "2D、3D 與 Web 圖形", "game"], ops: ["DevOps 與雲原生", "基礎設施、部署與監控", "devops"]
+};
+RM.fwTags = { hot: "主流", solid: "成熟穩定", new: "新興", legacy: "維護舊專案" };
+RM.fws = [
+["react", "React", "fe", "typescript", "以元件與單向資料流組成介面，生態與職缺最多。", "不確定選哪個時的安全選擇", "https://react.dev/", "hot"],
+["vue", "Vue", "fe", "typescript", "漸進式框架，單檔元件把樣板、邏輯與樣式放在一起，中文資源多。", "想要平緩的學習曲線", "https://cn.vuejs.org/", "hot"],
+["angular", "Angular", "fe", "typescript", "Google 維護的完整框架，內建路由、表單、相依注入與測試。", "大型企業團隊要統一規範", "https://angular.dev/", "solid"],
+["svelte", "Svelte", "fe", "typescript", "在編譯期把元件轉成精簡的 JavaScript，沒有虛擬 DOM。", "重視體積與簡潔語法", "https://svelte.dev/", "hot"],
+["solid", "SolidJS", "fe", "typescript", "JSX 語法搭配細粒度 signals，更新只碰到真正改變的節點。", "喜歡 JSX 又要高效更新", "https://www.solidjs.com/", "new"],
+["qwik", "Qwik", "fe", "typescript", "以可恢復性取代 hydration，互動時才載入程式碼。", "內容多、首次載入要快", "https://qwik.dev/", "new"],
+["lit", "Lit", "fe", "typescript", "輕量的 Web Components 函式庫，元件可用在任何框架。", "跨框架共用的設計系統", "https://lit.dev/", "solid"],
+["alpine", "Alpine.js", "fe", "javascript", "直接在 HTML 屬性寫小型互動。", "伺服器渲染頁面加一點互動", "https://alpinejs.dev/", "solid"],
+["htmx", "htmx", "fe", "javascript", "用 HTML 屬性發送請求並替換頁面片段，伺服器直接回傳 HTML。", "後端工程師不想寫 SPA", "https://htmx.org/", "hot"],
+["nextjs", "Next.js", "meta", "typescript", "React 全端框架：伺服器元件、靜態產生、API 與快取。", "React 專案需要 SEO 與後端", "https://nextjs.org/docs", "hot"],
+["react-router", "React Router", "meta", "typescript", "可只當路由，也可用框架模式做 SSR；Remix 的功能已併入。", "想要貼近 Web 標準的 React 全端", "https://reactrouter.com/", "solid"],
+["tanstack-start", "TanStack Start", "meta", "typescript", "以型別安全路由為核心的全端 React 框架。", "重視端到端型別安全", "https://tanstack.com/start", "new"],
+["nuxt", "Nuxt", "meta", "typescript", "Vue 的全端框架，自動匯入與模組生態完整。", "Vue 專案需要 SSR", "https://nuxt.com/", "hot"],
+["sveltekit", "SvelteKit", "meta", "typescript", "Svelte 官方的全端框架，可部署到多種平台。", "用 Svelte 做完整網站", "https://svelte.dev/docs/kit", "hot"],
+["astro", "Astro", "meta", "typescript", "預設零 JavaScript 的內容網站框架，可混用 React、Vue 元件。", "部落格、文件、行銷網站", "https://astro.build/", "hot"],
+["docusaurus", "Docusaurus", "meta", "typescript", "Meta 開源的文件網站產生器，支援版本與多語言。", "開源專案文件", "https://docusaurus.io/", "solid"],
+["vitepress", "VitePress", "meta", "typescript", "Vite 與 Vue 驅動的靜態文件網站，建置很快。", "輕量技術文件", "https://vitepress.dev/", "solid"],
+["hugo", "Hugo", "meta", "go", "Go 寫成的靜態網站產生器，數千頁也能快速建置。", "大型部落格、不想碰 npm", "https://gohugo.io/", "solid"],
+["tailwind", "Tailwind CSS", "ui", "javascript", "用工具類別直接在標記中組合樣式。", "快速迭代又要一致的間距與色彩", "https://tailwindcss.com/", "hot"],
+["shadcn", "shadcn/ui", "ui", "typescript", "把元件原始碼複製進專案，完全可修改。", "React 加 Tailwind，想自己掌控元件", "https://ui.shadcn.com/", "hot"],
+["mui", "MUI", "ui", "typescript", "完整的 React 元件庫，含資料表格與日期選擇。", "後台系統", "https://mui.com/", "solid"],
+["antd", "Ant Design", "ui", "typescript", "企業後台導向的 React 元件庫，中文文件完整。", "表單與表格很多的管理系統", "https://ant.design/index-cn", "solid"],
+["radix", "Radix Primitives", "ui", "typescript", "無樣式但處理好鍵盤與無障礙的底層元件。", "自建設計系統", "https://www.radix-ui.com/primitives", "solid"],
+["bootstrap", "Bootstrap", "ui", "javascript", "歷史悠久的 CSS 框架，格線與元件拿來就能用。", "教學、原型與傳統網站", "https://getbootstrap.com/", "solid"],
+["tanstack-query", "TanStack Query", "state", "typescript", "處理伺服器資料的抓取、快取、重試與失效。", "前端大量呼叫 API", "https://tanstack.com/query", "hot"],
+["zustand", "Zustand", "state", "typescript", "極小的 React 狀態管理，不需要 Provider。", "中小型共用狀態", "https://zustand.docs.pmnd.rs/", "hot"],
+["redux-toolkit", "Redux Toolkit", "state", "typescript", "Redux 官方建議寫法，可預測且除錯工具強。", "狀態複雜、多人協作", "https://redux-toolkit.js.org/", "solid"],
+["pinia", "Pinia", "state", "typescript", "Vue 官方狀態管理。", "Vue 專案", "https://pinia.vuejs.org/zh/", "hot"],
+["zod", "Zod", "state", "typescript", "定義一次結構，同時得到執行期驗證與 TypeScript 型別。", "驗證表單、API 與環境變數", "https://zod.dev/", "hot"],
+["express", "Express", "node", "javascript", "最經典的 Node.js 框架，教學與中介層最多。", "學習 HTTP 與中介層概念", "https://expressjs.com/", "solid"],
+["nestjs", "NestJS", "node", "typescript", "模組、相依注入與裝飾器，結構類似 Angular 與 Spring。", "大型 Node.js 後端", "https://docs.nestjs.com/", "hot"],
+["fastify", "Fastify", "node", "typescript", "以 JSON Schema 驗證與序列化，開銷低、外掛完整。", "重視效能的 API", "https://fastify.dev/", "solid"],
+["hono", "Hono", "node", "typescript", "以 Web 標準為基礎的超小框架，邊緣、Bun、Node 都能跑。", "Cloudflare Workers 等邊緣環境", "https://hono.dev/", "hot"],
+["elysia", "Elysia", "node", "typescript", "為 Bun 設計、端到端型別安全的框架。", "使用 Bun 的新專案", "https://elysiajs.com/", "new"],
+["trpc", "tRPC", "node", "typescript", "前後端共用 TypeScript 型別，不必寫 API schema。", "前後端都是 TypeScript 的單一團隊", "https://trpc.io/", "solid"],
+["prisma", "Prisma", "node", "typescript", "以 schema 產生型別安全的資料庫客戶端與遷移。", "想用直覺 API 操作資料庫", "https://www.prisma.io/docs", "hot"],
+["drizzle", "Drizzle ORM", "node", "typescript", "貼近 SQL 的輕量 ORM，適合無伺服器環境。", "熟悉 SQL、在意冷啟動", "https://orm.drizzle.team/", "hot"],
+["fastapi", "FastAPI", "py", "python", "用型別提示自動驗證並產生 OpenAPI 文件，支援非同步。", "API 與 AI 服務後端", "https://fastapi.tiangolo.com/zh/", "hot"],
+["django", "Django", "py", "python", "內建 ORM、後台、認證與表單的完整框架。", "內容網站與需要後台的產品", "https://docs.djangoproject.com/", "solid"],
+["flask", "Flask", "py", "python", "極簡核心，其他功能自己挑。", "小型服務與教學", "https://flask.palletsprojects.com/", "solid"],
+["litestar", "Litestar", "py", "python", "型別導向的非同步 API 框架，內建相依注入與快取。", "想要比 FastAPI 更多內建功能", "https://litestar.dev/", "new"],
+["sqlalchemy", "SQLAlchemy", "py", "python", "Python 最成熟的 SQL 工具與 ORM。", "Django 以外的 Python 後端", "https://docs.sqlalchemy.org/", "solid"],
+["spring-boot", "Spring Boot", "jvm", "java", "Java 後端的事實標準，自動設定並整合安全、資料與監控。", "企業系統與 Java 職缺", "https://spring.io/projects/spring-boot", "hot"],
+["quarkus", "Quarkus", "jvm", "java", "為容器設計，可編譯成原生執行檔，啟動快、記憶體省。", "Kubernetes 與 Serverless 上的 Java", "https://quarkus.io/", "solid"],
+["micronaut", "Micronaut", "jvm", "java", "在編譯期完成相依注入，減少反射。", "低記憶體微服務", "https://micronaut.io/", "solid"],
+["ktor", "Ktor", "jvm", "kotlin", "JetBrains 以協程打造的輕量框架，也有客戶端。", "Kotlin 後端", "https://ktor.io/", "solid"],
+["aspnet", "ASP.NET Core", "be", "csharp", "跨平台、高效能的 .NET Web 框架，含 Minimal API 與 Blazor。", "使用 .NET 的團隊", "https://learn.microsoft.com/zh-tw/aspnet/core/", "hot"],
+["laravel", "Laravel", "be", "php", "PHP 最受歡迎的框架，佇列、排程、認證一應俱全。", "快速做出完整產品", "https://laravel.com/docs", "hot"],
+["symfony", "Symfony", "be", "php", "可重用元件組成的 PHP 框架，Laravel 也用到它的元件。", "長期維護的企業 PHP", "https://symfony.com/doc", "solid"],
+["rails", "Ruby on Rails", "be", "ruby", "慣例優於設定，一個人也能做完整產品。", "新創 MVP", "https://guides.rubyonrails.org/", "solid"],
+["gin", "Gin", "be", "go", "最多人使用的 Go Web 框架之一，路由快、中介層多。", "Go REST API", "https://gin-gonic.com/zh-tw/docs/", "hot"],
+["fiber", "Fiber", "be", "go", "API 風格仿 Express，建立在 fasthttp 上。", "從 Node.js 轉 Go", "https://docs.gofiber.io/", "solid"],
+["axum", "Axum", "be", "rust", "Tokio 團隊維護，以型別萃取請求資料。", "Rust 後端的首選起點", "https://docs.rs/axum/latest/axum/", "hot"],
+["actix", "Actix Web", "be", "rust", "成熟且效能突出的 Rust Web 框架。", "需要極高吞吐量", "https://actix.rs/", "solid"],
+["phoenix", "Phoenix", "be", "elixir", "LiveView 讓伺服器直接推送介面更新，幾乎不寫 JavaScript。", "即時協作與大量連線", "https://www.phoenixframework.org/", "solid"],
+["react-native", "React Native", "app", "typescript", "用 React 寫 iOS 與 Android，介面使用原生元件。", "團隊已會 React", "https://reactnative.dev/", "hot"],
+["expo", "Expo", "app", "typescript", "React Native 官方推薦的框架，含建置、更新與裝置 API。", "開始任何 React Native 專案", "https://docs.expo.dev/", "hot"],
+["flutter", "Flutter", "app", "dart", "自行繪製畫面，各平台外觀一致。", "高度客製的跨平台 UI", "https://docs.flutter.dev/", "hot"],
+["compose", "Jetpack Compose", "app", "kotlin", "Android 官方宣告式 UI；Compose Multiplatform 可延伸到 iOS 與桌面。", "原生 Android", "https://developer.android.com/compose", "hot"],
+["swiftui", "SwiftUI", "app", "swift", "Apple 全平台的宣告式 UI。", "原生 iOS 與 macOS", "https://developer.apple.com/documentation/swiftui/", "hot"],
+["maui", ".NET MAUI", "app", "csharp", "用 C# 做行動與桌面 App。", ".NET 團隊的內部 App", "https://learn.microsoft.com/zh-tw/dotnet/maui/", "solid"],
+["electron", "Electron", "app", "javascript", "以 Chromium 與 Node.js 做桌面 App，VS Code 就是例子。", "要與 Web 版共用程式碼", "https://www.electronjs.org/", "solid"],
+["tauri", "Tauri", "app", "rust", "使用系統 WebView，後端用 Rust，安裝檔小很多。", "在意體積與記憶體的桌面 App", "https://tauri.app/", "hot"],
+["pytorch", "PyTorch", "ml", "python", "深度學習研究與產業的主流框架。", "學深度學習的第一選擇", "https://pytorch.org/", "hot"],
+["tensorflow", "TensorFlow", "ml", "python", "Google 的深度學習平台，既有部署案例多。", "維護既有專案或裝置端部署", "https://www.tensorflow.org/", "solid"],
+["keras", "Keras", "ml", "python", "高階 API，可切換 PyTorch、JAX、TensorFlow 後端。", "快速做模型原型", "https://keras.io/", "solid"],
+["jax", "JAX", "ml", "python", "可自動微分並編譯到 GPU、TPU 的 NumPy。", "研究與大規模訓練", "https://docs.jax.dev/", "solid"],
+["sklearn", "scikit-learn", "ml", "python", "傳統機器學習的標準工具，介面一致。", "表格資料的分類與迴歸", "https://scikit-learn.org/", "hot"],
+["xgboost", "XGBoost", "ml", "python", "梯度提升樹，表格資料競賽的常勝軍。", "表格資料要高準確率", "https://xgboost.readthedocs.io/", "solid"],
+["transformers", "Hugging Face Transformers", "ml", "python", "數行程式載入與微調預訓練模型。", "使用或微調開源模型", "https://huggingface.co/docs/transformers", "hot"],
+["polars", "Polars", "ml", "python", "Rust 寫成的資料框，多核心與惰性查詢。", "Pandas 太慢或記憶體不夠", "https://docs.pola.rs/", "hot"],
+["langgraph", "LangGraph", "agent", "python", "用狀態圖描述 Agent 流程，可中斷、恢復與人工審核。", "流程複雜且需要控制", "https://docs.langchain.com/oss/python/langgraph/overview", "hot"],
+["llamaindex", "LlamaIndex", "agent", "python", "專注文件解析、索引與檢索。", "以自己的文件做 RAG", "https://developers.llamaindex.ai/", "solid"],
+["openai-agents", "OpenAI Agents SDK", "agent", "python", "輕量的工具呼叫、交接、護欄與追蹤。", "使用 OpenAI 模型的 Agent", "https://openai.github.io/openai-agents-python/", "hot"],
+["claude-agent-sdk", "Claude Agent SDK", "agent", "python", "Claude Code 背後的 Agent 迴圈，支援檔案、指令與 MCP 工具。", "會讀寫檔案與執行指令的 Agent", "https://code.claude.com/docs/en/agent-sdk/overview", "hot"],
+["google-adk", "Google ADK", "agent", "python", "Google 的開源 Agent 開發套件，支援多種語言與多代理。", "Google Cloud 與 Gemini 生態", "https://adk.dev/", "new"],
+["ms-agent", "Microsoft Agent Framework", "agent", "csharp", "AutoGen 與 Semantic Kernel 的後繼者，支援 .NET 與 Python。", ".NET 與 Azure 團隊", "https://learn.microsoft.com/en-us/agent-framework/", "new"],
+["crewai", "CrewAI", "agent", "python", "用角色與任務描述多代理合作。", "快速試做多代理流程", "https://docs.crewai.com/", "solid"],
+["pydantic-ai", "Pydantic AI", "agent", "python", "型別安全的 Agent 框架，輸出可驗證。", "重視結構化輸出的 Python 團隊", "https://pydantic.dev/docs/ai/overview/", "hot"],
+["ai-sdk", "Vercel AI SDK", "agent", "typescript", "統一多家模型的 TypeScript 工具，串流 UI 完整。", "在網站加入 AI 功能", "https://ai-sdk.dev/", "hot"],
+["mastra", "Mastra", "agent", "typescript", "TypeScript 原生的 Agent、工作流程與評測框架。", "TypeScript 團隊做 Agent", "https://mastra.ai/", "new"],
+["mcp", "Model Context Protocol", "agent", "", "讓 AI 應用連接工具與資料的開放協定（是協定，不是框架）。", "讓多個 AI 工具共用同一套整合", "https://modelcontextprotocol.io/", "hot"],
+["spark", "Apache Spark", "data", "scala", "分散式批次與串流運算引擎，有 Python 介面。", "單機放不下的資料", "https://spark.apache.org/", "solid"],
+["flink", "Apache Flink", "data", "java", "以事件時間為核心的串流處理。", "低延遲、有狀態的串流", "https://flink.apache.org/", "solid"],
+["kafka", "Apache Kafka", "data", "", "分散式事件日誌，系統之間的資料骨幹。", "事件驅動與大量串流", "https://kafka.apache.org/", "hot"],
+["airflow", "Apache Airflow", "data", "python", "用 Python 定義排程與相依的工作流程。", "定時批次管線", "https://airflow.apache.org/", "solid"],
+["dagster", "Dagster", "data", "python", "以資料資產為中心的編排，測試與血緣清楚。", "新建資料平台", "https://docs.dagster.io/", "new"],
+["dbt", "dbt", "data", "sql", "用 SQL 加版本控制與測試管理倉儲轉換。", "ELT 的 T", "https://docs.getdbt.com/", "hot"],
+["vitest", "Vitest", "test", "typescript", "與 Vite 共用設定的單元測試，API 與 Jest 相近。", "Vite 或新的 TypeScript 專案", "https://vitest.dev/", "hot"],
+["jest", "Jest", "test", "javascript", "資料最多的 JavaScript 測試框架。", "既有專案與 React Native", "https://jestjs.io/", "solid"],
+["playwright", "Playwright", "test", "typescript", "跨 Chromium、Firefox、WebKit 的 E2E 測試，自動等待。", "新專案的 E2E 首選", "https://playwright.dev/", "hot"],
+["cypress", "Cypress", "test", "javascript", "在瀏覽器內執行、互動除錯友善。", "重視視覺化除錯", "https://docs.cypress.io/", "solid"],
+["testing-library", "Testing Library", "test", "javascript", "以使用者看得到的內容來查詢元件。", "React、Vue 元件測試", "https://testing-library.com/", "hot"],
+["pytest", "pytest", "test", "python", "簡潔的 assert 與 fixture，Python 測試標準。", "任何 Python 專案", "https://docs.pytest.org/", "hot"],
+["junit", "JUnit", "test", "java", "Java 與 Kotlin 的標準測試框架。", "JVM 專案", "https://junit.org/", "solid"],
+["k6", "k6", "test", "javascript", "用 JavaScript 腳本做負載測試。", "上線前壓測 API", "https://grafana.com/docs/k6/latest/", "hot"],
+["unity", "Unity", "game", "csharp", "跨平台遊戲引擎，教學與素材最多，手機遊戲常用。", "2D、手機與獨立遊戲", "https://docs.unity3d.com/", "hot"],
+["unreal", "Unreal Engine", "game", "cpp", "高擬真 3D 引擎，可用藍圖或 C++。", "3A 級畫面", "https://dev.epicgames.com/documentation/", "hot"],
+["godot", "Godot", "game", "csharp", "免費開源，主要使用 GDScript，也支援 C#。", "學習與獨立開發", "https://docs.godotengine.org/zh-tw/4.x/", "hot"],
+["bevy", "Bevy", "game", "rust", "以 ECS 為核心的 Rust 引擎，仍在快速演進。", "喜歡 Rust 與資料導向設計", "https://bevy.org/", "new"],
+["threejs", "Three.js", "game", "javascript", "瀏覽器 3D 圖形函式庫，支援 WebGL 與 WebGPU。", "網頁上的 3D", "https://threejs.org/", "hot"],
+["phaser", "Phaser", "game", "javascript", "網頁 2D 遊戲框架。", "瀏覽器小遊戲", "https://phaser.io/", "solid"],
+["docker", "Docker", "ops", "", "把應用與相依打包成映像檔，到處執行結果一致。", "所有後端專案", "https://docs.docker.com/", "hot"],
+["kubernetes", "Kubernetes", "ops", "", "容器編排：自動擴縮、修復與滾動更新。", "多服務、多節點", "https://kubernetes.io/zh-cn/docs/", "hot"],
+["helm", "Helm", "ops", "", "Kubernetes 的套件管理工具。", "重複部署相同服務", "https://helm.sh/zh/docs/", "solid"],
+["terraform", "Terraform", "ops", "", "以宣告檔管理雲端資源；OpenTofu 是開源分支。", "跨雲基礎設施", "https://developer.hashicorp.com/terraform", "hot"],
+["pulumi", "Pulumi", "ops", "typescript", "用一般程式語言寫基礎設施。", "想用 TypeScript 或 Python 管雲端", "https://www.pulumi.com/docs/", "solid"],
+["ansible", "Ansible", "ops", "", "免代理程式的設定管理。", "管理多台既有主機", "https://docs.ansible.com/", "solid"],
+["argocd", "Argo CD", "ops", "", "GitOps：讓叢集狀態自動跟 Git 同步。", "Kubernetes 持續部署", "https://argo-cd.readthedocs.io/", "hot"],
+["prometheus", "Prometheus", "ops", "", "時間序列監控與告警，常搭配 Grafana。", "服務指標監控", "https://prometheus.io/docs/", "hot"],
+["opentelemetry", "OpenTelemetry", "ops", "", "追蹤、指標與日誌的開放標準。", "不想被監控廠商綁定", "https://opentelemetry.io/docs/", "hot"]
+].map(([id, t, c, l, s, pick, url, tag]) => ({ id, t, c, l, s, pick, url, tag }));
+
+</script>
+<script>/* data/patterns.js */
+/* 設計模式圖鑑
+   t 中文名｜en 英文名｜c 分類｜lv 難度 1–3｜p 解決的問題｜s 做法｜use 適用｜no 避免｜eg 實際例子｜code TypeScript 範例（選填）｜rel 相關模式｜nodes 對應知識節點 */
+RM.patCats = {
+  create: ["建立型（GoF）", "怎麼產生物件"], struct: ["結構型（GoF）", "怎麼組合物件"], behave: ["行為型（GoF）", "物件之間怎麼分工與溝通"],
+  ui: ["前端與介面模式", "元件、狀態與渲染"], arch: ["應用架構模式", "整個應用怎麼分層與切分"], dist: ["分散式與微服務模式", "多個服務怎麼可靠地合作"],
+  conc: ["並行模式", "多個工作同時進行"], data: ["資料存取模式", "怎麼讀寫與快取資料"], ai: ["LLM 與 AI Agent 模式", "怎麼組合模型、工具與知識"]
+};
+RM.pats = [
+/* ===== 建立型 ===== */
+{ id: "singleton", t: "單例", en: "Singleton", c: "create", lv: 1, p: "整個程式只該有一個實例，例如設定或連線池。", s: "把實例存起來，之後都回傳同一個。在 ES Module 中，匯出一個物件就是單例。", use: "連線池、設定、日誌器。", no: "把它當全域變數用，會讓測試互相影響；優先考慮相依注入。", eg: "Prisma Client 在開發模式共用同一個實例", code: `class Config {
+  private static instance?: Config;
+  private constructor(readonly apiUrl: string) {}
+  static get(): Config {
+    return (Config.instance ??= new Config("https://api.example.com"));
+  }
+}
+console.log(Config.get() === Config.get()); // true`, rel: ["di", "factory-method"], nodes: ["se-3"] },
+{ id: "factory-method", t: "工廠方法", en: "Factory Method", c: "create", lv: 1, p: "呼叫端不該知道要建立哪個具體類別。", s: "把建立物件的邏輯集中到一個方法，依條件回傳符合同一介面的物件。", use: "依設定或輸入決定實作。", no: "只有一種實作時，直接 new 就好。", eg: "依付款方式建立不同的金流處理器", code: `interface Notifier { send(msg: string): void }
+class EmailNotifier implements Notifier { send(m: string) { console.log("email:", m); } }
+class SmsNotifier implements Notifier { send(m: string) { console.log("sms:", m); } }
+
+const makers = { email: () => new EmailNotifier(), sms: () => new SmsNotifier() };
+function createNotifier(kind: keyof typeof makers): Notifier {
+  return makers[kind]();
+}
+createNotifier("sms").send("驗證碼 1234");`, rel: ["abstract-factory", "strategy"], nodes: ["se-3", "sd-1"] },
+{ id: "abstract-factory", t: "抽象工廠", en: "Abstract Factory", c: "create", lv: 2, p: "要一次建立一整組互相搭配的物件。", s: "定義一個工廠介面，每個實作產生同一系列的產品。", use: "多主題 UI、多種資料庫驅動。", no: "產品種類常增加時，每個工廠都要改。", eg: "深色與淺色主題各自產生按鈕與輸入框", code: `interface Button { render(): string }
+interface UIFactory { button(label: string): Button }
+const darkUI: UIFactory = { button: l => ({ render: () => "[dark] " + l }) };
+const lightUI: UIFactory = { button: l => ({ render: () => "[light] " + l }) };
+
+function page(ui: UIFactory) { return ui.button("送出").render(); }
+console.log(page(darkUI), page(lightUI));`, rel: ["factory-method"], nodes: ["se-3"] },
+{ id: "builder", t: "建造者", en: "Builder", c: "create", lv: 1, p: "建構參數太多、很多可省略，呼叫起來難讀。", s: "用鏈式方法逐步設定，最後呼叫 build 產生結果。", use: "查詢語句、測試資料、HTTP 請求。", no: "參數只有兩三個時，用物件參數即可。", eg: "Knex、Drizzle 的查詢建構", code: `class QueryBuilder {
+  private conds: string[] = [];
+  private max?: number;
+  constructor(private table: string) {}
+  where(c: string) { this.conds.push(c); return this; }
+  limit(n: number) { this.max = n; return this; }
+  build() {
+    return "SELECT * FROM " + this.table +
+      (this.conds.length ? " WHERE " + this.conds.join(" AND ") : "") +
+      (this.max ? " LIMIT " + this.max : "");
+  }
+}
+console.log(new QueryBuilder("users").where("age > 18").limit(10).build());`, rel: ["factory-method"], nodes: ["se-3"] },
+{ id: "prototype", t: "原型", en: "Prototype", c: "create", lv: 1, p: "建立物件的成本高，或想從範本複製再微調。", s: "複製既有物件而不是重新建立。", use: "遊戲敵人範本、文件複製。", no: "物件含連線或檔案控制代碼時不能直接複製。", eg: "JavaScript 的 structuredClone", code: `const slime = { hp: 10, loot: ["gel"] };
+const boss = { ...structuredClone(slime), hp: 200 };
+boss.loot.push("crown");
+console.log(slime.loot); // ["gel"]，原型不受影響`, rel: ["flyweight"], nodes: ["se-3", "game-2"] },
+/* ===== 結構型 ===== */
+{ id: "adapter", t: "轉接器", en: "Adapter", c: "struct", lv: 1, p: "第三方介面和自己的介面對不上。", s: "寫一層轉換，讓外部服務符合內部定義的介面。", use: "串接第三方 API、逐步替換舊系統。", no: "兩邊都能改時，直接統一介面。", eg: "把各家金流 SDK 包成同一個介面", code: `interface Payment { pay(amount: number): string }
+class LegacyGateway { makePayment(cents: number) { return "paid " + cents + " cents"; } }
+
+class LegacyAdapter implements Payment {
+  constructor(private gw: LegacyGateway) {}
+  pay(amount: number) { return this.gw.makePayment(Math.round(amount * 100)); }
+}
+console.log(new LegacyAdapter(new LegacyGateway()).pay(9.9));`, rel: ["facade", "hexagonal"], nodes: ["se-3", "sd-1"] },
+{ id: "bridge", t: "橋接", en: "Bridge", c: "struct", lv: 3, p: "兩個維度都會變化，用繼承會讓類別數量相乘。", s: "把抽象與實作拆成兩個階層，用組合連起來。", use: "形狀乘以繪圖引擎、通知類型乘以發送管道。", no: "只有一個維度會變化。", eg: "報表類型與輸出格式各自擴充", rel: ["strategy", "adapter"], nodes: ["se-3"] },
+{ id: "composite", t: "組合", en: "Composite", c: "struct", lv: 2, p: "樹狀結構中，想用同樣方式處理單一物件與群組。", s: "葉節點與容器實作同一個介面，容器把操作轉給子節點。", use: "檔案系統、選單、UI 元件樹。", no: "資料沒有層級關係。", eg: "DOM 與 React 元件樹", code: `interface FsNode { size(): number }
+class FileNode implements FsNode { constructor(private bytes: number) {} size() { return this.bytes; } }
+class Folder implements FsNode {
+  constructor(private items: FsNode[]) {}
+  size(): number { return this.items.reduce((sum, x) => sum + x.size(), 0); }
+}
+console.log(new Folder([new FileNode(5), new Folder([new FileNode(7)])]).size()); // 12`, rel: ["visitor", "iterator"], nodes: ["se-3", "dsa-2"] },
+{ id: "decorator", t: "裝飾器", en: "Decorator", c: "struct", lv: 2, p: "想加上額外行為，又不想改原本的程式或無限繼承。", s: "用相同介面包住原物件，在呼叫前後加上功能。", use: "日誌、快取、重試、權限檢查。", no: "包太多層時難以除錯，也要留意順序。", eg: "Python 的 @lru_cache、Express 中介層", code: `type Fn<A extends unknown[], R> = (...args: A) => R;
+function withLog<A extends unknown[], R>(name: string, fn: Fn<A, R>): Fn<A, R> {
+  return (...args) => {
+    console.log("呼叫", name, args);
+    return fn(...args);
+  };
+}
+const add = withLog("add", (a: number, b: number) => a + b);
+console.log(add(1, 2));`, rel: ["proxy", "chain"], nodes: ["se-3"] },
+{ id: "facade", t: "外觀", en: "Facade", c: "struct", lv: 1, p: "子系統太複雜，呼叫端要知道太多細節。", s: "提供一個簡單入口，把多個步驟包在裡面。", use: "結帳流程、SDK 封裝。", no: "外觀變成什麼都做的巨大類別。", eg: "jQuery 的 $.ajax 包住 XMLHttpRequest", code: `const stock = { reserve: (id: string) => console.log("保留庫存", id) };
+const billing = { charge: (n: number) => console.log("扣款", n) };
+const mail = { receipt: (to: string) => console.log("寄收據", to) };
+
+function checkout(id: string, price: number, email: string) {
+  stock.reserve(id);
+  billing.charge(price);
+  mail.receipt(email);
+}
+checkout("book-1", 450, "a@example.com");`, rel: ["adapter", "api-gateway"], nodes: ["se-3", "sd-1"] },
+{ id: "flyweight", t: "享元", en: "Flyweight", c: "struct", lv: 3, p: "大量相似物件吃光記憶體。", s: "把不變的部分抽出來共用，只保留各自不同的狀態。", use: "遊戲粒子、文字編輯器的字形。", no: "物件數量不多時只會增加複雜度。", eg: "遊戲中上萬棵樹共用同一個模型", code: `const cache = new Map<string, { mesh: string }>();
+function treeType(kind: string) {
+  let t = cache.get(kind);
+  if (!t) cache.set(kind, (t = { mesh: kind + ".glb" }));
+  return t;
+}
+const forest = Array.from({ length: 10000 }, (_, i) => ({ x: i, type: treeType("oak") }));
+console.log(forest.length, cache.size); // 10000 1`, rel: ["object-pool", "prototype"], nodes: ["game-3"] },
+{ id: "proxy", t: "代理", en: "Proxy", c: "struct", lv: 2, p: "要在存取物件前加上控制，例如延遲載入、權限或快取。", s: "提供相同介面的替身，由它決定何時存取真正的物件。", use: "延遲載入圖片、遠端呼叫、存取控制。", no: "隱藏了昂貴的網路呼叫而讓人誤以為很便宜。", eg: "Vue 3 的響應式系統使用 JavaScript Proxy", code: `const user = { name: "Ann", role: "guest" };
+const guarded = new Proxy(user, {
+  set(target, key, value) {
+    if (key === "role") throw new Error("role 不可直接修改");
+    return Reflect.set(target, key, value);
+  }
+});
+guarded.name = "Bob";
+console.log(user.name); // Bob`, rel: ["decorator", "cache-aside"], nodes: ["se-3"] },
+/* ===== 行為型 ===== */
+{ id: "strategy", t: "策略", en: "Strategy", c: "behave", lv: 1, p: "同一件事有多種做法，if-else 越寫越長。", s: "把每種做法做成可替換的函式或物件，執行時再選。", use: "運費計算、排序規則、折扣。", no: "只有兩種且不會再增加。", eg: "Passport.js 的各種登入策略", code: `type Shipping = (kg: number) => number;
+const strategies: Record<string, Shipping> = {
+  store: () => 60,
+  home: kg => 100 + kg * 10,
+  express: kg => 200 + kg * 25
+};
+const fee = (how: string, kg: number) => strategies[how](kg);
+console.log(fee("home", 3)); // 130`, rel: ["state", "factory-method"], nodes: ["se-3"] },
+{ id: "observer", t: "觀察者", en: "Observer", c: "behave", lv: 1, p: "一個物件改變時，許多其他物件要跟著更新。", s: "主體保存訂閱者清單，狀態改變時逐一通知。", use: "事件系統、UI 更新。", no: "忘記取消訂閱會造成記憶體洩漏。", eg: "DOM 的 addEventListener", code: `class Store<T> {
+  private subs = new Set<(v: T) => void>();
+  constructor(private value: T) {}
+  subscribe(fn: (v: T) => void) { this.subs.add(fn); return () => this.subs.delete(fn); }
+  set(v: T) { this.value = v; this.subs.forEach(fn => fn(v)); }
+}
+const count = new Store(0);
+const off = count.subscribe(v => console.log("現在是", v));
+count.set(1);
+off();`, rel: ["pubsub", "mediator", "signals"], nodes: ["se-3", "fe-4"] },
+{ id: "command", t: "命令", en: "Command", c: "behave", lv: 2, p: "要能復原、排隊或記錄操作。", s: "把一個動作包成物件，含執行與復原。", use: "復原／重做、工作佇列、巨集。", no: "單純的函式呼叫就足夠時。", eg: "文字編輯器的 Ctrl+Z", code: `interface Command { run(): void; undo(): void }
+let text = "";
+const append = (s: string): Command => ({
+  run: () => { text += s; },
+  undo: () => { text = text.slice(0, -s.length); }
+});
+const history: Command[] = [];
+const exec = (c: Command) => { c.run(); history.push(c); };
+exec(append("Hello")); exec(append(" World"));
+history.pop()!.undo();
+console.log(text); // Hello`, rel: ["memento", "event-sourcing"], nodes: ["se-3"] },
+{ id: "state", t: "狀態", en: "State", c: "behave", lv: 2, p: "物件的行為隨狀態改變，散落各處的布林值容易出現不可能的組合。", s: "列出所有狀態與合法的轉換，每個狀態只處理自己的行為。", use: "訂單流程、播放器、表單步驟。", no: "只有開關兩種狀態。", eg: "XState 狀態機", code: `type OrderState = "pending" | "paid" | "shipped" | "cancelled";
+const next: Record<OrderState, OrderState[]> = {
+  pending: ["paid", "cancelled"],
+  paid: ["shipped", "cancelled"],
+  shipped: [],
+  cancelled: []
+};
+function move(from: OrderState, to: OrderState): OrderState {
+  if (!next[from].includes(to)) throw new Error("不能從 " + from + " 到 " + to);
+  return to;
+}
+console.log(move("pending", "paid"));`, rel: ["strategy"], nodes: ["se-3", "game-2"] },
+{ id: "template-method", t: "樣板方法", en: "Template Method", c: "behave", lv: 1, p: "多個流程步驟相同，只有其中幾步不同。", s: "父類別定義流程骨架，子類別覆寫可變的步驟。", use: "資料匯入、測試框架生命週期。", no: "繼承層次變深時，改用策略與組合。", eg: "JUnit 的 setUp、tearDown", code: `abstract class Importer {
+  run(raw: string) { return this.parse(raw).filter(r => r.length > 0).length; }
+  protected abstract parse(raw: string): string[];
+}
+class CsvImporter extends Importer { protected parse(raw: string) { return raw.split(","); } }
+console.log(new CsvImporter().run("a,b,,c")); // 3`, rel: ["strategy"], nodes: ["se-3"] },
+{ id: "chain", t: "責任鏈", en: "Chain of Responsibility", c: "behave", lv: 2, p: "請求要經過多道處理，每道可以決定是否往下傳。", s: "把處理器串起來，各自處理或交給下一個。", use: "中介層、審核流程、事件冒泡。", no: "鏈太長時不容易知道是誰處理的。", eg: "Express、Hono、Axum 的中介層", code: `type Ctx = { user?: string; log: string[] };
+type Middleware = (ctx: Ctx, next: () => void) => void;
+function compose(list: Middleware[]) {
+  return (ctx: Ctx) => {
+    const run = (i: number): void => { if (i < list.length) list[i](ctx, () => run(i + 1)); };
+    run(0);
+  };
+}
+const logger: Middleware = (c, next) => { c.log.push("in"); next(); c.log.push("out"); };
+const auth: Middleware = (c, next) => { if (c.user) next(); else c.log.push("401"); };
+const ctx: Ctx = { log: [] };
+compose([logger, auth])(ctx);
+console.log(ctx.log); // ["in", "401", "out"]`, rel: ["decorator", "command"], nodes: ["se-3", "be-1"] },
+{ id: "iterator", t: "迭代器", en: "Iterator", c: "behave", lv: 1, p: "想逐一走訪集合，又不想暴露內部結構。", s: "提供取得下一個元素的統一介面。", use: "自訂集合、分頁 API、無限序列。", no: "陣列本身就能滿足需求。", eg: "for...of 與 Python 的 generator", code: `function* range(from: number, to: number) {
+  for (let i = from; i <= to; i++) yield i;
+}
+console.log([...range(1, 5)]); // [1, 2, 3, 4, 5]`, rel: ["composite"], nodes: ["se-3", "dsa-1"] },
+{ id: "mediator", t: "中介者", en: "Mediator", c: "behave", lv: 2, p: "許多物件互相呼叫，關係變成一團網。", s: "改成都跟中介者溝通，由它協調。", use: "聊天室、複雜表單欄位連動。", no: "中介者累積過多邏輯變成上帝物件。", eg: "航管塔台協調所有飛機", rel: ["observer", "facade"], nodes: ["se-3"] },
+{ id: "memento", t: "備忘錄", en: "Memento", c: "behave", lv: 2, p: "要能回到先前狀態，又不破壞封裝。", s: "由物件自己產生快照，外部只負責保存。", use: "遊戲存檔、草稿還原。", no: "狀態很大且頻繁快照會吃記憶體。", eg: "資料庫交易的 savepoint", rel: ["command"], nodes: ["se-3"] },
+{ id: "visitor", t: "訪問者", en: "Visitor", c: "behave", lv: 3, p: "資料結構穩定，但要一直增加新的操作。", s: "把操作抽成訪問者，由節點依型別回呼對應方法。", use: "編譯器走訪語法樹、文件匯出。", no: "節點型別常增加，每個訪問者都要改。", eg: "Babel 與 ESLint 外掛", code: `type Expr = { kind: "num"; v: number } | { kind: "add"; a: Expr; b: Expr };
+interface Visitor<R> { num(v: number): R; add(a: R, b: R): R }
+function visit<R>(e: Expr, vis: Visitor<R>): R {
+  return e.kind === "num" ? vis.num(e.v) : vis.add(visit(e.a, vis), visit(e.b, vis));
+}
+const tree: Expr = { kind: "add", a: { kind: "num", v: 1 }, b: { kind: "num", v: 2 } };
+console.log(visit(tree, { num: v => v, add: (a, b) => a + b }));                 // 3
+console.log(visit(tree, { num: String, add: (a, b) => "(" + a + " + " + b + ")" })); // (1 + 2)`, rel: ["composite", "interpreter"], nodes: ["cs-4", "se-3"] },
+{ id: "interpreter", t: "直譯器", en: "Interpreter", c: "behave", lv: 3, p: "要執行一種小型語言或規則。", s: "把文法的每條規則表示成物件，組成語法樹後求值。", use: "搜尋語法、規則引擎、計算機。", no: "文法複雜時改用剖析器產生器。", eg: "正規表示式引擎", rel: ["visitor", "composite"], nodes: ["cs-4"] },
+/* ===== 前端 ===== */
+{ id: "container-presentational", t: "容器與展示元件", en: "Container / Presentational", c: "ui", lv: 1, p: "元件同時抓資料又畫畫面，難以重用與測試。", s: "一個元件負責資料，另一個只依 props 顯示。", use: "設計系統、Storybook。", no: "為了分而分；Hook 通常更簡潔。", eg: "Server Component 抓資料，Client Component 負責互動", rel: ["custom-hook", "mvvm"], nodes: ["fe-2"] },
+{ id: "custom-hook", t: "自訂 Hook／Composable", en: "Custom Hook", c: "ui", lv: 1, p: "多個元件需要相同的狀態邏輯。", s: "把狀態與副作用抽成函式，元件只取用結果。", use: "表單、視窗尺寸、資料訂閱。", no: "只有一個元件會用到的三行程式。", eg: "TanStack Query 的 useQuery、VueUse", code: `import { useEffect, useState } from "react";
+
+export function useDebounced<T>(value: T, ms = 300): T {
+  const [v, setV] = useState(value);
+  useEffect(() => {
+    const id = setTimeout(() => setV(value), ms);
+    return () => clearTimeout(id);
+  }, [value, ms]);
+  return v;
+}`, rel: ["container-presentational"], nodes: ["fe-2"] },
+{ id: "compound", t: "複合元件", en: "Compound Components", c: "ui", lv: 2, p: "一個元件的 props 多到失控。", s: "拆成一組共享狀態的子元件，由使用者自行排列。", use: "Tabs、Select、Dialog。", no: "版面固定的簡單元件。", eg: "Radix UI 的 Dialog.Root 與 Dialog.Trigger", rel: ["composite"], nodes: ["fe-4"] },
+{ id: "flux", t: "單向資料流", en: "Flux / Redux", c: "ui", lv: 2, p: "狀態被到處修改，不知道畫面為什麼變了。", s: "畫面發出 action，reducer 算出新狀態，畫面再依狀態重畫。", use: "複雜共用狀態、需要時光回溯除錯。", no: "多數只是伺服器快取的狀態，改用 TanStack Query。", eg: "Redux、React 的 useReducer", code: `type State = { count: number };
+type Action = { type: "add"; by: number } | { type: "reset" };
+function reducer(s: State, a: Action): State {
+  switch (a.type) {
+    case "add": return { count: s.count + a.by };
+    case "reset": return { count: 0 };
+  }
+}
+const actions: Action[] = [{ type: "add", by: 2 }, { type: "add", by: 3 }];
+console.log(actions.reduce(reducer, { count: 0 })); // { count: 5 }`, rel: ["command", "event-sourcing"], nodes: ["fe-4"] },
+{ id: "signals", t: "訊號", en: "Signals", c: "ui", lv: 2, p: "狀態一變就重新執行整個元件，浪費效能。", s: "追蹤誰讀了哪個值，只更新真正相依的地方。", use: "高頻更新的介面。", no: "團隊還不熟悉相依追蹤的除錯方式。", eg: "SolidJS、Angular Signals、Vue 的 ref、Svelte runes", rel: ["observer"], nodes: ["fe-4"] },
+{ id: "islands", t: "群島架構", en: "Islands Architecture", c: "ui", lv: 2, p: "內容網站為了少量互動載入整包 JavaScript。", s: "頁面以靜態 HTML 為主，只有互動區塊各自載入程式。", use: "部落格、行銷頁、文件。", no: "整頁都高度互動的應用。", eg: "Astro、Fresh", rel: ["render-modes"], nodes: ["fe-3"] },
+{ id: "render-modes", t: "渲染模式選擇", en: "CSR / SSR / SSG / ISR / Streaming", c: "ui", lv: 2, p: "不知道頁面該在哪裡、什麼時候產生。", s: "依內容更新頻率與是否需要 SEO，選擇瀏覽器、伺服器、建置時或串流渲染。", use: "每個頁面各自決定。", no: "整站套用同一種模式。", eg: "文章用 SSG、個人頁用 SSR、後台用 CSR", rel: ["islands"], nodes: ["fe-3"] },
+{ id: "optimistic", t: "樂觀更新", en: "Optimistic UI", c: "ui", lv: 2, p: "每次按讚都等伺服器回應，感覺很慢。", s: "先更新畫面再送出請求，失敗時還原。", use: "按讚、待辦勾選、拖曳排序。", no: "付款等不能假裝成功的操作。", eg: "React 的 useOptimistic", code: `async function toggleLike(post: { liked: boolean }, save: () => Promise<void>) {
+  const before = post.liked;
+  post.liked = !before;
+  try { await save(); }
+  catch { post.liked = before; }
+}
+const post = { liked: false };
+await toggleLike(post, async () => { throw new Error("斷線"); });
+console.log(post.liked); // false，已還原`, rel: ["memento"], nodes: ["fe-3"] },
+/* ===== 架構 ===== */
+{ id: "mvc", t: "MVC", en: "Model–View–Controller", c: "arch", lv: 1, p: "資料、畫面與流程混在同一個檔案。", s: "Model 管資料與規則，View 顯示，Controller 接收輸入並協調。", use: "伺服器渲染的網站。", no: "Controller 塞滿商業邏輯，應移到服務層。", eg: "Rails、Laravel、Spring MVC、ASP.NET Core MVC", rel: ["mvvm", "layered"], nodes: ["sd-1", "be-1"] },
+{ id: "mvvm", t: "MVVM", en: "Model–View–ViewModel", c: "arch", lv: 2, p: "UI 狀態邏輯散在畫面裡，無法單獨測試。", s: "ViewModel 提供可觀察的狀態，View 只負責綁定與顯示。", use: "Android、SwiftUI、WPF、Flutter。", no: "只有一個靜態畫面。", eg: "Jetpack ViewModel 搭配 Compose", rel: ["mvc", "observer"], nodes: ["mobile-2", "sd-1"] },
+{ id: "layered", t: "分層架構", en: "Layered Architecture", c: "arch", lv: 1, p: "HTTP、商業邏輯與 SQL 全寫在一起。", s: "切成介面層、應用層、領域層與資料層，只能往下依賴。", use: "多數中小型後端的起點。", no: "每層都只是轉呼叫的空殼。", eg: "Controller、Service、Repository", rel: ["hexagonal", "repository"], nodes: ["sd-1"] },
+{ id: "hexagonal", t: "六角架構", en: "Hexagonal / Ports & Adapters", c: "arch", lv: 3, p: "核心邏輯綁死框架與資料庫，難以測試或更換。", s: "核心只定義介面（port），資料庫、HTTP 與第三方都是可抽換的轉接器（adapter）。", use: "規則複雜、壽命長的系統。", no: "簡單的 CRUD。", eg: "與整潔架構、洋蔥架構理念相近", code: `interface UserRepo { find(id: string): Promise<{ name: string } | null> } // port
+async function greet(repo: UserRepo, id: string) {                          // 核心
+  const u = await repo.find(id);
+  return u ? "你好，" + u.name : "找不到使用者";
+}
+const memoryRepo: UserRepo = { find: async id => (id === "1" ? { name: "Ann" } : null) }; // adapter
+console.log(await greet(memoryRepo, "1"));`, rel: ["di", "adapter", "ddd"], nodes: ["sd-1", "qa-1"] },
+{ id: "di", t: "相依注入", en: "Dependency Injection", c: "arch", lv: 1, p: "類別自己建立相依物件，測試時換不掉。", s: "由外部把相依傳進來，通常透過建構子。", use: "需要替換實作或寫單元測試。", no: "為了小專案導入笨重的容器；手動傳參數就夠。", eg: "Spring、NestJS、Angular、ASP.NET Core", code: `interface Clock { now(): Date }
+class Greeter {
+  constructor(private clock: Clock) {}
+  hello() { return this.clock.now().getHours() < 12 ? "早安" : "你好"; }
+}
+const morning: Clock = { now: () => new Date(2026, 0, 1, 8) };
+console.log(new Greeter(morning).hello()); // 早安`, rel: ["strategy", "hexagonal"], nodes: ["sd-1", "qa-1"] },
+{ id: "ddd", t: "領域驅動設計", en: "Domain-Driven Design", c: "arch", lv: 3, p: "程式用語和業務用語對不起來，規則散落各處。", s: "與領域專家建立共同語言，用限界上下文切分，並以聚合守住一致性規則。", use: "保險、金融、物流等複雜領域。", no: "以增刪查改為主的系統。", eg: "訂單、庫存、付款各自是一個限界上下文", rel: ["hexagonal", "microservices", "cqrs"], nodes: ["sd-3", "sd-4"] },
+{ id: "modular-monolith", t: "模組化單體", en: "Modular Monolith", c: "arch", lv: 2, p: "單體變成一團泥，但又不想承擔微服務的維運成本。", s: "維持單一部署，內部切成邊界清楚的模組，只能透過公開介面互動。", use: "大多數成長中的產品。", no: "各部分需要獨立擴展或由多個團隊獨立部署。", eg: "Shopify 的 Rails 單體", rel: ["microservices", "ddd"], nodes: ["sd-1", "sd-2"] },
+{ id: "microservices", t: "微服務", en: "Microservices", c: "arch", lv: 3, p: "多個團隊擠在同一份程式，互相卡住部署。", s: "依業務能力拆成可獨立部署的服務，各自擁有資料。", use: "團隊多、需要獨立擴展。", no: "小團隊；你會先遇到網路、監控與一致性的難題。", eg: "Netflix、Uber", rel: ["modular-monolith", "api-gateway", "saga"], nodes: ["sd-3", "be-4"] },
+{ id: "event-driven", t: "事件驅動", en: "Event-Driven Architecture", c: "arch", lv: 3, p: "服務同步互相呼叫，一個掛掉全部卡住。", s: "服務發布「已發生的事」，其他服務自行訂閱並反應。", use: "訂單後續流程、即時分析。", no: "需要立即得到結果的操作。", eg: "Kafka、RabbitMQ、AWS EventBridge", rel: ["pubsub", "outbox", "idempotency"], nodes: ["be-3", "sd-3"] },
+{ id: "serverless", t: "無伺服器", en: "Serverless / FaaS", c: "arch", lv: 2, p: "流量忽高忽低，伺服器多數時間閒置。", s: "以函式為部署單位，平台依請求自動擴縮並按用量計費。", use: "Webhook、排程、圖片處理。", no: "長時間運算或穩定高流量，成本可能更高。", eg: "AWS Lambda、Cloudflare Workers", rel: ["event-driven"], nodes: ["cloud-1"] },
+/* ===== 分散式 ===== */
+{ id: "circuit-breaker", t: "斷路器", en: "Circuit Breaker", c: "dist", lv: 2, p: "下游故障時持續呼叫，拖垮整個系統。", s: "失敗達門檻就暫時停止呼叫並快速失敗，一段時間後試探恢復。", use: "呼叫外部 API 與其他服務。", no: "行程內的函式呼叫。", eg: "Resilience4j、Polly、Istio", code: `function breaker<T>(fn: () => Promise<T>, max = 3, coolMs = 5000) {
+  let fails = 0, openedAt = 0;
+  return async (): Promise<T> => {
+    if (fails >= max && Date.now() - openedAt < coolMs) throw new Error("斷路中，快速失敗");
+    try { const r = await fn(); fails = 0; return r; }
+    catch (e) { if (++fails >= max) openedAt = Date.now(); throw e; }
+  };
+}`, rel: ["retry", "bulkhead"], nodes: ["be-4", "sd-3"] },
+{ id: "retry", t: "重試與指數退避", en: "Retry with Backoff & Jitter", c: "dist", lv: 1, p: "暫時性網路錯誤讓請求失敗。", s: "等待時間逐次加倍並加上隨機抖動，限制次數。", use: "逾時、429、503。", no: "400 類錯誤，或沒有冪等保護的寫入。", eg: "各家雲端 SDK 的內建重試", code: `async function retry<T>(fn: () => Promise<T>, times = 4, base = 200): Promise<T> {
+  for (let i = 0; ; i++) {
+    try { return await fn(); }
+    catch (e) {
+      if (i + 1 >= times) throw e;
+      await new Promise(r => setTimeout(r, Math.random() * base * 2 ** i));
+    }
+  }
+}`, rel: ["circuit-breaker", "idempotency"], nodes: ["be-3"] },
+{ id: "bulkhead", t: "艙壁隔離", en: "Bulkhead", c: "dist", lv: 2, p: "一個慢的相依把所有連線或執行緒用光。", s: "為每個相依分配獨立的資源池或並行上限。", use: "共用執行緒池的服務。", no: "只有單一相依。", eg: "每個下游各自的連線池", rel: ["circuit-breaker", "rate-limit"], nodes: ["be-4", "sd-3"] },
+{ id: "rate-limit", t: "限流", en: "Rate Limiting (Token Bucket)", c: "dist", lv: 2, p: "單一使用者或爬蟲把服務打垮。", s: "桶子以固定速率補充權杖，每個請求消耗一個，沒有就拒絕。", use: "公開 API、登入端點。", no: "只在單機記憶體計數卻部署多台。", eg: "GitHub API 的配額與 429", code: `class TokenBucket {
+  private tokens: number; private last = Date.now();
+  constructor(private cap: number, private perSec: number) { this.tokens = cap; }
+  take(): boolean {
+    const now = Date.now();
+    this.tokens = Math.min(this.cap, this.tokens + ((now - this.last) / 1000) * this.perSec);
+    this.last = now;
+    if (this.tokens < 1) return false;
+    this.tokens -= 1;
+    return true;
+  }
+}
+const bucket = new TokenBucket(2, 1);
+console.log(bucket.take(), bucket.take(), bucket.take()); // true true false`, rel: ["api-gateway", "bulkhead"], nodes: ["be-3", "sd-2"] },
+{ id: "saga", t: "Saga", en: "Saga", c: "dist", lv: 3, p: "跨多個服務的流程無法用單一資料庫交易。", s: "拆成一連串本地交易，失敗時依序執行補償動作。", use: "訂票、下單、付款。", no: "資料其實可以放在同一個資料庫。", eg: "Temporal、AWS Step Functions", code: `type Step = { name: string; run: () => Promise<void>; undo: () => Promise<void> };
+async function saga(steps: Step[]) {
+  const done: Step[] = [];
+  try {
+    for (const s of steps) { await s.run(); done.push(s); }
+  } catch (e) {
+    for (const s of done.reverse()) await s.undo();
+    throw e;
+  }
+}`, rel: ["outbox", "microservices"], nodes: ["sd-3", "be-4"] },
+{ id: "outbox", t: "交易寄件匣", en: "Transactional Outbox", c: "dist", lv: 3, p: "寫入資料庫成功但訊息沒送出，兩邊不一致。", s: "在同一個交易把事件寫進 outbox 表，再由背景程式發送。", use: "資料變更後要發布事件。", no: "遺失訊息也沒關係。", eg: "Debezium 讀取 outbox 送到 Kafka", rel: ["event-driven", "idempotency", "saga"], nodes: ["be-4", "sd-3"] },
+{ id: "idempotency", t: "冪等鍵", en: "Idempotency Key", c: "dist", lv: 2, p: "重試或重複訊息造成重複扣款。", s: "客戶端附上唯一鍵，伺服器記住處理結果，重複請求直接回傳。", use: "付款、下單、訊息消費。", no: "本來就冪等的 GET。", eg: "Stripe 的 Idempotency-Key 標頭", code: `const results = new Map<string, Promise<string>>();
+function charge(key: string, doCharge: () => Promise<string>) {
+  let r = results.get(key);
+  if (!r) results.set(key, (r = doCharge()));
+  return r;
+}
+let times = 0;
+const pay = async () => "receipt-" + ++times;
+await Promise.all([charge("k1", pay), charge("k1", pay)]);
+console.log(times); // 1（正式環境要存資料庫並加唯一索引）`, rel: ["retry", "outbox"], nodes: ["be-3"] },
+{ id: "api-gateway", t: "API 閘道與 BFF", en: "API Gateway / Backend for Frontend", c: "dist", lv: 2, p: "客戶端要認識每個服務，還要各自處理認證。", s: "由單一入口處理認證、限流與路由；BFF 再為特定前端整理資料。", use: "多個後端服務、多種客戶端。", no: "只有一個後端服務。", eg: "Kong、AWS API Gateway、Next.js 當 BFF", rel: ["facade", "rate-limit"], nodes: ["sd-2", "be-4"] },
+{ id: "strangler", t: "絞殺榕", en: "Strangler Fig", c: "dist", lv: 2, p: "舊系統太大，一次重寫風險太高。", s: "在前面放代理，把功能一塊一塊導到新系統，最後關掉舊的。", use: "汰換遺留系統。", no: "系統小到幾週就能重寫。", eg: "逐頁把舊 PHP 站搬到新框架", rel: ["adapter", "api-gateway"], nodes: ["se-3", "sd-4"] },
+{ id: "sidecar", t: "邊車", en: "Sidecar", c: "dist", lv: 3, p: "每個服務都要重寫日誌、加密與重試。", s: "把共通功能放在旁邊的獨立容器，與主程式共享網路。", use: "多語言微服務、服務網格。", no: "服務少時，函式庫更簡單。", eg: "Envoy、Dapr", rel: ["proxy", "microservices"], nodes: ["devops-4"] },
+/* ===== 並行 ===== */
+{ id: "producer-consumer", t: "生產者與消費者", en: "Producer–Consumer", c: "conc", lv: 2, p: "產生工作比處理工作快。", s: "中間放一個有上限的佇列，兩邊各自以自己的速度進行。", use: "寄信、影像轉檔、日誌。", no: "佇列沒有上限，最後記憶體耗盡。", eg: "BullMQ、Celery、Go 的 channel", rel: ["worker-pool", "pubsub"], nodes: ["cs-4", "be-3"] },
+{ id: "worker-pool", t: "工作者池", en: "Worker / Thread Pool", c: "conc", lv: 2, p: "為每個工作開一條執行緒或連線，資源爆掉。", s: "固定數量的工作者輪流從清單取工作。", use: "大量 API 呼叫、批次處理。", no: "工作量很少。", eg: "Java ExecutorService、p-limit", code: `async function pool<T, R>(items: T[], size: number, fn: (x: T) => Promise<R>) {
+  const out: R[] = []; let i = 0;
+  await Promise.all(Array.from({ length: size }, async () => {
+    while (i < items.length) { const k = i++; out[k] = await fn(items[k]); }
+  }));
+  return out;
+}
+console.log(await pool([1, 2, 3, 4], 2, async x => x * 10)); // [10, 20, 30, 40]`, rel: ["producer-consumer", "object-pool"], nodes: ["cs-4"] },
+{ id: "pubsub", t: "發布與訂閱", en: "Publish–Subscribe", c: "conc", lv: 2, p: "發送方不該知道有誰在聽。", s: "透過主題與中介者傳遞，雙方互不認識。", use: "通知、快取失效、即時更新。", no: "需要知道對方是否處理完成。", eg: "Redis Pub/Sub、Google Cloud Pub/Sub、MQTT", rel: ["observer", "event-driven"], nodes: ["be-3", "iot-2"] },
+{ id: "actor", t: "Actor 模型", en: "Actor Model", c: "conc", lv: 3, p: "多執行緒共用狀態，鎖越加越多。", s: "每個 actor 擁有自己的狀態，一次處理一則訊息，只能用訊息溝通。", use: "聊天室、遊戲房間、IoT 裝置。", no: "單純的平行運算。", eg: "Erlang/Elixir、Akka、Cloudflare Durable Objects", rel: ["pubsub"], nodes: ["cs-4", "game-4"] },
+{ id: "object-pool", t: "物件池", en: "Object Pool", c: "conc", lv: 2, p: "頻繁建立與銷毀物件造成延遲或垃圾回收停頓。", s: "事先建立一批，用完歸還重複使用。", use: "資料庫連線、遊戲子彈。", no: "建立成本很低的小物件。", eg: "PgBouncer、Unity ObjectPool", rel: ["flyweight", "worker-pool"], nodes: ["game-3", "db-4"] },
+/* ===== 資料 ===== */
+{ id: "repository", t: "儲存庫", en: "Repository", c: "data", lv: 1, p: "查詢語法散落在商業邏輯中。", s: "用像集合一樣的介面封裝資料存取。", use: "需要替換資料來源或測試。", no: "只是把 ORM 每個方法重新包一次。", eg: "Spring Data JPA", code: `interface Todo { id: number; title: string }
+interface TodoRepo { add(t: Todo): Promise<void>; all(): Promise<Todo[]> }
+class MemoryTodoRepo implements TodoRepo {
+  private items: Todo[] = [];
+  async add(t: Todo) { this.items.push(t); }
+  async all() { return [...this.items]; }
+}
+const repo: TodoRepo = new MemoryTodoRepo();
+await repo.add({ id: 1, title: "讀設計模式" });
+console.log(await repo.all());`, rel: ["unit-of-work", "layered"], nodes: ["be-2", "sd-1"] },
+{ id: "unit-of-work", t: "工作單元", en: "Unit of Work", c: "data", lv: 2, p: "多筆修改要一起成功或一起失敗。", s: "收集這次的所有變更，最後在一個交易中提交。", use: "一次更新多張表。", no: "單筆寫入。", eg: "SQLAlchemy Session、EF Core DbContext", rel: ["repository"], nodes: ["db-2", "be-2"] },
+{ id: "cqrs", t: "讀寫分離模型", en: "CQRS", c: "data", lv: 3, p: "讀取與寫入的需求差太多，共用模型兩邊都不順。", s: "寫入走命令模型，讀取走為查詢最佳化的另一個模型。", use: "讀取量遠大於寫入、報表複雜。", no: "一般 CRUD；最終一致性會增加負擔。", eg: "寫入 PostgreSQL，讀取 Elasticsearch", rel: ["event-sourcing", "ddd"], nodes: ["sd-3", "db-4"] },
+{ id: "event-sourcing", t: "事件溯源", en: "Event Sourcing", c: "data", lv: 3, p: "只存最新狀態，無法知道怎麼變成這樣。", s: "只追加事件，狀態由重播事件算出。", use: "帳務、稽核、需要重建歷史。", no: "沒有稽核需求；結構演進與刪除個資都更困難。", eg: "銀行帳本、Git 的提交歷史也有類似概念", code: `type Ev = { type: "deposit" | "withdraw"; amount: number };
+const events: Ev[] = [
+  { type: "deposit", amount: 100 },
+  { type: "withdraw", amount: 30 }
+];
+const balance = events.reduce((b, e) => b + (e.type === "deposit" ? e.amount : -e.amount), 0);
+console.log(balance); // 70`, rel: ["cqrs", "command"], nodes: ["sd-3"] },
+{ id: "cache-aside", t: "旁路快取", en: "Cache-Aside", c: "data", lv: 1, p: "相同查詢重複打到資料庫。", s: "先讀快取，沒有才查資料庫並寫回；更新資料時刪除快取。", use: "讀多寫少的資料。", no: "必須永遠最新的資料。", eg: "Redis 搭配 PostgreSQL", code: `const cache = new Map<string, { v: string; exp: number }>();
+async function getUser(id: string, load: (id: string) => Promise<string>) {
+  const hit = cache.get(id);
+  if (hit && hit.exp > Date.now()) return hit.v;
+  const v = await load(id);
+  cache.set(id, { v, exp: Date.now() + 60_000 });
+  return v;
+}`, rel: ["proxy"], nodes: ["be-3", "sd-2"] },
+{ id: "sharding", t: "分片", en: "Sharding", c: "data", lv: 3, p: "單一資料庫裝不下或寫入量過高。", s: "依分片鍵把資料分散到多個節點。", use: "用盡索引、讀取副本與升級硬體之後。", no: "還沒最佳化查詢之前。", eg: "Vitess、Citus、MongoDB", rel: ["cqrs"], nodes: ["db-4", "sd-3"] },
+/* ===== AI ===== */
+{ id: "rag", t: "檢索增強生成", en: "RAG", c: "ai", lv: 2, p: "模型不知道你的私有或最新資料，容易編造。", s: "先檢索相關片段放進提示，要求依據內容回答並附出處。", use: "文件問答、客服知識庫。", no: "資料少到可以整份放進提示。", eg: "向量搜尋加關鍵字搜尋，再重新排序", code: `type Doc = { id: string; text: string };
+function retrieve(q: string, docs: Doc[], k = 2): Doc[] { // 示範用關鍵字分數，正式環境改用向量
+  const words = q.toLowerCase().split(/\\s+/);
+  return docs
+    .map(d => ({ d, s: words.filter(w => d.text.toLowerCase().includes(w)).length }))
+    .filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, k).map(x => x.d);
+}
+function buildPrompt(q: string, docs: Doc[]) {
+  return "只根據以下資料回答並標示出處，找不到就說不知道。\\n" +
+    docs.map(d => "[" + d.id + "] " + d.text).join("\\n") + "\\n問題：" + q;
+}`, rel: ["tool-use", "evaluator"], nodes: ["ai-4"] },
+{ id: "tool-use", t: "工具呼叫迴圈", en: "Tool Use / ReAct Loop", c: "ai", lv: 2, p: "模型只能產生文字，無法查資料或執行動作。", s: "模型選擇工具與參數，程式執行後把結果放回對話，直到完成。", use: "需要查詢、計算或操作系統。", no: "步驟固定時，直接寫程式更可靠。", eg: "Claude Code、MCP 工具", code: `type Reply = { tool?: string; args?: number[]; text?: string };
+type Model = (history: string[]) => Promise<Reply>;
+const tools: Record<string, (a: number[]) => number> = { sum: a => a.reduce((x, y) => x + y, 0) };
+
+async function agent(model: Model, question: string, maxSteps = 5) {
+  const history = [question];
+  for (let i = 0; i < maxSteps; i++) {           // 一定要有步數上限
+    const r = await model(history);
+    if (!r.tool) return r.text;
+    const fn = tools[r.tool];
+    history.push(fn ? "結果：" + fn(r.args ?? []) : "沒有這個工具");
+  }
+  throw new Error("超過步數上限");
+}`, rel: ["orchestrator", "human-loop"], nodes: ["ai-4"] },
+{ id: "prompt-chain", t: "提示鏈", en: "Prompt Chaining", c: "ai", lv: 1, p: "一個提示要做太多事，品質不穩。", s: "拆成固定的幾步，前一步輸出檢查後交給下一步。", use: "先擬大綱再寫文章、先擷取再翻譯。", no: "一次就能穩定完成的工作。", eg: "擷取欄位、驗證格式、產生報告", rel: ["router", "chain"], nodes: ["ai-4"] },
+{ id: "router", t: "路由", en: "Routing", c: "ai", lv: 1, p: "不同類型的請求用同一個提示或模型，又貴又不準。", s: "先分類，再導向專用提示、模型或流程。", use: "客服分流、簡單問題用小模型。", no: "請求類型單一。", eg: "退款、技術、一般問題各走不同流程", rel: ["strategy", "prompt-chain"], nodes: ["ai-4"] },
+{ id: "orchestrator", t: "協調者與工作者", en: "Orchestrator–Workers", c: "ai", lv: 3, p: "任務大到單一對話處理不來，且無法事先拆好。", s: "由協調者動態拆解任務，交給多個代理平行處理後彙整。", use: "深度研究、跨多檔案修改。", no: "步驟彼此高度相依；多代理也會增加費用。", eg: "多代理研究系統", rel: ["tool-use", "worker-pool"], nodes: ["ai-4"] },
+{ id: "evaluator", t: "評估與改進迴圈", en: "Evaluator–Optimizer", c: "ai", lv: 2, p: "第一版輸出常不夠好。", s: "一個步驟產生，另一個依明確標準評分並給意見，重複到通過或達上限。", use: "翻譯、寫程式並跑測試。", no: "沒有清楚的評分標準。", eg: "產生程式後執行測試，把錯誤餵回去", rel: ["prompt-chain"], nodes: ["ai-4"] },
+{ id: "human-loop", t: "人工審核", en: "Human-in-the-Loop", c: "ai", lv: 1, p: "AI 可能執行無法復原的動作。", s: "在高風險步驟暫停，由人確認後才繼續。", use: "付款、刪除、對外發信。", no: "低風險且可復原的操作，每步都問會讓人麻木。", eg: "部署前核准、LangGraph 的 interrupt", rel: ["tool-use"], nodes: ["ai-4", "sec-2"] }
+];
+
+</script>
+<script>/* data/combos.js */
+/* 目標 → 建議組合：[目標, [語言], [框架], [模式], 第一個作品] */
+RM.combos = [
+["做網站或 SaaS", ["typescript", "sql"], ["nextjs", "tailwind", "drizzle"], ["layered", "repository", "optimistic"], "有登入的待辦或記帳網站"],
+["寫後端 API", ["python", "go"], ["fastapi", "gin", "sqlalchemy"], ["di", "cache-aside", "idempotency"], "含認證與測試的書店 API"],
+["進企業或金融業", ["java", "sql"], ["spring-boot", "junit", "kafka"], ["layered", "strategy", "outbox"], "訂單與庫存系統"],
+["做手機 App", ["dart", "typescript"], ["flutter", "expo"], ["mvvm", "repository", "state"], "可離線使用的習慣追蹤 App"],
+["做 AI 應用", ["python", "typescript"], ["fastapi", "langgraph", "ai-sdk"], ["rag", "tool-use", "human-loop"], "附出處的文件問答機器人"],
+["訓練模型與資料分析", ["python", "sql"], ["polars", "sklearn", "pytorch"], ["prompt-chain", "worker-pool"], "Kaggle 表格資料預測"],
+["做遊戲", ["csharp", "cpp"], ["unity", "godot", "unreal"], ["state", "object-pool", "command"], "2D 平台跳躍遊戲"],
+["雲端與維運", ["go", "bash"], ["docker", "kubernetes", "terraform"], ["circuit-breaker", "sidecar", "retry"], "一鍵部署並監控的服務"]
+];
+RM.stackSee = { "ch-01": ["langs", "程式語言圖鑑"], "ch-02": ["fws-ui", "樣式與元件庫"], "ch-04": ["fws-fe", "前端框架"], "ch-05": ["fws-meta", "全端與網站框架"], "ch-06": ["fws-ui", "樣式與元件庫"], "ch-07": ["fws-state", "狀態與資料"], "ch-10": ["fws-app", "行動與桌面 App 框架"], "ch-11": ["fws-app", "行動與桌面 App 框架"], "ch-12": ["fws", "後端框架"], "ch-27": ["fws-test", "測試框架"], "ch-32": ["fws-agent", "LLM 應用與 AI Agent 框架"], "ch-37": ["pats", "設計模式圖鑑"], "ch-39": ["fws-game", "遊戲引擎"], "ch-41": ["fws-data", "資料工程框架"] };
+
+</script>
 <script>/* app.js */
 /* 軟體工程師學習地圖：互動邏輯
    - 資料：data/*.js（RM.domains、RM.nodes、RM.dsa、RM.sec、RM.projects、RM.paths）
@@ -6661,7 +7437,7 @@ function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add
 const pill = id => { const s = status(id); return `<span class="pill s-${s}">${esc(stZh[s])}</span>`; };
 const nlink = id => `<a href="#n-${esc(id)}">${esc(D[byId[id].d].zh)}・${esc(nodeName(id))}</a>`;
 const resLinks = r => r.filter(x => okUrl(x[1])).map(x => `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>`).join("");
-const codeBlock = (code, cls = "") => `<div><button class="copy" type="button" data-copy>複製</button><pre class="code ${cls}"><code>${esc(code)}</code></pre></div>`;
+const codeBlock = (code, cls = "") => `<div class="cb"><button class="copy" type="button" data-copy>複製</button><pre class="code ${cls}"><code>${esc(code)}</code></pre></div>`;
 const hbar = (label, v, txt, red) => `<div class="hbar"><span>${label}</span><span class="t"><i class="${red ? "red" : ""}" style="width:${Math.max(0, Math.min(100, v * 100)).toFixed(1)}%"></i></span><span>${esc(txt)}</span></div>`;
 
 document.addEventListener("click", async e => {
@@ -6750,6 +7526,13 @@ function renderTimer() {
 setInterval(() => { if (S.timer) renderTimer(); }, 1000);
 
 /* ---------------- 頂部、側欄 ---------------- */
+const NAV = [
+  ["路線", "M4 5h6v5H4zM14 14h6v5h-6zM7 10v6.5h7", [["map", "知識樹"], ["route", "我的路線"], ["paths", "學習路徑"]]],
+  ["圖鑑", "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", [["langs", "程式語言"], ["fws", "框架與工具"], ["pats", "設計模式"], ["stack", "技術棧總覽"], ["arch", "系統架構"]]],
+  ["練習", "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16", [["quiz", "測驗"], ["cards", "知識卡"], ["dsa", "競程"], ["security", "資安"], ["projects", "專案"]]],
+  ["進度", "M4 20V11h4v9M10 20V4h4v16M16 20v-6h4v6", [["plan", "本週計畫"], ["progress", "我的進度"], ["certs", "證照"], ["proof", "學習證明"]]],
+  ["資源", "M5 4h14v16H5zM9 8h6M9 12h6", [["learn", "學習資源"], ["spec", "規格"]]]
+];
 function renderTop() {
   const s = stats();
   $("#k-pct").textContent = s.pct + "%";
@@ -6764,13 +7547,21 @@ function renderTop() {
   $("#domains").innerHTML = CORE.map(li).join("");
   $("#tracks").innerHTML = TRACKS.map(li).join("");
   const base = S.view.split("-")[0];
-  const tabFor = { map: "map", d: "map", n: "map", paths: "paths", dsa: "dsa", security: "security", sec: "security", projects: "projects", p: "projects", progress: "progress", quiz: "quiz", spec: "spec", plan: "plan", route: "route", cards: "cards", certs: "certs", cert: "certs", proof: "proof", stack: "stack", arch: "arch", learn: "learn", account: "account" }[base];
-  $$("#tabs a").forEach(a => { if (a.getAttribute("href") === "#" + tabFor) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  const tab = { d: "map", sec: "security", p: "projects", cert: "certs", lang: "langs", fw: "fws", pat: "pats" }[base] || base;
+  const g = NAV.find(x => x[2].some(y => y[0] === tab));
+  $("#groups").innerHTML = NAV.map(x => `<a href="#${x[2][0][0]}" ${x === g ? 'aria-current="true"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x[1]}"/></svg>${x[0]}</a>`).join("");
+  const key = g ? g[0] : "";
+  if ($("#tabs").dataset.g !== key) { $("#tabs").dataset.g = key; $("#tabs").innerHTML = g ? g[2].map(y => `<a href="#${y[0]}">${y[1]}</a>`).join("") : ""; }
+  let label = "";
+  $$("#tabs a").forEach(a => { if (a.getAttribute("href") === "#" + tab) { a.setAttribute("aria-current", "page"); label = a.textContent; } else a.removeAttribute("aria-current"); });
+  document.body.dataset.view = S.view.startsWith("d-") ? "domain" : S.view === "map" ? "map" : "page";
+  const id = S.view.slice(base.length + 1), sub = base === "d" && D[id] ? D[id].zh : base === "lang" && LG[id] ? LG[id].t : base === "pat" && PT[id] ? PT[id].t : S.view === "map" ? "" : label;
+  document.title = (sub ? sub + "｜" : "") + "軟體工程師學習地圖";
 }
 
 /* ---------------- 知識樹 ---------------- */
 const UI = { dom: "", lv: "", st: "", req: false, all: false, zoom: 1 };
-const G = { w: 196, h: 56, gx: 232, gy: 76, left: 168, top: 46 };
+const G = { w: 196, h: 66, gx: 232, gy: 82, left: 168, top: 14 };
 const pos = n => ({ x: G.left + n.lv * G.gx, y: G.top + D[n.d].i * G.gy });
 function edgePath(a, b) {
   const p = pos(a), q = pos(b);
@@ -6787,17 +7578,17 @@ function matches(n) {
   return true;
 }
 function viewMap() {
-  const W = G.left + 5 * G.gx, H = G.top + DOMS.length * G.gy;
+  const W = G.left + 5 * G.gx, H = G.top + DOMS.length * G.gy + 4;
   return `<h2>知識樹</h2>
-  <p class="lead">橫向是等級（先備 → 專業），縱向是 ${CORE.length} 個核心領域與 ${TRACKS.length} 條專精路線，共 ${NODES.length} 個節點、${TOTAL_SUB} 個子題。點選節點查看子題、教材、先修與測驗；選取後會畫出它的先修、後續、相關、進階與跨領域關係。實線框為必修、虛線框為選修。</p>
+  <p class="lead">共 ${NODES.length} 個節點、${TOTAL_SUB} 個子題。點選節點看教材、先修與測驗。<span class="wide">橫向是等級，縱向是領域；實線框必修、虛線框選修。</span></p>
   <div class="tool">
     <div class="field"><label for="f-dom">領域</label><select id="f-dom" class="sel"><option value="">全部領域</option>${DOMS.map(d => `<option value="${d.id}" ${UI.dom === d.id ? "selected" : ""}>${d.n}. ${esc(d.zh)}</option>`).join("")}</select></div>
     <div class="field"><label for="f-lv">難度等級</label><select id="f-lv" class="sel"><option value="">全部等級</option>${LV.map(l => `<option value="${l.lv}" ${UI.lv === String(l.lv) ? "selected" : ""}>${esc(lvName(l.lv))}</option>`).join("")}</select></div>
     <div class="field"><label for="f-st">學習狀態</label><select id="f-st" class="sel"><option value="">全部狀態</option>${STS.map(s => `<option value="${s.id}" ${UI.st === s.id ? "selected" : ""}>${esc(s.zh)}</option>`).join("")}</select></div>
     <label class="ck"><input type="checkbox" id="f-req" ${UI.req ? "checked" : ""}> 只看必修</label>
     <label class="ck"><input type="checkbox" id="f-route" ${UI.route ? "checked" : ""} ${META().goal ? "" : "disabled"}> 只看我的路線${META().goal ? "" : "（先到「我的路線」選目標）"}</label>
-    <label class="ck"><input type="checkbox" id="f-all" ${UI.all ? "checked" : ""}> 顯示全部先修線</label>
-    <div class="row"><button class="btn" type="button" id="z-out" aria-label="縮小">−</button><button class="btn" type="button" id="z-in" aria-label="放大">＋</button></div>
+    <label class="ck wide"><input type="checkbox" id="f-all" ${UI.all ? "checked" : ""}> 顯示全部先修線</label>
+    <div class="row wide"><button class="btn" type="button" id="z-out" aria-label="縮小">−</button><button class="btn" type="button" id="z-in" aria-label="放大">＋</button></div>
   </div>
   <div class="key" aria-hidden="true">
     <span><svg width="34" height="8"><line x1="0" y1="4" x2="34" y2="4" class="ed pre" style="opacity:1"/></svg>Prerequisite 先修</span>
@@ -6805,12 +7596,12 @@ function viewMap() {
     <span><svg width="34" height="8"><line x1="0" y1="4" x2="34" y2="4" class="ed adv" style="opacity:1"/></svg>Advanced 進階延伸</span>
     <span><svg width="34" height="8"><line x1="0" y1="4" x2="34" y2="4" class="ed x" style="opacity:1"/></svg>Cross-domain 跨領域應用</span>
   </div>
-  <div class="mapbox" id="mapbox"><svg id="map" viewBox="0 0 ${W} ${H}" width="${W * UI.zoom}" height="${H * UI.zoom}" role="group" aria-label="知識樹，${NODES.length} 個節點">
-    ${LV.map(l => `<text class="lbl" x="${G.left + l.lv * G.gx}" y="24">${esc(lvName(l.lv))}</text><text class="lbl g" x="${G.left + l.lv * G.gx}" y="38">${esc(l.name)}</text>`).join("")}
-    ${DOMS.map(d => `<a href="#d-${d.id}"><text class="lbl" x="12" y="${G.top + d.i * G.gy + 24}">${pad(d.n)} ${esc(d.zh)}</text><text class="lbl g" x="12" y="${G.top + d.i * G.gy + 40}">${esc(d.en.length > 22 ? d.en.slice(0, 21) + "…" : d.en)}</text></a>`).join("")}
-    ${TRACKS.length ? `<line x1="8" x2="${W - 8}" y1="${G.top + TRACKS[0].i * G.gy - 10}" y2="${G.top + TRACKS[0].i * G.gy - 10}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="8 6"/><text class="lbl g" x="${G.left}" y="${G.top + TRACKS[0].i * G.gy - 16}">以下為專精路線（選修）</text>` : ""}
+  <div class="mapbox ${UI.zoom <= 1 ? "fit" : ""}" id="mapbox"><div class="lvh" id="lvh" aria-hidden="true"></div><svg id="mapsvg" viewBox="0 0 ${W} ${H}" width="${W * UI.zoom}" height="${H * UI.zoom}" role="group" aria-label="知識樹，${NODES.length} 個節點">
+    ${DOMS.map(d => `<a href="#d-${d.id}"><text class="lbl" x="12" y="${G.top + d.i * G.gy + 24}">${pad(d.n)} ${esc(d.zh)}</text><text class="lbl g" x="12" y="${G.top + d.i * G.gy + 40}">${esc(d.en.length > 21 ? d.en.slice(0, 19) + "…" : d.en)}</text></a>`).join("")}
+    ${TRACKS.length ? `<line x1="8" x2="${W - 8}" y1="${G.top + TRACKS[0].i * G.gy - 8}" y2="${G.top + TRACKS[0].i * G.gy - 8}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="8 6"/>` : ""}
     <g id="edges"></g><g id="nodes"></g>
-  </svg></div>`;
+  </svg></div>
+  <div class="mlist" id="mlist"></div>`;
 }
 function drawEdges() {
   const g = $("#edges"); if (!g) return;
@@ -6827,15 +7618,35 @@ function drawEdges() {
   }
   g.innerHTML = h;
 }
+/* 節點標題最多兩行；英文單字不拆開 */
+function wrapT(t, max = 174) {
+  const w = s => [...s].reduce((a, c) => a + (/[\x20-\x7e]/.test(c) ? 8.2 : 14), 0), out = [""];
+  for (const k of t.match(/[A-Za-z0-9.\/+#&-]+|[^]/g)) {
+    if (w(out[out.length - 1] + k) > max && out[out.length - 1]) { if (out.length === 2) { out[1] = out[1].slice(0, -1) + "…"; break; } out.push(""); }
+    out[out.length - 1] += k;
+  }
+  return out.map(x => x.trim());
+}
+const lvHead = () => LV.map(l => `<span style="left:${(G.left + l.lv * G.gx) * UI.zoom}px">${esc(lvName(l.lv))}<small>${esc(l.name)}</small></span>`).join("");
+function drawList() {
+  const box = $("#mlist"); if (!box) return;
+  const first = !box.children.length, open = $$("details[open]", box).map(d => d.dataset.d), filtered = UI.lv !== "" || UI.st || UI.dom;
+  box.innerHTML = DOMS.map((d, i) => {
+    const ns = NODES.filter(n => n.d === d.id && matches(n)); if (!ns.length) return "";
+    return `<details data-d="${d.id}" ${(first ? i === 0 : open.includes(d.id)) || filtered ? "open" : ""}><summary><b>${pad(d.n)}</b>${esc(d.zh)}<i>${NODES.filter(n => n.d === d.id && isDone(n.id)).length}/5</i></summary><ol>${ns.map(n => `<li><a href="#n-${n.id}"><b>L${n.lv}</b><span>${esc(n.t)}<small>${n.req ? "必修" : "選修"} · 約 ${n.h} 小時</small></span>${status(n.id) === "none" ? "" : pill(n.id)}</a></li>`).join("")}</ol></details>`;
+  }).join("") || `<p class="muted">沒有符合條件的節點，試著放寬篩選。</p>`;
+}
 function drawNodes() {
+  drawList();
   const g = $("#nodes"); if (!g) return;
+  $("#lvh").innerHTML = lvHead(); $("#lvh").style.width = $("#mapsvg").viewBox.baseVal.width * UI.zoom + "px";
   g.innerHTML = NODES.map(n => {
     const p = pos(n), st = status(n.id), dim = !matches(n);
-    const t = n.t.length > 13 ? n.t.slice(0, 12) + "…" : n.t;
+    const t = wrapT(n.t);
     return `<g class="nd s-${st} ${n.req ? "" : "opt"} ${dim ? "dim" : ""} ${S.sel === n.id ? "sel" : ""}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.t)}，${esc(lvName(n.lv))}，${esc(stZh[st])}${n.req ? "，必修" : "，選修"}">
       <rect x="${p.x}" y="${p.y}" width="${G.w}" height="${G.h}"/>
-      <text x="${p.x + 10}" y="${p.y + 23}">${esc(t)}</text>
-      <text class="s" x="${p.x + 10}" y="${p.y + 43}">${esc(stZh[st])} · ${n.req ? "必修" : "選修"} · 子題 ${(P(n.id).sub || []).filter(Boolean).length}/${SUB(n.id).length}</text></g>`;
+      ${t.map((x, i) => `<text x="${p.x + 10}" y="${p.y + (t.length > 1 ? 20 : 28) + i * 17}">${esc(x)}</text>`).join("")}
+      <text class="s" x="${p.x + 10}" y="${p.y + (t.length > 1 ? 56 : 50)}">${esc(stZh[st])} · ${n.req ? "必修" : "選修"} · 子題 ${(P(n.id).sub || []).filter(Boolean).length}/${SUB(n.id).length}</text></g>`;
   }).join("");
 }
 function bindMap() {
@@ -6846,9 +7657,9 @@ function bindMap() {
   $("#f-req").onchange = e => { UI.req = e.target.checked; sync(); snapUI(); };
   $("#f-all").onchange = e => { UI.all = e.target.checked; drawEdges(); snapUI(); };
   $("#f-route").onchange = e => { UI.route = e.target.checked; sync(); };
-  const zoom = f => { UI.zoom = Math.max(.5, Math.min(1.6, +(UI.zoom * f).toFixed(2))); const svg = $("#map"); const vb = svg.viewBox.baseVal; svg.setAttribute("width", vb.width * UI.zoom); svg.setAttribute("height", vb.height * UI.zoom); snapUI(); };
+  const zoom = f => { UI.zoom = Math.max(.5, Math.min(1.6, +(UI.zoom * f).toFixed(2))); const svg = $("#mapsvg"); const vb = svg.viewBox.baseVal; svg.setAttribute("width", vb.width * UI.zoom); svg.setAttribute("height", vb.height * UI.zoom); $("#mapbox").classList.toggle("fit", UI.zoom <= 1); $("#lvh").innerHTML = lvHead(); $("#lvh").style.width = vb.width * UI.zoom + "px"; snapUI(); };
   $("#z-in").onclick = () => zoom(1.15); $("#z-out").onclick = () => zoom(1 / 1.15);
-  const svg = $("#map");
+  const svg = $("#mapsvg");
   svg.addEventListener("click", e => { const n = e.target.closest(".nd"); if (n) location.hash = "n-" + n.dataset.id; });
   svg.addEventListener("keydown", e => { const n = e.target.closest(".nd"); if (n && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); location.hash = "n-" + n.dataset.id; } });
   svg.addEventListener("mouseover", e => { const n = e.target.closest(".nd"); if (n && !S.drawer && S.sel !== n.dataset.id) { S.sel = n.dataset.id; drawEdges(); } });
@@ -6869,6 +7680,7 @@ function viewDomain(did) {
   <p class="lead">${esc(d.s)}</p>
   ${stLinks(did).length ? `<p class="muted">技術棧總覽相關章節：${stLinkHTML(did)}</p>` : ""}
   <p class="muted"><a href="#learn-${did}">去哪裡學「${esc(d.zh)}」：課程、練習平台與中文資源 →</a></p>
+  ${catFw(did)}${catLinks(ns.map(n => n.id))}
   ${hbar("領域進度", domainScore(did), Math.round(domainScore(did) * 100) + "%", true)}
   <div class="sec"><h3>完整知識樹（L0 → L4）</h3>
   ${ns.map(n => `<article class="card" style="margin-top:22px">
@@ -6942,6 +7754,7 @@ function drawerHTML(id) {
     <p><b>Cross-domain 跨領域應用：</b>${n.x.length ? n.x.map(nlink).join("、") : "—"}</p></div>
   ${relProj.length ? `<div class="dsec"><h3>相關專案</h3><ul>${relProj.map(p => `<li><a href="#p-${p.id}">${esc(p.t)}</a>（${esc(p.diff)}）${p.proves.includes(id) ? " · 完成可作為本節點的實作驗收" : " · 建議先完成本節點"}</li>`).join("")}</ul></div>` : ""}
   ${(() => { const cs = RM.certs.filter(c => c.nodes.includes(id)); return cs.length ? `<div class="dsec"><h3>相關證照與檢定</h3><p>${cs.map(c => `<a href="#cert-${c.id}">${esc(c.name)}</a>`).join("、")}</p></div>` : ""; })()}
+  ${catLinks([id]) ? `<div class="dsec"><h3>相關語言與設計模式</h3>${catLinks([id])}</div>` : ""}
   ${archFor(id).length ? `<div class="dsec"><h3>實例拆解</h3><p>${archFor(id).map(a => `<a href="#arch-${a.id}">${esc(a.t)}</a>`).join("、")}</p></div>` : ""}
   ${stLinks(n.d).length ? `<div class="dsec"><h3>技術棧總覽</h3><p>${stLinkHTML(n.d)}</p></div>` : ""}
   ${dsa.length || sec.length ? `<div class="dsec"><h3>延伸模組</h3><p>${[...dsa.map(t => `<a href="#dsa-${t.id}">${esc(t.t)}</a>${alMap(t.id).length ? "（含 AlgoLab 互動視覺化）" : ""}`), ...sec.map(t => `<a href="#sec-${t.id}">${esc(t.t)}</a>`)].join("、")}</p></div>` : ""}`;
@@ -7024,6 +7837,97 @@ function viewPaths() {
     <tr><td>跨領域應用關係</td><td>${NODES.reduce((a, n) => a + n.x.length, 0)}</td></tr>
   </tbody></table></div>`;
 }
+
+/* ---------------- 技術圖鑑：語言、框架、設計模式 ---------------- */
+const LG = {}, FW = {}, PT = {};
+RM.langs.forEach(x => { LG[x.id] = x; }); RM.fws.forEach(x => { FW[x.id] = x; }); RM.pats.forEach(x => { PT[x.id] = x; });
+const XK = key => (S.docs["x." + key] || {}).st || 0;                  /* key 例：lang-go、fw-react、pat-saga；1 學習中、2 已學會 */
+const XST = ["尚未學", "學習中", "已學會"];
+const xMark = key => XK(key) ? `<span class="pill ${XK(key) === 2 ? "s-completed" : "s-learning"}">${XST[XK(key)]}</span>` : "";
+const xBtns = key => `<div class="seg" role="group" aria-label="學習狀態">${XST.map((t, i) => `<button type="button" id="xs-${key}-${i}" data-xk="${key}" data-xs="${i}" aria-pressed="${XK(key) === i}">${t}</button>`).join("")}</div>`;
+const langA = id => LG[id] ? `<a href="#lang-${id}">${esc(LG[id].t)}</a>` : "";
+const fwA = id => `<a href="#fw-${id}">${esc(FW[id].t)}</a>`;
+const patA = id => `<a href="#pat-${id}">${esc(PT[id].t)}</a>`;
+const lvDots = (n, max) => `<span class="dots" role="img" aria-label="難度 ${n}／${max}">${[...Array(max)].map((_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>`;
+const pager = (list, i, pre) => `<div class="pager">${i > 0 ? `<a class="btn" href="#${pre}${list[i - 1].id}">← ${esc(list[i - 1].t)}</a>` : "<span></span>"}${i < list.length - 1 ? `<a class="btn" href="#${pre}${list[i + 1].id}">${esc(list[i + 1].t)} →</a>` : ""}</div>`;
+const xCount = (pre, list) => list.filter(x => XK(pre + x.id) === 2).length;
+const CF = { lang: "", fwc: "", fwl: "", fwt: "", fwq: "", pat: "" };
+
+function viewLangs() {
+  const T = RM.langTrend, n = RM.langs.length;
+  return `<h2>程式語言圖鑑</h2>
+  <p class="lead">${n} 種語言，各有適用情境、學習順序與同一題的範例程式，方便互相比較。不知道選哪個，先看下面的組合表。</p>
+  ${hbar("已學會", xCount("lang-", RM.langs) / n, `${xCount("lang-", RM.langs)}/${n}`)}
+  <div class="sec"><h3>想做什麼，就從這組開始</h3><div class="scroll"><table class="tbl combo"><thead><tr><th>目標</th><th>語言</th><th>框架與工具</th><th>先懂的模式</th><th>第一個作品</th></tr></thead><tbody>
+  ${RM.combos.map(c => `<tr><td data-l="目標"><b>${esc(c[0])}</b></td><td data-l="語言">${c[1].map(langA).join("、")}</td><td data-l="框架與工具">${c[2].map(fwA).join("、")}</td><td data-l="先懂的模式">${c[3].map(patA).join("、")}</td><td data-l="第一個作品">${esc(c[4])}</td></tr>`).join("")}</tbody></table></div></div>
+  <div class="sec"><h3>2026 年最多人用的語言</h3><div class="trend"><div>${T.bars.map(b => hbar(b[2] ? langA(b[2]) : esc(b[0]), b[1] / 100, b[1] + "%")).join("")}</div>
+    <div><p style="margin-top:0">${esc("受訪開發者的使用率。最多人用不等於最適合你，請依目標挑選。")}</p><ul>${T.notes.map(x => `<li>${esc(x[0])} <a class="muted" href="${esc(x[2])}" target="_blank" rel="noopener">${esc(x[1])} ↗</a></li>`).join("")}</ul><p class="muted" style="font-size:14px">左圖來源：<a href="${esc(T.src[1])}" target="_blank" rel="noopener">${esc(T.src[0])} ↗</a></p></div></div></div>
+  ${Object.entries(RM.langGroups).map(([g, t]) => `<div class="sec"><h3>${esc(t)}</h3><div class="agrid">${RM.langs.filter(x => x.g === g).map(x => `<a class="acard" href="#lang-${x.id}"><span class="row" style="justify-content:space-between"><b class="xt">${esc(x.t)}</b>${lvDots(x.lv, 5)}</span><span class="cs">${esc(x.s)}</span><span class="muted cs">${x.use.map(esc).join("・")}</span>${xMark("lang-" + x.id)}</a>`).join("")}</div></div>`).join("")}`;
+}
+function viewLang(id) {
+  const x = LG[id]; if (!x) return viewLangs();
+  const fs = RM.fws.filter(f => f.l === id), i = RM.langs.indexOf(x);
+  const sib = RM.langs.filter(y => y.g === x.g && y !== x);
+  return `<article class="entry"><p class="muted"><a href="#langs">程式語言</a> ／ ${esc(RM.langGroups[x.g])}</p>
+  <div class="ehead"><div><h2>${esc(x.t)}</h2><p class="muted">${x.y} 年發表 · ${esc(x.ty)} · 上手難度 ${lvDots(x.lv, 5)}</p></div>${xBtns("lang-" + id)}</div>
+  <p class="lead">${esc(x.s)}</p>
+  <div class="two"><div class="card"><h3>適合</h3><p>${esc(x.pick)}</p></div><div class="card"><h3>不適合</h3><p>${esc(x.no)}</p></div></div>
+  <div class="sec"><h3>建議學習順序</h3><ol class="pathline">${x.path.map(p => `<li>${esc(p)}</li>`).join("")}</ol></div>
+  <div class="sec"><h3>${id === "solidity" ? "範例：鏈上計數" : id === "zig" ? "範例：計算 be 出現幾次" : "範例：統計單字出現次數"}</h3>${codeBlock(x.code)}</div>
+  ${fs.length ? `<div class="sec"><h3>常用框架與工具</h3><div class="agrid">${fs.map(f => `<a class="acard" href="#fw-${f.id}"><b class="xt">${esc(f.t)}</b><span class="cs">${esc(f.pick)}</span></a>`).join("")}</div></div>` : ""}
+  <div class="sec"><h3>延伸</h3><p>官方文件：<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(new URL(x.url).host)} ↗</a></p><p>對應知識節點：${x.nodes.filter(k => byId[k]).map(nlink).join("、")}</p>${sib.length ? `<p>同類語言：${sib.map(y => langA(y.id)).join("、")}</p>` : ""}</div>
+  ${pager(RM.langs, i, "lang-")}</article>`;
+}
+function fwList() {
+  const q = CF.fwq.trim().toLowerCase();
+  const list = RM.fws.filter(f => (!CF.fwc || f.c === CF.fwc) && (!CF.fwl || f.l === CF.fwl) && (!CF.fwt || f.tag === CF.fwt) && (!q || (f.t + " " + f.s + " " + f.pick).toLowerCase().includes(q)));
+  if (!list.length) return `<p class="muted">沒有符合的框架，試著放寬篩選。</p>`;
+  return `<p class="muted" aria-live="polite">${list.length} 個項目</p>` + Object.entries(RM.fwCats).filter(([c]) => list.some(f => f.c === c)).map(([c, v]) => `<div class="sec"><h3>${esc(v[0])}</h3><p class="muted" style="margin:2px 0 10px">${esc(v[1])}・<a href="#d-${v[2]}">${esc(D[v[2]].zh)}知識樹</a></p><ul class="fgrid">${list.filter(f => f.c === c).map(f => `<li class="fcard" id="fw-${f.id}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><b class="xt"><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.t)} ↗</a></b><span class="pill t-${f.tag}">${RM.fwTags[f.tag]}</span></div><p>${esc(f.s)}</p><p><b>適合：</b>${esc(f.pick)}</p><div class="row ffoot">${LG[f.l] ? langA(f.l) : "<span></span>"}<label class="ck2"><input type="checkbox" id="fk-${f.id}" data-fk="${f.id}" ${XK("fw-" + f.id) === 2 ? "checked" : ""}> 已學會</label></div></li>`).join("")}</ul></div>`).join("");
+}
+function viewFws() {
+  const n = RM.fws.length, opt = (v, cur, l) => `<option value="${esc(v)}" ${cur === v ? "selected" : ""}>${esc(l)}</option>`;
+  const ls = RM.langs.filter(l => RM.fws.some(f => f.l === l.id));
+  return `<h2>框架與工具圖鑑</h2>
+  <p class="lead">${n} 個常用框架與工具，依用途分類。每類先精通一個「主流」選項就夠了，概念可以互通。標籤是編輯建議，不是市佔排名。</p>
+  ${hbar("已學會", xCount("fw-", RM.fws) / n, `${xCount("fw-", RM.fws)}/${n}`)}
+  <nav class="cats" aria-label="框架分類"><a href="#fws" ${CF.fwc ? "" : 'aria-current="true"'}>全部</a>${Object.entries(RM.fwCats).map(([c, v]) => `<a href="#fws-${c}" ${CF.fwc === c ? 'aria-current="true"' : ""}>${esc(v[0])}</a>`).join("")}</nav>
+  <div class="tool"><div class="field grow"><label for="fw-q">關鍵字</label><input id="fw-q" class="sel" type="search" value="${esc(CF.fwq)}" placeholder="例如：SSR、ORM、串流"></div>
+    <div class="field"><label for="fw-l">語言</label><select id="fw-l" class="sel">${opt("", CF.fwl, "全部語言")}${ls.map(l => opt(l.id, CF.fwl, l.t)).join("")}</select></div>
+    <div class="field"><label for="fw-t">定位</label><select id="fw-t" class="sel">${opt("", CF.fwt, "全部")}${Object.entries(RM.fwTags).filter(([k]) => RM.fws.some(f => f.tag === k)).map(([k, v]) => opt(k, CF.fwt, v)).join("")}</select></div></div>
+  <div id="fw-list">${fwList()}</div>`;
+}
+function bindFws() {
+  const up = () => { $("#fw-list").innerHTML = fwList(); };
+  $("#fw-q").oninput = e => { CF.fwq = e.target.value; up(); };
+  $("#fw-l").onchange = e => { CF.fwl = e.target.value; up(); };
+  $("#fw-t").onchange = e => { CF.fwt = e.target.value; up(); };
+  $("#fw-list").onchange = e => { const k = e.target.dataset.fk; if (k) put("x.fw-" + k, { st: e.target.checked ? 2 : 0 }); };
+}
+function viewPats() {
+  const n = RM.pats.length;
+  return `<h2>設計模式圖鑑</h2>
+  <p class="lead">${n} 個模式：GoF 經典、前端、架構、分散式、並行、資料到 AI Agent。每個都寫明解決什麼問題，也寫明什麼時候別用。</p>
+  ${hbar("已學會", xCount("pat-", RM.pats) / n, `${xCount("pat-", RM.pats)}/${n}`)}
+  <div class="note">先遇到問題，再找模式。初學建議順序：${["strategy", "factory-method", "observer", "adapter", "decorator", "di", "repository"].map(patA).join(" → ")}</div>
+  <nav class="cats" aria-label="模式分類">${Object.entries(RM.patCats).map(([c, v]) => `<a href="#pats" data-jump="pc-${c}">${esc(v[0])}</a>`).join("")}</nav>
+  ${Object.entries(RM.patCats).map(([c, v]) => `<div class="sec" id="pc-${c}"><h3>${esc(v[0])}</h3><p class="muted" style="margin:2px 0 10px">${esc(v[1])}</p><div class="agrid">${RM.pats.filter(p => p.c === c).map(p => `<a class="acard" href="#pat-${p.id}"><span class="row" style="justify-content:space-between"><b class="xt">${esc(p.t)}</b>${lvDots(p.lv, 3)}</span><span class="muted cs">${esc(p.en)}</span><span class="cs">${esc(p.p)}</span>${xMark("pat-" + p.id)}</a>`).join("")}</div></div>`).join("")}`;
+}
+function viewPat(id) {
+  const x = PT[id]; if (!x) return viewPats();
+  return `<article class="entry"><p class="muted"><a href="#pats">設計模式</a> ／ ${esc(RM.patCats[x.c][0])}</p>
+  <div class="ehead"><div><h2>${esc(x.t)}</h2><p class="muted">${esc(x.en)} · 難度 ${lvDots(x.lv, 3)}</p></div>${xBtns("pat-" + id)}</div>
+  <dl class="pdl"><dt>問題</dt><dd>${esc(x.p)}</dd><dt>做法</dt><dd>${esc(x.s)}</dd></dl>
+  <div class="two"><div class="card"><h3>適用</h3><p>${esc(x.use)}</p></div><div class="card"><h3>避免</h3><p>${esc(x.no)}</p></div></div>
+  ${x.code ? `<div class="sec"><h3>TypeScript 範例</h3>${codeBlock(x.code)}</div>` : ""}
+  <div class="sec"><h3>延伸</h3><p>實際例子：${esc(x.eg)}</p><p>相關模式：${x.rel.map(patA).join("、")}</p><p>對應知識節點：${x.nodes.filter(k => byId[k]).map(nlink).join("、")}</p></div>
+  ${pager(RM.pats, RM.pats.indexOf(x), "pat-")}</article>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-xk]"); if (b) put("x." + b.dataset.xk, { st: +b.dataset.xs }); });
+const catLinks = ids => {
+  const ls = RM.langs.filter(l => l.nodes.some(n => ids.includes(n))), ps = RM.pats.filter(p => p.nodes.some(n => ids.includes(n)));
+  return (ls.length ? `<p><b>語言：</b>${ls.map(l => langA(l.id)).join("、")}</p>` : "") + (ps.length ? `<p><b>設計模式：</b>${ps.map(p => patA(p.id)).join("、")}</p>` : "");
+};
+const catFw = did => { const cs = Object.entries(RM.fwCats).filter(([, v]) => v[2] === did); return cs.length ? `<p><b>框架：</b>${cs.map(([c, v]) => `<a href="#fws-${c}">${esc(v[0])}</a>`).join("、")}</p>` : ""; };
 
 /* ---------------- 競程 DSA ---------------- */
 const DIFF = ["", "入門", "基礎", "中階", "進階", "專業"];
@@ -7275,27 +8179,45 @@ function loadStack() {
   sc.onerror = () => { stLoading = false; const b = $("#stack-doc"); if (b) b.innerHTML = `<p>載入失敗，請重新整理頁面。</p>`; };
   document.head.append(sc);
 }
+let stCh = null;
+/* 把全文依 h2 切成章節，一次只顯示一章；ids 用來找出錨點在哪一章 */
+function stChapters() {
+  if (stCh || !RM.stackHTML) return stCh || [];
+  const t = document.createElement("template"); t.innerHTML = RM.stackHTML;
+  stCh = []; let part = "", pend = [], cur = null;
+  for (const el of t.content.children) {
+    const id = (el.id || "").replace(/^st-/, "");
+    if (el.tagName === "H1") { if (id) { part = el.textContent; pend.push(id); cur = null; } continue; }
+    if (el.tagName === "H2") { cur = { id, t: el.textContent, part, html: "", ids: new Set([id, ...pend]) }; pend = []; stCh.push(cur); }
+    if (!cur) continue;
+    if (el.id) cur.ids.add(id);
+    el.querySelectorAll("[id]").forEach(x => cur.ids.add(x.id.replace(/^st-/, "")));
+    if (el.tagName !== "HR") cur.html += el.outerHTML;
+  }
+  return stCh;
+}
+const stCur = () => { const id = S.view.startsWith("stack-") ? S.view.slice(6) : "toc", c = stChapters(); return c.find(x => x.id === id) || c.find(x => x.ids.has(id)) || c[0]; };
 function stJump() {
-  const id = S.view.startsWith("stack-") ? S.view.slice(6) : "";
-  const t = id && document.getElementById("st-" + id);
+  const id = S.view.startsWith("stack-") ? S.view.slice(6) : "", c = stCur();
+  const t = id && c && id !== c.id && document.getElementById("st-" + id);
   if (t) t.scrollIntoView(); else scrollTo(0, 0);
-  $$(".stnav a").forEach(a => a.removeAttribute("aria-current"));
-  const cur = id && $(`.stnav a[href="#stack-${CSS.escape(id)}"]`); if (cur) cur.setAttribute("aria-current", "true");
+  const a = $(".stnav [aria-current]"); if (a) a.parentElement.parentElement.scrollTop = a.offsetTop - 120;
 }
 function viewStack() {
-  const h2 = (RM.stackToc || []).filter(x => x[1] === 2 && x[0] !== "toc" && x[0] !== "keywords");
-  const rel = id => Object.entries(RM.stackMap || {}).filter(([, v]) => v.includes(id)).map(([d]) => D[d]).filter(Boolean);
   loadStack();
+  const cs = stChapters(), c = stCur();
+  if (!c) return `<h2>2026 全端開發技術棧總覽</h2><p class="muted" id="stack-doc">載入全文中…</p>`;
+  const i = cs.indexOf(c), see = (RM.stackSee || {})[c.id];
+  const doms = Object.entries(RM.stackMap || {}).filter(([, v]) => v.includes(c.id)).map(([d]) => D[d]).filter(Boolean);
+  const parts = [...new Set(cs.map(x => x.part))];
   return `<h2>2026 全端開發技術棧總覽</h2>
-  <p class="lead">${h2.length} 個章節：前端、後端、資料庫、部署、DevOps、AI、延伸主題、實戰與職涯。章節旁的領域標籤可回到知識樹對應領域；每個領域頁與節點詳情也會列出相關章節。版本、價格變動快速，選型前請以官方網站為準。</p>
-  <div class="stwrap" style="display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:24px">
-  <nav class="stnav" aria-label="技術棧章節"><ol style="list-style:none;padding:0;margin:0;position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto">${h2.map(x => `<li><a href="#stack-${x[0]}" style="display:block;padding:5px 4px;border-top:1px solid var(--soft2);text-decoration:none">${esc(x[2])}${rel(x[0]).length ? `<span class="muted" style="display:block;font-size:12px">${rel(x[0]).map(d => esc(d.zh)).join("・")}</span>` : ""}</a></li>`).join("")}</ol></nav>
-  <article id="stack-doc" class="stdoc">${RM.stackHTML || `<p class="muted">載入全文中…</p>`}</article></div>
-  <style>.stnav a[aria-current]{background:var(--ink);color:var(--bg)}.stnav a[aria-current] .muted{color:var(--bg)}
-  .stdoc h2{font-size:28px;margin-top:40px;padding-top:12px;border-top:3px solid var(--ink)}.stdoc h3{margin-top:28px}.stdoc h2,.stdoc h3,.stdoc h4,.stdoc span[id]{scroll-margin-top:12px}
-  .stdoc blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--red)}.stdoc pre.code{overflow:auto}.stdoc img{max-width:100%}
-  @media(max-width:760px){.stwrap{grid-template-columns:minmax(0,1fr)!important}.stnav ol{position:static!important;max-height:40vh!important}}</style>`;
+  <p class="lead">共 ${cs.length} 章，一次讀一章。版本與價格變動快速，選型前請以官方網站為準。</p>
+  <div class="field stsel"><label for="st-sel">章節</label><select id="st-sel" class="sel">${parts.map(p => { const o = cs.filter(x => x.part === p).map(x => `<option value="${esc(x.id)}" ${x === c ? "selected" : ""}>${esc(x.t)}</option>`).join(""); return p ? `<optgroup label="${esc(p)}">${o}</optgroup>` : o; }).join("")}</select></div>
+  <div class="stwrap"><nav class="stnav" aria-label="技術棧章節"><ol>${parts.map(p => (p ? `<li class="sth">${esc(p)}</li>` : "") + cs.filter(x => x.part === p).map(x => `<li><a href="#stack-${esc(x.id)}" ${x === c ? 'aria-current="page"' : ""}>${esc(x.t)}</a></li>`).join("")).join("")}</ol></nav>
+  <article id="stack-doc" class="stdoc">${doms.length || see ? `<p class="muted stmeta">${doms.length ? "對應領域：" + doms.map(d => `<a href="#d-${d.id}">${esc(d.zh)}</a>`).join("、") : ""}${see ? `${doms.length ? "　" : ""}延伸：<a href="#${see[0]}">${esc(see[1])}</a>` : ""}</p>` : ""}${c.html}
+  <div class="pager">${i > 0 ? `<a class="btn" href="#stack-${cs[i - 1].id}">← ${esc(cs[i - 1].t)}</a>` : "<span></span>"}${i < cs.length - 1 ? `<a class="btn" href="#stack-${cs[i + 1].id}">${esc(cs[i + 1].t)} →</a>` : ""}</div></article></div>`;
 }
+function bindStack() { const s = $("#st-sel"); if (s) s.onchange = () => { location.hash = "stack-" + s.value; }; }
 
 /* ---------------- AlgoLab 整合 ---------------- */
 const alMap = id => (RM.algolab && RM.algolab.map[id]) || [];
@@ -7541,7 +8463,7 @@ function bindProgress() {
     const docs = data && typeof data.docs === "object" && data.docs ? data.docs : null;
     if (!docs) { out.innerHTML = `<p class="note">找不到 docs 欄位，請使用本站匯出的備份。</p>`; return; }
     const ok = Object.entries(docs).filter(([k, v]) => (k === "meta" || /^(n|p|log|note|plan|fc|a)\.[A-Za-z0-9._-]{1,60}$/.test(k)) && v && typeof v === "object" && !Array.isArray(v) && JSON.stringify(v).length < 200000);
-    const valid = ok.filter(([k]) => { if (k === "meta") return true; const id = k.slice(k.indexOf(".") + 1); return k.startsWith("n.") || k.startsWith("note.") ? !!byId[id] : k.startsWith("p.") ? RM.projects.some(p => p.id === id) : k.startsWith("fc.") ? !!D[id] : k.startsWith("a.") ? !!ABY[id] : /^\d{4}-\d{2}-\d{2}$/.test(id); });
+    const valid = ok.filter(([k]) => { if (k === "meta") return true; const id = k.slice(k.indexOf(".") + 1); return k.startsWith("n.") || k.startsWith("note.") ? !!byId[id] : k.startsWith("p.") ? RM.projects.some(p => p.id === id) : k.startsWith("fc.") ? !!D[id] : k.startsWith("x.") ? /^(lang|fw|pat)-/.test(id) && !!(LG[id.slice(5)] || FW[id.slice(3)] || PT[id.slice(4)]) : k.startsWith("a.") ? !!ABY[id] : /^\d{4}-\d{2}-\d{2}$/.test(id); });
     const overwrite = valid.filter(([k]) => k in S.docs).length;
     if (!valid.length) { out.innerHTML = `<p class="note">備份中沒有可匯入的資料。</p>`; return; }
     pending = valid;
@@ -7646,8 +8568,9 @@ function bindQuiz() {
 function viewSpec() {
   const items = [
     ["完整學習地圖總覽", "#map", `知識樹：${CORE.length} 核心領域＋${TRACKS.length} 專精路線 × 5 等級、${NODES.length} 節點、${TOTAL_SUB} 子題`],
-    ["各領域完整知識樹", "#d-cs", "左側領域：每級含說明、目標、核心觀念、完成標準"],
-    ["先修依賴關係", "#paths", "四種關係、10 條知識鏈、跨領域先修統計"],
+    ["各領域完整知識樹", "#d-cs", "領域頁：每級含說明、目標、核心觀念、完成標準"],
+    ["語言、框架與設計模式圖鑑", "#langs", `${RM.langs.length} 種語言、${RM.fws.length} 個框架與工具、${RM.pats.length} 個設計模式，可標記學習狀態`],
+    ["先修依賴關係", "#paths", `四種關係、${RM.paths.length} 條知識鏈、跨領域先修統計`],
     ["各等級學習目標", "#d-fe", "每個節點 3 項目標與能力檢測"],
     ["實作專案清單", "#projects", `${RM.projects.length} 個專案，四級難度，九項欄位`],
     ["學習資源", "#n-fe-1", "每節點 1–3 個以官方文件為主的資源"],
@@ -7910,6 +8833,9 @@ function bindProof() {
 
 /* ---------------- 搜尋 ---------------- */
 const IDX = [
+  ...RM.langs.map(l => ({ l: l.t, sub: "程式語言", h: "#lang-" + l.id, k: (l.t + " " + l.s + " " + l.use.join(" ")).toLowerCase(), w: l.t.toLowerCase() })),
+  ...RM.fws.map(f => ({ l: f.t, sub: "框架與工具・" + RM.fwCats[f.c][0], h: "#fw-" + f.id, k: (f.t + " " + f.s + " " + f.pick).toLowerCase(), w: f.t.toLowerCase() })),
+  ...RM.pats.map(p => ({ l: p.t, sub: "設計模式・" + p.en, h: "#pat-" + p.id, k: (p.t + " " + p.en + " " + p.p + " " + p.s).toLowerCase(), w: (p.t + " " + p.en).toLowerCase() })),
   ...NODES.map(n => ({ l: n.t, sub: D[n.d].zh + "・" + lvName(n.lv), h: "#n-" + n.id, k: (n.t + " " + n.c.join(" ") + " " + n.s + " " + n.g.join(" ")).toLowerCase(), w: n.t.toLowerCase() })),
   ...NODES.flatMap(n => SUB(n.id).map((x, i) => ({ l: x[0], sub: "子題・" + n.t, h: "#n-" + n.id, k: (x[0] + " " + x[1] + " " + x[2].join(" ")).toLowerCase(), w: x[0].toLowerCase() }))),
   ...DOMS.map(d => ({ l: d.zh, sub: "領域", h: "#d-" + d.id, k: (d.zh + " " + d.en + " " + d.s).toLowerCase(), w: (d.zh + d.en).toLowerCase() })),
@@ -7960,6 +8886,11 @@ function render() {
   const v = S.view, el = $("#view");
   alDrop();
   if (v === "paths") el.innerHTML = viewPaths();
+  else if (v === "langs") el.innerHTML = viewLangs();
+  else if (v.startsWith("lang-")) el.innerHTML = viewLang(v.slice(5));
+  else if (v === "fws" || v.startsWith("fws-") || v.startsWith("fw-")) { el.innerHTML = viewFws(); bindFws(); }
+  else if (v === "pats") el.innerHTML = viewPats();
+  else if (v.startsWith("pat-")) el.innerHTML = viewPat(v.slice(4));
   else if (v === "dsa" || v.startsWith("dsa-")) { el.innerHTML = viewDSA(v.slice(4)); bindDSA(); }
   else if (v === "security" || v.startsWith("sec-")) el.innerHTML = viewSec(v.slice(4));
   else if (v === "projects" || v.startsWith("p-")) { el.innerHTML = viewProjects(v.slice(2)); bindProjects(); }
@@ -7971,7 +8902,7 @@ function render() {
   else if (v === "cards") { el.innerHTML = viewCards(); bindCards(); }
   else if (v === "certs" || v.startsWith("cert-")) { el.innerHTML = viewCerts(v.slice(5)); bindCerts(); }
   else if (v === "proof") { el.innerHTML = viewProof(); bindProof(); }
-  else if (v === "stack" || v.startsWith("stack-")) el.innerHTML = viewStack();
+  else if (v === "stack" || v.startsWith("stack-")) { el.innerHTML = viewStack(); bindStack(); }
   else if (v === "account") { el.innerHTML = viewAccount(); bindAccount(); }
   else if (v === "learn" || v.startsWith("learn-")) { if (v === "learn") LF.d = LF.d && location.hash === "#learn" ? "" : LF.d; el.innerHTML = viewLearn(v.slice(6)); bindLearn(); }
   else if (v === "arch" || v.startsWith("arch-")) { el.innerHTML = viewArch(v.slice(5)); bindArch(v.slice(5)); }
@@ -7985,7 +8916,7 @@ function refresh() {
   const v = S.view;
   if (v === "map") { drawNodes(); drawEdges(); }
   else if (v === "projects" || v.startsWith("p-")) { const open = $$("details[open]").map(d => d.id); const y = scrollY; const a = document.activeElement && document.activeElement.id; render(); open.forEach(id => { const d = document.getElementById(id); if (d) d.open = true; }); scrollTo(0, y); if (a && document.getElementById(a)) document.getElementById(a).focus(); }
-  else if (["plan", "route", "certs", "proof", "arch"].includes(v) || v.startsWith("cert-") || v.startsWith("arch-")) { const y = scrollY; render(); scrollTo(0, y); }
+  else if (["plan", "route", "certs", "proof", "arch"].includes(v) || v.startsWith("cert-") || v.startsWith("arch-") || /^(langs|pats|lang-|pat-|fws|fw-)/.test(v)) { const y = scrollY, a = document.activeElement && document.activeElement.id; render(); scrollTo(0, y); if (a && document.getElementById(a)) document.getElementById(a).focus({ preventScroll: true }); }
   else if (v === "progress" || v.startsWith("d-") || v === "paths") { const y = scrollY; const a = document.activeElement && document.activeElement.id; render(); scrollTo(0, y); if (a && $("#" + CSS.escape(a))) $("#" + CSS.escape(a)).focus(); }
   if (S.drawer) {
     const dr = $("#drawer"), form = dr.querySelector("form.quiz"), y = dr.scrollTop, a = document.activeElement && document.activeElement.id;
@@ -8004,17 +8935,23 @@ function route() {
     openDrawer(h.slice(2));
     return;
   }
+  if (h === "view") return;
   if (S.drawer) { S.drawer = null; $("#drawer").classList.remove("on"); $("#drawer").setAttribute("aria-hidden", "true"); $("#scrim").classList.remove("on"); }
   const isStack = h === "stack" || /^stack-[\w-]+$/.test(h);
-  if (isStack && (S.view === "stack" || S.view.startsWith("stack-")) && RM.stackHTML && $("#stack-doc")) { S.view = S.lastHash = h; stJump(); return; }
+  if (isStack && (S.view === "stack" || S.view.startsWith("stack-")) && RM.stackHTML && $("#stack-doc")) { S.view = S.lastHash = h; render(); stJump(); return; }
   const isArch = h === "arch" || /^arch-[\w-]+$/.test(h) || h === "learn" || /^learn-\w+$/.test(h) || h === "account";
-  const valid = isStack || isArch || ["map", "paths", "dsa", "security", "projects", "progress", "quiz", "spec", "plan", "route", "cards", "certs", "proof"].includes(h) || /^(d-(\w+)|dsa-[\w-]+|sec-[\w-]+|p-[\w-]+|cert-[\w-]+)$/.test(h);
+  const valid = isStack || isArch || ["map", "paths", "dsa", "security", "projects", "progress", "quiz", "spec", "plan", "route", "cards", "certs", "proof", "langs", "fws", "pats"].includes(h) || /^((?:lang|fws|fw|pat)-[\w-]+|d-(\w+)|dsa-[\w-]+|sec-[\w-]+|p-[\w-]+|cert-[\w-]+)$/.test(h);
+  if (h === "fws") CF.fwc = ""; else if (h.startsWith("fws-")) CF.fwc = RM.fwCats[h.slice(4)] ? h.slice(4) : "";
+  else if (h.startsWith("fw-")) Object.assign(CF, { fwc: "", fwl: "", fwt: "", fwq: "" });
   S.view = valid ? h : "map"; S.lastHash = S.view; S.rendered = true;
   render();
   if (S.view === "stack" || S.view.startsWith("stack-")) stJump();
   else if (S.view.startsWith("p-") || S.view.startsWith("cert-")) { const t = document.getElementById(S.view); if (t) t.scrollIntoView(); }
+  else if (S.view.startsWith("fw-")) { const t = document.getElementById(S.view); if (t) { t.classList.add("hit"); t.scrollIntoView(); } }
+  else if (S.view.startsWith("fws-")) { const t = $(".cats"); t.scrollIntoView(); const a = $("[aria-current]", t); if (a) t.scrollLeft = a.offsetLeft - 16; }
   else window.scrollTo(0, 0);
 }
+$("#skip").onclick = e => { e.preventDefault(); $("#view").focus(); };
 document.addEventListener("click", e => { const j = e.target.closest("[data-jump]"); if (j) { e.preventDefault(); const t = document.getElementById(j.dataset.jump); if (t) t.scrollIntoView(); } });
 addEventListener("hashchange", route);
 
