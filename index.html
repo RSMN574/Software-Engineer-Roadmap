@@ -8002,11 +8002,317 @@ RM.hws = { cats: [["board","開發板與單板電腦","動手做的起點"],["pc
 {"c":"sense","id":"hsm","t":"安全晶片與硬體金鑰","type":"在專用晶片內保管金鑰","s":"TPM、安全元件與 FIDO 金鑰都屬於這類。","use":"登入保護、裝置身分","learn":"金鑰不離開晶片，因此要準備備用金鑰","url":"https://fidoalliance.org/fido2/","arch":"","nodes":["sec-2","iot-4"]}
 ] };
 </script>
+<script>/* data/fwquiz.js */
+/* 框架測驗題庫：鍵是 RM.fws 的 id，題目格式與節點題庫相同，只能加在陣列最後面 */
+RM.fwq = {
+react: [
+["元件內執行 setN(n + 1); setN(n + 1);，n 原本是 0。事件結束後 n 是多少？", ["0，因為同一批次的更新互相抵銷", "1，兩次讀到的都是這次 render 的 n", "2，每次呼叫 setN 都會立刻改掉 n", "會丟出錯誤，同一事件不能更新兩次"], 1, "state 是該次 render 的快照，兩次都算出 1。要累加得寫 setN(x => x + 1)。"],
+["清單可以拖曳排序，每列有未受控的 input，key 用陣列 index。重新排序後會看到什麼？", ["輸入內容留在原位置，沒有跟著資料移動", "所有輸入內容都被清空並重新掛載", "React 會改用資料內容比對，結果正常", "清單完全不更新，直到父層重新掛載"], 0, "key 決定元件身分。用 index 時，第 0 列永遠是同一個實例，DOM 狀態就留在原位。"],
+["useEffect 依 userId 抓資料，使用者快速切換時偶爾顯示前一位的資料。正確的修法是？", ["把依賴陣列改成空陣列，只抓取一次", "把 fetch 移到 render 階段直接執行", "在 cleanup 標記過期或中止前次請求", "用 useMemo 包住 setState 的呼叫結果"], 2, "這是競態：較晚回來的舊回應覆蓋了新資料。cleanup 用 ignore 旗標或 AbortController 忽略舊請求。"],
+["下列哪些情況應該避免使用 useEffect？", ["由 props 計算出另一個可直接推導的值", "使用者按下按鈕後送出訂單", "元件掛載時連接 WebSocket 並在卸載時關閉", "props 改變時重設整個子元件的 state"], [0, 1, 3], "可推導的值在 render 計算；使用者動作放事件處理函式；重設 state 可換 key。只有與外部系統同步才需要 effect。", "m"],
+["想在不觸發重新渲染的情況下，跨 render 保存一個可變的計時器 id，應使用哪個 Hook？", [], ["useRef"], "ref.current 可變，修改它不會觸發渲染。", "f"]
+],
+vue: [
+["在 setup 中寫 const { count } = reactive({ count: 0 })，之後修改 count 畫面沒更新。原因是？", ["reactive 只支援陣列，不支援一般物件", "解構取出的是普通數值，失去了響應性", "沒有呼叫 nextTick，所以更新被丟棄", "count 必須宣告在 template 裡才會更新"], 1, "響應性來自 Proxy 的屬性存取，解構後只剩原始值。可用 toRefs 或直接使用 ref。"],
+["computed 與一般方法在 template 中的關鍵差異是？", ["computed 會依響應式依賴快取計算結果", "computed 可以執行非同步請求並等待", "方法無法存取 setup 內宣告的變數", "方法只會在元件掛載時執行一次"], 0, "依賴沒變時 computed 直接回傳快取；方法每次重新渲染都會執行。"],
+["watch(state.count, cb) 沒有觸發，其中 state 是 reactive 物件。應如何修正？", ["改成 watch('state.count', cb)", "在 cb 內部先呼叫 state.count", "改成 watch(() => state.count, cb)", "把 state.count 加上 markRaw 包裝"], 2, "state.count 傳入的只是當下的數字。用 getter 函式才能追蹤依賴。"],
+["關於 ref 與 reactive，哪些敘述正確？", ["在 script 中存取 ref 的值需要 .value", "template 中頂層的 ref 會自動解包", "reactive 可以直接包裝數字與字串", "把 reactive 變數整個重新指派會失去原本的響應連結"], [0, 1, 3], "reactive 只接受物件型別（含陣列、Map、Set），原始值要用 ref。", "m"],
+["修改狀態後想讀取更新後的 DOM，應先 await 哪個 Vue 函式？", [], ["nextTick", "nextTick()"], "Vue 會批次非同步更新 DOM，nextTick 在這次更新完成後才解決。", "f"]
+],
+svelte: [
+["Svelte 5 中，let total = $state(price * qty)，之後 qty 改變但 total 沒變。應該怎麼改？", ["把 total 改用 $derived(price * qty)", "把 total 改用 $props() 取得初始值", "在 qty 後面呼叫 total.refresh()", "把 qty 改成 const 宣告就會更新"], 0, "$state 只用運算式當初始值；會隨依賴重算的值要用 $derived。"],
+["Svelte 5 的 $effect 在哪個時機執行？", ["伺服器渲染時與瀏覽器中各執行一次", "編譯階段執行，結果寫進輸出的檔案", "瀏覽器中，元件掛載到 DOM 之後", "每次任何元件的狀態改變都會執行"], 2, "$effect 只在瀏覽器執行，並只在它讀過的響應式值改變時重跑。"],
+["const user = $state({ name: 'A' }); let { name } = user; 之後改 user.name，name 會如何？", ["自動更新，因為 user 是深層代理", "維持 'A'，解構當下就取出了值", "變成 undefined，因為參考已失效", "丟出錯誤，$state 物件不能被解構"], 1, "解構在當下求值，得到普通字串，不再與 user 連動。"],
+["哪些是 Svelte 5 的 runes？", ["$state", "$derived", "$watch", "$props"], [0, 1, 3], "Svelte 沒有 $watch；副作用用 $effect。", "m"],
+["Svelte 5 子元件要讓父層能以 bind: 綁定某個 prop，需要用哪個 rune 宣告它？", [], ["$bindable", "$bindable()"], "prop 預設是單向的，用 $bindable() 標示後父層才能雙向綁定。", "f"]
+],
+nextjs: [
+["App Router 中，在 page.tsx（Server Component）直接使用 useState 會怎樣？", ["正常運作，狀態會保存在伺服器記憶體", "建置或執行時報錯，須移到 Client Component", "能執行，但狀態每次請求都會重設", "自動轉為 Client Component 並送到瀏覽器"], 1, "Server Component 不能用狀態與瀏覽器事件，需要在檔案頂端標示 'use client'。"],
+["啟用 Cache Components 後，在標示 'use cache' 的函式內直接呼叫 cookies() 會如何？", ["依 cookie 內容自動建立不同的快取", "cookie 會被忽略並回傳空的物件", "快取自動停用，改成每次重新計算", "發生錯誤，應在外層讀取後以參數傳入"], 3, "快取範圍內不能讀取請求期 API。先在外面讀取需要的值，再當參數傳入，參數會成為快取鍵。"],
+["在 'use client' 元件中 import 一個含資料庫密碼的模組，主要風險是？", ["模組會進入瀏覽器 bundle，可能洩漏機密", "資料庫連線會變慢，但內容仍然安全", "Next.js 會自動加密，所以沒有風險", "只影響開發模式，正式環境會自動移除"], 0, "client 邊界以下的 import 都會打包給瀏覽器。可用 server-only 套件讓誤用在建置時失敗。"],
+["關於 Server Actions 的安全性，哪些做法正確？", ["在 action 內重新檢查登入與權限", "在 action 內驗證輸入資料", "只要按鈕不顯示給一般使用者就不必檢查權限", "把 action 當成公開的 HTTP 端點看待"], [0, 1, 3], "Server Action 可被直接以 POST 呼叫，隱藏按鈕不是存取控制。", "m"],
+["Next.js 16 把 middleware.ts 這個檔案慣例改名成什麼？（填檔名，不含副檔名）", [], ["proxy", "proxy.ts", "proxy.js"], "16 版起 middleware 已棄用並更名為 proxy，預設在 Node.js 執行環境執行。", "f"]
+],
+nuxt: [
+["Nuxt 頁面 setup 內直接用 $fetch 取得初始資料，會發生什麼問題？", ["伺服器抓一次，瀏覽器 hydration 時又抓一次", "資料只會在瀏覽器抓取，伺服器輸出空白頁", "請求會被 Nitro 封鎖並回傳 403 錯誤", "資料無法放進 template，只能印在 console"], 0, "useFetch 或 useAsyncData 會把伺服器結果放進 payload 傳給瀏覽器，避免重複請求。"],
+["在 Nuxt 模組頂層寫 export const user = ref(null) 當共用狀態，SSR 時的風險是？", ["user 無法在 template 中自動解包", "不同使用者的請求可能共用同一份狀態", "瀏覽器重新整理後狀態不會重設", "ref 在伺服器上會變成唯讀的物件"], 1, "伺服器行程會服務多個請求，模組層級變數會跨請求共用。應使用 useState。"],
+["runtimeConfig 裡的私密金鑰應放在哪裡，才不會送到瀏覽器？", ["放在 runtimeConfig.public 底下", "放在 app.config.ts 的頂層欄位", "放在 runtimeConfig 頂層，不放 public", "放在 public/ 目錄下的 JSON 檔案"], 2, "只有 public 底下的值會暴露給前端；app.config 也會被打包到前端。"],
+["哪些情況會造成 hydration mismatch？", ["template 直接輸出 Math.random()", "依 window.innerWidth 決定初始結構", "用 useFetch 取得資料後渲染", "直接輸出依使用者時區格式化的目前時間"], [0, 1, 3], "伺服器與瀏覽器第一次渲染的輸出必須一致；useFetch 透過 payload 保持一致。", "m"],
+["Nuxt 的伺服器引擎名稱是？（英文）", [], ["Nitro"], "Nitro 負責 server/ 目錄的 API、SSR 與多平台部署輸出。", "f"]
+],
+astro: [
+["在 .astro 頁面放入 React 計數器元件但沒加 client: 指令，結果是？", ["建置失敗，React 元件一定要有指令", "元件可以互動，但載入時間會延後", "只輸出靜態 HTML，按鈕點了沒反應", "整頁轉為單頁應用並載入 React"], 2, "Astro 預設不送出元件的 JavaScript，要互動必須加 client:load、client:visible 等指令。"],
+["頁面很長，底部留言區元件要到捲動可見時才需要互動。應選哪個指令？", ["client:load", "client:visible", "client:only", "server:defer"], 1, "client:visible 會在元件進入視窗時才載入並 hydrate。"],
+[".astro 檔案上方 --- 之間的程式碼在哪裡執行？", ["在建置時或伺服器上執行，不會送到瀏覽器", "在瀏覽器載入頁面之後立刻執行一次", "在 Service Worker 中執行並快取其結果", "先在伺服器執行，再於瀏覽器重跑一次"], 0, "frontmatter 是伺服器端程式；瀏覽器程式要寫在 <script> 或 island 元件中。"],
+["關於 Astro islands，哪些敘述正確？", ["每個 island 可以獨立 hydrate", "同一頁可以混用 React 與 Vue 元件", "island 之間會自動共用 React context", "沒有互動的部分維持純 HTML"], [0, 1, 3], "island 彼此隔離，context 不會跨越，要共用狀態可用 nanostores 等外部 store。", "m"],
+["只在瀏覽器渲染、完全跳過伺服器 HTML 輸出的指令是 client: 後面接什麼？", [], ["only", "client:only"], "client:only 需要指明框架，例如 client:only=\"react\"。", "f"]
+],
+tailwind: [
+["寫 className={`bg-${color}-500`}，正式環境中樣式消失。原因是？", ["Tailwind 不支援 className 中的樣板字串", "掃描原始碼找不到完整類別名，所以沒產生 CSS", "瀏覽器快取了舊樣式，清除之後就會出現", "bg 類別的優先權低於元件庫的預設樣式"], 1, "Tailwind 以純文字掃描原始碼，不執行程式。應以物件對應到完整的類別名稱。"],
+["元素有 class=\"p-4 p-2\"，實際內距由什麼決定？", ["class 屬性中寫在後面的類別", "數值較大的類別永遠優先套用", "瀏覽器會把兩個數值相加", "產生的 CSS 中順序較後的規則"], 3, "兩者權重相同，由樣式表順序決定，與 class 屬性的順序無關。合併時可用 tailwind-merge。"],
+["sm:text-lg 的意思是？", ["視窗寬度達到 sm 斷點以上時套用", "只有在小於 sm 斷點的手機上套用", "只在剛好等於 sm 斷點的寬度套用", "在所有小型元件容器內部自動套用"], 0, "Tailwind 是行動優先：沒有前綴代表所有尺寸，前綴代表該斷點以上。"],
+["關於 Tailwind CSS v4，哪些敘述正確？", ["可以在 CSS 裡用 @theme 定義設計變數", "入口可寫成 @import \"tailwindcss\"", "一定要有 tailwind.config.js 才能運作", "@theme 的變數會輸出成 CSS 自訂屬性"], [0, 1, 3], "v4 改為 CSS 優先的設定，JS 設定檔不再必要。", "m"],
+["父元素加上哪個類別後，子元素就能用 group-hover: 變化樣式？", [], ["group"], "group 標記父層，子層以 group-hover:、group-focus: 等反應父層狀態。", "f"]
+],
+"tanstack-query": [
+["staleTime 設為 5 分鐘代表什麼？", ["資料 5 分鐘後會從快取中被刪除", "每 5 分鐘會自動在背景重新抓一次", "5 分鐘內視為新鮮，不會自動重抓", "請求超過 5 分鐘沒回應就算失敗"], 2, "從快取刪除由 gcTime 控制，定時輪詢用 refetchInterval。"],
+["useQuery({ queryKey: ['todos'], queryFn: () => getTodos(page) })，換頁時資料不變。原因是？", ["page 沒放進 queryKey，被視為同一份快取", "queryFn 不允許接收外部的變數當參數", "useQuery 只能在元件第一次掛載時執行", "getTodos 必須改成同步函式才會更新"], 0, "queryKey 是快取鍵，也像依賴陣列。queryFn 用到的變數都要放進去。"],
+["queryFn 用 fetch，伺服器回 500，但 isError 是 false。為什麼？", ["TanStack Query 只處理網路斷線的錯誤", "fetch 遇到 HTTP 錯誤碼不會 reject", "500 會自動重試，永遠不算是錯誤", "必須設定 retry: false 才會標示錯誤"], 1, "要自己檢查 res.ok 並 throw，Query 才知道失敗。"],
+["做樂觀更新時，正確的步驟有哪些？", ["在 onMutate 取消相關的進行中查詢", "先保存舊資料的快照再寫入新值", "在 onError 清空整個應用的快取", "在 onSettled 讓相關查詢失效以重新同步"], [0, 1, 3], "失敗時應用快照還原，而不是清空所有快取。", "m"],
+["新增資料成功後，要讓 ['todos'] 查詢重新抓取，應呼叫 queryClient 的哪個方法？", [], ["invalidateQueries", "invalidateQueries()"], "它把符合的查詢標為過期，並重抓使用中的查詢。", "f"]
+],
+zustand: [
+["const { user } = useStore() 讓元件在無關欄位改變時也重新渲染。應如何修正？", ["用 React.memo 包住整個元件本身", "改成 useStore(s => s.user) 只選需要的", "把 store 放進 Context Provider 中", "在元件內用 useEffect 監聽 user 改變"], 1, "沒有 selector 等於訂閱整個 store。選取需要的欄位後，只有它改變才會重新渲染。"],
+["Zustand v5 中 useStore(s => ({ a: s.a, b: s.b })) 可能造成無限渲染，原因是？", ["selector 每次都回傳新的物件參考", "selector 不能同時讀取兩個欄位", "a 與 b 的名稱與內建方法相衝突", "store 必須先以 persist 包裝過"], 0, "預設以參考相等比較，新物件永遠不同。用 useShallow 包住 selector 即可。"],
+["set({ count: 1 }) 對 store 中其他欄位有什麼影響？", ["其他欄位會被清除，只剩下 count", "其他欄位會重設為建立時的初始值", "頂層淺層合併，其他欄位保持不變", "深層合併，巢狀物件也會逐層合併"], 2, "只合併第一層；巢狀物件需要自己展開或使用 immer middleware。"],
+["哪些資料適合放在 Zustand 這類客戶端 store？", ["側欄是否展開", "跨頁的多步驟表單草稿", "伺服器回傳、需要重新驗證的清單", "目前選取的主題"], [0, 1, 3], "伺服器狀態有過期與同步問題，交給 TanStack Query 之類的工具較合適。", "m"],
+["要把 store 自動存到 localStorage，使用哪個內建 middleware？", [], ["persist"], "persist 可設定 name、storage、partialize 與 version／migrate。", "f"]
+],
+zod: [
+["z.object({ name: z.string() }).parse({ name: 'A', admin: true }) 預設的結果是？", ["丟出錯誤，因為多了未知欄位", "回傳 { name: 'A' }，未知欄位被移除", "原樣回傳，admin 欄位也會保留", "回傳 null，並在主控台印出警告"], 1, "預設會剝除未知鍵。要拒絕用 z.strictObject，要保留用 z.looseObject。"],
+["表單輸入錯誤是預期情況，不想用 try/catch。應使用哪個方法？", ["safeParse", "parse", "refine", "transform"], 0, "safeParse 回傳 { success, data 或 error }，不會丟出例外。"],
+["schema 含 z.string().transform(Number)。z.infer 得到的型別是？", ["string，因為輸入的資料是字串", "unknown，轉換後無法推斷出型別", "number，infer 取的是輸出型別", "string 與 number 組成的聯集型別"], 2, "z.infer 等於 z.output；要取得轉換前的型別用 z.input。"],
+["哪些地方適合用 Zod 做執行期驗證？", ["第三方 API 的回應", "環境變數", "同一個函式內剛宣告的常數", "HTTP 請求主體"], [0, 1, 3], "信任邊界上的資料，TypeScript 型別無法保證；內部常數已由編譯器檢查。", "m"],
+["要把查詢字串 '42' 轉成數字再驗證，可用 z.____.number()。空格是？", [], ["coerce"], "z.coerce.number() 會先以 Number() 轉換。注意空字串會變成 0。", "f"]
+],
+nestjs: [
+["注入 UsersService 時出現 Nest can't resolve dependencies，而它定義在 UsersModule。常見的修法是？", ["在 UsersService 加上 @Global() 裝飾器", "由 UsersModule 匯出它，並匯入該模組", "改在 constructor 中自行 new 出服務", "把服務檔案移到與 controller 同目錄"], 1, "provider 預設只在自己的模組可見，需要 exports，使用方再 imports 該模組。"],
+["一個請求依序經過哪些階段？", ["Pipe → Guard → Middleware → Handler", "Guard → Middleware → Pipe → Handler", "Middleware → Guard → Pipe → Handler", "Middleware → Pipe → Guard → Handler"], 2, "完整順序是 middleware、guard、interceptor（前）、pipe、handler、interceptor（後），例外由 filter 處理。"],
+["把一個 provider 設為 Scope.REQUEST，會有什麼連帶影響？", ["注入它的上層也會變成每次請求建立", "它會在應用程式啟動時就提前建立", "它會被快取，直到同一使用者登出", "只影響自己，其他 provider 不受影響"], 0, "請求範圍會沿著注入鏈往上擴散，大量使用會增加延遲與記憶體。"],
+["啟用 ValidationPipe({ whitelist: true }) 搭配 DTO，哪些敘述正確？", ["沒有驗證裝飾器的屬性會被移除", "有助於防止大量賦值攻擊", "DTO 用 interface 宣告也能驗證", "驗證規則來自 class-validator 裝飾器"], [0, 1, 3], "interface 在編譯後消失，執行期沒有資訊可用，所以 DTO 要用 class。", "m"],
+["在 NestJS 中負責判斷請求能否繼續（例如檢查角色）的元件類型英文名稱是？", [], ["guard", "guards"], "Guard 實作 CanActivate，回傳 true 才會繼續。", "f"]
+],
+hono: [
+["Hono 能在 Cloudflare Workers、Deno、Bun 與 Node.js 執行，主要因為它建立在什麼之上？", ["Web 標準的 Request 與 Response", "Node.js 的 http 模組與 stream", "Express 的 req、res 相容介面層", "各平台各自維護的獨立版本"], 0, "Hono 以 Fetch API 標準為介面；Node.js 則透過轉接器執行。"],
+["middleware 中忘了寫 await next()，只寫了 next()，可能發生什麼？", ["路由完全不會執行，直接回傳 404", "後續程式可能在處理完成前就執行", "請求會自動重試直到 next 完成", "TypeScript 編譯時一定會擋下錯誤"], 1, "next() 之後的程式（如計時、改標頭）應等下游處理完成，所以必須 await。"],
+["在 Cloudflare Workers 上，Hono 應如何讀取綁定的環境變數與 KV？", ["透過 process.env 讀取所有的綁定", "用 fs 讀取部署時附上的 .env 檔", "透過 handler 參數的 c.env 取得", "寫死在 wrangler 產生的程式碼裡"], 2, "綁定透過 Context 的 env 傳入，可用 Hono<{ Bindings: ... }> 標註型別。"],
+["要讓 Hono 的 RPC client（hc）得到完整型別，需要哪些條件？", ["匯出路由應用的型別給前端", "以鏈式寫法串接路由定義", "執行程式碼產生器輸出 SDK", "handler 用 c.json 回傳資料"], [0, 1, 3], "型別由 typeof app 直接推斷，不需要產生程式碼；分開呼叫 app.get 會遺失路由型別。", "m"],
+["在 middleware 用 c.set('user', u) 存值後，handler 用 Context 的哪個方法取出？", [], ["get", "c.get", "c.get('user')"], "c.get('user') 或 c.var.user 都能取得，僅在同一請求內有效。", "f"]
+],
+prisma: [
+["（Prisma 7）部署到正式環境時，應該用哪個指令套用遷移？", ["prisma migrate dev", "prisma migrate deploy", "prisma db push", "prisma migrate reset"], 1, "deploy 只套用已提交的遷移。dev 可能要求重設資料庫，db push 不留下遷移紀錄。Prisma 8 改用 prisma db migrate 取代 migrate deploy。"],
+["（Prisma 7）取得 100 位使用者後在迴圈中逐一查詢 posts，產生 101 次查詢。應如何改？", ["把迴圈改成 forEach 並移除 await", "把每次查詢各包在一個交易裡面", "查詢使用者時用 include 帶出 posts", "把資料庫連線池大小調整到 101"], 2, "這是 N+1 問題。include 或 select 會用少量查詢一次載入關聯。"],
+["（Prisma 7）開發時 Next.js 熱重載後出現 too many connections，原因通常是？", ["每次重載都建立新的 PrismaClient", "schema 裡的模型數量超過了上限", "熱重載會讓查詢自動重複執行", "資料庫沒有替每個模型建立索引"], 0, "把 client 存在 globalThis 重複使用，避免每次重載都開新的連線池。"],
+["（Prisma 7）兩個請求同時扣庫存，哪些做法能避免超賣？", ["updateMany 並在 where 加上 stock >= 數量，再檢查 count", "先 findUnique 檢查庫存，再 update 寫入算好的值", "使用 Serializable 交易並處理衝突重試", "用 version 欄位做樂觀鎖"], [0, 2, 3], "先讀再寫之間有空窗，兩個請求可能讀到相同庫存。", "m"],
+["（Prisma 7）在 Prisma schema 中，為 [tenantId, email] 建立複合唯一限制的屬性是 @@____？", [], ["unique", "@@unique"], "@@unique([tenantId, email]) 會建立複合唯一索引，並可用於 findUnique。", "f"]
+],
+drizzle: [
+["db.select().from(users).leftJoin(posts, ...) 回傳的每列中，posts 的型別為什麼可能是 null？", ["左連接在沒有符合資料時會補上 null", "Drizzle 把所有關聯都標成可為 null", "因為 posts 資料表沒有設定主鍵欄位", "因為沒有在最後呼叫 execute 方法"], 0, "型別如實反映 SQL 語意；用 innerJoin 則不會是 null。"],
+["drizzle-kit generate 與 push 的差別是？", ["generate 產生型別，push 產生 SQL 檔", "兩者相同，只是支援的資料庫不一樣", "generate 產生遷移檔，push 直接改資料庫", "generate 用在正式環境，push 用來還原"], 2, "正式環境應使用可審查、可版本控制的遷移檔，push 適合快速原型。"],
+["db.update(users).set({ active: false }) 沒有加 where，會發生什麼？", ["TypeScript 會編譯失敗並提示缺少條件", "整張表的每一列都會被更新", "只有第一列資料會被更新", "執行時丟出例外，不會更新資料"], 1, "Drizzle 貼近 SQL，不會替你擋下。可啟用官方 ESLint 規則 enforce-update-with-where。"],
+["關於 Drizzle 的 sql`` 樣板，哪些敘述正確？", ["插入的一般變數會成為參數化綁定", "sql.raw() 的內容不會被跳脫", "把使用者輸入交給 sql.raw() 是安全的", "可以用 sql<number> 標註預期型別，但不會做執行期轉換"], [0, 1, 3], "sql.raw 直接拼接字串，放入使用者輸入會造成 SQL 注入。", "m"],
+["要從 users 資料表定義取得查詢結果的 TypeScript 型別，寫法是 typeof users.$____？", [], ["inferSelect", "$inferSelect"], "$inferSelect 是查詢型別，$inferInsert 是新增時的型別。", "f"]
+],
+fastapi: [
+["在 async def 路由中呼叫 requests.get()（同步函式庫），會造成什麼？", ["FastAPI 自動把它移到執行緒池執行", "阻塞事件迴圈，其他請求也被卡住", "只影響這個請求，其他請求不受影響", "啟動時會出現錯誤而無法提供服務"], 1, "只有 def 路由會放進執行緒池。async def 中要用 httpx.AsyncClient 等非同步函式庫。"],
+["同時宣告 /users/{user_id} 與 /users/me，且前者先宣告。請求 /users/me 會如何？", ["自動選擇較精確的 /users/me 路由", "兩個路由都執行，回傳後者的結果", "由 /users/{user_id} 處理，值為 me", "回傳 409，因為兩條路由互相衝突"], 2, "路由依宣告順序比對，固定路徑要放在前面。若 user_id 是 int 會得到 422。"],
+["路由回傳 User ORM 物件，要確保 password_hash 不會外洩，應怎麼做？", ["宣告不含該欄位的 response_model", "在前端程式收到之後刪除該欄位", "把該欄位的名稱改成底線開頭", "把路由從 OpenAPI 文件裡隱藏"], 0, "response_model 或回傳型別會過濾輸出，並產生正確的文件。"],
+["關於 Depends，哪些敘述正確？", ["同一請求內相同依賴預設只執行一次", "用 yield 的依賴可以在之後做清理", "依賴不能再依賴其他依賴", "測試時可用 app.dependency_overrides 替換"], [0, 1, 3], "依賴可以巢狀組成依賴樹，這正是重用驗證與連線的方式。", "m"],
+["請求主體不符合 Pydantic 模型時，FastAPI 預設回傳的 HTTP 狀態碼是？", [], ["422"], "422 Unprocessable Content，內容列出每個欄位的錯誤位置與原因。", "f"]
+],
+django: [
+["模板迴圈中存取 book.author.name，100 本書產生 101 次查詢。author 是外鍵，應如何改？", ["Book.objects.select_related('author')", "Book.objects.values_list('author')", "Book.objects.defer('author').all()", "Book.objects.order_by('author__name')"], 0, "select_related 用 JOIN 處理外鍵與一對一；多對多與反向關聯用 prefetch_related。"],
+["QuerySet 在哪個時機才會真正查詢資料庫？", ["呼叫 filter() 的當下立刻送出查詢", "建立 Manager 物件時就會預先查詢", "被迭代、取值或轉成 list 等求值時", "請求結束、交易提交之前統一送出"], 2, "QuerySet 是惰性的，可以一直串接條件，求值時才執行。"],
+["product.stock = product.stock - 1; product.save() 在並行下會遺失更新。應改用？", ["在 save() 之後再呼叫 refresh_from_db()", "用 F('stock') - 1 讓資料庫直接計算", "把 stock 欄位改成 DecimalField 型別", "把該 view 改寫成 class-based view"], 1, "F 運算式在資料庫端原子地計算；也可用 select_for_update 鎖定資料列。"],
+["在 transaction.atomic() 中建立訂單並要寄信，哪些做法正確？", ["用 transaction.on_commit 排入寄信任務", "把訂單寫入放在 atomic 區塊內", "在 atomic 內捕捉資料庫例外後繼續執行查詢", "任務傳訂單 id，不傳整個物件"], [0, 1, 3], "atomic 內發生資料庫錯誤後交易已損壞，應讓例外傳出區塊外再處理。", "m"],
+["修改 models.py 後，產生遷移檔的 manage.py 子指令是？", [], ["makemigrations"], "makemigrations 產生檔案，migrate 才套用到資料庫。", "f"]
+],
+"spring-boot": [
+["同一類別中，方法 A 直接呼叫標有 @Transactional 的方法 B，交易沒生效。原因是？", ["@Transactional 只能標註在介面上", "自我呼叫沒經過代理物件，攔截不到", "兩個方法必須回傳相同的型別", "Spring Boot 預設關閉交易功能"], 1, "Spring AOP 透過代理攔截外部呼叫。可把 B 移到另一個 bean，或使用 TransactionTemplate。"],
+["@Transactional 方法丟出受檢例外（IOException），預設行為是？", ["交易照常提交，不會回滾", "交易會立刻回滾並記錄錯誤", "交易暫停，等待上層決定", "例外被吞掉，方法回傳 null"], 0, "預設只對 RuntimeException 與 Error 回滾，受檢例外要設定 rollbackFor。"],
+["為什麼建議用建構子注入，而不是在欄位上加 @Autowired？", ["欄位注入在 Spring Boot 已無法使用", "建構子注入的執行速度明顯快很多", "依賴可設為 final，測試也能直接傳入", "欄位注入無法注入介面型別的 bean"], 2, "建構子注入讓依賴明確、不可變，不啟動 Spring 也能測試。"],
+["哪些做法有助於避免 JPA 的 N+1 查詢？", ["使用 JOIN FETCH", "使用 @EntityGraph", "把所有關聯改成 EAGER", "使用 DTO 投影查詢"], [0, 1, 3], "EAGER 仍可能逐筆查詢，而且每次都載入，通常讓問題更嚴重。", "m"],
+["Spring bean 預設的作用域英文名稱是？", [], ["singleton"], "每個容器只有一個實例，因此 bean 內不應保存請求相關的可變狀態。", "f"]
+],
+aspnet: [
+["把 DbContext（Scoped）注入 Singleton 服務，會有什麼問題？", ["沒有問題，容器會自動轉換生命週期", "DbContext 會變成每次呼叫都重新建立", "DbContext 被長期持有，造成並行錯誤", "只有在 Linux 環境下才會發生錯誤"], 2, "這叫 captive dependency。應注入 IServiceScopeFactory 或 IDbContextFactory。"],
+["app.UseAuthorization() 寫在 app.UseAuthentication() 前面，會發生什麼？", ["授權時還不知道使用者身分，判斷錯誤", "框架會自動調整為正確的執行順序", "兩者彼此獨立，順序不會影響結果", "所有的靜態檔案都會需要登入才能看"], 0, "middleware 依註冊順序執行，必須先驗證身分再授權。"],
+["直接為每次外部呼叫 new HttpClient() 並釋放，高流量時會出現什麼？", ["回應內容會被不同請求互相覆蓋", "通訊埠耗盡，連線開始大量失敗", "JSON 序列化會改用較慢的反射", "DNS 查詢結果會被永久快取住"], 1, "釋放後 socket 會停在 TIME_WAIT。用 IHttpClientFactory 重複使用底層 handler。"],
+["關於 async 程式，哪些做法正確？", ["一路使用 await，不用 .Result 阻塞", "把 CancellationToken 傳到 EF Core 查詢", "用 async void 寫一般服務方法", "唯讀查詢加上 AsNoTracking"], [0, 1, 3], "async void 的例外無法被呼叫端捕捉，只適合事件處理器。", "m"],
+["為每個 HTTP 請求建立一個實例的 DI 生命週期，註冊方法是 Add____？", [], ["Scoped", "AddScoped"], "AddTransient 每次取用都建立，AddSingleton 全域一個。", "f"]
+],
+laravel: [
+["foreach ($posts as $post) { echo $post->user->name; } 造成 N+1。應如何改？", ["Post::with('user')->get()", "Post::all()->load->user()", "Post::has('user')->count()", "Post::join('user')->first()"], 0, "with 會預先載入關聯，只需兩次查詢。開發時可用 Model::preventLazyLoading() 抓出問題。"],
+["User::create($request->all()) 且模型設定 $guarded = []，風險是？", ["密碼一定會以明碼寫入資料庫", "每次都會建立重複的使用者資料", "攻擊者可多傳 is_admin 等欄位提權", "請求內容過大時會造成連線逾時"], 2, "這是大量賦值漏洞。應使用 $request->validated() 並設定 $fillable。"],
+["修改 Job 類別後，正在執行的 queue:work 仍跑舊程式。原因是？", ["Job 內容被寫死在資料表的欄位中", "worker 是常駐行程，程式碼已在記憶體", "必須先清空所有失敗的任務紀錄", "Laravel 會把 Job 快取二十四小時"], 1, "部署後要執行 php artisan queue:restart 讓 worker 重新啟動。"],
+["哪些做法可以讓佇列任務安全地重試？", ["讓任務具冪等性", "設定 tries 與 backoff", "在任務中寄出多封信後才檢查是否已處理", "用唯一鍵記錄已處理的事件"], [0, 1, 3], "先產生副作用再檢查，重試時會重複寄信。", "m"],
+["Laravel 內建的 ORM 名稱是？", [], ["Eloquent", "Eloquent ORM"], "Eloquent 採用 Active Record 模式。", "f"]
+],
+gin: [
+["在 handler 中啟動 goroutine 並使用 *gin.Context，應如何處理？", ["直接傳入原本的 c，Gin 會自動加鎖", "傳入 c.Copy()，因為 c 會被重複使用", "傳入 &c，讓 goroutine 取得最新內容", "先呼叫 c.Next() 再傳入原本的 c"], 1, "Context 來自 sync.Pool，請求結束後會給別的請求使用，必須使用副本。"],
+["驗證 middleware 中只呼叫 c.JSON(401, ...) 後 return，結果 handler 仍然執行。原因是？", ["沒有呼叫 c.Abort() 中止後續處理鏈", "回傳 401 時 Gin 會自動重試一次", "middleware 必須回傳 error 才會停止", "c.JSON 是非同步的，還沒有真正送出"], 0, "return 只離開目前函式，應使用 c.AbortWithStatusJSON。"],
+["c.BindJSON 與 c.ShouldBindJSON 的差別是？", ["前者驗證欄位，後者只做型別轉換", "前者支援巢狀結構，後者並不支援", "前者失敗時自動回 400，後者只回傳錯誤", "前者較舊且已移除，只能使用後者"], 2, "想自訂錯誤格式時用 ShouldBind 系列。"],
+["關於 gin.Default() 與 gin.New()，哪些敘述正確？", ["Default 內含 Logger", "Default 內含 Recovery", "New 內含 CORS 設定", "New 沒有附加任何 middleware"], [0, 1, 3], "兩者都不含 CORS，需要另外加入。", "m"],
+["讀取路由 /users/:id 中 id 值的 Context 方法是 c.____(\"id\")？", [], ["Param", "c.Param"], "Query 讀查詢字串，Param 讀路徑參數，PostForm 讀表單。", "f"]
+],
+axum: [
+["handler 參數為 (Json(body), State(db))，編譯失敗。原因是？", ["State 必須以 Arc 包裝兩層才能使用", "Json 會消耗請求主體，必須放在最後", "axum 的 handler 只能接受一個參數", "Json 與 State 不能同時出現在一起"], 1, "實作 FromRequest 的 extractor 會取走 body，只能有一個且在最後；其餘實作 FromRequestParts。"],
+["在 async handler 中跨越 .await 持有 std::sync::MutexGuard，常見結果是？", ["編譯錯誤，因為 future 不是 Send", "自動轉換成 tokio 的非同步鎖", "執行速度變快，因為減少了切換", "鎖會在 await 的時候自動釋放"], 0, "MutexGuard 不是 Send。縮小鎖的範圍，或在確實需要時使用 tokio::sync::Mutex。"],
+["想讓 handler 回傳 Result<Json<T>, AppError>，AppError 需要實作什麼？", ["std::fmt::Display", "serde::Deserialize", "IntoResponse", "FromRequest"], 2, "成功與失敗型別都要能轉成回應，搭配 From 就能用 ? 傳遞錯誤。"],
+["關於 axum 的組成，哪些敘述正確？", ["以 tokio 作為非同步執行環境", "可以直接使用 tower 的 middleware", "用巨集標註每個路由的路徑", "底層 HTTP 由 hyper 處理"], [0, 1, 3], "axum 以 Router::route 註冊路由，不需要路由巨集。", "m"],
+["從 URL 路徑擷取參數的 extractor 型別名稱是？", [], ["Path", "Path<T>"], "例如 Path(id): Path<u64>；查詢字串用 Query。", "f"]
+],
+"react-native": [
+["用 ScrollView 搭配 map 顯示 5,000 筆資料，造成卡頓與高記憶體。主要原因是？", ["ScrollView 會一次渲染全部的子元素", "ScrollView 每次捲動都會重抓資料", "手機螢幕無法顯示超過一千個元件", "map 在 React Native 中是非同步的"], 0, "FlatList 等虛擬化清單只渲染可見範圍附近的項目。"],
+["<View>Hello</View> 在 React Native 會如何？", ["正常顯示文字，與瀏覽器 div 相同", "顯示空白，但不會出現任何錯誤", "報錯，文字必須放在 Text 元件內", "自動套用系統的標題文字樣式顯示"], 2, "原生平台的文字要由 Text 對應到原生文字元件。"],
+["React Native 的 Flexbox 與網頁預設值不同之處是？", ["justifyContent 預設為 center 置中", "flexDirection 預設為 column 直向", "alignItems 預設為 flex-end 靠尾端", "不支援 flexWrap，也無法自動換行"], 1, "網頁的 flex 容器預設是 row。"],
+["哪些做法可改善 FlatList 效能？", ["提供穩定的 keyExtractor", "高度固定時提供 getItemLayout", "每次 render 都建立新的 data 陣列", "以 memo 包裝列元件並保持 props 穩定"], [0, 1, 3], "新的 data 參考會讓清單重新比對，應避免不必要的重建。", "m"],
+["React Native 新架構中，負責渲染的系統名稱是？", [], ["Fabric"], "Fabric 是新的渲染器，TurboModules 負責原生模組，兩者建立在 JSI 上。", "f"]
+],
+flutter: [
+["在 initState 之後的非同步工作完成時呼叫 setState，偶爾出現 setState() called after dispose()。應如何處理？", ["把 setState 改放在 build 方法裡呼叫", "在 await 之後先檢查 mounted 再更新", "用 try/catch 包住並忽略這個例外", "把 StatefulWidget 改成 const 建構"], 1, "元件可能已被移除。檢查 mounted，並在 dispose 中取消訂閱或計時器。"],
+["Row 裡放一個很長的 Text，出現黃黑條紋溢位。應如何修正？", ["用 Expanded 或 Flexible 包住 Text", "用 Center 包住 Text 讓它置中顯示", "在 Row 外層再多加上一層 Row", "把 Text 改成 StatefulWidget 版本"], 0, "Row 給非彈性子元件無限寬度，Expanded 才會限制寬度並讓文字換行。"],
+["可重新排序的清單中，StatefulWidget 的狀態跑到錯的項目上。缺少什麼？", ["每個項目外層的 GestureDetector", "每個項目專屬的 AnimationController", "每個項目依資料識別的 Key", "清單外層的 SingleChildScrollView"], 2, "沒有 Key 時，Flutter 依位置與型別配對 Element。應使用 ValueKey(item.id)。"],
+["關於 build 方法，哪些敘述正確？", ["可能被頻繁呼叫，應避免昂貴運算", "不應在其中直接發送網路請求", "只會在元件建立時呼叫一次", "用 const 建構子可減少重建成本"], [0, 1, 3], "父層重建、setState 或 InheritedWidget 改變都會觸發 build。", "m"],
+["把昂貴的 JSON 解析移到背景 isolate，Flutter foundation 提供的便利函式是？", [], ["compute", "compute()"], "compute 會建立 isolate、執行函式再傳回結果；也可用 Isolate.run。", "f"]
+],
+compose: [
+["var count by mutableStateOf(0) 直接寫在 Composable 內，點擊後數字總是回到 0。原因是？", ["mutableStateOf 只能存放字串型別的值", "沒有 remember，重組時會重新初始化", "Composable 函式不允許含有任何狀態", "Button 的 onClick 會在另一個行程執行"], 1, "remember 讓值在重組之間保留；旋轉螢幕後也要保留則用 rememberSaveable。"],
+["LaunchedEffect(userId) { load(userId) } 在 userId 改變時會？", ["取消舊的協程，再以新值重新啟動", "忽略改變，只有第一次進入時執行", "舊的與新的協程會同時繼續執行", "等舊的協程完成後才會執行新的"], 0, "key 改變時重新啟動；離開組合時也會取消。"],
+["狀態提升（state hoisting）的意思是？", ["把狀態存進資料庫，讓各畫面共用", "把狀態變數全部宣告成全域單例", "由呼叫端持有狀態，傳入值與事件回呼", "把狀態交由 Android 系統服務保管"], 2, "元件變成無狀態：狀態往下傳、事件往上傳，方便重用與測試。"],
+["哪些做法可減少不必要的重組？", ["LazyColumn 的項目提供 key", "用 derivedStateOf 處理高頻變化的推導值", "在 Composable 本體直接寫入它讀取的狀態", "把狀態讀取延後到 lambda 中"], [0, 1, 3], "在組合中寫入剛讀取的狀態會造成反覆重組。", "m"],
+["在 ViewModel 的 StateFlow 上，建議用哪個具生命週期感知的函式轉成 Compose State？", [], ["collectAsStateWithLifecycle", "collectAsStateWithLifecycle()"], "畫面不可見時會停止收集，節省資源。", "f"]
+],
+swiftui: [
+["子畫面需要修改父畫面擁有的布林值，子畫面應使用什麼宣告？", ["@State", "@Binding", "@Environment", "let 常數"], 1, "@State 表示自己擁有，@Binding 是對他人狀態的可讀寫連結。"],
+["在 body 內直接用 let model = ViewModel() 建立物件，會有什麼問題？", ["每次 body 重新計算都會建立新物件", "編譯失敗，因為 body 內不能有常數", "物件會被所有畫面共用而互相影響", "物件永遠不會釋放，造成記憶體洩漏"], 0, "應以 @State（搭配 @Observable）或 @StateObject 持有，讓生命週期跟著畫面。"],
+["Text(\"Hi\").padding().background(.red) 與 Text(\"Hi\").background(.red).padding() 的差別是？", ["兩者相同，SwiftUI 會自動最佳化順序", "後者會編譯失敗，因為順序不合規則", "前者紅底包含內距，後者只在文字後方", "前者紅底只在文字後方，後者包含內距"], 2, "每個 modifier 都回傳包住前者的新 view，所以順序會影響結果。"],
+["關於 .task 修飾子，哪些敘述正確？", ["畫面消失時會自動取消", "可以用 .task(id:) 在值改變時重跑", "只能呼叫同步函式", "適合在畫面出現時載入資料"], [0, 1, 3], ".task 提供 async 環境，可直接 await。", "m"],
+["使用 Observation 框架時，標註在模型 class 前的巨集名稱是 @____？", [], ["Observable", "@Observable"], "@Observable 會追蹤 view 實際讀取的屬性，取代 ObservableObject 與 @Published。", "f"]
+],
+tauri: [
+["Tauri 應用的安裝檔通常比 Electron 小很多，主要原因是？", ["使用系統內建的 WebView，不附 Chromium", "把前端程式碼編譯成 Rust 的機器碼", "安裝時才從網路下載完整的瀏覽器", "移除了所有圖片與字型等靜態資源"], 0, "代價是各平台的 WebView 引擎不同，需要跨平台測試相容性。"],
+["前端要呼叫 Rust 函式，Rust 端需要做什麼？", ["把函式編譯成 WebAssembly 再匯入前端", "開啟本機 HTTP 伺服器並設定好 CORS", "加上 #[tauri::command] 並註冊到 handler", "把函式名稱寫進 package.json 的 scripts"], 2, "以 generate_handler! 註冊後，前端用 invoke 呼叫，資料經由序列化傳遞。"],
+["Tauri 2 前端呼叫檔案系統外掛被拒絕，應先檢查什麼？", ["前端框架是否為官方支援的版本", "capabilities 是否授予該視窗權限", "使用者電腦是否安裝了 Node.js", "Rust 是否以 release 模式編譯"], 1, "Tauri 2 以 capabilities 與 permissions 明確授權，預設不開放。"],
+["哪些做法能提升 Tauri 應用安全性？", ["只授予需要的權限與路徑範圍", "設定 CSP", "讓 command 接受任意 shell 指令字串", "在 Rust 端驗證前端傳入的參數"], [0, 1, 3], "前端若遭 XSS，任意指令的 command 等於讓攻擊者控制整台電腦。", "m"],
+["前端 @tauri-apps/api/core 中，用來呼叫 Rust command 的函式名稱是？", [], ["invoke", "invoke()"], "invoke('name', { args }) 回傳 Promise。", "f"]
+],
+pytorch: [
+["訓練迴圈中忘了 optimizer.zero_grad()，會發生什麼？", ["梯度會自動歸零，結果沒有影響", "梯度會跨批次累加，更新方向錯誤", "backward() 會立刻丟出執行期錯誤", "模型參數會被重設為初始的數值"], 1, "PyTorch 預設累加梯度，這也是梯度累積技巧的基礎。"],
+["nn.CrossEntropyLoss 的輸入應該是？", ["未經 softmax 的 logits", "經過 softmax 的機率值", "經過 argmax 的類別編號", "經過 sigmoid 的二元機率"], 0, "它內含 log_softmax。先做 softmax 會讓梯度變小、訓練變差。"],
+["model.eval() 與 torch.no_grad() 的差別是？", ["兩者相同，任選其中一個使用即可", "eval 停止計算梯度，no_grad 關閉 dropout", "eval 切換層的行為，no_grad 停止記錄梯度", "eval 把模型移到 CPU，no_grad 釋放顯存"], 2, "eval 影響 Dropout、BatchNorm；no_grad 或 inference_mode 節省記憶體。推論時兩者都需要。"],
+["累積 loss 做紀錄時寫 total += loss，顯存持續增加。哪些改法正確？", ["total += loss.item()", "total += loss.detach()", "total += loss.clone()", "在 no_grad 區塊中累加"], [0, 1, 3], "clone 仍連著計算圖，圖無法釋放。其餘做法都不保留計算圖。", "m"],
+["輸入張量形狀為 (32, 3, 224, 224)，經 x.flatten(1) 後第二維大小是多少？", [], ["150528"], "3 × 224 × 224 = 150,528，批次維度 32 保留。", "f"]
+],
+sklearn: [
+["先對全部資料 fit_transform 標準化，再切分訓練與測試集。問題是？", ["測試集的統計資訊洩漏到訓練中", "標準化之後的資料不能再做切分", "訓練集的樣本數會因此變得太少", "測試集的標籤會被轉成浮點數值"], 0, "只能在訓練集 fit，再對測試集 transform。用 Pipeline 可自動做對。"],
+["99% 為負類的資料，模型準確率 99%。首先應如何判讀？", ["模型表現優異，可以直接部署上線", "資料量不足，準確率沒有計算意義", "可能全猜負類，應看召回率與 PR 曲線", "發生過擬合，應該立即減少特徵數量"], 2, "類別不平衡時，準確率會誤導。應以混淆矩陣、precision、recall 評估。"],
+["同一位病人有多筆資料，交叉驗證應使用？", ["KFold 並設定 shuffle=True", "GroupKFold 並以病人 id 分組", "StratifiedKFold 依標籤分層", "LeaveOneOut 逐筆留出驗證"], 1, "同一病人同時出現在訓練與驗證會高估表現，需要依群組切分。"],
+["把前處理與模型放進 Pipeline 的好處有哪些？", ["交叉驗證時每折各自 fit 前處理", "可用 GridSearchCV 一起調整參數", "自動選出最好的演算法", "部署時只需保存一個物件"], [0, 1, 3], "Pipeline 不會挑演算法，仍需自己定義搜尋範圍。", "m"],
+["混淆矩陣 TP=30、FP=10、FN=20，precision 是多少？（小數）", [], ["0.75", "75", "3/4"], "30 ÷ (30 + 10) = 0.75；recall 則是 30 ÷ 50 = 0.6。", "f"]
+],
+transformers: [
+["批次推論時對長度不同的句子做 padding，卻沒傳 attention_mask。結果是？", ["模型會自動略過所有填充的位置", "填充位置參與注意力，輸出可能錯誤", "分詞器會拒絕產生不同長度的批次", "只會讓速度變慢，輸出結果不改變"], 1, "attention_mask 告訴模型哪些位置是真實內容，應連同 input_ids 一起傳入。"],
+["用 decoder-only 模型做批次生成時，padding 應放在哪一側？", ["左側，讓生成緊接在真實內容之後", "右側，與訓練 BERT 時的做法一致", "兩側平均分配，保持句子位置置中", "不影響結果，由分詞器隨機決定"], 0, "右側填充會讓模型從 pad 後面開始續寫。設定 padding_side='left'。"],
+["使用聊天模型時，為什麼要用 apply_chat_template？", ["它會自動把對話內容翻譯成英文", "它會壓縮對話，減少一半的 token", "它套用該模型訓練時的對話格式標記", "它會過濾掉對話中所有的不當內容"], 2, "各模型的角色標記不同，格式錯誤會明顯降低品質。"],
+["關於 LoRA 微調，哪些敘述正確？", ["凍結原始權重，只訓練低秩矩陣", "可大幅減少需要訓練的參數量", "訓練後一定要保存整個模型", "推論前可以把 adapter 合併回原權重"], [0, 1, 3], "只需保存 adapter，通常只有數 MB 到數百 MB。", "m"],
+["7B 參數的模型以 16 位元浮點數載入，光是權重約需多少 GB？（1 GB = 10⁹ bytes，填數字）", [], ["14", "14GB"], "7 × 10⁹ × 2 bytes = 14 GB，推論還需要 KV cache 等額外空間。", "f"]
+],
+langgraph: [
+["兩個平行節點都寫入 state 的 messages 欄位，但沒有定義 reducer。結果是？", ["後完成的節點自動覆蓋先完成的內容", "同一步對同一欄位多次寫入，丟出錯誤", "LangGraph 自動把兩份結果合併成清單", "兩個節點改成依照加入順序逐一執行"], 1, "沒有 reducer 的欄位每一步只能收到一個值。用 Annotated 搭配 add_messages 或 operator.add 定義合併方式。"],
+["編譯時加了 checkpointer，想延續同一段對話，呼叫時必須提供什麼？", ["config 中相同的 thread_id", "前一次呼叫的完整訊息紀錄", "相同的模型名稱與溫度設定", "graph 物件建立時的時間戳記"], 0, "thread_id 用來找到該對話的檢查點，不同 id 代表獨立的狀態。"],
+["節點中先寄出 email，再呼叫 interrupt() 等人工核准。恢復後會怎樣？", ["從 interrupt 的下一行繼續執行", "整個圖從起點開始重新執行", "節點從頭重跑，email 會再寄一次", "節點被略過，直接執行下一個節點"], 2, "恢復時會從該節點開頭重跑。副作用要放在 interrupt 之後，或做成冪等。"],
+["正式環境要避免 agent 無限迴圈與失控，哪些做法合適？", ["設定 recursion_limit", "條件邊加入明確的結束條件", "移除所有工具的錯誤處理", "高風險工具執行前要求人工核准"], [0, 1, 3], "工具錯誤應回報給模型或重試，移除處理只會讓流程中斷。", "m"],
+["要依 state 內容決定下一個節點，建圖時應呼叫 add_____edges？（填中間的英文字）", [], ["conditional", "add_conditional_edges"], "add_conditional_edges 接收來源節點與路由函式。", "f"]
+],
+mcp: [
+["用 stdio 傳輸的 MCP server 加了 print() 除錯後，client 無法解析訊息。原因是？", ["print 會讓 server 的行程提早結束", "stdout 是協定通道，混入了非協定內容", "stdio 模式不允許 server 寫任何紀錄", "client 只接受以 UTF-16 編碼的輸出"], 1, "stdio 的 stdout 只能傳 MCP 訊息，紀錄要寫到 stderr。"],
+["tools 與 resources 在控制權上的差別是？", ["tools 由模型決定呼叫，resources 由應用提供", "tools 由使用者觸發，resources 由模型寫入", "tools 只能讀取資料，resources 才能夠修改", "tools 在 client 執行，resources 在模型執行"], 0, "prompts 則由使用者選用。三者的控制方不同，影響該用哪一種暴露功能。"],
+["工具查無資料，屬於業務錯誤。server 應如何回報，模型才能自行修正？", ["中斷連線，讓 client 重新建立", "回傳空字串，表示沒有任何結果", "回傳工具結果並標示 isError", "只寫進 server 紀錄，不通知 client"], 2, "工具執行錯誤放在結果中，模型看得到並能調整；協定錯誤則保留給未知工具等情況。"],
+["接入第三方 MCP server 時，哪些是真實風險？", ["工具描述中藏有提示注入", "取得過大的存取權限", "使用 JSON Schema 描述參數", "工具定義在核准後被悄悄更改"], [0, 1, 3], "JSON Schema 只是參數格式。應審查來源、限制權限並要求使用者確認敏感操作。", "m"],
+["MCP 訊息採用哪一種 RPC 格式？（含版本）", [], ["JSON-RPC 2.0", "JSON-RPC", "JSONRPC2.0", "JSONRPC", "JSON RPC 2"], "所有請求、回應與通知都遵循 JSON-RPC 2.0。", "f"]
+],
+"ai-sdk": [
+["generateText 提供了工具，但模型呼叫工具後沒有產生最終文字。原因通常是？", ["模型不支援同時使用文字與工具", "工具的 execute 函式不能是非同步", "預設只跑一步，需設定 stopWhen", "必須改用 streamText 才能用工具"], 2, "第一步停在工具呼叫。設定 stopWhen 允許多步後，結果會傳回模型繼續生成。"],
+["工具的 inputSchema 有什麼作用？", ["提供給模型參考，並驗證模型產生的參數", "只提供 TypeScript 型別，執行時不使用", "用來限制工具回傳給模型的內容長度", "用來決定工具在畫面上顯示的樣式"], 0, "清楚的欄位描述能提高呼叫正確率，驗證則擋下不合格的參數。"],
+["把 API 金鑰放在瀏覽器並直接呼叫模型供應商，正確的替代做法是？", ["把金鑰以 Base64 編碼後再放進前端", "由伺服器路由呼叫模型並串流給前端", "把金鑰存進 localStorage 並定期更換", "把金鑰拆成兩段放在不同的 JS 檔案"], 1, "前端的任何內容都能被取出。伺服器端還能做登入驗證與用量限制。"],
+["要取得結構化結果，哪些做法合適？", ["以 schema 定義輸出格式", "處理驗證失敗的情況", "用正規表達式從自由文字中硬抓欄位", "在 schema 欄位加上說明文字"], [0, 1, 3], "自由文字的格式不穩定，結構化輸出才能驗證並給出型別。", "m"],
+["AI SDK 中，逐步輸出文字給使用者的核心函式名稱是？", [], ["streamText", "streamText()"], "generateText 等待完整結果，streamText 邊產生邊傳送。", "f"]
+],
+kafka: [
+["同一訂單的事件必須依序處理，應如何設計？", ["以訂單 id 當 key，送進同一分區", "把每個事件都送到隨機的分區中", "為同一主題增加更多的 consumer", "把 replication factor 提高到 3"], 0, "Kafka 只保證單一分區內的順序，相同 key 會進入相同分區。"],
+["主題有 4 個分區，同一 consumer group 有 6 個 consumer。結果是？", ["6 個 consumer 平均分擔所有訊息", "每則訊息會被重複處理 6 次以上", "其中 2 個 consumer 閒置沒有分區", "Kafka 會自動把分區增加到 6 個"], 2, "同一群組內一個分區只分配給一個 consumer，分區數是平行度上限。"],
+["先提交 offset 再處理訊息，處理途中當機會怎樣？", ["訊息會被重複處理一次", "該訊息可能遺失未處理", "Kafka 會自動回滾該 offset", "整個分區會被鎖定停用"], 1, "這是 at-most-once。先處理再提交則是 at-least-once，需要冪等處理。"],
+["要降低 producer 資料遺失風險，哪些設定正確？", ["acks=all", "min.insync.replicas=2 且副本數 3", "acks=0", "啟用 enable.idempotence"], [0, 1, 3], "acks=0 不等待任何確認，broker 失敗時會直接遺失。", "m"],
+["只保留每個 key 最新一筆值的清理策略，cleanup.policy 應設為？", [], ["compact"], "log compaction 適合保存最新狀態，預設的 delete 則依時間或大小刪除。", "f"]
+],
+dbt: [
+["模型中應該用 {{ ref('orders') }} 而非直接寫資料表名稱，原因是？", ["ref 會自動替查詢加上適當的索引", "ref 會把資料先快取在本機再查詢", "ref 建立依賴順序，並依環境解析名稱", "ref 會把 SQL 轉換成 Python 再執行"], 2, "dbt 由 ref 推導 DAG，也讓開發與正式環境使用不同 schema。"],
+["增量模型首次執行與後續執行的差別，靠哪個判斷式控制？", ["{% if is_incremental() %}", "{% if target.name == 'prod' %}", "{% if execute %}", "{% if var('full') %}"], 0, "首次或 --full-refresh 時為 false，會建立完整資料表。"],
+["增量模型沒設定 unique_key，來源又補送了更新過的舊資料。結果可能是？", ["舊資料會被自動更新成最新的內容", "同一筆資料出現重複的多列紀錄", "dbt 會拒絕執行並要求完整重建", "來源資料表會被 dbt 改成唯讀"], 1, "沒有 unique_key 時預設只附加。設定後會以合併或刪除再插入處理。"],
+["哪些是 dbt 內建的 generic data tests？", ["unique", "not_null", "row_count_equal", "relationships"], [0, 1, 3], "第四個內建測試是 accepted_values；列數比較來自 dbt_utils 等套件。", "m"],
+["先不建立資料表、只把模型以 CTE 形式嵌入下游的 materialization 名稱是？", [], ["ephemeral"], "ephemeral 不會在倉儲中留下物件，過度使用會讓除錯困難。", "f"]
+],
+vitest: [
+["vi.mock('./api') 寫在檔案中段，為什麼仍會在 import 之前生效？", ["Vitest 會把檔案從下往上依序執行", "vi.mock 的呼叫會被提升到檔案頂端", "ES import 在 Vitest 裡是延遲載入的", "Vitest 每個測試前都會重新載入檔案"], 1, "因此工廠函式不能引用一般的外部變數，需要時用 vi.hoisted。"],
+["測試含 setTimeout 3 秒的函式，又不想真的等待，應使用？", ["vi.useFakeTimers 並推進時間", "把測試逾時時間調高到十秒鐘", "在測試中加上 await sleep(3000)", "用 test.skip 略過這個測試案例"], 0, "用 vi.advanceTimersByTime(3000) 推進，結束後以 vi.useRealTimers 還原。"],
+["test('x', () => { expect(load()).resolves.toBe(1) }) 永遠通過，原因是？", ["resolves 只檢查型別而不檢查數值", "toBe 對數字一律會回傳通過結果", "沒有 await 或回傳，斷言還沒完成就結束", "load 函式在測試環境中會被自動略過"], 2, "非同步斷言必須 await，否則失敗不會算在這個測試上。"],
+["哪些做法能讓單元測試更可靠？", ["每個測試後還原 mock", "測試可觀察的行為而非內部實作", "讓測試依賴前一個測試留下的資料", "注入時間與亂數來源"], [0, 1, 3], "測試彼此依賴會讓順序改變或平行執行時失敗。", "m"],
+["要監看物件既有方法的呼叫、同時保留原本實作，使用 vi.____？", [], ["spyOn", "vi.spyOn"], "vi.spyOn(obj, 'method') 預設會呼叫原始方法。", "f"]
+],
+playwright: [
+["測試中用 page.waitForTimeout(3000) 等資料出現，應改成什麼？", ["把等待時間加長到 10 秒以上", "用 expect(locator).toBeVisible()", "用迴圈每 100 毫秒檢查一次 DOM", "把整個測試的重試次數設成 5"], 1, "web-first 斷言會自動重試到成立或逾時，又快又穩定。"],
+["官方建議優先使用哪一種定位方式？", ["getByRole 搭配可存取名稱", "以 nth-child 組成的 CSS 路徑", "完整的 XPath 絕對路徑", "建置工具產生的雜湊類別名"], 0, "依角色定位貼近使用者感知，也不易因版面調整而失效。"],
+["每個測試都要登入，整體很慢。建議的做法是？", ["所有測試共用同一個頁面依序執行", "關閉應用程式的登入驗證功能", "登入一次後保存 storageState 重複使用", "把所有的測試合併成單一個大測試"], 2, "各測試仍有獨立的 context，又省下重複登入的時間。"],
+["CI 上偶爾失敗的測試，哪些做法有助於找出原因？", ["設定 trace: 'on-first-retry'", "用 trace viewer 檢視每一步的 DOM", "直接刪除失敗的測試", "失敗時保留截圖與影片"], [0, 1, 3], "刪除測試會失去保護，偶發失敗也可能是真的競態問題。", "m"],
+["攔截並模擬網路請求時，使用 page.____(url, handler)？", [], ["route", "page.route"], "在 handler 中用 route.fulfill、route.abort 或 route.continue 處理。", "f"]
+],
+pytest: [
+["fixture 設定 scope='session' 並回傳可變的 list，可能造成什麼？", ["每個測試都會得到全新的 list", "測試之間互相影響，結果依順序改變", "pytest 會自動深層複製這個 list", "fixture 只會在第一個檔案中可用"], 1, "session 範圍整個執行期只建立一次。可變資料應用 function 範圍。"],
+["app/service.py 寫 from app.db import get_user。要替換它，monkeypatch 的目標應是？", ["app.service.get_user", "app.db.get_user", "builtins.get_user", "conftest.get_user"], 0, "名稱已綁定到 service 模組，應替換使用處，而不是定義處。"],
+["fixture 中 yield 之後的程式碼何時執行？", ["在測試開始之前就會先執行", "只有在測試成功時才會執行", "測試結束後執行，失敗也會執行", "只有手動呼叫 teardown 才執行"], 2, "yield 前是準備、後是清理，適合關閉連線或刪除暫存檔。"],
+["哪些敘述正確？", ["@pytest.mark.parametrize 可用多組輸入跑同一測試", "conftest.py 的 fixture 不必 import 就能使用", "測試函式名稱可以是任意名稱都會被收集", "tmp_path 提供每個測試獨立的暫存目錄"], [0, 1, 3], "預設只收集 test_ 開頭的函式與 Test 開頭的類別。", "m"],
+["要驗證程式會丟出 ValueError，使用 with pytest.____(ValueError):？", [], ["raises", "pytest.raises"], "還可用 match 參數以正規表達式檢查訊息。", "f"]
+],
+unity: [
+["在 Update 中寫 transform.Translate(0, 0, 5)，不同電腦移動速度不同。應如何修正？", ["把數值改成更小的 0.05 固定值", "乘上 Time.deltaTime 換算為每秒速度", "把程式碼移到 Start 方法裡執行", "把物件的 Rigidbody 元件給移除"], 1, "Update 每幀呼叫一次，幀率不同次數就不同。乘上 deltaTime 後與幀率無關。"],
+["對 Rigidbody 持續施力，應寫在哪個方法？", ["FixedUpdate", "LateUpdate", "OnGUI", "Awake"], 0, "FixedUpdate 以固定時間步執行，與物理模擬同步。"],
+["每秒生成並銷毀數百顆子彈造成週期性卡頓。建議怎麼做？", ["改用 DestroyImmediate 立即銷毀子彈", "把子彈的貼圖解析度調整成原來兩倍", "用物件池重複使用，減少配置與回收", "在 Update 中每幀手動呼叫 GC.Collect"], 2, "反覆 Instantiate 與 Destroy 會產生記憶體垃圾。可用內建的 ObjectPool<T>。"],
+["哪些做法能減少每幀的額外成本？", ["在 Awake 快取 GetComponent 的結果", "避免在 Update 中字串串接", "在 Update 中呼叫 GameObject.Find", "用 Profiler 找出真正的瓶頸"], [0, 1, 3], "Find 會搜尋整個場景，每幀呼叫成本很高。", "m"],
+["用來存放共用設定資料、可在專案中建立成資產的類別是？", [], ["ScriptableObject"], "資料與場景分離，多個物件可共用同一份設定。", "f"]
+],
+godot: [
+["在 _process(delta) 中移動角色時乘上 delta，目的是？", ["讓移動速度與畫面幀率無關", "讓角色能夠自動避開障礙物", "讓移動的方向永遠指向正前方", "讓引擎略過這一幀的物理計算"], 0, "delta 是距離上一幀的秒數，乘上後速度單位變成每秒。"],
+["子節點被擊中時要通知上層，又不想依賴上層的結構。建議的做法是？", ["用 get_parent().get_parent() 取得上層", "把上層節點的路徑寫死成字串常數", "由子節點發出 signal，上層自行連接", "讓上層每一幀都檢查子節點的血量"], 2, "慣例是向下呼叫、向上發訊號，子場景才能重複使用。"],
+["在物理回呼中直接呼叫 free() 刪除節點導致錯誤。應改用？", ["hide()", "queue_free()", "set_process(false)", "remove_meta()"], 1, "queue_free 會在這一幀結束時安全地刪除。"],
+["關於 CharacterBody2D 的移動，哪些敘述正確？", ["通常寫在 _physics_process", "move_and_slide() 使用 velocity 屬性", "呼叫 move_and_slide() 前要把 velocity 乘上 delta", "重力加速度累加到 velocity 時要乘上 delta"], [0, 1, 3], "move_and_slide 內部已處理時間步，velocity 的單位是每秒像素。", "m"],
+["GDScript 中讓變數出現在編輯器屬性面板的註記是 @____？", [], ["export", "@export"], "例如 @export var speed: float = 200.0。", "f"]
+],
+threejs: [
+["反覆切換模型後顯示記憶體持續上升。scene.remove(mesh) 之外還需要？", ["把 mesh.visible 設定為 false", "呼叫 geometry 與 material 的 dispose()", "重新建立一個新的 Scene 物件", "把 renderer 的 pixelRatio 調低"], 1, "移出場景不會釋放 GPU 資源，貼圖也要各自 dispose。"],
+["場景中有 10,000 棵相同的樹，幀率很低。應優先使用？", ["InstancedMesh 減少繪製呼叫", "為每一棵樹建立獨立的材質", "把相機的 far 平面數值調大", "將每棵樹拆成更多個子網格"], 0, "瓶頸通常是 draw call。實例化可用一次呼叫畫出所有副本。"],
+["改變視窗大小後畫面變形。除了 renderer.setSize，還要做什麼？", ["重新載入所有的模型與貼圖資源", "把場景中所有物件的 scale 重設", "更新 camera.aspect 與投影矩陣", "重新呼叫一次 renderer.compile"], 2, "修改 aspect 後要呼叫 camera.updateProjectionMatrix() 才會生效。"],
+["MeshStandardMaterial 的物體全黑，可能原因有哪些？", ["場景中沒有光源或環境貼圖", "法線方向錯誤", "使用了 PerspectiveCamera", "metalness 為 1 但沒有環境貼圖可反射"], [0, 1, 3], "相機種類不影響明暗。MeshBasicMaterial 不需要光源，可用來排查。", "m"],
+["用滑鼠點選 3D 物件時，負責從相機射出射線並找交點的類別是？", [], ["Raycaster", "THREE.Raycaster"], "以正規化裝置座標呼叫 setFromCamera，再用 intersectObjects。", "f"]
+],
+docker: [
+["Dockerfile 先 COPY . . 再執行 npm ci，每次改程式都要重裝套件。應如何改？", ["把 npm ci 改成在容器啟動時執行", "先複製 package 檔並安裝，再複製程式", "把所有指令合併成單一的 RUN 指令", "每次建置時都加上 --no-cache 參數"], 1, "層快取依序失效，把少變動的步驟放前面才能重複使用快取。"],
+["用 RUN rm secret.txt 刪除前一層 COPY 進來的密鑰，是否安全？", ["不安全，前一層仍保留檔案內容", "安全，刪除後映像檔中就不存在", "安全，只要映像檔沒有公開分享", "不安全，因為 rm 指令需要 root"], 0, "每層都可被取出。應使用 BuildKit 的 --mount=type=secret。"],
+["CMD npm start（shell 形式）的容器，docker stop 要等 10 秒才結束。原因是？", ["Docker 停止前會先備份容器資料", "npm 套件會在結束前執行清理程序", "shell 是 PID 1，沒把 SIGTERM 轉給程式", "docker stop 固定至少要等待十秒鐘"], 2, "使用 exec 形式並直接執行程式，例如 CMD [\"node\", \"server.js\"]，必要時加 --init。"],
+["多階段建置與精簡映像檔的好處有哪些？", ["最終映像檔不含編譯工具", "減少攻擊面", "容器執行時自動取得更多記憶體", "拉取與部署較快"], [0, 1, 3], "記憶體配額由執行參數決定，與映像檔大小無關。", "m"],
+["Compose 中 web 服務要連到同一網路、服務名為 db 的 PostgreSQL，主機名稱應填什麼？", [], ["db"], "Compose 的內建 DNS 以服務名稱解析；localhost 指的是 web 容器自己。", "f"]
+],
+kubernetes: [
+["資料庫短暫變慢，livenessProbe 檢查了資料庫連線，結果所有 Pod 反覆重啟。應如何改？", ["把資料庫檢查移到 readinessProbe", "把 livenessProbe 的頻率調得更高", "把 Deployment 的副本數減少為一", "把 Service 的類型改為 NodePort"], 0, "liveness 失敗會重啟容器，只應檢查程式本身是否卡死；readiness 失敗只會暫停流量。"],
+["容器狀態為 OOMKilled，代表什麼？", ["節點的磁碟空間已經用盡", "映像檔太大，無法拉取完成", "使用的記憶體超過 limits 上限", "CPU 用量超過 limits 被終止"], 2, "CPU 超過上限只會被節流，不會被終止；記憶體超過則會被 kernel 終止。"],
+["Service 建立了但連不到，kubectl get endpointslices 顯示沒有位址。先檢查什麼？", ["Ingress 的 TLS 憑證是否過期", "selector 與 Pod 標籤是否相符且就緒", "節點的作業系統版本是否一致", "Deployment 的映像檔是否為最新"], 1, "沒有端點表示沒有符合標籤且 Ready 的 Pod。"],
+["要做到零停機滾動更新，哪些設定有幫助？", ["正確的 readinessProbe", "處理 SIGTERM 並完成進行中的請求", "maxUnavailable 設為 100%", "設定 maxSurge 允許先啟動新的 Pod"], [0, 1, 3], "maxUnavailable 100% 允許所有舊 Pod 同時停止，會造成中斷。", "m"],
+["每個節點都要執行一個日誌收集 Pod，應使用哪種工作負載資源？", [], ["DaemonSet"], "新節點加入時會自動部署；StatefulSet 則用於需要穩定身分的應用。", "f"]
+],
+terraform: [
+["團隊成員同時執行 apply 導致狀態混亂。應如何處理？", ["把 tfstate 檔案提交到 Git 版本庫中", "使用支援鎖定的遠端 backend 存放狀態", "每個人各自保留一份自己的狀態檔案", "執行前先手動刪除本機的狀態檔案"], 1, "遠端狀態加上鎖定可避免並行修改。狀態檔可能含密碼，不應放進 Git。"],
+["以 count 建立三台機器 [a, b, c]，移除清單中的 a 後，plan 顯示什麼？", ["b 與 c 的索引位移，造成多餘的變更", "只會刪除 a，其餘兩台完全不受影響", "所有資源都被標記為不需要任何變更", "Terraform 拒絕執行，因為清單不可改"], 0, "count 以索引識別資源。用 for_each 以穩定的鍵識別，就只會刪除 a。"],
+["有人在雲端主控台手動改了設定，下次 terraform plan 會？", ["自動把手動變更寫回 .tf 檔案中", "忽略變更，因為狀態檔並沒有改變", "偵測到漂移，並提議改回程式碼的設定", "直接失敗，需要先刪除該項雲端資源"], 2, "plan 會先更新實際狀態再與設定比較，差異就是漂移。"],
+["要避免正式資料庫被誤刪，哪些做法有效？", ["lifecycle 設定 prevent_destroy", "在 CI 中審查 plan 輸出", "在 apply 時一律使用 -auto-approve", "啟用雲端資源本身的刪除保護"], [0, 1, 3], "未經審查就自動核准，會讓誤刪直接發生。", "m"],
+["重新命名資源但不想銷毀重建，可在設定中加入哪一種區塊？", [], ["moved"], "moved { from = ... to = ... } 讓 Terraform 更新狀態中的位址。", "f"]
+]
+};
+</script>
 <script>/* data/version.js */
 /* 版本紀錄：最新的放最上面，頁尾與匯出檔會自動使用第一筆。
    第一碼：通過規則或資料格式改變；第二碼：新增功能或內容；第三碼：修正錯誤 */
 RM.versions = [
-{ v: "3.1.0", day: "2026-12-23", t: "版本號與診斷建議", items: ["頁尾顯示版本號，並新增更新紀錄頁", "快速診斷完成後列出學習建議：先補哪些領域、從哪個節點開始、原因、預估時數與教材", "診斷結果會保存，下次打開測驗頁仍看得到，並可一鍵排入本週計畫"] },
+{ v: "3.1.0", day: "2026-12-23", t: "版本號、診斷建議與框架測驗", items: ["新增框架測驗：43 個熱門框架、215 題，全對才通過，並在框架圖鑑標示", "頁尾顯示版本號，並新增更新紀錄頁", "快速診斷完成後列出學習建議：先補哪些領域、從哪個節點開始、原因、預估時數與教材", "診斷結果會保存，下次打開測驗頁仍看得到，並可一鍵排入本週計畫"] },
 { v: "3.0.0", day: "2026-12-23", t: "35 個領域與更嚴格的通過規則", items: ["新增 12 個領域、60 個節點，題庫增加到 1,745 題，含複選與填答難題", "節點的每一題都答對過才算完成，只附作品連結不再算完成", "新增 GitHub 熱門專案、作業系統與硬體圖鑑", "新增 7 條職涯路線、知識圖譜、能力評估、評分標準與學習分析"] },
 { v: "2.0.0", day: "2026-12-23", t: "圖鑑與新版面", items: ["新增程式語言、框架與工具、設計模式圖鑑", "導覽改為五大分組，手機版加入底部選單", "以 GitHub Pages 上線"] },
 { v: "1.0.0", day: "2026-12-23", t: "第一版", items: ["23 個領域、115 個節點的知識樹", "測驗、知識卡、競程、資安、專案與進度追蹤"] }
@@ -8182,13 +8488,17 @@ window.addEventListener("focus", async () => {
 window.addEventListener("beforeunload", e => { if (S.mode === "supa" && Object.keys(AUTH.pend).length) { supaFlush(); e.preventDefault(); } });
 
 /* ---------------- 進度規則 ---------------- */
-const P = id => S.docs["n." + id] || {};
+/* 測驗來源：知識節點，或框架（id 前綴 fw:，成績存在 x.fw-<id>） */
+const isFw = id => id.startsWith("fw:");
+const QS = id => isFw(id) ? { q: RM.fwq[id.slice(3)], src: FW[id.slice(3)].t + "・框架" } : { q: byId[id].q, src: D[byId[id].d].zh + "・" + lvName(byId[id].lv) };
+const docKey = id => isFw(id) ? "x.fw-" + id.slice(3) : "n." + id;
+const P = id => S.docs[docKey(id)] || {};
 const PJ = id => S.docs["p." + id] || {};
 function projAccepted(p) { const s = PJ(p.id); return p.accept.every((_, i) => s.acc && s.acc[i]) && okUrl(s.ev); }
 function viaProject(id) { return RM.projects.filter(p => p.proves.includes(id) && projAccepted(p)); }
 const okMap = id => P(id).ok || {};
-const okCount = id => byId[id].q.filter((_, i) => okMap(id)[i] === 1).length;       /* 最近一次作答為對的題數 */
-const covered = (id, ok = okMap(id)) => byId[id].q.every((_, i) => ok[i] === 1);
+const okCount = id => QS(id).q.filter((_, i) => okMap(id)[i] === 1).length;       /* 最近一次作答為對的題數 */
+const covered = (id, ok = okMap(id)) => QS(id).q.every((_, i) => ok[i] === 1);
 const coolLeft = id => Math.max(0, (P(id).cd || 0) - Date.now());
 const RUB = ["還不會", "看著教材能做", "能獨立完成", "能教別人並說明取捨"];
 const rubric = n => [["概念理解", "不看教材就能解釋核心觀念與適用時機"], ...n.g.map((g, i) => ["學習目標 " + (i + 1), g]), ["成果品質", "作品有 README、測試，別人照著說明就能執行"], ["取捨說明", "能說出一個沒有採用的做法，以及為什麼"]];
@@ -8264,27 +8574,27 @@ const ansText = q => isFill(q) ? q[2][0] : isMulti(q) ? q[2].map(i => q[1][i]).j
 const normA = s => { const t = String(s).normalize("NFKC").toLowerCase().replace(/[\s,、%`'"「」。]/g, ""); return /^-?\d+(\.\d+)?$/.test(t) ? String(+t) : t; };
 const NONE = "以上皆非", noHide = /最|主要|優先|首先|建議|較|比較|應|皆|都/;
 /* 考試模式的單選題多一個「以上皆非」，並隨機抽掉正解，光靠刪去或猜最長的選項過不了 */
-function examItem(nid, qi) { const q = byId[nid].q[qi]; return q[4] || q[1].some(x => /以上/.test(x)) ? { nid, qi } : { nid, qi, none: true, hide: !noHide.test(q[0]) && Math.random() < .25 }; }
+function examItem(nid, qi) { const q = QS(nid).q[qi]; return q[4] || q[1].some(x => /以上/.test(x)) ? { nid, qi } : { nid, qi, none: true, hide: !noHide.test(q[0]) && Math.random() < .25 }; }
 const hardOf = n => n.q.map((q, i) => i).filter(i => n.q[i][4]);
 function examItems(id) {
-  const n = byId[id], ok = okMap(id), single = shuffled(n.q.length).filter(i => !n.q[i][4]).sort((a, b) => (ok[a] === 1) - (ok[b] === 1));
+  const n = QS(id), ok = okMap(id), single = shuffled(n.q.length).filter(i => !n.q[i][4]).sort((a, b) => (ok[a] === 1) - (ok[b] === 1));
   const pick = [...hardOf(n), ...single.slice(0, EXAM_N)];
   return shuffled(pick.length).map(i => examItem(id, pick[i]));
 }
 const quizMode = key => ({ nq: "exam", rq: "review", pq: "practice" })[key.split("-")[0]] || "diag";
 function quizForm(key, items, title, btn = "提交答案") {
   const mode = quizMode(key), open = mode === "review" || mode === "practice";
-  QZ[key] = items.map(it => { const x = mode === "diag" ? { ...examItem(it.nid, it.qi), ...it } : it; return { ...x, order: shuffled(byId[x.nid].q[x.qi][1].length).filter(o => !(x.hide && o === byId[x.nid].q[x.qi][2])) }; });
+  QZ[key] = items.map(it => { const x = mode === "diag" ? { ...examItem(it.nid, it.qi), ...it } : it; return { ...x, order: shuffled(QS(x.nid).q[x.qi][1].length).filter(o => !(x.hide && o === QS(x.nid).q[x.qi][2])) }; });
   return `<form class="quiz" data-quiz="${esc(key)}" novalidate>${title ? `<h3>${esc(title)}</h3>` : ""}${open ? "" : `<p class="muted">交卷後只標示對錯，不公布正解。</p>`}` + QZ[key].map((it, k) => {
-    const q = byId[it.nid].q[it.qi], nm = esc(key) + "-" + k;
-    return `<fieldset><legend>${k + 1}. ${esc(q[0])} ${q[4] ? `<span class="pill">${isMulti(q) ? "複選，全部選對才算對" : "填答"}</span>` : ""} <small class="muted">（${esc(D[byId[it.nid].d].zh)}・${esc(lvName(byId[it.nid].lv))}）</small></legend>` +
+    const q = QS(it.nid).q[it.qi], nm = esc(key) + "-" + k;
+    return `<fieldset><legend>${k + 1}. ${esc(q[0])} ${q[4] ? `<span class="pill">${isMulti(q) ? "複選，全部選對才算對" : "填答"}</span>` : ""} <small class="muted">（${esc(QS(it.nid).src)}）</small></legend>` +
       (isFill(q) ? `<input type="text" class="sel fill" name="${nm}" aria-label="第 ${k + 1} 題答案" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="輸入答案">`
         : it.order.map(o => `<label><input type="${isMulti(q) ? "checkbox" : "radio"}" name="${nm}" value="${o}"> <span>${esc(q[1][o])}</span></label>`).join("") + (it.none ? `<label><input type="radio" name="${nm}" value="n"> <span>${NONE}</span></label>` : "")) +
       `<div class="fb" aria-live="polite"></div></fieldset>`;
   }).join("") + `<div class="row"><button class="btn pri" type="submit">${esc(btn)}</button></div></form>`;
 }
 function grade(it, f, key, k) {
-  const q = byId[it.nid].q[it.qi], els = $$(`[name="${CSS.escape(key + "-" + k)}"]`, f);
+  const q = QS(it.nid).q[it.qi], els = $$(`[name="${CSS.escape(key + "-" + k)}"]`, f);
   if (isFill(q)) { const v = normA(els[0].value); return v === "" ? null : q[2].some(a => normA(a) === v); }
   const pick = els.filter(e => e.checked).map(e => e.value);
   if (!pick.length) return null;
@@ -8301,7 +8611,7 @@ document.addEventListener("submit", e => {
   const oks = items.map((it, k) => grade(it, f, key, k)), miss = oks.indexOf(null);
   if (miss >= 0) { const fs = $$("fieldset", f)[miss]; fs.scrollIntoView({ block: "center" }); fs.querySelector("input").focus(); toast(`第 ${miss + 1} 題還沒作答`); return; }
   const res = items.map((it, k) => {
-    const q = byId[it.nid].q[it.qi], ok = oks[k], fb = $$("fieldset", f)[k].querySelector(".fb");
+    const q = QS(it.nid).q[it.qi], ok = oks[k], fb = $$("fieldset", f)[k].querySelector(".fb");
     fb.innerHTML = open ? (ok ? `<span class="ok">✓ 正確。</span>${esc(q[3])}` : `<span class="no">✗ 正解：${esc(ansText(q))}。</span>${esc(q[3])}`) : ok ? `<span class="ok">✓ 正確。</span>` : `<span class="no">✗ 答錯了。</span>`;
     return { ...it, ok };
   });
@@ -8325,6 +8635,7 @@ function record(res, mode) {
     if (pass) s.qp = [...(s.qp || []), Date.now()].slice(-10);
     if ((mode === "exam" && !all) || mode === "practice" || mode === "review") s.cd = Date.now() + COOL_MIN * 6e4;
     if (mode === "review" && s.due && s.due <= today()) s.rv = (s.rv || 0) + 1;          // 到期複習次數
+    if (isFw(nid)) { s.st = pass ? 2 : s.st || 1; put(docKey(nid), s); return; }   // 框架沒有間隔複習
     if (!all) { s.bx = 0; s.due = addDays(today(), INTERVAL[0]); }
     else if (pass || mode === "review") { s.bx = Math.min((s.bx || 0) + 1, 5); s.due = addDays(today(), INTERVAL[s.bx]); }
     if (!s.st || s.st === "none") s.st = "learning";
@@ -8365,7 +8676,7 @@ setInterval(() => { if (S.timer) renderTimer(); }, 1000);
 const NAV = [
   ["路線", "M4 5h6v5H4zM14 14h6v5h-6zM7 10v6.5h7", [["map", "知識樹"], ["careers", "職涯路線"], ["route", "我的路線"], ["graph", "知識圖譜"], ["paths", "學習路徑"]]],
   ["圖鑑", "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", [["langs", "程式語言"], ["fws", "框架與工具"], ["pats", "設計模式"], ["repos", "GitHub 熱門"], ["oses", "作業系統"], ["hws", "硬體"], ["arch", "系統架構"], ["stack", "技術棧總覽"]]],
-  ["練習", "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16", [["quiz", "測驗"], ["assess", "能力評估"], ["cards", "知識卡"], ["dsa", "競程"], ["security", "資安"], ["projects", "專案"]]],
+  ["練習", "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16", [["quiz", "測驗"], ["fwquiz", "框架測驗"], ["assess", "能力評估"], ["cards", "知識卡"], ["dsa", "競程"], ["security", "資安"], ["projects", "專案"]]],
   ["進度", "M4 20V11h4v9M10 20V4h4v16M16 20v-6h4v6", [["plan", "本週計畫"], ["progress", "我的進度"], ["analytics", "學習分析"], ["certs", "證照"], ["proof", "學習證明"]]],
   ["資源", "M5 4h14v16H5zM9 8h6M9 12h6", [["learn", "學習資源"], ["changelog", "更新紀錄"], ["spec", "規格"]]]
 ];
@@ -8383,7 +8694,7 @@ function renderTop() {
   $("#domains").innerHTML = CORE.map(li).join("");
   $("#tracks").innerHTML = TRACKS.map(li).join("");
   const base = S.view.split("-")[0];
-  const tab = { d: "map", sec: "security", p: "projects", cert: "certs", lang: "langs", fw: "fws", pat: "pats", gh: "repos", os: "oses", hw: "hws", career: "careers" }[base] || base;
+  const tab = { d: "map", sec: "security", p: "projects", cert: "certs", lang: "langs", fw: "fws", fwq: "fwquiz", pat: "pats", gh: "repos", os: "oses", hw: "hws", career: "careers" }[base] || base;
   const g = NAV.find(x => x[2].some(y => y[0] === tab));
   $("#groups").innerHTML = NAV.map(x => `<a href="#${x[2][0][0]}" ${x === g ? 'aria-current="true"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x[1]}"/></svg>${x[0]}</a>`).join("");
   const key = g ? g[0] : "";
@@ -8737,7 +9048,7 @@ function fwList() {
   const q = CF.fwq.trim().toLowerCase();
   const list = RM.fws.filter(f => (!CF.fwc || f.c === CF.fwc) && (!CF.fwl || f.l === CF.fwl) && (!CF.fwt || f.tag === CF.fwt) && (!q || (f.t + " " + f.s + " " + f.pick).toLowerCase().includes(q)));
   if (!list.length) return `<p class="muted">沒有符合的框架，試著放寬篩選。</p>`;
-  return `<p class="muted" aria-live="polite">${list.length} 個項目</p>` + Object.entries(RM.fwCats).filter(([c]) => list.some(f => f.c === c)).map(([c, v]) => `<div class="sec"><h3>${esc(v[0])}</h3><p class="muted" style="margin:2px 0 10px">${esc(v[1])}・<a href="#d-${v[2]}">${esc(D[v[2]].zh)}知識樹</a></p><ul class="fgrid">${list.filter(f => f.c === c).map(f => `<li class="fcard" id="fw-${f.id}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><b class="xt"><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.t)} ↗</a></b><span class="pill t-${f.tag}">${RM.fwTags[f.tag]}</span></div><p>${esc(f.s)}</p><p><b>適合：</b>${esc(f.pick)}</p><div class="row ffoot">${LG[f.l] ? langA(f.l) : "<span></span>"}<label class="ck2"><input type="checkbox" id="fk-${f.id}" data-fk="${f.id}" ${XK("fw-" + f.id) === 2 ? "checked" : ""}> 已學會</label></div></li>`).join("")}</ul></div>`).join("");
+  return `<p class="muted" aria-live="polite">${list.length} 個項目</p>` + Object.entries(RM.fwCats).filter(([c]) => list.some(f => f.c === c)).map(([c, v]) => `<div class="sec"><h3>${esc(v[0])}</h3><p class="muted" style="margin:2px 0 10px">${esc(v[1])}・<a href="#d-${v[2]}">${esc(D[v[2]].zh)}知識樹</a></p><ul class="fgrid">${list.filter(f => f.c === c).map(f => `<li class="fcard" id="fw-${f.id}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><b class="xt"><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.t)} ↗</a></b><span class="pill t-${f.tag}">${RM.fwTags[f.tag]}</span></div><p>${esc(f.s)}</p><p><b>適合：</b>${esc(f.pick)}</p>${RM.fwq[f.id] ? `<p><a href="#fwq-${f.id}">${quizOK("fw:" + f.id) ? "已通過框架測驗 ✓" : "參加框架測驗"}</a></p>` : ""}<div class="row ffoot">${LG[f.l] ? langA(f.l) : "<span></span>"}<label class="ck2"><input type="checkbox" id="fk-${f.id}" data-fk="${f.id}" ${XK("fw-" + f.id) === 2 ? "checked" : ""}> 已學會</label></div></li>`).join("")}</ul></div>`).join("");
 }
 function viewFws() {
   const n = RM.fws.length, opt = (v, cur, l) => `<option value="${esc(v)}" ${cur === v ? "selected" : ""}>${esc(l)}</option>`;
@@ -8756,7 +9067,7 @@ function bindFws() {
   $("#fw-q").oninput = e => { CF.fwq = e.target.value; up(); };
   $("#fw-l").onchange = e => { CF.fwl = e.target.value; up(); };
   $("#fw-t").onchange = e => { CF.fwt = e.target.value; up(); };
-  $("#fw-list").onchange = e => { const k = e.target.dataset.fk; if (k) put("x.fw-" + k, { st: e.target.checked ? 2 : 0 }); };
+  $("#fw-list").onchange = e => { const k = e.target.dataset.fk; if (k) put("x.fw-" + k, { ...P("fw:" + k), st: e.target.checked ? 2 : 0 }); };
 }
 function viewPats() {
   const n = RM.pats.length;
@@ -9402,6 +9713,7 @@ function viewQuiz() {
     <div class="card"><h3>領域深度診斷（10 題）</h3><p>選一個領域，從 L0 到 L4 各抽一題單選與一題難題，找出建議的起點。診斷不會讓節點完成。</p>
       <div class="field"><label for="dd">領域</label><select id="dd" class="sel">${DOMS.map(d => `<option value="${d.id}">${d.n}. ${esc(d.zh)}</option>`).join("")}</select></div>
       <button class="btn pri" type="button" id="dqd">開始領域診斷</button></div>
+    <div class="card"><h3>框架測驗（${FQ.length} 個框架、${TOTAL_FQ} 題）</h3><p>React、Next.js、FastAPI、LangGraph、Kubernetes 等熱門框架，每個 5 題難題。</p><a class="btn" href="#fwquiz" style="text-decoration:none;display:inline-flex;align-items:center">選擇框架</a></div>
     <div class="card"><h3>依職涯方向評估</h3><p>選定方向後，從最重要的領域抽基礎題與難題，並保留每次成績。</p><a class="btn" href="#assess" style="text-decoration:none;display:inline-flex;align-items:center">前往能力評估</a></div>
   </div>
   ${META().dq ? `<div class="sec" id="dq-last"><p class="muted">上次快速診斷：${esc(META().dq.day)}</p>${diagAdvice(META().dq)}</div>` : ""}
@@ -9447,6 +9759,41 @@ function bindQuiz() {
   };
 }
 
+/* ---------------- 框架測驗 ---------------- */
+const FQ = RM.fws.filter(f => RM.fwq[f.id]), TOTAL_FQ = FQ.reduce((a, f) => a + RM.fwq[f.id].length, 0);
+function viewFwQuiz(id) {
+  const f = RM.fwq[id] && FW[id];
+  if (!f) {
+    const done = FQ.filter(x => quizOK("fw:" + x.id)).length;
+    return `<h2>框架測驗</h2>
+    <p class="lead">${FQ.length} 個熱門框架、共 ${TOTAL_FQ} 題，考實際開發常踩的坑。挑你正在用的框架就好，不影響知識節點的完成條件。</p>
+    ${hbar("已通過", done / FQ.length, `${done}/${FQ.length}`)}
+    ${Object.entries(RM.fwCats).filter(([c]) => FQ.some(x => x.c === c)).map(([c, v]) => `<div class="sec"><h3>${esc(v[0])}</h3><div class="agrid" style="margin-top:10px">${FQ.filter(x => x.c === c).map(x => { const k = "fw:" + x.id; return `<a class="acard" href="#fwq-${x.id}"><b class="xt">${esc(x.t)}</b><span class="cs">${RM.fwq[x.id].length} 題，答對過 ${okCount(k)} 題</span>${quizOK(k) ? `<span class="pill s-completed">已通過</span>` : P(k).qt ? `<span class="pill s-learning">練習中</span>` : ""}</a>`; }).join("")}</div></div>`).join("")}`;
+  }
+  const k = "fw:" + id, t = RM.fwq[id].length, cd = coolLeft(k);
+  return `<p><a href="#fwquiz">← 所有框架測驗</a></p><h2>${esc(f.t)} 測驗</h2>
+  <p class="lead">${esc(f.s)}</p>
+  <p>${quizOK(k) ? `<span class="pill s-completed">已通過</span> ` : ""}<a href="${esc(f.url)}" target="_blank" rel="noopener">官方文件 ↗</a>　<a href="#fw-${id}">在框架圖鑑查看</a></p>
+  <div class="sec" id="fwbox">${hbar("題庫答對過", okCount(k) / t, okCount(k) + "/" + t, true)}
+    <p>正式測驗共 ${t} 題，含複選與填答，全部答對才通過。交卷後不公布正解。${cd ? `<br><b>${esc(new Date(P(k).cd).toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" }))} 後可以再考。</b>` : ""}</p>
+    <div class="row"><button class="btn pri" type="button" id="fq-go" ${cd ? "disabled" : ""}>開始正式測驗</button><button class="btn" type="button" id="fq-pr">練習模式（有解析，不計入通過）</button></div></div>`;
+}
+function bindFwQuiz(id) {
+  if (!RM.fwq[id]) return;
+  const k = "fw:" + id, box = $("#fwbox");
+  const run = (pre, items, btn, msg) => {
+    const key = pre + "-fw-" + id + "-" + Date.now();
+    QDONE[key] = (res, f) => {
+      const n = res.filter(r => r.ok).length;
+      f.insertAdjacentHTML("beforeend", `<div class="note" role="status">${msg(n, res.length)}</div>`);
+      const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = "回到測驗說明"; b.onclick = () => { render(); scrollTo(0, 0); }; f.append(b);
+    };
+    box.innerHTML = quizForm(key, items, pre === "nq" ? "正式測驗" : "練習模式", btn); box.scrollIntoView();
+  };
+  $("#fq-go").onclick = () => { if (!coolLeft(k)) run("nq", examItems(k), "交卷", (n, t) => n === t ? `<b>通過了！</b>${esc(FW[id].t)} 已在框架圖鑑標示為已學會。` : `<b>還沒通過，錯了 ${t - n} 題。</b>先看官方文件或用練習模式看解析，${COOL_MIN} 分鐘後可以再考。`); };
+  $("#fq-pr").onclick = () => run("pq", examItems(k).map(x => ({ nid: x.nid, qi: x.qi })), "看解析", (n, t) => `答對 ${n}/${t}。因為看過解析，${COOL_MIN} 分鐘後才能參加正式測驗。`);
+}
+
 function viewChangelog() {
   return `<h2>更新紀錄</h2><p class="lead">目前版本 v${esc(RM.versions[0].v)}（${esc(RM.versions[0].day)}）。</p>${RM.versions.map(x => `<section class="sec"><h3>v${esc(x.v)}　${esc(x.t)}</h3><p class="muted" style="margin:4px 0">${esc(x.day)}</p><ul>${x.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></section>`).join("")}`;
 }
@@ -9465,7 +9812,7 @@ function viewSpec() {
     ["各等級學習目標", "#d-fe", "每個節點 3 項目標與能力檢測"],
     ["實作專案清單", "#projects", `${RM.projects.length} 個專案，四級難度，九項欄位`],
     ["學習資源", "#n-fe-1", "每節點 1–3 個以官方文件為主的資源"],
-    ["測驗題庫設計", "#quiz", `${TOTAL_Q} 題（單選、複選、填答）、全部答對過才通過、診斷、間隔複習`],
+    ["測驗題庫設計", "#quiz", `${TOTAL_Q} 題（單選、複選、填答）、全部答對過才通過、診斷、間隔複習；另有 ${TOTAL_FQ} 題框架測驗`],
     ["學習進度追蹤機制", "#progress", "五種狀態、驗收規則、子題、雷達圖、時間、筆記、每週計畫、成就"],
     ["資料庫 Schema", "#spec-db", "下方摘要；完整 Prisma Schema 見設計文件"],
     ["API 設計", "#spec-api", "下方摘要；完整端點表見設計文件"],
@@ -9898,6 +10245,7 @@ function viewAnalytics() {
 
 /* ---------------- 搜尋 ---------------- */
 const IDX = [
+  ...FQ.map(f => ({ l: f.t + " 測驗", sub: "框架測驗", h: "#fwq-" + f.id, k: (f.t + " 框架測驗").toLowerCase(), w: "" })),
   ...RM.langs.map(l => ({ l: l.t, sub: "程式語言", h: "#lang-" + l.id, k: (l.t + " " + l.s + " " + l.use.join(" ")).toLowerCase(), w: l.t.toLowerCase() })),
   ...RM.fws.map(f => ({ l: f.t, sub: "框架與工具・" + RM.fwCats[f.c][0], h: "#fw-" + f.id, k: (f.t + " " + f.s + " " + f.pick).toLowerCase(), w: f.t.toLowerCase() })),
   ...RM.pats.map(p => ({ l: p.t, sub: "設計模式・" + p.en, h: "#pat-" + p.id, k: (p.t + " " + p.en + " " + p.p + " " + p.s).toLowerCase(), w: (p.t + " " + p.en).toLowerCase() })),
@@ -9963,6 +10311,7 @@ function render() {
   else if (v === "projects" || v.startsWith("p-")) { el.innerHTML = viewProjects(v.slice(2)); bindProjects(); }
   else if (v === "progress") { el.innerHTML = viewProgress(); bindProgress(); }
   else if (v === "quiz") { el.innerHTML = viewQuiz(); bindQuiz(); }
+  else if (v === "fwquiz" || v.startsWith("fwq-")) { el.innerHTML = viewFwQuiz(v.slice(4)); bindFwQuiz(v.slice(4)); }
   else if (v === "spec") el.innerHTML = viewSpec();
   else if (v === "changelog") el.innerHTML = viewChangelog();
   else if (cataKey(v)) { el.innerHTML = viewCata(cataKey(v)); bindCata(cataKey(v)); }
@@ -10013,7 +10362,7 @@ function route() {
   const isStack = h === "stack" || /^stack-[\w-]+$/.test(h);
   if (isStack && (S.view === "stack" || S.view.startsWith("stack-")) && RM.stackHTML && $("#stack-doc")) { S.view = S.lastHash = h; render(); stJump(); return; }
   const isArch = h === "arch" || /^arch-[\w-]+$/.test(h) || h === "learn" || /^learn-\w+$/.test(h) || h === "account";
-  const valid = isStack || isArch || ["map", "paths", "dsa", "security", "projects", "progress", "quiz", "spec", "changelog", "plan", "route", "cards", "certs", "proof", "langs", "fws", "pats", "repos", "oses", "hws", "careers", "graph", "assess", "analytics"].includes(h) || /^((?:lang|fws|fw|pat|repos|gh|oses|os|hws|hw|career|graph)-[\w-]+|d-(\w+)|dsa-[\w-]+|sec-[\w-]+|p-[\w-]+|cert-[\w-]+)$/.test(h);
+  const valid = isStack || isArch || ["map", "paths", "dsa", "security", "projects", "progress", "quiz", "fwquiz", "spec", "changelog", "plan", "route", "cards", "certs", "proof", "langs", "fws", "pats", "repos", "oses", "hws", "careers", "graph", "assess", "analytics"].includes(h) || /^((?:lang|fws|fwq|fw|pat|repos|gh|oses|os|hws|hw|career|graph)-[\w-]+|d-(\w+)|dsa-[\w-]+|sec-[\w-]+|p-[\w-]+|cert-[\w-]+)$/.test(h);
   if (h === "fws") CF.fwc = ""; else if (h.startsWith("fws-")) CF.fwc = RM.fwCats[h.slice(4)] ? h.slice(4) : "";
   else if (h.startsWith("fw-")) Object.assign(CF, { fwc: "", fwl: "", fwt: "", fwq: "" });
   if (h === "graph") GR.d = "";
