@@ -49,7 +49,10 @@ html{scroll-padding-top:72px}
 .results.on{display:block}
 .results a{display:block;padding:8px 12px;text-decoration:none;border-top:1px solid var(--soft2)}
 .results a small{color:var(--grey);margin-left:6px}
-.results a.hl{background:var(--soft)}
+.results a.hl{background:var(--ink);color:var(--bg)}.results a.hl small{color:inherit}
+mark{background:var(--soft2);color:inherit}.results a.hl mark{background:none;text-decoration:underline}
+kbd{font:600 12px var(--f);border:1.5px solid currentColor;padding:0 5px}
+.up{position:fixed;right:20px;bottom:20px;z-index:31;width:48px;height:48px;border:2px solid var(--ink);background:var(--bg);font-size:20px;font-weight:800}.up[hidden]{display:none}.up:hover{background:var(--ink);color:var(--bg)}
 .theme{border:2px solid var(--ink);background:none;min-height:44px;padding:0 12px;white-space:nowrap}
 .tabs{max-width:1480px;margin:0 auto;padding:10px clamp(16px,3vw,32px) 0;display:flex;gap:4px 22px;overflow-x:auto}
 .tabs a{flex:none;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center;color:var(--grey);border-bottom:4px solid transparent}
@@ -73,6 +76,7 @@ body[data-view=map] .hero{display:grid}
   .groups a{flex:1 1 0;flex-direction:column;justify-content:center;gap:3px;min-height:60px;padding:4px 2px;font-size:13px}
   .groups a svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
   .hero{grid-template-columns:minmax(0,1fr)}
+  .up{right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 }
 </style>
 <a class="skip" href="#view" id="skip">跳到主要內容</a>
@@ -81,8 +85,8 @@ body[data-view=map] .hero{display:grid}
   <nav class="groups" id="groups" aria-label="主要導覽"></nav>
   <div class="search">
     <label class="sr" for="q">搜尋技術與知識點</label>
-    <input id="q" type="search" placeholder="搜尋：React、Rust、Saga…" autocomplete="off">
-    <div class="results" id="results" role="listbox"></div>
+    <input id="q" type="search" placeholder="搜尋：React、Rust、Saga…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-keyshortcuts="/ Control+K" title="按 / 或 Ctrl+K 開始搜尋">
+    <div class="results" id="results" role="listbox" aria-label="搜尋結果"></div>
   </div>
   <a class="theme" id="acct" href="#account">登入／保存</a>
   <button class="theme" id="theme" type="button" aria-label="切換深淺色">深淺色</button>
@@ -172,7 +176,13 @@ body[data-view=domain] .side{display:block}
 /* 技術棧心智圖 */
 .mwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start;margin-top:6px}
 .mbox{position:relative;overflow:auto;border:2px solid var(--ink);height:min(76vh,900px);background:var(--bg);cursor:grab;overscroll-behavior:contain}
-.mbox.drag{cursor:grabbing;user-select:none}
+.mbox{touch-action:pan-x pan-y}.mbox.drag{cursor:grabbing;user-select:none}
+.mbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.mbar #m-pct{min-width:72px}
+.mwrap.full{position:fixed;inset:0;z-index:33;background:var(--bg);margin:0;padding:12px;align-items:stretch}
+.mwrap.full>div{display:flex;flex-direction:column;min-height:0}.mwrap.full .mbox{flex:1;height:auto}.mwrap.full .mpanel{position:static;max-height:none}
+body.mfull{overflow:hidden}
+.mhits{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:44px}.mhits[hidden]{display:none}.mhits p{margin:0}
+.crumb a{color:inherit}.mpanel .phead{display:flex;gap:10px;justify-content:space-between;align-items:start}.mpanel #m-x{display:none}
 .mbox svg{display:block;margin:auto}
 .mn{cursor:pointer}.mn:focus{outline:none}
 .mn rect{fill:var(--bg);stroke:var(--ink);stroke-width:2}
@@ -182,6 +192,7 @@ body[data-view=domain] .side{display:block}
 .mn.leaf rect{stroke:var(--soft2);stroke-width:1}
 .mn.new:not(.d1) rect{stroke:var(--red)}
 .mn .ct{fill:var(--grey);font-weight:600;font-size:12px}.mn.d1 .ct{fill:var(--bg)}
+.mn.hit:not(.d1) rect{fill:var(--soft2)}
 .mn:hover rect,.mn:focus rect{stroke:var(--red);stroke-width:3}
 .mn.sel rect{stroke:var(--red);stroke-width:4}
 .me{fill:none;stroke:var(--grey);stroke-width:1.4}.me.new{stroke:var(--red)}
@@ -200,12 +211,17 @@ body[data-view=domain] .side{display:block}
 .mtree>li{border-bottom:2px solid var(--ink)}.mtree>li>button{font-size:18px;font-weight:800;min-height:52px}
 .mleaf{padding:8px 0;border-top:1px solid var(--soft2);overflow-wrap:anywhere;font-size:15px;scroll-margin-top:90px}.mleaf p{margin:2px 0;font-size:14px;color:var(--grey);line-height:1.55}.mleaf.sel{border-left:4px solid var(--red);padding-left:8px}
 .mleaf .ln{font-size:14px;display:flex;flex-wrap:wrap;gap:2px 14px}.mleaf .ln a{min-height:32px;display:inline-flex;align-items:center}
-@media (max-width:1100px){.mwrap{grid-template-columns:minmax(0,1fr)}.mpanel{position:static}}
-@media (max-width:900px){.mbox{height:64vh}}
+@media (max-width:1100px){.mwrap{grid-template-columns:minmax(0,1fr)}.mpanel{position:static}
+  .mpanel.sheet,.mwrap.full .mpanel.sheet{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:34;background:var(--bg);max-height:42vh;overscroll-behavior:contain;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+  .mpanel.sheet #m-x{display:inline-flex}.mwrap.full .mpanel:not(.sheet){display:none}.mwrap.full{grid-template-rows:minmax(0,1fr)}}
+@media (max-width:900px){.mbox{height:64vh}.mpanel.sheet{bottom:calc(62px + env(safe-area-inset-bottom,0px));padding-bottom:12px}.mwrap.full .mpanel.sheet{bottom:0}.mhint{display:none}.mbar{gap:6px}.mbar .btn{padding:8px 9px}.mbar #m-pct{min-width:60px}}
 /* 架構與檔案樹 */
 .ftree{border:2px solid var(--ink);padding:10px 0;margin:8px 0;font-family:var(--mono);font-size:14px;line-height:1.5}
-.fl{display:grid;grid-template-columns:minmax(0,1fr) min(42%,380px);gap:0 16px;padding:3px 14px 3px calc(14px + var(--i)*20px);background:repeating-linear-gradient(90deg,var(--soft2) 0 1px,transparent 1px 20px) 20px 0/calc(var(--i)*20px) 100% no-repeat}
-.fl:hover{background-color:var(--soft)}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) min(42%,380px);gap:0 16px;padding:3px 14px 3px calc(14px + var(--i)*20px + 8px);background:repeating-linear-gradient(90deg,var(--soft2) 0 1px,transparent 1px 20px) 20px 0/calc(var(--i)*20px) 100% no-repeat}
+.fl:hover{background-color:var(--soft)}.fl[hidden]{display:none}.fl[data-dir]{cursor:pointer}
+.fl button{border:0;background:none;padding:0;font:inherit;font-weight:700;text-align:left;overflow-wrap:anywhere}.fl button::before{content:"▾";display:inline-block;width:1.2em;margin-left:-1.2em;color:var(--red)}.fl button[aria-expanded=false]::before{content:"▸"}
+.cats.stick{position:sticky;top:66px;z-index:5;background:var(--bg);flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:8px 0}.cats.stick~.sec{scroll-margin-top:60px}
+@media (max-width:900px){.cats.stick{top:0}.cats.stick~.sec{scroll-margin-top:0}.fl[data-dir]{min-height:36px;align-items:center}}
 .fl b,.fl span{overflow-wrap:anywhere}.fl span{font-weight:400}.fl em{font-style:normal;font-family:var(--f);color:var(--grey)}
 .flow{list-style:none;margin:10px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 0}
 .flow li{display:flex;align-items:center;font-weight:600;font-size:15px}.flow li span{border:2px solid var(--ink);padding:6px 10px}
@@ -255,6 +271,7 @@ pre.code{background:var(--soft);padding:14px;border-left:4px solid var(--ink);ma
 pre.code.bad{border-left-color:var(--red)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;z-index:60;max-width:90vw;display:none}
 .toast.on{display:block}
+@media (max-width:900px){.toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
 .note{border-left:4px solid var(--red);padding:8px 12px;background:var(--soft);margin:12px 0}
 details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--red);flex:none}
@@ -297,8 +314,8 @@ label.ck{display:flex;gap:10px;align-items:flex-start;padding:6px 0;min-height:4
 
 <style>
 /* 節點詳情抽屜 */
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);border-left:4px solid var(--ink);z-index:40;overflow:auto;padding:0 24px 40px;transform:translateX(105%);transition:transform .2s}
-.drawer.on{transform:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);border-left:4px solid var(--ink);z-index:40;overflow:auto;padding:0 24px 40px;transform:translateX(105%);visibility:hidden;overscroll-behavior:contain;transition:transform .2s,visibility 0s .2s}
+.drawer.on{transform:none;visibility:visible;transition:transform .2s}
 .dhead{position:sticky;top:0;background:var(--bg);border-bottom:2px solid var(--ink);padding:14px 0 10px;z-index:2}
 .dhead .row:first-child{justify-content:space-between}
 .dhead h2{font-size:28px;margin-top:4px}
@@ -358,6 +375,7 @@ label.opt{display:flex;gap:10px;align-items:flex-start;padding:5px 0;min-height:
 </style>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="節點詳情" aria-hidden="true"></aside>
+<button class="up" id="up" type="button" aria-label="回到頂端" title="回到頂端" hidden>↑</button>
 <div class="toast" id="toast" role="status"></div>
 
 <script>/* data/auth-config.js */
@@ -10024,6 +10042,7 @@ core/mvi/src/main/java/com/example/mvi/
 /* 版本紀錄：最新的放最上面，頁尾與匯出檔會自動使用第一筆。
    第一碼：通過規則或資料格式改變；第二碼：新增功能或內容；第三碼：修正錯誤 */
 RM.versions = [
+{ v: "3.6.0", day: "2026-12-25", t: "操作更順手", items: ["返回上一頁與關閉節點說明後，會留在原本的捲動位置", "心智圖支援 Ctrl＋滾輪與雙指縮放、全螢幕、方向鍵移動，展開時節點會滑到新位置", "心智圖搜尋會標出結果，可按 Enter 或按鈕逐個查看；選取的節點會寫進網址，可複製連結", "手機在心智圖點節點，說明會從底部出現，不必往下捲", "檔案樹的資料夾可以收合，架構頁的分類列固定在上方", "按 / 或 Ctrl＋K 開始搜尋；注音選字按 Enter 不會誤開結果", "長頁面加入回到頂端按鈕"] },
 { v: "3.5.0", day: "2026-12-25", t: "加入第三方 SDK 與中國大陸生態，並附完整介紹", items: ["新增「第三方 SDK」：地圖、支付、登入、推播、分析、崩潰監控、音視訊、遊戲音效、端側 AI、儲存、廣告與安全，每類都分成中國大陸與國際", "新增「中國大陸生態」：小程序、前端、後端、資料庫、AI、遊戲與上線合規", "心智圖加上地區標示與篩選，可只看中國大陸，或排除大陸項目", "553 個項目有完整介紹：能做什麼、適合情境、注意事項與開始使用", "其他套件補上安裝指令與同類項目"] },
 { v: "3.4.0", day: "2026-12-25", t: "心智圖加入 480 個套件與工具", items: ["新增 React、Vue、網頁函式庫、Kotlin Multiplatform、Node.js、Python、Laravel、Java、Go、Rust、.NET、Ruby 與 Elixir 等 12 個套件分類", "補強 Flutter、React Native、AI 應用、資料庫、Kubernetes、可觀測性、安全、地圖、Unity 與 Godot 等分支", "新增網站交付、追蹤與廣告分類：CDN、標籤管理、行銷像素、RUM、熱圖、廣告聯播與機器人防護", "標出授權變更、改名或已停止更新的套件"] },
 { v: "3.3.0", day: "2026-12-25", t: "技術棧心智圖與架構檔案樹", items: ["新增技術棧心智圖：把技術棧總覽的全部章節變成可展開、搜尋與縮放的圖，手機預設顯示清單", "加入 165 個 App 與 Unity 套件，包含 GetX、Google Play services、Jetpack、Firebase、FCM", "新增架構與檔案樹：29 種網站、App、後端與遊戲架構，附可複製的檔案樹與 MVC、MVVM、MVI 等比較"] },
@@ -10630,8 +10649,9 @@ function drawerHTML(id) {
   ${dsa.length || sec.length ? `<div class="dsec"><h3>延伸模組</h3><p>${[...dsa.map(t => `<a href="#dsa-${t.id}">${esc(t.t)}</a>${alMap(t.id).length ? "（含 AlgoLab 互動視覺化）" : ""}`), ...sec.map(t => `<a href="#sec-${t.id}">${esc(t.t)}</a>`)].join("、")}</p></div>` : ""}`;
 }
 function openDrawer(id) {
-  S.drawer = id; S.sel = id;
   const dr = $("#drawer");
+  if (!S.drawer) S.opener = document.activeElement;                    /* 關閉後把焦點還給原本的位置 */
+  S.drawer = id; S.sel = id; dr.scrollTop = 0;
   dr.innerHTML = drawerHTML(id);
   dr.classList.add("on"); dr.setAttribute("aria-hidden", "false");
   $("#scrim").classList.add("on");
@@ -10688,11 +10708,15 @@ function bindDrawer(id) {
     show("練習模式", quizForm(key, pick.map(x => ({ nid: x.nid, qi: x.qi })), "", "看解析"));
   };
 }
-function closeDrawer() {
-  S.drawer = null;
+function hideDrawer() {
+  const id = S.drawer, o = S.opener; S.drawer = S.opener = null;
   const dr = $("#drawer"); dr.classList.remove("on"); dr.setAttribute("aria-hidden", "true");
   $("#scrim").classList.remove("on");
-  if (location.hash.startsWith("#n-")) location.hash = S.lastHash || "map";
+  const t = o && o.isConnected && o !== document.body ? o : $(`.nd[data-id="${id}"]`); if (t) t.focus({ preventScroll: true });
+}
+function closeDrawer() {
+  hideDrawer(); S.closed = S.lastHash || "map";
+  if (location.hash.startsWith("#n-")) location.replace("#" + (S.lastHash || "map"));
 }
 $("#scrim").onclick = closeDrawer;
 document.addEventListener("keydown", e => { if (e.key === "Escape" && S.drawer) closeDrawer(); });
@@ -11117,18 +11141,19 @@ const MROOT = mAdd(["root", "2026 全端開發技術棧", "", RM.mind], null);
 const mLeaves = n => n.k.length ? n.k.reduce((a, x) => a + mLeaves(x), 0) : 1;
 Object.values(MD).forEach(n => { n.c = mLeaves(n); });
 const MPARTS = MROOT.k.map(n => n.id), MALL = Object.values(MD);
-const MM = { open: new Set(["root", ...MPARTS]), sel: "", q: "", only: false, reg: "", mode: "", zoom: 1, vis: null };
+const MM = { open: new Set(["root", ...MPARTS]), sel: "", q: "", only: false, reg: "", mode: "", zoom: 1, vis: null, hits: [], at: -1, full: false };
 const mPath = n => { const r = []; for (let p = n.p; p && p.p; p = p.p) r.unshift(p); return r; };
 const mChap = n => [n, ...mPath(n).reverse()].find(x => (RM.stackToc || []).some(t => t[0] === x.id));
 const mMode = () => MM.mode || (matchMedia("(max-width:900px)").matches ? "list" : "map");
 function mFilter() {
   const q = MM.q.trim().toLowerCase();
+  MM.hits = [];
   if (!q && !MM.only && !MM.reg) { MM.vis = null; return 0; }
   MM.vis = new Set(["root"]); let hits = 0;
   const add = n => { for (let x = n; x; x = x.p) MM.vis.add(x.id); };
   MALL.forEach(n => {
     if (n === MROOT || (MM.only && !n.nw) || (MM.reg && (n.k.length || (MM.reg === "no" ? n.r : n.r !== MM.reg)))) return;
-    if (q ? (n.t + " " + (n.k.length ? "" : n.d)).toLowerCase().includes(q) : !n.k.length) { hits++; add(n); }
+    if (q ? (n.t + " " + (n.k.length ? "" : n.d)).toLowerCase().includes(q) : !n.k.length) { hits++; add(n); if (q) MM.hits.push(n.id); }
   });
   return hits;
 }
@@ -11162,13 +11187,14 @@ function mLayout() {
 let mL = null;
 function mSVG() {
   mL = mLayout();
+  const hit = new Set(MM.hits), tab = MD[MM.sel] && mL.out.includes(MD[MM.sel]) ? MM.sel : (mKids(MROOT)[0] || {}).id;   /* 整張圖只佔一個 Tab 停駐點，其餘用方向鍵 */
   const ed = mL.out.filter(n => n.p).map(n => {
     const p = n.p, dir = n.dir, a = dir > 0 ? p.x + p.w : p.x, b = dir > 0 ? n.x : n.x + n.w, m = (a + b) / 2;
     return `<path class="me ${n.nw ? "new" : ""}" d="M${a} ${p.y}C${m} ${p.y} ${m} ${n.y} ${b} ${n.y}"/>`;
   }).join("");
   const nd = mL.out.map(n => {
-    const has = n.k.length > 0, op = mOpen(n), cls = `mn d${Math.min(n.dep, 3)} ${has ? "" : "leaf"} ${n.nw ? "new" : ""} ${MM.sel === n.id ? "sel" : ""}`;
-    return `<g class="${cls}" data-m="${esc(n.id)}" ${n.dep ? `tabindex="0" role="button" ${has ? `aria-expanded="${op}"` : ""} aria-label="${esc(n.t)}${has ? `，${n.c} 項` : ""}${n.r ? "，" + MRT[n.r] : ""}${n.nw ? "，新增" : ""}"` : ""}><title>${esc(n.t)}${n.d ? "\n" + esc(n.d) : ""}</title><rect x="${n.x}" y="${n.y - n.h / 2}" width="${n.w}" height="${n.h}"/><text x="${n.dep ? n.x + 12 : n.x + n.w / 2}" y="${n.y + 5}" ${n.dep ? "" : 'text-anchor="middle"'}>${esc(mLab(n))}</text>${n.r ? `<g class="rg ${n.r}"><rect x="${n.x + n.w - (has ? 58 : 27)}" y="${n.y - 10}" width="20" height="20"/><text x="${n.x + n.w - (has ? 48 : 17)}" y="${n.y + 5}" text-anchor="middle">陸</text></g>` : ""}${has && n.dep ? `<text class="ct" x="${n.x + n.w - 8}" y="${n.y + 4}" text-anchor="end">${op ? "−" : "+" + n.c}</text>` : ""}</g>`;
+    const has = n.k.length > 0, op = mOpen(n), cls = `mn d${Math.min(n.dep, 3)} ${has ? "" : "leaf"} ${n.nw ? "new" : ""} ${MM.sel === n.id ? "sel" : ""} ${hit.has(n.id) ? "hit" : ""}`;
+    return `<g class="${cls}" data-m="${esc(n.id)}" ${n.dep ? `tabindex="${n.id === tab ? 0 : -1}" role="button" ${has ? `aria-expanded="${op}"` : ""} aria-label="${esc(n.t)}${has ? `，${n.c} 項` : ""}${n.r ? "，" + MRT[n.r] : ""}${n.nw ? "，新增" : ""}"` : ""}><title>${esc(n.t)}${n.d ? "\n" + esc(n.d) : ""}</title><rect x="${n.x}" y="${n.y - n.h / 2}" width="${n.w}" height="${n.h}"/><text x="${n.dep ? n.x + 12 : n.x + n.w / 2}" y="${n.y + 5}" ${n.dep ? "" : 'text-anchor="middle"'}>${esc(mLab(n))}</text>${n.r ? `<g class="rg ${n.r}"><rect x="${n.x + n.w - (has ? 58 : 27)}" y="${n.y - 10}" width="20" height="20"/><text x="${n.x + n.w - (has ? 48 : 17)}" y="${n.y + 5}" text-anchor="middle">陸</text></g>` : ""}${has && n.dep ? `<text class="ct" x="${n.x + n.w - 8}" y="${n.y + 4}" text-anchor="end">${op ? "−" : "+" + n.c}</text>` : ""}</g>`;
   }).join("");
   return `<svg id="msvg" width="${mL.w * MM.zoom}" height="${mL.h * MM.zoom}" viewBox="0 0 ${mL.w} ${mL.h}" role="group" aria-label="技術棧心智圖">${ed}${nd}</svg>`;
 }
@@ -11181,7 +11207,7 @@ const mTag = n => n.r ? `<span class="rgt ${n.r}">陸</span> <span class="muted"
 function mInfo(n) {
   if (n.k.length) return "";
   const x = mX(n), c = RM.mindI[n.id], sib = x || n.nw ? n.p.k.filter(y => y !== n && !y.k.length).slice(0, 8) : [];
-  const rows = [...(x ? [["能做什麼", x[0]], ["適合", x[1]], ["注意", x[2]], ["開始使用", x[3]]] : []), ...(c ? [["安裝", c]] : [])].map(([a, b]) => `<dt>${a}</dt><dd>${a === "安裝" ? `<code>${esc(b)}</code>` : esc(b)}</dd>`);
+  const rows = [...(x ? [["能做什麼", x[0]], ["適合", x[1]], ["注意", x[2]], ["開始使用", x[3]]] : []), ...(c ? [["安裝", c]] : [])].map(([a, b]) => `<dt>${a}</dt><dd>${a === "安裝" ? `<code>${esc(b)}</code> <button class="copy" type="button" data-copytext="${esc(b)}" aria-label="複製安裝指令">複製</button>` : esc(b)}</dd>`);
   if (sib.length) rows.push(`<dt>同類</dt><dd>${sib.map(y => `<a href="#mind-${esc(y.id)}">${esc(y.t)}</a>`).join("、")}</dd>`);
   return rows.length ? `<dl class="minfo">${rows.join("")}</dl>` : "";
 }
@@ -11189,12 +11215,12 @@ function mPanel() {
   const n = MD[MM.sel];
   if (!n || n === MROOT) return `<h3>點選節點</h3><p>有數字的節點可以展開，點最外層的技術會顯示說明與連結。</p><p><span class="newtag">紅框</span>是文件以外新增的 ${RM.mindNew} 個套件與工具。</p><p><span class="rgt cn">陸</span> 主要用於中國大陸<br><span class="rgt cx">陸</span> 大陸團隊開發，國際也通用</p>`;
   const ls = mLinks(n);
-  return `<p class="muted" style="margin:0">${mPath(n).map(p => esc(p.t)).join(" ／ ")}</p><h3>${esc(n.t)}</h3>${mTag(n)} ${n.nw ? `<span class="newtag">新增</span>` : ""}${n.d ? `<p>${esc(n.d)}</p>` : ""}${mInfo(n)}${n.k.length ? `<p class="muted">底下有 ${n.c} 項</p>` : ""}${ls.length ? `<ul style="padding-left:18px;margin:8px 0">${ls.map(l => `<li style="padding:4px 0">${l}</li>`).join("")}</ul>` : ""}`;
+  return `<div class="phead"><p class="muted crumb" style="margin:0">${mPath(n).map(p => `<a href="#mind-${esc(p.id)}">${esc(p.t)}</a>`).join(" ／ ")}</p><button class="btn" type="button" id="m-x" aria-label="關閉說明">✕</button></div><h3>${esc(n.t)}</h3>${mTag(n)} ${n.nw ? `<span class="newtag">新增</span>` : ""}${n.d ? `<p>${esc(n.d)}</p>` : ""}${mInfo(n)}${n.k.length ? `<p class="muted">底下有 ${n.c} 項</p>` : ""}<div class="row"><button class="btn" type="button" data-mact="center">移到中央</button>${n.k.length && !MM.q.trim() ? `<button class="btn" type="button" data-mact="all">展開全部</button>` : ""}<button class="btn" type="button" data-mact="link">複製連結</button></div>${ls.length ? `<ul style="padding-left:18px;margin:8px 0">${ls.map(l => `<li style="padding:4px 0">${l}</li>`).join("")}</ul>` : ""}`;
 }
 function mList(n) {
   return mKids(n).map(x => {
-    if (!x.k.length) return `<li class="mleaf ${MM.sel === x.id ? "sel" : ""}" data-li="${esc(x.id)}"><b>${esc(x.t)}</b> ${mTag(x)} ${x.nw ? `<span class="newtag">新增</span>` : ""}${x.d ? `<p>${esc(x.d)}</p>` : ""}${(i => i && `<details ${MM.sel === x.id ? "open" : ""}><summary>${mX(x) ? "完整介紹" : "安裝與同類"}</summary>${i}</details>`)(mInfo(x))}<div class="ln">${mLinks(x).join("")}</div></li>`;
-    const op = mOpen(x); return `<li><button type="button" data-m="${esc(x.id)}" aria-expanded="${op}">${esc(x.t)}${x.r ? ` <span class="rgt ${x.r}">陸</span>` : ""}<i>${x.c}</i></button>${op && x.d ? `<p class="muted">${esc(x.d)}</p>` : ""}${op ? `<ul>${mList(x)}</ul>` : ""}</li>`;
+    if (!x.k.length) return `<li class="mleaf ${MM.sel === x.id ? "sel" : ""}" data-li="${esc(x.id)}"><b>${mark(x.t, MM.q)}</b> ${mTag(x)} ${x.nw ? `<span class="newtag">新增</span>` : ""}${x.d ? `<p>${esc(x.d)}</p>` : ""}${(i => i && `<details ${MM.sel === x.id ? "open" : ""}><summary>${mX(x) ? "完整介紹" : "安裝與同類"}</summary>${i}</details>`)(mInfo(x))}<div class="ln">${mLinks(x).join("")}</div></li>`;
+    const op = mOpen(x); return `<li><button type="button" data-m="${esc(x.id)}" aria-expanded="${op}"><span>${mark(x.t, MM.q)}</span>${x.r ? ` <span class="rgt ${x.r}">陸</span>` : ""}<i>${x.c}</i></button>${op && x.d ? `<p class="muted">${esc(x.d)}</p>` : ""}${op ? `<ul>${mList(x)}</ul>` : ""}</li>`;
   }).join("");
 }
 function viewMind() {
@@ -11206,34 +11232,83 @@ function viewMind() {
     <div class="field"><label for="m-reg">地區</label><select id="m-reg" class="sel">${[["", "全部"], ["cn", "中國大陸"], ["cx", "大陸開發、國際通用"], ["no", "排除大陸項目"]].map(o => `<option value="${o[0]}" ${MM.reg === o[0] ? "selected" : ""}>${o[1]}</option>`).join("")}</select></div>
     <div class="seg" role="group" aria-label="顯示方式"><button type="button" data-mm="map" aria-pressed="${m === "map"}">心智圖</button><button type="button" data-mm="list" aria-pressed="${m === "list"}">清單</button></div>
     <button class="btn" type="button" id="m-fold">收合到分類</button></div>
-  <p class="muted" id="m-hit" aria-live="polite" style="margin:4px 0"></p>
+  <div class="mhits" id="m-hits" hidden><p class="muted" id="m-hit" aria-live="polite"></p><button class="btn" type="button" id="m-prev" aria-label="上一個結果">↑ 上一個</button><button class="btn" type="button" id="m-next" aria-label="下一個結果">↓ 下一個</button></div>
   <div id="m-body"></div>
   <p>想看這些套件放在專案的哪裡，請看<a href="#bps">架構與檔案樹</a>。</p>`;
+}
+function mHitText(n) {
+  if (n !== undefined) MM.n = n;
+  $("#m-hits").hidden = !MM.vis; $("#m-prev").hidden = $("#m-next").hidden = MM.hits.length < 2;
+  $("#m-hit").textContent = !MM.vis ? "" : !MM.n ? "找不到相符的項目，換個關鍵字試試。" : MM.at >= 0 && MM.hits.length ? `第 ${MM.at + 1} 個，共 ${MM.n} 個符合` : `${MM.n} 個符合`;
+}
+/* 在搜尋結果之間移動；圖與清單共用 */
+function mHit(step) {
+  if (!MM.hits.length) return;
+  MM.at = (MM.at + step + MM.hits.length) % MM.hits.length;
+  const id = MM.hits[MM.at]; mSetSel(id);
+  if (mMode() === "map") MM.zoom = Math.max(MM.zoom, .9);
+  mDraw(id, true); if (mMode() === "list") mJump(id);
+}
+/* 選取的節點寫進網址，可分享，重新整理後也會留在原處 */
+function mSetSel(id) {
+  MM.sel = id; S.view = S.lastHash = id ? "mind-" + id : "mind";
+  try { history.replaceState(history.state, "", "#" + S.view); } catch { }
+}
+const mCalm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* 展開與收合時，節點從原本的位置滑到新位置 */
+function mAnim(old, k) {
+  if (!old || !k || mL.out.length > 500 || mCalm() || !old.has(k.id)) return;
+  const [ox, oy] = old.get(k.id), opt = { duration: 180, easing: "ease-out" };
+  mL.out.forEach(n => {
+    let from = old.get(n.id), q = n; const isNew = !from;
+    while (!from && q.p) { q = q.p; from = old.get(q.id); }
+    if (!from) return;
+    const dx = from[0] - ox - (n.x - k.x), dy = from[1] - oy - (n.y - k.y); if (!isNew && Math.abs(dx) + Math.abs(dy) < 1) return;
+    const g = $(`#msvg [data-m="${CSS.escape(n.id)}"]`); if (g) g.animate([{ transform: `translate(${dx}px,${dy}px)`, opacity: isNew ? 0 : 1 }, { transform: "none", opacity: 1 }], opt);
+  });
+  $$("#msvg .me").forEach(e => e.animate([{ opacity: 0 }, { opacity: 1 }], opt));
 }
 /* 重畫並讓 keep 節點停在原本的畫面位置；center 為 true 時改為置中 */
 function mDraw(keep, center) {
   const hits = mFilter(), body = $("#m-body"); if (!body) return;
-  $("#m-hit").textContent = MM.vis ? (hits ? `${hits} 個符合` : "找不到相符的項目，換個關鍵字試試。") : "";
+  mHitText(hits);
   if (mMode() === "list") { body.innerHTML = `<ul class="mtree">${mList(MROOT)}</ul>`; return; }
-  let box = $("#mbox"), k = MD[keep], old = null;
-  if (box && k && !center && mL && mL.out.includes(k)) old = [k.x * MM.zoom - box.scrollLeft, k.y * MM.zoom - box.scrollTop];
+  let box = $("#mbox"), k = MD[keep], old = null, was = null;
+  if (box && k && !center && mL && mL.out.includes(k)) { old = [k.x * MM.zoom - box.scrollLeft, k.y * MM.zoom - box.scrollTop]; was = new Map(mL.out.map(n => [n.id, [n.x, n.y]])); }
   if (!box) {
-    body.innerHTML = `<div class="mwrap"><div><div class="row" style="margin-bottom:8px"><button class="btn" type="button" id="m-out" aria-label="縮小">－</button><button class="btn" type="button" id="m-in" aria-label="放大">＋</button><button class="btn" type="button" id="m-fit">看全圖</button><span class="muted">拖曳可移動</span></div><div class="mbox" id="mbox"></div></div><aside class="mpanel" id="mpanel" aria-live="polite"></aside></div>`;
+    body.innerHTML = `<div class="mwrap ${MM.full ? "full" : ""}" id="mwrap"><div><div class="mbar"><button class="btn" type="button" id="m-out" aria-label="縮小">－</button><button class="btn" type="button" id="m-pct" title="回到 100%"></button><button class="btn" type="button" id="m-in" aria-label="放大">＋</button><button class="btn" type="button" id="m-fit">看全圖</button><button class="btn" type="button" id="m-full" aria-pressed="${MM.full}">全螢幕</button><span class="muted mhint">拖曳移動、Ctrl＋滾輪縮放、方向鍵切換節點</span></div><div class="mbox" id="mbox"></div></div><aside class="mpanel" id="mpanel" aria-live="polite"></aside></div>`;
     box = $("#mbox"); mBindBox(box);
   }
-  box.innerHTML = mSVG(); $("#mpanel").innerHTML = mPanel();
+  box.innerHTML = mSVG(); mPct(); const pn = $("#mpanel"), sel = MD[MM.sel] && MM.sel !== "root"; if (pn.dataset.id !== MM.sel) pn.scrollTop = 0; pn.dataset.id = MM.sel; pn.innerHTML = mPanel(); pn.classList.toggle("sheet", !!sel);
   const t = k && mL.out.includes(k) ? k : MROOT, z = MM.zoom;
   if (old) { box.scrollLeft = t.x * z - old[0]; box.scrollTop = t.y * z - old[1]; }
   else { box.scrollLeft = (t.x + t.w / 2) * z - box.clientWidth / 2; box.scrollTop = t.y * z - box.clientHeight / 2; }
+  mAnim(was, k); if (sel) mClear();
 }
-function mZoom(z) {
+/* 窄螢幕的說明從底部滑出，別讓它蓋住剛選的節點 */
+function mClear() {
+  const g = $("#msvg .mn.sel"), box = $("#mbox"), pn = $("#mpanel"); if (!g || !box || getComputedStyle(pn).position !== "fixed") return;
+  const n = MD[MM.sel], b = box.getBoundingClientRect(), top = pn.getBoundingClientRect().top, y = b.top + n.y * MM.zoom - box.scrollTop + n.h * MM.zoom / 2 + 12;
+  if (y <= top) return;
+  const s0 = box.scrollTop; box.scrollTop += y - top; const rest = y - top - (box.scrollTop - s0);
+  if (rest > 0 && !MM.full) scrollBy(0, rest);
+}
+const mPct = () => { const e = $("#m-pct"); if (e) { e.textContent = Math.round(MM.zoom * 100) + "%"; e.setAttribute("aria-label", `目前 ${e.textContent}，回到 100%`); } };
+function mFull(on) {
+  const b = $("#mbox"), x = b.scrollLeft + b.clientWidth / 2, y = b.scrollTop + b.clientHeight / 2; MM.full = on;
+  $("#mwrap").classList.toggle("full", on); document.body.classList.toggle("mfull", on);
+  const f = $("#m-full"); f.setAttribute("aria-pressed", String(on)); f.textContent = on ? "離開全螢幕" : "全螢幕";
+  b.scrollLeft = x - b.clientWidth / 2; b.scrollTop = y - b.clientHeight / 2;
+}
+function mZoom(z, px, py) {
   const b = $("#mbox"), s = $("#msvg"), o = MM.zoom; z = Math.max(.2, Math.min(1.8, z));
-  const cx = (b.scrollLeft + b.clientWidth / 2) / o, cy = (b.scrollTop + b.clientHeight / 2) / o; MM.zoom = z;
-  s.setAttribute("width", mL.w * z); s.setAttribute("height", mL.h * z); b.scrollLeft = cx * z - b.clientWidth / 2; b.scrollTop = cy * z - b.clientHeight / 2;
+  if (px === undefined) { px = b.clientWidth / 2; py = b.clientHeight / 2; }                 /* 縮放時固定不動的點 */
+  const cx = (b.scrollLeft + px) / o, cy = (b.scrollTop + py) / o; MM.zoom = z;
+  s.setAttribute("width", mL.w * z); s.setAttribute("height", mL.h * z); b.scrollLeft = cx * z - px; b.scrollTop = cy * z - py; mPct();
 }
 function mPick(id) {
   const n = MD[id]; if (!n || n === MROOT) return;
-  MM.sel = id;
+  mSetSel(id);
   if (n.k.length && !MM.q.trim()) { if (MM.open.has(id)) MM.open.delete(id); else MM.open.add(id); }
   mDraw(id);
   const box = $("#mbox"), z = MM.zoom, ks = mOpen(n) ? mKids(n) : [];      /* 展開後讓子節點進入畫面 */
@@ -11242,26 +11317,82 @@ function mPick(id) {
     if (n.dir > 0) box.scrollLeft = Math.max(box.scrollLeft, Math.min(far * z - box.clientWidth, n.x * z - 16));
     else box.scrollLeft = Math.min(box.scrollLeft, Math.max(far * z, (n.x + n.w) * z - box.clientWidth + 16));
   }
+  if (box && !ks.length) mFocus(n);                                   /* 被邊緣切到的節點，捲到完整可見 */
   const e = $(`[data-m="${CSS.escape(id)}"]`); if (e) e.focus({ preventScroll: true });
+  if (box) mClear();
 }
 let mMoved = false;
 function mBindBox(box) {
   let s = null;
   box.addEventListener("pointerdown", e => { mMoved = false; if (e.pointerType === "mouse" && e.button === 0) s = [e.clientX, e.clientY, box.scrollLeft, box.scrollTop]; });
-  box.addEventListener("pointermove", e => { if (!s) return; if (!e.buttons) { s = null; box.classList.remove("drag"); return; } const dx = e.clientX - s[0], dy = e.clientY - s[1]; if (Math.abs(dx) + Math.abs(dy) > 5) { mMoved = true; box.classList.add("drag"); } if (mMoved) { box.scrollLeft = s[2] - dx; box.scrollTop = s[3] - dy; } });
-  ["pointerup", "pointerleave"].forEach(t => box.addEventListener(t, () => { s = null; box.classList.remove("drag"); }));
-  box.addEventListener("keydown", e => { const g = e.target.closest("[data-m]"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); mPick(g.dataset.m); } });
-  $("#m-in").onclick = () => mZoom(MM.zoom * 1.2); $("#m-out").onclick = () => mZoom(MM.zoom / 1.2);
+  box.addEventListener("pointermove", e => { if (!s) return; if (!e.buttons) { s = null; box.classList.remove("drag"); return; } const dx = e.clientX - s[0], dy = e.clientY - s[1]; if (!mMoved && Math.abs(dx) + Math.abs(dy) > 5) { mMoved = true; box.classList.add("drag"); try { box.setPointerCapture(e.pointerId); } catch { } } if (mMoved) { box.scrollLeft = s[2] - dx; box.scrollTop = s[3] - dy; } });
+  ["pointerup", "pointercancel"].forEach(t => box.addEventListener(t, () => { s = null; box.classList.remove("drag"); }));
+  box.addEventListener("wheel", e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const b = box.getBoundingClientRect(); mZoom(MM.zoom * Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * .005), e.clientX - b.left, e.clientY - b.top); }, { passive: false });
+  /* 雙指縮放 */
+  let pin = null;
+  const two = e => { const [a, b] = e.touches, r = box.getBoundingClientRect(); return [Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), (a.clientX + b.clientX) / 2 - r.left, (a.clientY + b.clientY) / 2 - r.top]; };
+  box.addEventListener("touchstart", e => { pin = e.touches.length === 2 ? [two(e)[0], MM.zoom] : null; }, { passive: true });
+  box.addEventListener("touchmove", e => { if (!pin || e.touches.length !== 2) return; e.preventDefault(); const t = two(e); mZoom(pin[1] * t[0] / pin[0], t[1], t[2]); }, { passive: false });
+  box.addEventListener("touchend", () => { pin = null; });
+  box.addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "+" || e.key === "=") { e.preventDefault(); return mZoom(MM.zoom * 1.2); }
+    if (e.key === "-") { e.preventDefault(); return mZoom(MM.zoom / 1.2); }
+    if (e.key === "0") { e.preventDefault(); return mZoom(1); }
+    const g = e.target.closest("[data-m]"); if (!g) return;
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); mPick(g.dataset.m); return; }
+    if (!e.key.startsWith("Arrow")) return;
+    e.preventDefault(); const n = MD[g.dataset.m]; let t = null;
+    if (e.key === "ArrowUp" || e.key === "ArrowDown") {                 /* 同一側、同一層裡最近的節點 */
+      const c = mL.out.filter(x => x.dep === n.dep && x.dir === n.dir).sort((a, b) => a.y - b.y); t = c[c.indexOf(n) + (e.key === "ArrowUp" ? -1 : 1)];
+    } else if ((e.key === "ArrowRight") === (n.dir > 0)) { if (!n.k.length) return; if (!mOpen(n)) return mPick(n.id); t = mKids(n)[0]; }
+    else t = n.p !== MROOT ? n.p : mKids(MROOT).find(x => x.dir !== n.dir);
+    if (t) mFocus(t);
+  });
+  $("#m-in").onclick = () => mZoom(MM.zoom * 1.2); $("#m-out").onclick = () => mZoom(MM.zoom / 1.2); $("#m-pct").onclick = () => mZoom(1);
   $("#m-fit").onclick = () => mZoom(Math.min(1, (box.clientWidth - 4) / mL.w, (box.clientHeight - 4) / mL.h));
+  $("#m-full").onclick = () => mFull(!MM.full);
+  $("#mpanel").onclick = async e => {
+    if (e.target.closest("#m-x")) { const id = MM.sel; mSetSel(""); mDraw(id); return; }
+    const a = e.target.closest("[data-mact]"), n = MD[MM.sel]; if (!a || !n) return;
+    if (a.dataset.mact === "center") mDraw(n.id, true);
+    else if (a.dataset.mact === "all") { const go = x => { if (x.k.length) { MM.open.add(x.id); x.k.forEach(go); } }; go(n); mDraw(n.id); }
+    else copyText(location.href, "已複製連結");
+  };
 }
+/* 用鍵盤移動焦點，超出畫面時才捲動 */
+function mFocus(n) {
+  const g = $(`#msvg [data-m="${CSS.escape(n.id)}"]`), box = $("#mbox"), z = MM.zoom; if (!g) return;
+  $$('#msvg .mn[tabindex="0"]').forEach(x => x.setAttribute("tabindex", "-1")); g.setAttribute("tabindex", "0"); g.focus({ preventScroll: true });
+  const l = n.x * z - 24, r = (n.x + n.w) * z + 24, t = (n.y - n.h) * z - 12, b = (n.y + n.h) * z + 12;
+  if (r > box.scrollLeft + box.clientWidth) box.scrollLeft = r - box.clientWidth; if (l < box.scrollLeft) box.scrollLeft = l;
+  if (b > box.scrollTop + box.clientHeight) box.scrollTop = b - box.clientHeight; if (t < box.scrollTop) box.scrollTop = t;
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape" && MM.full && $("#mwrap")) mFull(false); });
+/* 已在心智圖頁時直接移到節點，不重畫整頁 */
+function mGo(id) {
+  const n = MD[id]; if (MM.vis && !MM.vis.has(id)) mReset(n);
+  MM.sel = id; for (let x = n; x; x = x.p) MM.open.add(x.id);
+  MM.zoom = Math.max(MM.zoom, .8); mDraw(id, true);
+  if (mMode() === "list") mJump(id);
+}
+function mReset(n) { MM.q = ""; MM.at = -1; if (MM.only && !n.nw) MM.only = false; MM.reg = ""; $("#m-reg").value = ""; $("#m-q").value = ""; $("#m-new").checked = MM.only; }
 function bindMind(id) {
   const n = MD[id];
-  if (n && n !== MROOT) { MM.q = ""; if (MM.only && !n.nw) MM.only = false; MM.reg = ""; $("#m-reg").value = ""; $("#m-q").value = ""; $("#m-new").checked = MM.only; MM.sel = id; MM.zoom = 1; for (let x = n; x; x = x.p) MM.open.add(x.id); }
+  if (n && n !== MROOT) { mReset(n); MM.sel = id; MM.zoom = 1; for (let x = n; x; x = x.p) MM.open.add(x.id); }
   $("#m-body").onclick = e => { const g = e.target.closest("[data-m]"); if (g && !mMoved) mPick(g.dataset.m); mMoved = false; };
-  $("#m-q").oninput = e => { MM.q = e.target.value; clearTimeout(bindMind.h); bindMind.h = setTimeout(() => { mDraw(); const f = MM.q.trim() && mL && mMode() === "map" && (l => l.find(x => { const w = MM.q.trim().toLowerCase(), t = x.t.toLowerCase(); return t.startsWith(w) || t.split(/[^a-z0-9]+/).includes(w); }) || l[0])(mL.out.filter(x => !x.k.length)); if (f) { MM.zoom = Math.max(MM.zoom, .9); mDraw(f.id, true); } }, 180); };
+  const go = () => {
+    clearTimeout(bindMind.h); bindMind.h = 0; MM.at = -1; mDraw(MM.sel, !MM.q.trim()); if (!MM.hits.length) return;
+    const w = MM.q.trim().toLowerCase(), i = MM.hits.findIndex(x => { const t = MD[x].t.toLowerCase(); return t === w; }), j = MM.hits.findIndex(x => { const t = MD[x].t.toLowerCase(); return t.startsWith(w) || t.split(/[^a-z0-9]+/).includes(w); });
+    MM.at = i >= 0 ? i : Math.max(0, j); mHitText();
+    if (mMode() === "map") { MM.zoom = Math.max(MM.zoom, .9); mDraw(MM.hits[MM.at], true); }
+  };
+  $("#m-q").oninput = e => { MM.q = e.target.value; clearTimeout(bindMind.h); bindMind.h = setTimeout(go, 180); };
+  $("#m-q").onkeydown = e => { if (e.key !== "Enter" || e.isComposing) return; e.preventDefault(); if (bindMind.h) go(); mHit(MM.sel === MM.hits[MM.at] ? (e.shiftKey ? -1 : 1) : 0); };
+  $("#m-prev").onclick = () => mHit(-1); $("#m-next").onclick = () => mHit(1);
   $("#m-new").onchange = e => { MM.only = e.target.checked; if (MM.only) MALL.forEach(x => { if (x.nw) for (let y = x.p; y; y = y.p) MM.open.add(y.id); }); mDraw(MM.only ? "x-flutter" : "", true); };
   $("#m-reg").onchange = e => { MM.reg = e.target.value; if (MM.reg === "cn" || MM.reg === "cx") MALL.forEach(x => { if (x.r === MM.reg) for (let y = x.p; y; y = y.p) MM.open.add(y.id); }); mDraw("", true); };
-  $("#m-fold").onclick = () => { MM.reg = ""; $("#m-reg").value = ""; MM.open = new Set(["root", ...MPARTS]); MM.sel = ""; MM.q = ""; $("#m-q").value = ""; mDraw(); };
+  $("#m-fold").onclick = () => { MM.reg = ""; $("#m-reg").value = ""; MM.open = new Set(["root", ...MPARTS]); mSetSel(""); MM.q = ""; MM.at = -1; $("#m-q").value = ""; mDraw(); };
   $$("[data-mm]").forEach(b => { b.onclick = () => { MM.mode = b.dataset.mm; $$("[data-mm]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("#m-body").innerHTML = ""; mDraw(MM.sel, true); }; });
   mDraw(n ? id : MM.sel, true);
   if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => { if ($("#mbox")) mDraw(MM.sel); });
@@ -11274,7 +11405,17 @@ function mJump(id) {
 /* ---------------- 架構與檔案樹 ---------------- */
 const BP = {}; RM.bps.forEach(b => { BP[b.id] = b; });
 const bpLines = b => b.tree.split("\n").map(l => { const i = l.match(/^ */)[0].length / 2, [name, note] = l.trim().split(/ {2}# /); return { i, name, note: note || "" }; });
-const bpTree = b => `<div class="ftree">${bpLines(b).map(l => `<div class="fl" style="--i:${l.i}">${l.name.endsWith("/") ? `<b>${esc(l.name)}</b>` : `<span>${esc(l.name)}</span>`}<em>${esc(l.note)}</em></div>`).join("")}</div>`;
+const bpTree = b => { const ls = bpLines(b); return `<div class="ftree" id="ftree">${ls.map((l, k) => { const dir = ls[k + 1] && ls[k + 1].i > l.i; return `<div class="fl" data-i="${l.i}" ${dir ? "data-dir" : ""} style="--i:${l.i}">${dir ? `<button type="button" aria-expanded="true">${esc(l.name)}</button>` : l.name.endsWith("/") ? `<b>${esc(l.name)}</b>` : `<span>${esc(l.name)}</span>`}<em>${esc(l.note)}</em></div>`; }).join("")}</div>`; };
+/* 依每個資料夾的開合狀態決定哪些列要顯示 */
+function bpFold(box) {
+  let cut = Infinity;
+  $$(".fl", box).forEach(e => { const i = +e.dataset.i; if (i > cut) { e.hidden = true; return; } e.hidden = false; const b = $("button", e); cut = b && b.getAttribute("aria-expanded") === "false" ? i : Infinity; });
+}
+document.addEventListener("click", e => {
+  const all = e.target.closest("[data-bpfold]"), row = e.target.closest(".fl[data-dir]");
+  if (all) { const open = all.dataset.bpfold === "1"; $$("#ftree .fl button").forEach(b => b.setAttribute("aria-expanded", String(open || +b.parentElement.dataset.i === 0))); bpFold($("#ftree")); }
+  else if (row && !String(getSelection())) { const b = $("button", row); b.setAttribute("aria-expanded", String(b.getAttribute("aria-expanded") !== "true")); bpFold(row.parentElement); }
+});
 /* 複製用的純文字版本，使用 ├── 與 └── */
 function bpText(b) {
   const ls = bpLines(b), more = [];
@@ -11289,7 +11430,7 @@ const bpA = id => BP[id] ? `<a href="#bp-${id}">${esc(BP[id].t)}</a>` : "";
 function viewBps() {
   return `<h2>架構與檔案樹</h2>
   <p class="lead">${RM.bps.length} 種網站、App、後端與遊戲的常用架構。每種都附可複製的檔案樹、資料流與放檔案的規則。</p>
-  <nav class="cats" aria-label="架構分類">${Object.entries(RM.bpGroups).map(([c, v]) => `<a href="#bps" data-jump="bg-${c}">${esc(v[0])}</a>`).join("")}<a href="#bps" data-jump="bp-cmp">MVC、MVVM、MVI 比較</a></nav>
+  <nav class="cats stick" aria-label="架構分類">${Object.entries(RM.bpGroups).map(([c, v]) => `<a href="#bps" data-jump="bg-${c}">${esc(v[0])}</a>`).join("")}<a href="#bps" data-jump="bp-cmp">MVC、MVVM、MVI 比較</a></nav>
   <div class="sec" style="margin-top:12px"><h3>不知道選哪個</h3><table class="tbl combo bpc"><thead><tr><th>情況</th><th>建議</th><th>檔案樹</th></tr></thead><tbody>${RM.bpPick.map(r => `<tr><td data-l="情況"><b>${esc(r[0])}</b></td><td data-l="建議">${esc(r[1])}</td><td data-l="檔案樹">${bpA(r[2])}</td></tr>`).join("")}</tbody></table></div>
   ${Object.entries(RM.bpGroups).map(([c, v]) => `<div class="sec" id="bg-${c}"><h3>${esc(v[0])}</h3><p class="muted" style="margin:2px 0 10px">${esc(v[1])}</p><div class="agrid">${RM.bps.filter(b => b.g === c).map(b => `<a class="acard" href="#bp-${b.id}"><span class="row" style="justify-content:space-between"><b class="xt">${esc(b.t)}</b>${lvDots(b.lv, 3)}</span><span class="muted cs">${esc(b.en)}</span><span class="cs">${esc(b.use)}</span></a>`).join("")}</div></div>`).join("")}
   <div class="sec" id="bp-cmp"><h3>畫面層模式比較</h3><p class="muted" style="margin:2px 0 10px">差別在於邏輯放在哪裡，以及資料往哪個方向流動。</p><table class="tbl combo bpc"><thead><tr><th>模式</th><th>邏輯放哪裡</th><th>資料方向</th><th>常見於</th><th>什麼時候選</th><th>檔案樹</th></tr></thead><tbody>${RM.bpCompare.map(r => `<tr><td data-l="模式"><b>${esc(r[0])}</b></td><td data-l="邏輯">${esc(r[1])}</td><td data-l="方向">${esc(r[2])}</td><td data-l="常見於">${esc(r[3])}</td><td data-l="選用">${esc(r[4])}</td><td data-l="檔案樹">${bpA(r[5]) || "—"}</td></tr>`).join("")}</tbody></table></div>`;
@@ -11301,7 +11442,7 @@ function viewBp(id) {
   <p class="lead">${esc(b.s)}</p>
   <div class="two"><div class="card"><h3>適用</h3><p>${esc(b.use)}</p></div><div class="card"><h3>避免</h3><p>${esc(b.no)}</p></div></div>
   <div class="sec"><h3>資料流</h3><ol class="flow">${b.flow.map(x => `<li><span>${esc(x)}</span></li>`).join("")}</ol></div>
-  <div class="sec"><div class="row" style="justify-content:space-between"><h3>檔案樹</h3><button class="btn" type="button" data-bpcopy="${b.id}">複製檔案樹</button></div>${bpTree(b)}<p class="muted">名稱是範例，請換成自己的功能。</p></div>
+  <div class="sec"><div class="row" style="justify-content:space-between"><h3>檔案樹</h3><div class="row"><button class="btn" type="button" data-bpfold="1">全部展開</button><button class="btn" type="button" data-bpfold="0">全部收合</button><button class="btn" type="button" data-bpcopy="${b.id}">複製檔案樹</button></div></div>${bpTree(b)}<p class="muted">名稱是範例，請換成自己的功能。</p></div>
   <div class="sec"><h3>放檔案的規則</h3><ul>${b.rules.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>
   <div class="sec"><h3>延伸</h3><p>常搭配：${b.libs.map(l => MNAME[l] ? `<a href="#mind-${MNAME[l].id}">${esc(l)}</a>` : esc(l)).join("、")}</p><p>相關設計模式：${b.pats.map(patA).join("、")}</p><p>參考：${b.src.map(s => `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])} ↗</a>`).join("、")}</p></div>
   ${pager(RM.bps, RM.bps.indexOf(b), "bp-")}</article>`;
@@ -12236,6 +12377,11 @@ const IDX = [
   ...MALL.filter(n => n.p && !n.k.length && !/^part-[79]/.test(mPath(n)[0].id)).map(n => ({ l: n.t, sub: "技術棧心智圖・" + mPath(n).slice(-1)[0].t, h: "#mind-" + n.id, k: n.t.toLowerCase(), w: n.t.toLowerCase() }))
 ];
 let hlIndex = -1;
+/* 標出符合的字；可一次標多個關鍵字 */
+const mark = (t, q) => { const w = String(q || "").trim().split(/\s+/).filter(Boolean).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")); return w.length ? String(t).split(new RegExp("(" + w.join("|") + ")", "ig")).map((x, i) => i % 2 ? `<mark>${esc(x)}</mark>` : esc(x)).join("") : esc(t); };
+const copyText = async (t, msg) => { try { await navigator.clipboard.writeText(t); toast(msg); } catch { toast("無法存取剪貼簿"); } };
+document.addEventListener("click", e => { const b = e.target.closest("[data-copytext]"); if (b) copyText(b.dataset.copytext, "已複製安裝指令"); });
+const closeResults = () => { $("#results").classList.remove("on"); $("#q").setAttribute("aria-expanded", "false"); $("#q").removeAttribute("aria-activedescendant"); };
 function search(q) {
   const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
   if (!terms.length) return [];
@@ -12245,18 +12391,25 @@ function search(q) {
 function showResults() {
   const r = search($("#q").value), box = $("#results");
   hlIndex = -1;
-  box.innerHTML = r.length ? r.map((e, i) => `<a href="${esc(e.url || e.h)}" ${e.url ? 'target="_blank" rel="noopener"' : ""} role="option" data-i="${i}">${esc(e.l)}${e.url ? " ↗" : ""}<small>${esc(e.sub)}</small></a>`).join("") : ($("#q").value.trim() ? `<a aria-disabled="true">找不到相符結果</a>` : "");
-  box.classList.toggle("on", !!$("#q").value.trim());
+  box.innerHTML = r.length ? r.map((e, i) => `<a href="${esc(e.url || e.h)}" ${e.url ? 'target="_blank" rel="noopener"' : ""} role="option" id="r-${i}" aria-selected="false" data-i="${i}">${mark(e.l, $("#q").value)}${e.url ? " ↗" : ""}<small>${esc(e.sub)}</small></a>`).join("") : ($("#q").value.trim() ? `<a aria-disabled="true">找不到相符結果，試試英文名稱或較短的關鍵字</a>` : "");
+  const on = !!$("#q").value.trim(); box.classList.toggle("on", on); box.scrollTop = 0; $("#q").setAttribute("aria-expanded", String(on)); $("#q").removeAttribute("aria-activedescendant");
 }
 $("#q").addEventListener("input", () => { showResults(); snapUI(); });
-$("#q").addEventListener("keydown", e => {
-  const items = $$("#results a[data-i]");
-  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!items.length) return; hlIndex = (hlIndex + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length; items.forEach((a, i) => a.classList.toggle("hl", i === hlIndex)); }
-  if (e.key === "Enter") { const a = items[Math.max(0, hlIndex)]; if (a) { const h = a.getAttribute("href"); if (h.startsWith("#")) location.hash = h.slice(1); else window.open(h, "_blank", "noopener"); $("#results").classList.remove("on"); } }
-  if (e.key === "Escape") $("#results").classList.remove("on");
+$("#q").addEventListener("focus", () => { if ($("#q").value.trim()) showResults(); });
+document.addEventListener("keydown", e => {
+  const k = (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "k";
+  if (!k && (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input,textarea,select,[contenteditable]"))) return;
+  e.preventDefault(); if (S.drawer) closeDrawer(); if (MM.full && $("#mwrap")) mFull(false); $("#q").focus(); $("#q").select();
 });
-$("#results").addEventListener("click", () => $("#results").classList.remove("on"));
-document.addEventListener("click", e => { if (!e.target.closest(".search")) $("#results").classList.remove("on"); });
+$("#q").addEventListener("keydown", e => {
+  if (e.isComposing) return;                                           /* 注音、拼音選字時的 Enter 不算送出 */
+  const items = $$("#results a[data-i]");
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!items.length) return; hlIndex = (hlIndex + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length; items.forEach((a, i) => { a.classList.toggle("hl", i === hlIndex); a.setAttribute("aria-selected", String(i === hlIndex)); }); items[hlIndex].scrollIntoView({ block: "nearest" }); $("#q").setAttribute("aria-activedescendant", items[hlIndex].id); }
+  if (e.key === "Enter") { const a = items[Math.max(0, hlIndex)]; if (a) { const h = a.getAttribute("href"); if (h.startsWith("#")) location.hash = h.slice(1); else window.open(h, "_blank", "noopener"); closeResults(); $("#q").blur(); } }
+  if (e.key === "Escape") closeResults();
+});
+$("#results").addEventListener("click", e => { if (e.target.closest("[data-i]")) closeResults(); });
+document.addEventListener("click", e => { if (!e.target.closest(".search")) closeResults(); });
 
 /* ---------------- 深淺色 ---------------- */
 function applyTheme(t) { if (t) document.documentElement.dataset.theme = t; }
@@ -12325,15 +12478,45 @@ function refresh() {
     dr.scrollTop = y; if (a && $("#" + CSS.escape(a), dr)) $("#" + CSS.escape(a), dr).focus();
   }
 }
+/* 捲動位置：每筆瀏覽紀錄各記一個，返回與重新整理時回到原處 */
+const POS = (() => { try { return JSON.parse(sessionStorage.getItem("rm-pos") || "{}") || {}; } catch { return {}; } })();
+let posK = null;
+try { history.scrollRestoration = "manual"; } catch { }
+const navKey = () => { const k = history.state && history.state.k; if (k) return [k, POS[k]]; const n = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); try { history.replaceState({ k: n }, ""); } catch { } return [n]; };
+const savePos = () => { try { sessionStorage.setItem("rm-pos", JSON.stringify(Object.fromEntries(Object.entries(POS).slice(-60)))); } catch { } };
+addEventListener("popstate", () => { posK = null; setTimeout(() => { if (!posK) posK = navKey()[0]; }, 150); });
+addEventListener("pagehide", savePos);
+let spy = 0;
+addEventListener("scroll", () => {
+  if (posK) POS[posK] = scrollY;
+  if (spy) return; spy = requestAnimationFrame(() => {
+    spy = 0; $("#up").hidden = scrollY < 1200;
+    const nav = $(".cats.stick"); if (!nav) return;
+    const as = $$("[data-jump]", nav), line = nav.getBoundingClientRect().bottom + 24, cur = as.filter(a => { const t = document.getElementById(a.dataset.jump); return t && t.getBoundingClientRect().top <= line; }).pop();
+    as.forEach(a => { if (a === cur) { if (!a.hasAttribute("aria-current")) { a.setAttribute("aria-current", "true"); const l = a.offsetLeft - nav.offsetLeft; if (l < nav.scrollLeft || l + a.offsetWidth > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = l - 16; } } else a.removeAttribute("aria-current"); });
+  });
+}, { passive: true });
+$("#up").onclick = () => { scrollTo({ top: 0, behavior: mCalm() ? "auto" : "smooth" }); $("#view").focus({ preventScroll: true }); };
 function route() {
+  const [k, y] = navKey(); posK = null;
+  if (!routeTo() && y !== undefined) scrollTo(0, y);
+  if (!$("#mwrap") && MM.full) { MM.full = false; document.body.classList.remove("mfull"); }
+  posK = k; POS[k] = scrollY;
+}
+/* 回傳 true 表示畫面留在原處，不必還原捲動位置 */
+function routeTo() {
   const h = decodeURIComponent(location.hash.slice(1)) || "map";
   if (h.startsWith("n-") && byId[h.slice(2)]) {
-    if (!S.rendered) { S.view = S.lastHash = "map"; render(); S.rendered = true; }
+    const first = !S.rendered;
+    if (first) { S.view = S.lastHash = "map"; render(); S.rendered = true; }
     openDrawer(h.slice(2));
-    return;
+    return !first;
   }
-  if (h === "view") return;
-  if (S.drawer) { S.drawer = null; $("#drawer").classList.remove("on"); $("#drawer").setAttribute("aria-hidden", "true"); $("#scrim").classList.remove("on"); }
+  if (h === "view") return true;
+  const had = S.drawer || S.closed === h; S.closed = "";
+  if (S.drawer) hideDrawer();
+  if (had && S.rendered && h === S.view) return true;                  /* 只是關閉抽屜：底下的頁面不重畫 */
+  if (h.startsWith("mind-") && MD[h.slice(5)] && h !== "mind-root" && S.view.split("-")[0] === "mind" && $("#m-body")) { S.view = S.lastHash = h; mGo(h.slice(5)); return true; }
   const isStack = h === "stack" || /^stack-[\w-]+$/.test(h);
   if (isStack && (S.view === "stack" || S.view.startsWith("stack-")) && RM.stackHTML && $("#stack-doc")) { S.view = S.lastHash = h; render(); stJump(); return; }
   const isArch = h === "arch" || /^arch-[\w-]+$/.test(h) || h === "learn" || /^learn-\w+$/.test(h) || h === "account";
