@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- 單一檔案版：所有資料與程式都在這個檔案中；進度存在瀏覽器（localStorage）。 -->
 <title>軟體工程師學習地圖</title>
-<meta name="claude:search" content="互動式軟體工程師學習路線圖：24 個核心領域加 11 個專精領域、5 個等級共 175 個知識節點，題庫 1745 題，以知識樹顯示先修與跨領域關係。另有 26 種程式語言、111 個框架與工具、69 個設計模式、113 個 GitHub 熱門專案、34 個作業系統與 33 種硬體的圖鑑，附範例程式與選用建議。可搜尋、測驗、間隔複習、追蹤進度並產生學習證明。黑白底配紅色的瑞士風格版面，類似 roadmap.sh。">
+<meta name="claude:search" content="互動式軟體工程師學習路線圖：24 個核心領域加 11 個專精領域、5 個等級共 175 個知識節點，題庫 1745 題，以知識樹顯示先修與跨領域關係。另有 26 種程式語言、111 個框架與工具、69 個設計模式、113 個 GitHub 熱門專案、34 個作業系統與 33 種硬體的圖鑑，技術棧心智圖，以及 29 種專案架構的檔案樹，附範例程式與選用建議。可搜尋、測驗、間隔複習、追蹤進度並產生學習證明。黑白底配紅色的瑞士風格版面，類似 roadmap.sh。">
 <meta name="description" content="繁體中文的互動式軟體工程師學習路線圖：知識樹、程式語言、框架、設計模式、測驗與進度追蹤。">
 <meta property="og:title" content="軟體工程師學習地圖">
 <meta property="og:description" content="175 個知識節點、1745 題測驗、7 條職涯路線，以及語言、框架、GitHub 專案、作業系統與硬體圖鑑。">
@@ -169,6 +169,45 @@ body[data-view=domain] .side{display:block}
 @media (max-width:700px){.combo thead{display:none}.combo tr{display:block;border-bottom:2px solid var(--ink);padding:10px 0}.combo td{display:block;position:relative;border:0;padding:3px 0 3px 6.5em}.combo td::before{content:attr(data-l);position:absolute;left:0;color:var(--grey);font-size:14px}}
 .dnav{display:flex;gap:4px 14px;flex-wrap:wrap;margin-top:12px;font-size:15px}.dnav a{min-height:36px;display:inline-flex;align-items:center;font-weight:600}
 #drawer [id]{scroll-margin-top:16px}
+/* 技術棧心智圖 */
+.mwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start;margin-top:6px}
+.mbox{position:relative;overflow:auto;border:2px solid var(--ink);height:min(76vh,900px);background:var(--bg);cursor:grab;overscroll-behavior:contain}
+.mbox.drag{cursor:grabbing;user-select:none}
+.mbox svg{display:block;margin:auto}
+.mn{cursor:pointer}.mn:focus{outline:none}
+.mn rect{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.mn text{fill:var(--ink);font:500 14px var(--f)}
+.mn.d0 rect,.mn.d1 rect{fill:var(--ink)}.mn.d0 text{fill:var(--bg);font-weight:800;font-size:18px}.mn.d1 text{fill:var(--bg);font-weight:700;font-size:16px}
+.mn.d2 text{font-weight:600}
+.mn.leaf rect{stroke:var(--soft2);stroke-width:1}
+.mn.new:not(.d1) rect{stroke:var(--red)}
+.mn .ct{fill:var(--grey);font-weight:600;font-size:12px}.mn.d1 .ct{fill:var(--bg)}
+.mn:hover rect,.mn:focus rect{stroke:var(--red);stroke-width:3}
+.mn.sel rect{stroke:var(--red);stroke-width:4}
+.me{fill:none;stroke:var(--grey);stroke-width:1.4}.me.new{stroke:var(--red)}
+.mpanel{border-top:4px solid var(--red);padding-top:10px;position:sticky;top:130px}
+.mpanel h3{font-size:22px;overflow-wrap:anywhere}.mpanel p{margin:8px 0;font-size:15px}.mpanel .btn{display:inline-flex;align-items:center;text-decoration:none}
+.newtag{color:var(--red);font-weight:700;font-size:13px}
+.mtree,.mtree ul{list-style:none;margin:0;padding:0}.mtree{border-top:2px solid var(--ink);margin-top:10px}
+.mtree ul{border-left:2px solid var(--soft2);margin:0 0 8px 8px;padding-left:12px}
+.mtree button{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;border:0;background:none;padding:6px 0;text-align:left;font-weight:600}
+.mtree button::before{content:"＋";width:16px;flex:none;color:var(--red);font-weight:800}.mtree button[aria-expanded=true]::before{content:"－"}
+.mtree button i{margin-left:auto;font-style:normal;font-weight:400;font-size:13px;color:var(--grey)}
+.mtree>li{border-bottom:2px solid var(--ink)}.mtree>li>button{font-size:18px;font-weight:800;min-height:52px}
+.mleaf{padding:8px 0;border-top:1px solid var(--soft2);overflow-wrap:anywhere;font-size:15px;scroll-margin-top:90px}.mleaf p{margin:2px 0;font-size:14px;color:var(--grey);line-height:1.55}.mleaf.sel{border-left:4px solid var(--red);padding-left:8px}
+.mleaf .ln{font-size:14px;display:flex;flex-wrap:wrap;gap:2px 14px}.mleaf .ln a{min-height:32px;display:inline-flex;align-items:center}
+@media (max-width:1100px){.mwrap{grid-template-columns:minmax(0,1fr)}.mpanel{position:static}}
+@media (max-width:900px){.mbox{height:64vh}}
+/* 架構與檔案樹 */
+.ftree{border:2px solid var(--ink);padding:10px 0;margin:8px 0;font-family:var(--mono);font-size:14px;line-height:1.5}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) min(42%,380px);gap:0 16px;padding:3px 14px 3px calc(14px + var(--i)*20px);background:repeating-linear-gradient(90deg,var(--soft2) 0 1px,transparent 1px 20px) 20px 0/calc(var(--i)*20px) 100% no-repeat}
+.fl:hover{background-color:var(--soft)}
+.fl b,.fl span{overflow-wrap:anywhere}.fl span{font-weight:400}.fl em{font-style:normal;font-family:var(--f);color:var(--grey)}
+.flow{list-style:none;margin:10px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 0}
+.flow li{display:flex;align-items:center;font-weight:600;font-size:15px}.flow li span{border:2px solid var(--ink);padding:6px 10px}
+.flow li+li::before{content:"→";color:var(--red);font-weight:800;padding:0 8px}
+@media (max-width:700px){.fl{grid-template-columns:minmax(0,1fr);padding-left:calc(12px + var(--i)*14px);background-size:calc(var(--i)*14px) 100%;background-image:repeating-linear-gradient(90deg,var(--soft2) 0 1px,transparent 1px 14px);background-position:18px 0}.ftree{font-size:13px}.fl em{font-size:13px}}
+@media (max-width:700px){.combo.bpc td{padding-left:5.6em}}
 .rub{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:6px 16px;padding:10px 0;border-top:1px solid var(--soft2);align-items:center}
 @media (max-width:600px){.rub{grid-template-columns:minmax(0,1fr)}}
 .advice{padding-left:1.4em}.advice li{margin:0 0 14px;padding-left:4px}.advice li::marker{font-weight:800;color:var(--red)}
@@ -8413,10 +8452,979 @@ opentelemetry: [
 ]
 };
 </script>
+<script>/* data/mindmap.js */
+/* 技術棧心智圖：由《2026 全端開發技術棧總覽》的章節與表格整理，再加上 App 與 Unity 套件。
+   節點：[id, 名稱, 說明, 子節點, 官方網址]；有第五欄的是文件以外新增的項目。id 若與技術棧總覽的章節相同，會連到該章。 */
+RM.mind = [
+["part-1", "基礎", "", [
+["ch-01","基礎語言與 Web 標準","",[["sec-1-1","HTML","",[["sec-1-1.0","定位","網頁結構與語意的標準標記語言（HTML Living Standard，由 WHATWG 維護）",[]],["sec-1-1.1","必學重點","語意化標籤（header／nav／main／article／section／footer）、表單元素與驗證屬性、<picture>／srcset 響應式圖片、<dialog>、<details>、Meta 標籤與 Open Graph",[]],["sec-1-1.2","新興能力","Popover API（popover 屬性）、<dialog> 原生對話框、loading=\"lazy\"、fetchpriority、inert 屬性",[]],["sec-1-1.3","為何重要","影響 SEO、無障礙（a11y）、可維護性；所有前端框架最終都輸出 HTML",[]]]],["sec-1-2","CSS","",[["sec-1-2.0","版面配置","Flexbox（一維）、Grid（二維）、Subgrid、多欄排版",[]],["sec-1-2.1","現代特性","Container Queries（依容器尺寸響應）、:has() 父選擇器、原生巢狀（Nesting）、Cascade Layers（@layer）、@scope、View Transitions、Anchor Positioning、color-mix()、oklch() 色彩空間、Scroll-driven Animations",[]],["sec-1-2.2","響應式","Media Queries、clamp() 流體字級、dvh／svh 動態視窗單位、aspect-ratio",[]],["sec-1-2.3","變數","CSS 自訂屬性（--color-primary）、@property 型別化屬性",[]],["sec-1-2.4","方法論","BEM、OOCSS、ITCSS、Utility-first（原子化 CSS）",[]],["sec-1-2.5","學習建議","先紮實掌握 Flexbox／Grid／盒模型／層疊與權重，再學 Tailwind 等工具",[]]]],["sec-1-3","JavaScript","",[["sec-1-3.0","定位","瀏覽器唯一原生程式語言，也透過 Node.js／Deno／Bun 執行於伺服器",[]],["sec-1-3.1","標準","ECMAScript（每年發布新版，如 ES2024、ES2025）",[]],["sec-1-3.2","核心觀念","變數作用域（let／const）、閉包、原型、this、事件迴圈（Event Loop）、Promise／async／await、模組（ESM import／export）",[]],["sec-1-3.3","近年新語法","可選鏈 ?.、空值合併 ??、Array.prototype.at()、structuredClone()、Object.groupBy()、Array.prototype.toSorted() 等不可變陣列方法、Promise.withResolvers()、Set 集合運算方法、Iterator helpers",[]],["sec-1-3.4","瀏覽器 API","DOM、Fetch、Web Storage、IndexedDB、Web Workers、Service Worker（PWA）、WebSocket、Intersection Observer、Web Components",[]],["sec-1-3.5","模組系統","ESM 是現代標準；CommonJS（require）仍存在於舊版 Node.js 專案",[]]]],["sec-1-4","TypeScript","",[["sec-1-4.0","定位","JavaScript 的超集，加入靜態型別；已是中大型前端與 Node.js 專案的預設選擇",[]],["sec-1-4.1","核心能力","型別推論、介面（interface）、泛型、聯合／交集型別、型別守衛、Utility Types（Partial、Pick、Omit、Record）",[]],["sec-1-4.2","生態現況","Next.js、Nuxt、NestJS、Prisma、Drizzle、tRPC、Zod 等皆以 TS 為一等公民；較新版 Node.js、Deno、Bun 可直接執行 TS 檔",[]],["sec-1-4.3","發展動向","官方正以 Go 重寫原生編譯器（TypeScript 7 / tsgo），目標大幅提升編譯與型別檢查速度",[]]]],["sec-1-5","其他主要程式語言","",[["sec-1-5.0","Python","主要用途：後端 API、AI／資料科學、自動化腳本。代表框架／生態：Django、FastAPI、Flask、PyTorch、Pandas",[]],["sec-1-5.1","PHP","主要用途：Web 後端、CMS。代表框架／生態：Laravel、Symfony、WordPress",[]],["sec-1-5.2","Java","主要用途：企業後端、Android（舊）。代表框架／生態：Spring Boot、Quarkus",[]],["sec-1-5.3","Kotlin","主要用途：Android、後端、跨平台。代表框架／生態：Jetpack Compose、Ktor、Kotlin Multiplatform",[]],["sec-1-5.4","Go","主要用途：雲原生、微服務、CLI 工具。代表框架／生態：Gin、Echo、Fiber；Docker／Kubernetes 皆以 Go 撰寫",[]],["sec-1-5.5","Rust","主要用途：高效能系統、WebAssembly、工具鏈。代表框架／生態：Axum、Actix、Tauri；許多前端工具（SWC、Turbopack、Biome）以 Rust 撰寫",[]],["sec-1-5.6","C#","主要用途：企業後端、遊戲（Unity）、桌面。代表框架／生態：ASP.NET Core、.NET MAUI",[]],["sec-1-5.7","Swift","主要用途：iOS／macOS。代表框架／生態：SwiftUI",[]],["sec-1-5.8","Dart","主要用途：跨平台 App。代表框架／生態：Flutter",[]],["sec-1-5.9","Ruby","主要用途：Web 後端。代表框架／生態：Ruby on Rails",[]],["sec-1-5.10","Elixir","主要用途：高併發即時系統。代表框架／生態：Phoenix、LiveView",[]],["sec-1-5.11","SQL","主要用途：資料查詢與操作。代表框架／生態：所有關係型資料庫通用（各家有方言差異）",[]]]]]],
+["ch-02","CSS 方案與樣式工具","",[["ch-02.0","Tailwind CSS","類型：Utility-first 原子化。v4 改為 CSS-first 設定（@theme）、新引擎建置更快；已成生產標準之一。適合情境：新專案首選，搭配 shadcn/ui",[]],["ch-02.1","Sass / SCSS","類型：CSS 前處理器。變數、巢狀、mixin、函式；歷史最悠久。適合情境：傳統專案、大型設計系統（原生 CSS 已補上多數功能）",[]],["ch-02.2","CSS Modules","類型：區域作用域 CSS。類別名自動雜湊避免衝突；Next.js／Vite 內建支援。適合情境：想寫純 CSS 又要避免命名衝突",[]],["ch-02.3","PostCSS","類型：CSS 轉換工具。外掛生態（Autoprefixer 等）；Tailwind 舊版即基於此。適合情境：建置流程中處理 CSS",[]],["ch-02.4","UnoCSS","類型：即時原子化引擎。極快、可自訂規則、相容 Tailwind 語法。適合情境：Vue／Vite 生態、追求極致彈性",[]],["ch-02.5","styled-components / Emotion","類型：CSS-in-JS（執行期）。樣式與元件共置；但與 React Server Components 相容性差。適合情境：舊 React 專案維護，新專案較不推薦",[]],["ch-02.6","vanilla-extract","類型：零執行期 CSS-in-TS。型別安全、建置期產出靜態 CSS。適合情境：重視型別的設計系統",[]],["ch-02.7","Panda CSS","類型：零執行期 CSS-in-JS。支援 RSC、類 Chakra 的 API。適合情境：想要 CSS-in-JS 體驗又支援 RSC",[]],["ch-02.8","StyleX","類型：原子化 CSS-in-JS。Meta 開源，大規模應用驗證。適合情境：超大型應用",[]],["ch-02.9","Bootstrap","類型：傳統 UI 框架。現成元件與格線系統、上手快。適合情境：後台、快速原型、教學",[]],["ch-02.10","Bulma / Pico CSS","類型：輕量 CSS 框架。無 JS、語意化。適合情境：小型網站",[]],["ch-02.11","Open Props","類型：CSS 變數集。提供設計 token 的原生 CSS 變數。適合情境：原生 CSS 愛好者",[]]]],
+["ch-03","JavaScript 執行環境","",[["ch-03.0","Node.js","最大生態、npm 套件最多；新版內建 test runner、--watch、可直接執行 TS（型別剝除）。適合情境：絕大多數後端與工具鏈的預設",[]],["ch-03.1","Bun","Zig 撰寫，內建打包、測試、套件管理；啟動與安裝極快。適合情境：追求速度的新專案、腳本、開發工具",[]],["ch-03.2","Deno","Node.js 作者另起爐灶；預設安全權限、原生 TS、Deno 2 起高度相容 npm。適合情境：重視安全與標準的專案、Deno Deploy 邊緣部署",[]],["ch-03.3","Cloudflare Workers（workerd）","V8 isolate 邊緣執行環境，冷啟動極低。適合情境：邊緣運算、API、全球低延遲",[]],["ch-03.4","瀏覽器","Chrome（V8）、Firefox（SpiderMonkey）、Safari（JavaScriptCore）。適合情境：前端",[]]]]
+]],
+["part-2", "前端", "", [
+["ch-04","Web 前端框架","",[["ch-04.0","React","語言：JS/TS（JSX）。最大生態；React 19 帶來 Server Components、Actions、use()；React Compiler 自動記憶化。適合情境：幾乎所有規模，就業市場最大",[]],["ch-04.1","Vue","語言：JS/TS（SFC）。漸進式、學習曲線平緩、官方生態完整（Router、Pinia）；Vapor Mode 無虛擬 DOM 模式。適合情境：中小型專案、華語圈採用率高",[]],["ch-04.2","Svelte","語言：JS/TS。編譯期框架、無虛擬 DOM；Svelte 5 引入 Runes（$state、$derived）。適合情境：重視效能與簡潔語法",[]],["ch-04.3","Angular","語言：TS。完整企業級框架（DI、路由、表單、HTTP）；新版導入 Signals、Standalone 元件。適合情境：大型企業、需要強規範的團隊",[]],["ch-04.4","SolidJS","語言：JS/TS。細粒度響應式（Signals）、JSX 語法、效能頂尖。適合情境：效能敏感應用",[]],["ch-04.5","Qwik","語言：TS。Resumability 可恢復性，近乎零 JS 啟動。適合情境：首屏效能極端要求",[]],["ch-04.6","Preact","語言：JS/TS。3KB 的 React 替代品。適合情境：輕量嵌入元件",[]],["ch-04.7","Alpine.js","語言：JS。在 HTML 上直接加互動，類似輕量 Vue。適合情境：搭配 Laravel Blade／伺服器渲染頁面",[]],["ch-04.8","htmx","語言：HTML 屬性。以 HTML 屬性發 AJAX、替換片段，回歸超媒體。適合情境：Django／Laravel／Go 等伺服器渲染專案加互動",[]],["ch-04.9","jQuery","語言：JS。舊時代標準，仍有大量存量。適合情境：維護舊系統（新專案不建議）",[]],["ch-04.10","Lit","語言：TS。Google 的 Web Components 函式庫。適合情境：跨框架共用元件",[]]]],
+["ch-05","全端元框架與渲染模式","",[["sec-5-1","元框架（Meta-framework）","",[["sec-5-1.0","Next.js","底層：React。App Router、RSC、Server Actions、ISR、圖片／字型最佳化；React 全端事實標準。適合情境：SaaS、電商、部落格、企業網站（詳見重點解析）",[]],["sec-5-1.1","Nuxt","底層：Vue。檔案路由、自動匯入、Nitro 伺服器引擎、多平台部署。適合情境：Vue 全端",[]],["sec-5-1.2","SvelteKit","底層：Svelte。檔案路由、Form Actions、可部署至多平台。適合情境：Svelte 全端",[]],["sec-5-1.3","Astro","底層：多框架。Islands 架構，預設零 JS；可混用 React／Vue／Svelte 元件；Content Collections。適合情境：部落格、文件站、行銷頁等內容型網站",[]],["sec-5-1.4","React Router v7（原 Remix）","底層：React。Remix 已併入 React Router，支援框架模式（SSR、loader／action）。適合情境：重視 Web 標準、巢狀路由",[]],["sec-5-1.5","TanStack Start","底層：React / Solid。型別安全路由（TanStack Router）、伺服器函式。適合情境：重視型別安全的全端 React",[]],["sec-5-1.6","Analog","底層：Angular。Angular 元框架。適合情境：Angular 全端",[]],["sec-5-1.7","SolidStart","底層：Solid。Solid 元框架。適合情境：Solid 全端",[]],["sec-5-1.8","Gatsby","底層：React。曾是 SSG 代表，現已式微。適合情境：維護舊專案",[]],["sec-5-1.9","Hugo / Eleventy / VitePress","底層：Go / JS / Vue。靜態網站產生器。適合情境：文件、部落格",[]]]],["sec-5-2","渲染模式","",[["sec-5-2.0","CSR","全名：Client-Side Rendering。瀏覽器下載 JS 後渲染。適合：後台、登入後應用",[]],["sec-5-2.1","SSR","全名：Server-Side Rendering。每次請求於伺服器產生 HTML。適合：個人化、即時資料、需 SEO 的動態頁",[]],["sec-5-2.2","SSG","全名：Static Site Generation。建置時預先產生 HTML。適合：部落格、文件、行銷頁",[]],["sec-5-2.3","ISR","全名：Incremental Static Regeneration。靜態頁定時或按需重新產生。適合：商品頁、新聞頁",[]],["sec-5-2.4","RSC","全名：React Server Components。元件在伺服器執行，不送 JS 到客戶端。適合：Next.js App Router 預設",[]],["sec-5-2.5","Streaming","全名：串流渲染。搭配 Suspense 分段送出 HTML。適合：提升首屏體感速度",[]],["sec-5-2.6","Islands","全名：島嶼架構。靜態 HTML 中僅部分區塊水合（hydrate）。適合：Astro",[]],["sec-5-2.7","PPR","全名：Partial Prerendering。靜態外殼 + 動態洞。適合：Next.js 新特性",[]]]]]],
+["ch-06","UI 元件庫","",[["ch-06.0","shadcn/ui","框架：React。非套件而是「複製原始碼到專案」，基於 Radix／Base UI + Tailwind，可完全客製；React 生態採用率極高",[]],["ch-06.1","Radix UI / Base UI","框架：React。無樣式（headless）、無障礙完善的底層元件",[]],["ch-06.2","React Aria","框架：React。Adobe 出品的無障礙 headless 元件",[]],["ch-06.3","MUI（Material UI）","框架：React。Material Design、元件最完整、企業常用",[]],["ch-06.4","Ant Design","框架：React。阿里巴巴出品，後台管理系統首選之一，華語文件完整",[]],["ch-06.5","Mantine","框架：React。元件豐富、Hooks 多、文件好",[]],["ch-06.6","Chakra UI","框架：React。易用的樣式 props",[]],["ch-06.7","HeroUI（原 NextUI）","框架：React。美觀、基於 Tailwind",[]],["ch-06.8","DaisyUI","框架：任意（Tailwind 外掛）。為 Tailwind 加上語意化元件類別",[]],["ch-06.9","Headless UI","框架：React / Vue。Tailwind Labs 出品的無樣式元件",[]],["ch-06.10","Element Plus","框架：Vue 3。華語圈最常見的 Vue 後台元件庫",[]],["ch-06.11","Naive UI","框架：Vue 3。TS 友好、主題客製強",[]],["ch-06.12","Vuetify","框架：Vue。Material Design",[]],["ch-06.13","PrimeVue / PrimeReact / PrimeNG","框架：Vue / React / Angular。元件極多，跨框架",[]],["ch-06.14","Nuxt UI","框架：Vue / Nuxt。Nuxt 官方團隊出品",[]],["ch-06.15","Angular Material","框架：Angular。官方 Material 元件",[]],["ch-06.16","shadcn-svelte / Bits UI / Skeleton","框架：Svelte。Svelte 生態元件",[]],["ch-06.17","Storybook","框架：任意。元件開發、文件與視覺測試工作台",[]]]],
+["ch-07","前端狀態管理與資料請求","",[["sec-7-1","客戶端狀態管理","",[["sec-7-1.0","Zustand","框架：React。極簡、無樣板程式碼，React 新專案成長最快",[]],["sec-7-1.1","Redux Toolkit","框架：React。大型團隊、需要 DevTools 與時間旅行除錯；RTK Query 內建資料請求",[]],["sec-7-1.2","Jotai","框架：React。原子化狀態（atom），細粒度更新",[]],["sec-7-1.3","Recoil","框架：React。已停止維護，建議遷移至 Jotai",[]],["sec-7-1.4","MobX","框架：React 等。響應式可變狀態，適合複雜領域模型",[]],["sec-7-1.5","XState","框架：任意。狀態機與狀態圖，適合複雜流程",[]],["sec-7-1.6","Pinia","框架：Vue。Vue 官方推薦（取代 Vuex）",[]],["sec-7-1.7","Signals","框架：Angular／Solid／Preact／Vue。細粒度響應式原語，跨框架趨勢",[]],["sec-7-1.8","Riverpod / Bloc / Provider","框架：Flutter。Flutter 狀態管理主流",[]],["sec-7-1.9","React Context + useReducer","框架：React。內建方案，適合小範圍共享",[]]]],["sec-7-2","伺服器狀態與資料請求","",[["sec-7-2.0","TanStack Query（React Query）","快取、重新驗證、分頁、樂觀更新；支援 React／Vue／Svelte／Solid／Angular",[]],["sec-7-2.1","SWR","Vercel 出品，輕量的 stale-while-revalidate 資料請求",[]],["sec-7-2.2","RTK Query","Redux Toolkit 內建",[]],["sec-7-2.3","Apollo Client / urql / Relay","GraphQL 客戶端",[]],["sec-7-2.4","tRPC","TS 全端端到端型別安全 RPC，無需寫 API schema",[]],["sec-7-2.5","oRPC / Hono RPC","新一代型別安全 RPC 方案",[]],["sec-7-2.6","Axios / ky / ofetch","HTTP 請求函式庫（原生 fetch 已足夠多數情境）",[]]]]]],
+["ch-08","表單與資料驗證","",[["ch-08.0","React Hook Form","類型：React 表單。非受控、效能好、生態最大",[]],["ch-08.1","TanStack Form","類型：跨框架表單。型別安全、框架無關",[]],["ch-08.2","Formik","類型：React 表單。老牌，維護較少",[]],["ch-08.3","Conform","類型：React 表單。專為 Server Actions／漸進增強設計",[]],["ch-08.4","VeeValidate / FormKit","類型：Vue 表單。Vue 生態主流",[]],["ch-08.5","Zod","類型：TS 驗證。定義 schema 同時推導型別；與 tRPC、React Hook Form、Next.js Server Actions 高度整合",[]],["ch-08.6","Valibot","類型：TS 驗證。模組化、套件體積小",[]],["ch-08.7","Yup","類型：JS 驗證。老牌，搭配 Formik",[]],["ch-08.8","ArkType","類型：TS 驗證。類 TS 語法、效能好",[]],["ch-08.9","Pydantic","類型：Python 驗證。FastAPI 核心，Python 資料驗證標準",[]],["ch-08.10","Laravel Validation / Form Request","類型：PHP。Laravel 內建",[]],["ch-08.11","Django Forms / DRF Serializers","類型：Python。Django 內建",[]],["ch-08.12","Bean Validation（Jakarta）","類型：Java。Spring 生態",[]]]],
+["ch-09","動畫、圖表與 3D","",[["ch-09.0","UI 動畫","",[["ch-09.0.0","Motion","原 Framer Motion。React／Vue／原生 JS 宣告式動畫",[]],["ch-09.0.1","GSAP","專業級時間軸動畫，已可免費商用",[]],["ch-09.0.2","AutoAnimate","一行程式碼加上清單過渡動畫",[]],["ch-09.0.3","Lottie","播放 After Effects 匯出的 JSON 動畫",[]],["ch-09.0.4","View Transitions API","瀏覽器原生頁面過渡",[]]]],["ch-09.1","圖表","",[["ch-09.1.0","Chart.js","簡單易用的 Canvas 圖表",[]],["ch-09.1.1","Apache ECharts","功能完整、互動強，華語圈常用",[]],["ch-09.1.2","Recharts / Nivo / Visx","React 圖表",[]],["ch-09.1.3","D3.js","最底層、最自由的資料視覺化",[]],["ch-09.1.4","Highcharts","商用授權圖表",[]],["ch-09.1.5","Tremor","React 儀表板元件",[]]]],["ch-09.2","3D / 圖形","",[["ch-09.2.0","Three.js","WebGL 3D 標準",[]],["ch-09.2.1","React Three Fiber","React 版 Three.js",[]],["ch-09.2.2","Babylon.js","遊戲引擎等級 3D",[]],["ch-09.2.3","PixiJS","2D WebGL 渲染",[]],["ch-09.2.4","WebGPU","新一代瀏覽器 GPU API",[]]]],["ch-09.3","地圖","",[["ch-09.3.0","Leaflet / MapLibre / OpenLayers / Mapbox","見第三十章",[]]]]]]
+]],
+["part-3", "App 與桌面", "", [
+["ch-10","App 開發框架","",[["sec-10-1","跨平台","",[["sec-10-1.0","Flutter","語言：Dart。自繪 UI（Impeller 引擎）、多端一致、高度客製介面。適合情境：設計感強、需要一致 UI 的 App",[]],["sec-10-1.1","React Native","語言：JS/TS。渲染原生元件；New Architecture（Fabric、TurboModules）已全面落地。適合情境：已有 React 團隊",[]],["sec-10-1.2","Expo","語言：JS/TS。React Native 官方推薦框架；EAS Build／Update、Expo Router 檔案路由。適合情境：RN 新專案的預設起點",[]],["sec-10-1.3","Kotlin Multiplatform（KMP）","語言：Kotlin。共享商業邏輯、UI 可原生或 Compose Multiplatform；採用率明顯上升。適合情境：想保留原生體驗又共享邏輯",[]],["sec-10-1.4",".NET MAUI","語言：C#。微軟跨平台方案。適合情境：.NET 團隊",[]],["sec-10-1.5","Ionic + Capacitor","語言：Web 技術。以 WebView 包裝網頁為 App。適合情境：Web 團隊快速出 App",[]],["sec-10-1.6","Tauri Mobile","語言：Rust + Web。Tauri 2 支援 iOS／Android。適合情境：已用 Tauri 做桌面",[]],["sec-10-1.7","NativeScript","語言：JS/TS。直接呼叫原生 API。適合情境：特定需求",[]],["sec-10-1.8","Lynx","語言：JS/TS。字節跳動開源的跨平台框架。適合情境：觀察中的新選項",[]],["sec-10-1.9","KuiKly","語言：Kotlin。騰訊開源，支援 Android／iOS／鴻蒙／Web／小程序多端。適合情境：需要支援鴻蒙的中國市場專案",[]]]],["sec-10-2","原生","",[["sec-10-2.0","iOS","",[["sec-10-2.0.0","SwiftUI","SwiftUI 為新專案主流",[]],["sec-10-2.0.1","UIKit","SwiftUI 為新專案主流",[]]]],["sec-10-2.1","Android","",[["sec-10-2.1.0","Jetpack Compose","Compose 為新專案主流",[]],["sec-10-2.1.1","XML View","Compose 為新專案主流",[]]]],["sec-10-2.2","鴻蒙 HarmonyOS NEXT","",[["sec-10-2.2.0","ArkTS + ArkUI","中國市場需求，已不相容 Android APK",[]]]]]],["sec-10-3","其他行動相關","",[["sec-10-3.0","PWA","",[["sec-10-3.0.0","Service Worker","",[]],["sec-10-3.0.1","Web App Manifest","",[]],["sec-10-3.0.2","Workbox","",[]]]],["sec-10-3.1","小程序","",[["sec-10-3.1.0","微信小程序","",[]],["sec-10-3.1.1","Taro","",[]],["sec-10-3.1.2","uni-app（一套程式碼多端）","",[]]]],["sec-10-3.2","行動後端","",[["sec-10-3.2.0","Firebase","",[]],["sec-10-3.2.1","Supabase（見 BaaS）","",[]]]],["sec-10-3.3","行動 CI/CD","",[["sec-10-3.3.0","Fastlane","",[]],["sec-10-3.3.1","EAS Build","",[]],["sec-10-3.3.2","Codemagic","",[]],["sec-10-3.3.3","Bitrise","",[]]]],["sec-10-3.4","行動測試","",[["sec-10-3.4.0","Detox","",[]],["sec-10-3.4.1","Maestro","",[]],["sec-10-3.4.2","Appium","",[]],["sec-10-3.4.3","XCTest","",[]],["sec-10-3.4.4","Espresso","",[]]]]]]]],
+["ch-11","桌面應用框架","",[["ch-11.0","Electron","語言：JS/TS + Chromium。VS Code、Slack、Discord 皆用；生態成熟但體積大",[]],["ch-11.1","Tauri","語言：Rust + Web 前端。使用系統 WebView，體積小、記憶體低、安全",[]],["ch-11.2","Wails","語言：Go + Web 前端。Go 版的 Tauri",[]],["ch-11.3","Flutter Desktop","語言：Dart。支援 Windows／macOS／Linux",[]],["ch-11.4","Compose Multiplatform","語言：Kotlin。JetBrains 出品",[]],["ch-11.5",".NET MAUI / WPF / WinUI / Avalonia","語言：C#。Windows 與跨平台 .NET 桌面",[]],["ch-11.6","Qt","語言：C++ / Python（PySide）。工業、嵌入式常用",[]],["ch-11.7","SwiftUI / AppKit","語言：Swift。macOS 原生",[]]]],
+["x-flutter","Flutter 套件","",[["x-flutter.0","狀態管理","",[["x-flutter.0.0","GetX","狀態、路由、相依注入合一，程式碼最少；穩定版為 4.7.3，5.0 仍是預覽版",[],"https://pub.dev/packages/get"],["x-flutter.0.1","Riverpod","編譯期安全的狀態與相依管理，可獨立測試",[],"https://pub.dev/packages/flutter_riverpod"],["x-flutter.0.2","Bloc / flutter_bloc","事件進、狀態出，適合多人團隊",[],"https://pub.dev/packages/flutter_bloc"],["x-flutter.0.3","Provider","官方架構指南使用的相依注入方式",[],"https://pub.dev/packages/provider"],["x-flutter.0.4","get_cli","產生 GetX 專案結構與頁面的指令工具",[],"https://pub.dev/packages/get_cli"]],""],["x-flutter.1","路由與網路","",[["x-flutter.1.0","go_router","Flutter 團隊維護的宣告式路由，功能已完整，以修正錯誤為主",[],"https://pub.dev/packages/go_router"],["x-flutter.1.1","auto_route","以產生程式碼的方式做型別安全路由",[],"https://pub.dev/packages/auto_route"],["x-flutter.1.2","Dio","HTTP 用戶端，支援攔截器、取消與上傳進度",[],"https://pub.dev/packages/dio"],["x-flutter.1.3","retrofit.dart","用註解產生 API 用戶端，底層是 Dio",[],"https://pub.dev/packages/retrofit"]],""],["x-flutter.2","本機資料","",[["x-flutter.2.0","Drift","型別安全的 SQLite，新專案存關聯資料的首選",[],"https://pub.dev/packages/drift"],["x-flutter.2.1","sqflite","直接寫 SQL 的 SQLite 外掛",[],"https://pub.dev/packages/sqflite"],["x-flutter.2.2","hive_ce","Hive 的社群維護版；原本的 hive 多年沒有穩定版更新",[],"https://pub.dev/packages/hive_ce"],["x-flutter.2.3","isar_community","Isar 的社群維護版；原本的 isar 已停滯",[],"https://pub.dev/packages/isar_community"],["x-flutter.2.4","shared_preferences","存少量設定值，不要放機密",[],"https://pub.dev/packages/shared_preferences"],["x-flutter.2.5","flutter_secure_storage","把權杖存進 Keychain 或 Keystore",[],"https://pub.dev/packages/flutter_secure_storage"]],""],["x-flutter.3","程式碼產生與注入","",[["x-flutter.3.0","freezed","產生不可變資料類別與 copyWith",[],"https://pub.dev/packages/freezed"],["x-flutter.3.1","json_serializable","產生 JSON 轉換程式碼",[],"https://pub.dev/packages/json_serializable"],["x-flutter.3.2","get_it / injectable","服務定位器與自動註冊",[],"https://pub.dev/packages/get_it"],["x-flutter.3.3","build_runner","執行各種產生器的工具",[],"https://pub.dev/packages/build_runner"]],""],["x-flutter.4","介面與裝置功能","",[["x-flutter.4.0","flutter_local_notifications","本機通知，也用來在前景顯示 FCM 訊息",[],"https://pub.dev/packages/flutter_local_notifications"],["x-flutter.4.1","cached_network_image","圖片下載與快取",[],"https://pub.dev/packages/cached_network_image"],["x-flutter.4.2","google_maps_flutter","Google 地圖外掛",[],"https://pub.dev/packages/google_maps_flutter"],["x-flutter.4.3","geolocator","取得裝置位置",[],"https://pub.dev/packages/geolocator"],["x-flutter.4.4","permission_handler","統一處理權限請求",[],"https://pub.dev/packages/permission_handler"],["x-flutter.4.5","Flame","建立在 Flutter 上的 2D 遊戲引擎",[],"https://pub.dev/packages/flame"]],""],["x-flutter.5","Firebase 與變現","",[["x-flutter.5.0","firebase_core（FlutterFire）","所有 Firebase 外掛的基礎，用 flutterfire CLI 設定",[],"https://pub.dev/packages/firebase_core"],["x-flutter.5.1","firebase_messaging","Flutter 接收 FCM 推播",[],"https://pub.dev/packages/firebase_messaging"],["x-flutter.5.2","google_mobile_ads","AdMob 官方外掛",[],"https://pub.dev/packages/google_mobile_ads"],["x-flutter.5.3","in_app_purchase","官方內購外掛",[],"https://pub.dev/packages/in_app_purchase"]],""],["x-flutter.6","測試與工作流程","",[["x-flutter.6.0","bloc_test / mocktail","測試 Bloc 與建立假物件",[],"https://pub.dev/packages/bloc_test"],["x-flutter.6.1","Patrol","可以操作系統視窗的整合測試",[],"https://pub.dev/packages/patrol"],["x-flutter.6.2","Melos","管理多套件的 Dart 儲存庫",[],"https://pub.dev/packages/melos"]],""]],"https://pub.dev/"],
+["x-gms","Google Play services 與 Play 平台","",[["x-gms.0","Google Play services SDK","",[["x-gms.0.0","Google Play services（GMS）","預裝在多數 Android 裝置的系統服務，SDK 可獨立於系統更新；沒有 GMS 的裝置（例如部分華為手機）無法使用",[],"https://developers.google.com/android/guides/overview"],["x-gms.0.1","Maps SDK for Android","顯示 Google 地圖與標記",[],"https://developers.google.com/maps/documentation/android-sdk"],["x-gms.0.2","Fused Location Provider","融合 GPS、Wi-Fi 與基地台的定位，比較省電",[],"https://developer.android.com/develop/sensors-and-location/location"],["x-gms.0.3","ML Kit","裝置端的文字辨識、條碼、臉部偵測與翻譯",[],"https://developers.google.com/ml-kit"],["x-gms.0.4","Google Code Scanner","不需要相機權限的掃碼介面",[],"https://developers.google.com/ml-kit/vision/barcode-scanning/code-scanner"],["x-gms.0.5","Google Pay / Wallet API","付款與票券",[],"https://developers.google.com/pay/api/android"],["x-gms.0.6","Cast SDK","投放影音到電視",[],"https://developers.google.com/cast"],["x-gms.0.7","Play Games Services","遊戲登入、成就與排行榜",[],"https://developer.android.com/games/pgs/overview"],["x-gms.0.8","AdMob（Google Mobile Ads）","App 廣告；Android 有新的 Next-Gen SDK",[],"https://developers.google.com/admob/android/next-gen/quick-start"]],""],["x-gms.1","登入與安全","",[["x-gms.1.0","Credential Manager","統一處理 Google 登入、Passkey 與密碼；舊的 Google Sign-In 已從 SDK 移除",[],"https://developer.android.com/identity/sign-in/legacy-gsi-migration"],["x-gms.1.1","Play Integrity API","檢查 App 與裝置是否可信，取代 SafetyNet",[],"https://developer.android.com/google/play/integrity"]],""],["x-gms.2","Google Play 平台函式庫","",[["x-gms.2.0","Play Billing Library","內購與訂閱；2026-08-31 起新 App 與更新需要第 8 版以上",[],"https://developer.android.com/google/play/billing/deprecation-faq"],["x-gms.2.1","In-App Updates","在 App 內提示或強制更新",[],"https://developer.android.com/guide/playcore/in-app-updates"],["x-gms.2.2","In-App Review","在 App 內請使用者評分",[],"https://developer.android.com/guide/playcore/in-app-review"],["x-gms.2.3","Play Feature Delivery / Asset Delivery","依需求下載功能模組與大型素材",[],"https://developer.android.com/guide/playcore/feature-delivery"],["x-gms.2.4","Android App Bundle","上架 Google Play 使用的格式，依裝置產生較小的 APK",[],"https://developer.android.com/guide/app-bundle"]],""]],"https://developers.google.com/android"],
+["x-jetpack","Android Jetpack（AndroidX）","",[["x-jetpack.0","介面","",[["x-jetpack.0.0","Jetpack Compose","宣告式 UI，新專案的預設",[],"https://developer.android.com/compose"],["x-jetpack.0.1","Material 3","Compose 的 Material Design 元件",[],"https://developer.android.com/develop/ui/compose/designsystems/material3"],["x-jetpack.0.2","Navigation 3","專為 Compose 設計的導覽函式庫，已是穩定版",[],"https://developer.android.com/guide/navigation/navigation-3"],["x-jetpack.0.3","Glance","用 Compose 語法寫桌面小工具",[],"https://developer.android.com/develop/ui/compose/glance"],["x-jetpack.0.4","Paging 3","分頁載入清單",[],"https://developer.android.com/topic/libraries/architecture/paging/v3-overview"],["x-jetpack.0.5","Core SplashScreen","相容舊版系統的啟動畫面",[],"https://developer.android.com/develop/ui/views/launch/splash-screen"]],""],["x-jetpack.1","架構","",[["x-jetpack.1.0","ViewModel","保存畫面狀態，旋轉螢幕不會遺失",[],"https://developer.android.com/topic/libraries/architecture/viewmodel"],["x-jetpack.1.1","Lifecycle","依畫面生命週期安全地收集資料流",[],"https://developer.android.com/topic/libraries/architecture/lifecycle"],["x-jetpack.1.2","Hilt","官方建議的相依注入，建立在 Dagger 上",[],"https://developer.android.com/training/dependency-injection/hilt-android"],["x-jetpack.1.3","App Startup","集中管理初始化順序",[],"https://developer.android.com/topic/libraries/app-startup"]],""],["x-jetpack.2","資料與背景工作","",[["x-jetpack.2.0","Room","SQLite 的型別安全封裝；Room 3 已推出穩定版並支援 Kotlin Multiplatform",[],"https://developer.android.com/jetpack/androidx/releases/room3"],["x-jetpack.2.1","DataStore","以協程存設定值，取代 SharedPreferences",[],"https://developer.android.com/topic/libraries/architecture/datastore"],["x-jetpack.2.2","WorkManager","保證會執行的背景工作，重開機後仍有效",[],"https://developer.android.com/develop/background-work/background-tasks/persistent"]],""],["x-jetpack.3","媒體與裝置","",[["x-jetpack.3.0","Media3（ExoPlayer）","影音播放、背景播放與剪輯",[],"https://developer.android.com/media/media3"],["x-jetpack.3.1","CameraX","簡化不同裝置差異的相機函式庫",[],"https://developer.android.com/media/camera/camerax"],["x-jetpack.3.2","Biometric","指紋與臉部驗證",[],"https://developer.android.com/identity/sign-in/biometric-auth"],["x-jetpack.3.3","Health Connect","讀寫健康與運動資料",[],"https://developer.android.com/health-and-fitness/guides/health-connect"]],""],["x-jetpack.4","品質","",[["x-jetpack.4.0","Macrobenchmark / Baseline Profiles","量測並改善啟動與捲動速度",[],"https://developer.android.com/topic/performance/baselineprofiles/overview"],["x-jetpack.4.1","Compose UI Test","測試 Compose 畫面",[],"https://developer.android.com/develop/ui/compose/testing"]],""]],"https://developer.android.com/jetpack/androidx/versions"],
+["x-android","Android 常用第三方套件","",[["x-android.0","Kotlin Coroutines / Flow","非同步與資料流的標準做法",[],"https://kotlinlang.org/docs/coroutines-overview.html"],["x-android.1","Retrofit","用介面宣告 REST API",[],"https://square.github.io/retrofit/"],["x-android.2","OkHttp","HTTP 用戶端與攔截器",[],"https://square.github.io/okhttp/"],["x-android.3","Ktor Client","Kotlin 原生 HTTP 用戶端，可跨平台",[],"https://ktor.io/"],["x-android.4","kotlinx.serialization","Kotlin 官方序列化",[],"https://github.com/Kotlin/kotlinx.serialization"],["x-android.5","Moshi","JSON 解析",[],"https://github.com/square/moshi"],["x-android.6","Coil","Kotlin 優先的圖片載入，支援 Compose",[],"https://coil-kt.github.io/coil/"],["x-android.7","Glide","老牌圖片載入，XML 專案常見",[],"https://bumptech.github.io/glide/"],["x-android.8","Koin","不產生程式碼的相依注入，可用於 KMP",[],"https://insert-koin.io/"],["x-android.9","SQLDelight","由 SQL 產生 Kotlin 型別，可跨平台",[],"https://github.com/sqldelight/sqldelight"],["x-android.10","LeakCanary","自動偵測記憶體洩漏",[],"https://square.github.io/leakcanary/"],["x-android.11","Timber","簡潔的日誌工具",[],"https://github.com/JakeWharton/timber"],["x-android.12","Turbine","測試 Flow",[],"https://github.com/cashapp/turbine"],["x-android.13","MockK","Kotlin 的模擬物件函式庫",[],"https://mockk.io/"]],"https://github.com/android/nowinandroid"],
+["x-firebase","Firebase 全產品","",[["x-firebase.0","建置後端","",[["x-firebase.0.0","Firebase Authentication","Email、手機、Google 與 Apple 登入",[],"https://firebase.google.com/docs/auth"],["x-firebase.0.1","Cloud Firestore","即時同步的文件資料庫，支援離線",[],"https://firebase.google.com/docs/firestore"],["x-firebase.0.2","Realtime Database","較早的 JSON 即時資料庫，適合在線狀態",[],"https://firebase.google.com/docs/database"],["x-firebase.0.3","Firebase SQL Connect（原 Data Connect）","以 PostgreSQL 為底的關聯式資料服務",[],"https://firebase.google.com/docs/sql-connect"],["x-firebase.0.4","Cloud Storage for Firebase","存使用者上傳的檔案",[],"https://firebase.google.com/docs/storage"],["x-firebase.0.5","Cloud Functions for Firebase","由事件或 HTTP 觸發的後端函式",[],"https://firebase.google.com/docs/functions"],["x-firebase.0.6","Firebase Hosting / App Hosting","靜態網站與全端框架託管",[],"https://firebase.google.com/docs/hosting"],["x-firebase.0.7","Firebase AI Logic","從 App 安全地呼叫 Gemini",[],"https://firebase.google.com/docs/ai-logic"]],""],["x-firebase.1","推播與互動","",[["x-firebase.1.0","FCM（Cloud Messaging）","免費推播到 Android、iOS 與網頁；目標識別碼正從 registration token 改為 Firebase Installation ID（FID）",[],"https://firebase.google.com/docs/cloud-messaging"],["x-firebase.1.1","In-App Messaging","在 App 內顯示活動訊息",[],"https://firebase.google.com/docs/in-app-messaging"],["x-firebase.1.2","Remote Config","不更新 App 就能改設定與功能開關",[],"https://firebase.google.com/docs/remote-config"],["x-firebase.1.3","A/B Testing","搭配 Remote Config 或 FCM 做實驗",[],"https://firebase.google.com/docs/ab-testing"],["x-firebase.1.4","Dynamic Links（即將關閉）","2027-01-11 關閉，改用 App Links 與 Universal Links",[],"https://firebase.google.com/support/dynamic-links-faq"]],""],["x-firebase.2","品質與分析","",[["x-firebase.2.0","Crashlytics","當機回報與分組",[],"https://firebase.google.com/docs/crashlytics"],["x-firebase.2.1","Performance Monitoring","啟動與網路耗時監測",[],"https://firebase.google.com/docs/perf-mon"],["x-firebase.2.2","Google Analytics for Firebase","事件與受眾分析",[],"https://firebase.google.com/docs/analytics"],["x-firebase.2.3","App Check","擋掉不是由正版 App 發出的請求",[],"https://firebase.google.com/docs/app-check"],["x-firebase.2.4","App Distribution","發送測試版給測試人員",[],"https://firebase.google.com/docs/app-distribution"],["x-firebase.2.5","Test Lab","在雲端實機跑測試",[],"https://firebase.google.com/docs/test-lab"],["x-firebase.2.6","Firebase Local Emulator Suite","在本機模擬資料庫、函式與登入",[],"https://firebase.google.com/docs/emulator-suite"]],""]],"https://firebase.google.com/docs"],
+["x-ios","iOS 框架與套件","",[["x-ios.0","Apple 框架","",[["x-ios.0.0","SwiftUI","宣告式 UI，新專案主流",[],"https://developer.apple.com/documentation/swiftui"],["x-ios.0.1","UIKit","命令式 UI，既有專案與細部控制",[],"https://developer.apple.com/documentation/uikit"],["x-ios.0.2","SwiftData","以 Swift 巨集定義的資料儲存，建立在 Core Data 上",[],"https://developer.apple.com/documentation/swiftdata"],["x-ios.0.3","Core Data","較早的物件儲存框架",[],"https://developer.apple.com/documentation/coredata"],["x-ios.0.4","Combine","響應式資料流，新程式多改用 async／await",[],"https://developer.apple.com/documentation/combine"],["x-ios.0.5","APNs","Apple 推播服務，FCM 在 iOS 上也經由它送達",[],"https://developer.apple.com/documentation/usernotifications"],["x-ios.0.6","StoreKit 2","內購與訂閱",[],"https://developer.apple.com/documentation/storekit"],["x-ios.0.7","WidgetKit","小工具與即時動態",[],"https://developer.apple.com/documentation/widgetkit"],["x-ios.0.8","MapKit","Apple 地圖",[],"https://developer.apple.com/documentation/mapkit"],["x-ios.0.9","Core ML","裝置端模型推論",[],"https://developer.apple.com/documentation/coreml"],["x-ios.0.10","ARKit / RealityKit","擴增實境",[],"https://developer.apple.com/documentation/realitykit"],["x-ios.0.11","HealthKit","健康資料",[],"https://developer.apple.com/documentation/healthkit"],["x-ios.0.12","Swift Testing","新的官方測試框架",[],"https://developer.apple.com/documentation/testing"]],""],["x-ios.1","第三方與工具","",[["x-ios.1.0","Swift Package Manager","官方套件管理",[],"https://www.swift.org/documentation/package-manager/"],["x-ios.1.1","CocoaPods","較早的套件管理，既有專案常見",[],"https://cocoapods.org/"],["x-ios.1.2","The Composable Architecture","單向資料流架構，重視測試",[],"https://github.com/pointfreeco/swift-composable-architecture"],["x-ios.1.3","Alamofire","HTTP 用戶端",[],"https://github.com/Alamofire/Alamofire"],["x-ios.1.4","Kingfisher","圖片下載與快取",[],"https://github.com/onevcat/Kingfisher"],["x-ios.1.5","SwiftLint","程式碼風格檢查",[],"https://github.com/realm/SwiftLint"]],""]],"https://developer.apple.com/documentation"],
+["x-rn","React Native 套件","",[["x-rn.0","Expo Router","檔案式路由與深層連結",[],"https://docs.expo.dev/router/introduction/"],["x-rn.1","React Navigation","導覽函式庫，可用程式定義結構",[],"https://reactnavigation.org/"],["x-rn.2","Reanimated","在 UI 執行緒跑動畫；第 4 版只支援 New Architecture",[],"https://docs.swmansion.com/react-native-reanimated/"],["x-rn.3","Gesture Handler","原生手勢處理",[],"https://docs.swmansion.com/react-native-gesture-handler/"],["x-rn.4","FlashList","高效能清單；第 2 版只支援 New Architecture",[],"https://shopify.github.io/flash-list/"],["x-rn.5","MMKV","快速的鍵值儲存",[],"https://github.com/mrousavy/react-native-mmkv"],["x-rn.6","WatermelonDB","大量資料的離線資料庫",[],"https://github.com/Nozbe/WatermelonDB"],["x-rn.7","NativeWind","用 Tailwind 語法寫樣式",[],"https://www.nativewind.dev/"],["x-rn.8","React Native Firebase","原生 Firebase SDK 的封裝，含 FCM",[],"https://rnfirebase.io/"],["x-rn.9","expo-notifications","本機與遠端通知",[],"https://docs.expo.dev/versions/latest/sdk/notifications/"],["x-rn.10","VisionCamera","相機與即時影像處理",[],"https://github.com/mrousavy/react-native-vision-camera"]],"https://reactnative.directory/"],
+["x-growth","App 變現、推播與分析","",[["x-growth.0","RevenueCat","跨平台訂閱管理與收據驗證",[],"https://www.revenuecat.com/docs/"],["x-growth.1","OneSignal","跨平台推播與訊息行銷",[],"https://documentation.onesignal.com/"],["x-growth.2","AppsFlyer / Adjust","安裝來源歸因",[],"https://www.appsflyer.com/"],["x-growth.3","AppLovin MAX","廣告聚合平台",[],"https://www.applovin.com/"],["x-growth.4","Branch","深層連結與歸因，可取代 Dynamic Links",[],"https://www.branch.io/"]],"https://www.revenuecat.com/docs/"]
+]],
+["part-4", "後端與資料", "", [
+["ch-12","後端框架","",[["sec-12-1","Node.js / TypeScript","",[["sec-12-1.0","Express","最老牌、極簡，仍大量存在；Express 5 已正式發布。適合：學習、維護舊專案",[]],["sec-12-1.1","Fastify","高效能、schema 驗證、外掛系統。適合：新 API 專案",[]],["sec-12-1.2","NestJS","類 Angular／Spring 的架構（DI、模組、裝飾器）。適合：企業級、大型團隊",[]],["sec-12-1.3","Hono","超輕量、跨執行環境（Node／Bun／Deno／Cloudflare Workers）。適合：邊緣運算 API",[]],["sec-12-1.4","Elysia","Bun 原生、型別安全。適合：Bun 專案",[]],["sec-12-1.5","Koa","Express 原班人馬的精簡版。適合：輕量專案",[]],["sec-12-1.6","AdonisJS","類 Laravel 的全功能 Node 框架。適合：想要「電池全包」的 Node 開發者",[]]]],["sec-12-2","Python","",[["sec-12-2.0","Django","電池全包：ORM、Admin、認證、表單、遷移；DRF 做 API。適合：全端網站、內容平台、後台系統（詳見重點解析）",[]],["sec-12-2.1","FastAPI","非同步、型別提示、自動產生 OpenAPI 文件。適合：現代 API、AI／ML 後端",[]],["sec-12-2.2","Flask","微框架、彈性高。適合：小型服務、教學",[]],["sec-12-2.3","Litestar","高效能非同步框架。適合：FastAPI 替代",[]],["sec-12-2.4","Django Ninja","在 Django 中以 FastAPI 風格寫 API。適合：想要 Django 生態 + 型別化 API",[]]]],["sec-12-3","PHP","",[["sec-12-3.0","Laravel","優雅語法、完整生態（Eloquent、Queue、Livewire、Inertia）。適合：全端網站、SaaS、電商（詳見重點解析）",[]],["sec-12-3.1","Symfony","元件化、企業級，Laravel 底層也使用其元件。適合：大型企業專案",[]],["sec-12-3.2","CodeIgniter","輕量、上手快。適合：小型專案、舊系統",[]],["sec-12-3.3","Slim","微框架。適合：小型 API",[]]]],["sec-12-4","Java / Kotlin","",[["sec-12-4.0","Spring Boot","Java 後端絕對主流，生態最完整（Spring Security、Spring Data、Spring Cloud）",[]],["sec-12-4.1","Quarkus","雲原生、GraalVM 原生映像、快速啟動",[]],["sec-12-4.2","Micronaut","編譯期 DI、低記憶體",[]],["sec-12-4.3","Ktor","Kotlin 原生非同步框架",[]],["sec-12-4.4","Vert.x","反應式、高併發",[]]]],["sec-12-5","Go","",[["sec-12-5.0","net/http（標準庫）","Go 1.22 起路由增強，許多專案直接使用",[]],["sec-12-5.1","Gin","最普及、效能好",[]],["sec-12-5.2","Echo","簡潔、中介層豐富",[]],["sec-12-5.3","Fiber","類 Express API",[]],["sec-12-5.4","Chi","輕量、相容標準庫",[]]]],["sec-12-6","其他語言","",[["sec-12-6.0","Rust","",[["sec-12-6.0.0","Axum（Tokio 官方生態）","",[]],["sec-12-6.0.1","Actix Web","",[]],["sec-12-6.0.2","Rocket","",[]],["sec-12-6.0.3","Loco（類 Rails）","",[]]]],["sec-12-6.1","C#","",[["sec-12-6.1.0","ASP.NET Core","Minimal API、MVC、Blazor",[]]]],["sec-12-6.2","Ruby","",[["sec-12-6.2.0","Ruby on Rails","慣例優於設定，Hotwire",[]]]],["sec-12-6.3","Elixir","",[["sec-12-6.3.0","Phoenix（LiveView 即時互動）","",[]]]]]]]],
+["ch-13","API 風格與 API 工具","",[["sec-13-1","API 風格","",[["sec-13-1.0","REST","以資源與 HTTP 動詞設計，最普及。適合：公開 API、通用後端",[]],["sec-13-1.1","GraphQL","客戶端指定所需欄位，單一端點。適合：多前端、複雜資料關聯",[]],["sec-13-1.2","gRPC","Protocol Buffers、HTTP/2、高效能。適合：微服務內部通訊",[]],["sec-13-1.3","tRPC / oRPC","TS 端到端型別安全 RPC。適合：同一 monorepo 的 TS 全端",[]],["sec-13-1.4","WebSocket","雙向即時通訊。適合：聊天、協作、遊戲",[]],["sec-13-1.5","SSE（Server-Sent Events）","伺服器單向推送。適合：通知、AI 串流輸出",[]],["sec-13-1.6","Webhook","事件回呼。適合：第三方整合（金流、GitHub）",[]]]],["sec-13-2","API 工具分層","",[["sec-13-2.0","設計 / 規格","",[["sec-13-2.0.0","OpenAPI（Swagger）","",[]],["sec-13-2.0.1","Stoplight","",[]],["sec-13-2.0.2","SwaggerHub","",[]],["sec-13-2.0.3","TypeSpec","",[]],["sec-13-2.0.4","AsyncAPI","",[]]]],["sec-13-2.1","除錯 / 協作","",[["sec-13-2.1.0","Postman","",[]],["sec-13-2.1.1","Insomnia","",[]],["sec-13-2.1.2","Bruno","離線、Git 友好",[]],["sec-13-2.1.3","Hoppscotch","",[]],["sec-13-2.1.4","Apifox","",[]],["sec-13-2.1.5","Thunder Client（VS Code）","",[]],["sec-13-2.1.6","HTTPie","",[]]]],["sec-13-2.2","文件產生","",[["sec-13-2.2.0","Swagger UI","",[]],["sec-13-2.2.1","Redoc","",[]],["sec-13-2.2.2","Scalar","",[]],["sec-13-2.2.3","Mintlify","",[]]]],["sec-13-2.3","Mock","",[["sec-13-2.3.0","Prism","",[]],["sec-13-2.3.1","MSW","",[]],["sec-13-2.3.2","Mockoon","",[]],["sec-13-2.3.3","WireMock","",[]]]],["sec-13-2.4","閘道 / 治理","",[["sec-13-2.4.0","Kong Konnect","",[]],["sec-13-2.4.1","Apigee","",[]],["sec-13-2.4.2","AWS API Gateway","",[]],["sec-13-2.4.3","Tyk","",[]],["sec-13-2.4.4","Gravitee","",[]],["sec-13-2.4.5","Azure API Management","",[]]]],["sec-13-2.5","全生命週期 / 整合平台","",[["sec-13-2.5.0","MuleSoft Anypoint","",[]],["sec-13-2.5.1","Boomi","",[]]]],["sec-13-2.6","GraphQL 工具","",[["sec-13-2.6.0","Apollo Server／Studio","",[]],["sec-13-2.6.1","GraphQL Yoga","",[]],["sec-13-2.6.2","Hasura","",[]],["sec-13-2.6.3","Pothos","",[]],["sec-13-2.6.4","Strawberry（Python）","",[]]]]]]]],
+["ch-14","SQL 資料庫","",[["sec-14-1","關係型資料庫","",[["sec-14-1.0","PostgreSQL","授權：開源（PostgreSQL License）。功能最完整的開源 RDBMS：JSONB、全文搜尋、擴充套件（pgvector、PostGIS）；新專案最受信任的預設選擇。適合情境：幾乎所有新專案（詳見重點解析）",[]],["sec-14-1.1","MySQL","授權：開源（GPL）/ 商用。存量巨大、LAMP 經典組合；WordPress、Laravel 傳統搭配。適合情境：Web 應用、既有系統",[]],["sec-14-1.2","MariaDB","授權：開源。MySQL 分支，相容性高。適合情境：MySQL 替代",[]],["sec-14-1.3","SQLite","授權：公有領域。單一檔案、零設定、嵌入式；行動 App 與邊緣運算常用。適合情境：原型、行動 App、小型網站、測試",[]],["sec-14-1.4","Microsoft SQL Server","授權：商用。微軟生態、.NET 整合。適合情境：傳統企業",[]],["sec-14-1.5","Oracle Database","授權：商用。金融、電信等大型企業標配。適合情境：傳統大型企業",[]]]],["sec-14-2","分散式 SQL / NewSQL","",[["sec-14-2.0","CockroachDB","相容 PostgreSQL 協定、全球分散",[]],["sec-14-2.1","TiDB","相容 MySQL、HTAP",[]],["sec-14-2.2","YugabyteDB","相容 PostgreSQL",[]],["sec-14-2.3","Google Spanner","全球一致性",[]],["sec-14-2.4","PlanetScale","基於 Vitess 的 MySQL 託管，也提供 Postgres",[]]]],["sec-14-3","雲端託管資料庫服務","",[["sec-14-3.0","Neon","底層：PostgreSQL。Serverless、分支（branching）、可縮至零；Vercel Marketplace 預設 Postgres 方案",[]],["sec-14-3.1","Supabase","底層：PostgreSQL。附 Auth、Storage、Realtime（見 BaaS）",[]],["sec-14-3.2","Prisma Postgres","底層：PostgreSQL。Prisma 官方託管",[]],["sec-14-3.3","Turso","底層：SQLite（libSQL）。邊緣分散式 SQLite",[]],["sec-14-3.4","Cloudflare D1","底層：SQLite。Workers 原生資料庫",[]],["sec-14-3.5","AWS RDS / Aurora","底層：PostgreSQL／MySQL。企業級託管",[]],["sec-14-3.6","Google Cloud SQL / AlloyDB","底層：PostgreSQL／MySQL。GCP 託管",[]],["sec-14-3.7","Azure Database","底層：PostgreSQL／MySQL／SQL Server。Azure 託管",[]]]],["sec-14-4","資料倉儲 / 分析型","",[["sec-14-4.0","Snowflake","雲端資料倉儲，計算儲存分離",[]],["sec-14-4.1","Databricks","Lakehouse、Spark、AI",[]],["sec-14-4.2","Google BigQuery","Serverless 資料倉儲",[]],["sec-14-4.3","ClickHouse","開源列式 OLAP，極快",[]],["sec-14-4.4","DuckDB","嵌入式分析資料庫（「分析界的 SQLite」）",[]],["sec-14-4.5","Amazon Redshift","AWS 資料倉儲",[]]]]]],
+["ch-15","NoSQL / 快取 / 搜尋 / 向量資料庫","",[["ch-15.0","文件型","",[["ch-15.0.0","MongoDB","最普及的 NoSQL，Atlas 雲端託管",[]],["ch-15.0.1","Firestore","Firebase 即時文件資料庫",[]],["ch-15.0.2","Couchbase","文件型",[]],["ch-15.0.3","CouchDB","文件型",[]]]],["ch-15.1","鍵值 / 寬欄","",[["ch-15.1.0","DynamoDB","AWS Serverless 鍵值資料庫",[]],["ch-15.1.1","Cassandra","超大規模寫入",[]],["ch-15.1.2","ScyllaDB","超大規模寫入",[]]]],["ch-15.2","快取 / 記憶體資料庫","",[["ch-15.2.0","Redis","快取、Session、排行榜、Pub/Sub、Streams；授權已多次變動",[]],["ch-15.2.1","Valkey","Linux 基金會的 Redis 開源分支",[]],["ch-15.2.2","Upstash","Serverless Redis（按請求計費）",[]],["ch-15.2.3","Memcached","純快取",[]],["ch-15.2.4","Dragonfly","相容 Redis 的高效能替代",[]]]],["ch-15.3","全文搜尋","",[["ch-15.3.0","Elasticsearch / OpenSearch","日誌與搜尋重量級方案",[]],["ch-15.3.1","Meilisearch","開源、易用、即時搜尋",[]],["ch-15.3.2","Typesense","開源、容錯搜尋",[]],["ch-15.3.3","Algolia","商用 SaaS 搜尋",[]],["ch-15.3.4","PostgreSQL 全文搜尋","小規模時可省一個元件",[]]]],["ch-15.4","向量資料庫","",[["ch-15.4.0","pgvector","PostgreSQL 擴充，最省事的選擇",[]],["ch-15.4.1","Pinecone","全託管向量資料庫",[]],["ch-15.4.2","Qdrant","開源向量資料庫",[]],["ch-15.4.3","Weaviate","開源向量資料庫",[]],["ch-15.4.4","Milvus","開源向量資料庫",[]],["ch-15.4.5","Chroma","開源向量資料庫",[]]]],["ch-15.5","圖資料庫","",[["ch-15.5.0","Neo4j","關係網路、推薦系統",[]]]],["ch-15.6","時序資料庫","",[["ch-15.6.0","TimescaleDB","IoT、監控指標",[]],["ch-15.6.1","InfluxDB","IoT、監控指標",[]]]]]],
+["ch-16","ORM / 資料庫存取層","",[["sec-16-1","Node.js / TypeScript","",[["sec-16-1.0","Prisma","類型：ORM。Schema-first、型別安全、DX 優秀；新版移除 Rust 引擎（詳見重點解析）",[]],["sec-16-1.1","Drizzle ORM","類型：輕量 ORM / 查詢建構器。貼近 SQL、TS 原生定義 schema、Serverless 友好",[]],["sec-16-1.2","Kysely","類型：查詢建構器。型別安全 SQL builder",[]],["sec-16-1.3","TypeORM","類型：ORM。裝飾器風格，NestJS 舊專案常見",[]],["sec-16-1.4","MikroORM","類型：ORM。Unit of Work、Data Mapper 模式",[]],["sec-16-1.5","Sequelize","類型：ORM。老牌，維護舊專案",[]],["sec-16-1.6","Knex.js","類型：查詢建構器。老牌 SQL builder",[]],["sec-16-1.7","Mongoose","類型：ODM。MongoDB 專用",[]]]],["sec-16-2","其他語言","",[["sec-16-2.0","Python","",[["sec-16-2.0.0","Django ORM","內建",[]],["sec-16-2.0.1","SQLAlchemy 2.0","最強大",[]],["sec-16-2.0.2","SQLModel（FastAPI 作者出品）","",[]],["sec-16-2.0.3","Tortoise ORM","",[]],["sec-16-2.0.4","Peewee","",[]]]],["sec-16-2.1","PHP","",[["sec-16-2.1.0","Eloquent","Laravel 內建，Active Record",[]],["sec-16-2.1.1","Doctrine","Symfony，Data Mapper",[]]]],["sec-16-2.2","Java","",[["sec-16-2.2.0","Spring Data JPA / Hibernate","",[]],["sec-16-2.2.1","MyBatis / MyBatis-Plus（華語圈常見）","",[]],["sec-16-2.2.2","jOOQ","",[]]]],["sec-16-2.3","Go","",[["sec-16-2.3.0","GORM","",[]],["sec-16-2.3.1","sqlc","由 SQL 產生型別安全程式碼",[]],["sec-16-2.3.2","sqlx","",[]],["sec-16-2.3.3","Ent","",[]],["sec-16-2.3.4","Bun","",[]]]],["sec-16-2.4","Rust","",[["sec-16-2.4.0","Diesel","",[]],["sec-16-2.4.1","SeaORM","",[]],["sec-16-2.4.2","SQLx","",[]]]],["sec-16-2.5","C#","",[["sec-16-2.5.0","Entity Framework Core","",[]],["sec-16-2.5.1","Dapper","",[]]]],["sec-16-2.6","Ruby","",[["sec-16-2.6.0","Active Record（Rails）","",[]]]]]],["sec-16-3","資料庫遷移（Migration）工具","",[["sec-16-3.0","Prisma Migrate / Drizzle Kit","TS ORM 內建",[]],["sec-16-3.1","Django migrations / Laravel migrations","框架內建",[]],["sec-16-3.2","Alembic","SQLAlchemy 遷移",[]],["sec-16-3.3","Flyway / Liquibase","Java 生態、語言無關",[]],["sec-16-3.4","Atlas","宣告式 schema 管理",[]]]]]],
+["ch-17","CMS 內容管理系統","",[["sec-17-1","傳統 / 混合式 CMS","",[["sec-17-1.0","WordPress","語言：PHP。約占已知 CMS 網站的六成；外掛與主題生態龐大；Gutenberg 區塊編輯器；也可當 Headless（REST API／WPGraphQL）",[]],["sec-17-1.1","Drupal","語言：PHP（Symfony）。企業級、權限細緻、混合式（hybrid）",[]],["sec-17-1.2","Joomla","語言：PHP。老牌 CMS",[]],["sec-17-1.3","Wagtail","語言：Python（Django）。Django 生態最受歡迎 CMS",[]],["sec-17-1.4","Statamic","語言：PHP（Laravel）。以檔案為主的 Laravel CMS",[]],["sec-17-1.5","Craft CMS","語言：PHP。設計師與內容團隊喜愛",[]],["sec-17-1.6","Shopify / WooCommerce","語言：SaaS / PHP。電商型內容平台",[]],["sec-17-1.7","Wix / Squarespace / Webflow","語言：SaaS。無程式碼網站建置",[]]]],["sec-17-2","Headless / API-first CMS","",[["sec-17-2.0","Strapi","類型：開源、自架。Node.js／TS，最知名的開源 Headless CMS；REST + GraphQL（詳見重點解析）",[]],["sec-17-2.1","Payload","類型：開源、自架。TS 原生、可直接安裝進 Next.js 專案、程式碼即設定",[]],["sec-17-2.2","Directus","類型：Source-available（BSL）。直接包裝既有 SQL 資料庫成 API 與後台；自 v10 起改採 BSL 授權，大型企業商用需付費",[]],["sec-17-2.3","Sanity","類型：SaaS。即時協作、GROQ 查詢語言、高度客製化編輯器",[]],["sec-17-2.4","Contentful","類型：SaaS。企業級 Headless CMS 老牌",[]],["sec-17-2.5","Storyblok","類型：SaaS。視覺化編輯器",[]],["sec-17-2.6","Hygraph","類型：SaaS。GraphQL 原生",[]],["sec-17-2.7","Ghost","類型：開源。專注發布、電子報、會員訂閱",[]],["sec-17-2.8","KeystoneJS","類型：開源。Node.js + GraphQL",[]],["sec-17-2.9","TinaCMS / Decap CMS","類型：Git-based。內容存在 Git 倉庫的 Markdown 中",[]],["sec-17-2.10","Keystatic","類型：Git-based。適合 Astro／Next.js 的檔案式 CMS",[]]]],["sec-17-3","後台管理面板產生器","",[["sec-17-3.0","Filament","生態：Laravel，快速產生後台",[]],["sec-17-3.1","Laravel Nova","生態：Laravel 官方付費後台",[]],["sec-17-3.2","Django Admin","生態：Django 內建（框架最大賣點之一）",[]],["sec-17-3.3","React Admin / Refine","生態：React 後台框架",[]],["sec-17-3.4","AdminJS","生態：Node.js 後台",[]]]]]],
+["ch-18","BaaS 後端即服務","",[["ch-18.0","Supabase","以 PostgreSQL 為核心，開源可自架；Auth、Storage、Realtime、Edge Functions、pgvector。適合：Web／行動 MVP、想要 SQL 的開發者",[]],["ch-18.1","Firebase","Google 生態；Firestore、Auth、FCM 推播、Hosting、Crashlytics；SQL Connect（原 Data Connect）提供 Postgres。適合：行動端優先、Google 整合",[]],["ch-18.2","Appwrite","可自架的 Firebase 替代。適合：自主控管資料",[]],["ch-18.3","PocketBase","Go 撰寫的單一執行檔後端（SQLite）。適合：個人專案、小型應用",[]],["ch-18.4","Convex","響應式資料庫 + 伺服器函式，TS 原生。適合：即時協作應用",[]],["ch-18.5","Nhost","Postgres + Hasura GraphQL。適合：GraphQL 偏好",[]],["ch-18.6","AWS Amplify","AWS 全端開發平台。適合：AWS 生態",[]]]],
+["ch-19","認證與授權","",[["sec-19-1","方案","",[["sec-19-1.0","函式庫（自架）","",[["sec-19-1.0.0","Auth.js（NextAuth）","Next.js 生態老牌認證函式庫",[]],["sec-19-1.0.1","Better Auth","TS 新興熱門認證框架，功能完整（2FA、組織、Passkey）",[]],["sec-19-1.0.2","Passport.js","Node.js 老牌策略式認證",[]],["sec-19-1.0.3","Lucia","已轉為教學資源，不再作為函式庫維護",[]]]],["sec-19-1.1","託管服務","",[["sec-19-1.1.0","Clerk","提供預製 UI 元件，Next.js 整合極佳",[]],["sec-19-1.1.1","Auth0（Okta）","企業級身分平台",[]],["sec-19-1.1.2","WorkOS","企業 SSO／SCIM",[]],["sec-19-1.1.3","Supabase Auth / Firebase Auth","BaaS 內建",[]],["sec-19-1.1.4","Amazon Cognito","AWS 身分服務",[]],["sec-19-1.1.5","Kinde","新興託管認證",[]],["sec-19-1.1.6","Stytch","新興託管認證",[]],["sec-19-1.1.7","Descope","新興託管認證",[]]]],["sec-19-1.2","自架身分伺服器","",[["sec-19-1.2.0","Keycloak","開源 IAM，企業常用",[]],["sec-19-1.2.1","Ory","開源身分方案",[]],["sec-19-1.2.2","Zitadel","開源身分方案",[]],["sec-19-1.2.3","Authentik","開源身分方案",[]],["sec-19-1.2.4","Logto","開源身分方案",[]]]],["sec-19-1.3","框架內建","",[["sec-19-1.3.0","Laravel Sanctum／Breeze／Fortify／Socialite","Laravel 認證全家桶",[]],["sec-19-1.3.1","Django auth","Django 認證",[]],["sec-19-1.3.2","django-allauth","Django 認證",[]],["sec-19-1.3.3","SimpleJWT","Django 認證",[]],["sec-19-1.3.4","Spring Security","Java",[]]]],["sec-19-1.4","授權（權限）","",[["sec-19-1.4.0","CASL","RBAC／ABAC／ReBAC",[]],["sec-19-1.4.1","Casbin","RBAC／ABAC／ReBAC",[]],["sec-19-1.4.2","OpenFGA","RBAC／ABAC／ReBAC",[]],["sec-19-1.4.3","Permit.io","RBAC／ABAC／ReBAC",[]],["sec-19-1.4.4","Oso","RBAC／ABAC／ReBAC",[]]]]]],["sec-19-2","關鍵概念","",[["sec-19-2.0","Session vs JWT","Session 存伺服器端易於撤銷；JWT 無狀態但撤銷困難",[]],["sec-19-2.1","OAuth 2.0 / OpenID Connect","第三方登入（Google、GitHub、LINE、Apple）",[]],["sec-19-2.2","Passkeys（WebAuthn）","無密碼登入新標準",[]],["sec-19-2.3","MFA / 2FA","TOTP、簡訊、硬體金鑰",[]],["sec-19-2.4","RBAC / ABAC","角色型／屬性型權限控管",[]]]]]],
+["ch-20","訊息佇列 / 事件流 / 背景任務","",[["sec-20-1","訊息中介軟體","",[["sec-20-1.0","Apache Kafka","高吞吐事件流、可回放。適合：大規模事件驅動、資料管線",[]],["sec-20-1.1","RabbitMQ","複雜路由、可靠逐訊息確認。適合：任務佇列、服務解耦",[]],["sec-20-1.2","Redis（Streams / Pub/Sub / List）","輕量佇列、快取兼用。適合：中小規模",[]],["sec-20-1.3","NATS","極輕量、高效能訊息系統。適合：雲原生微服務",[]],["sec-20-1.4","Apache Pulsar","多租戶、分層儲存。適合：大型平台",[]],["sec-20-1.5","AWS SQS / SNS、Google Pub/Sub、Azure Service Bus","雲端託管。適合：雲端原生",[]]]],["sec-20-2","背景任務 / 工作流程","",[["sec-20-2.0","BullMQ","生態：Node.js。基於 Redis 的任務佇列",[]],["sec-20-2.1","Celery","生態：Python。Django／Flask 背景任務標準",[]],["sec-20-2.2","RQ / Dramatiq / Huey","生態：Python。較輕量替代",[]],["sec-20-2.3","Laravel Queue + Horizon","生態：PHP。Laravel 內建佇列與監控面板",[]],["sec-20-2.4","Sidekiq","生態：Ruby。Rails 背景任務",[]],["sec-20-2.5","Inngest / Trigger.dev","生態：TS。Serverless 友好的持久化工作流程",[]],["sec-20-2.6","Temporal","生態：多語言。企業級持久化工作流程引擎",[]],["sec-20-2.7","Upstash QStash","生態：HTTP。Serverless 訊息與排程",[]],["sec-20-2.8","Cron / Vercel Cron Jobs","定時任務",[]]]]]]
+]],
+["part-5", "部署與維運", "", [
+["ch-21","部署 / 託管 / 雲端平台","",[["sec-21-1","前端 / 全端平台","",[["sec-21-1.0","Vercel","Next.js 開發商；Git 推送自動部署、PR 預覽、全球 CDN、Serverless Functions（詳見重點解析）。適合：Next.js 及各前端框架的預設選擇",[]],["sec-21-1.1","Netlify","Jamstack 先驅；表單、Functions、Edge。適合：靜態網站、Astro、各前端框架",[]],["sec-21-1.2","Cloudflare Pages / Workers","全球邊緣網路、免費額度大方；D1、R2、KV、Durable Objects。適合：邊緣運算、低成本、高流量",[]],["sec-21-1.3","GitHub Pages","免費靜態託管。適合：個人網站、文件",[]],["sec-21-1.4","Firebase Hosting","Google CDN。適合：Firebase 生態",[]],["sec-21-1.5","AWS Amplify Hosting","AWS 全端託管。適合：AWS 生態",[]]]],["sec-21-2","PaaS（應用平台）","",[["sec-21-2.0","Render","Heroku 替代，Web 服務、背景任務、Postgres 一站式",[]],["sec-21-2.1","Railway","介面直覺、模板豐富、按用量計費",[]],["sec-21-2.2","Fly.io","在全球區域執行容器（Firecracker 微虛擬機）",[]],["sec-21-2.3","Heroku","老牌 PaaS",[]],["sec-21-2.4","Zeabur","台灣團隊打造的部署平台，中文介面、亞洲節點",[]],["sec-21-2.5","DigitalOcean App Platform","簡單 PaaS",[]],["sec-21-2.6","Google Cloud Run","Serverless 容器",[]],["sec-21-2.7","Laravel Cloud / Forge / Vapor","Laravel 官方部署方案",[]],["sec-21-2.8","PythonAnywhere","Python／Django 入門託管",[]]]],["sec-21-3","自架 PaaS（開源）","",[["sec-21-3.0","Coolify","開源自架的 Vercel／Heroku 替代",[]],["sec-21-3.1","Dokploy","開源部署平台",[]],["sec-21-3.2","CapRover / Dokku","輕量自架 PaaS",[]]]],["sec-21-4","大型雲端供應商","",[["sec-21-4.0","AWS","代表服務：EC2、Lambda、S3、RDS、ECS／EKS、CloudFront",[]],["sec-21-4.1","Google Cloud（GCP）","代表服務：Compute Engine、Cloud Run、Cloud SQL、GKE、BigQuery；台灣有彰化資料中心",[]],["sec-21-4.2","Microsoft Azure","代表服務：App Service、Functions、AKS、Azure SQL",[]],["sec-21-4.3","Oracle Cloud","代表服務：免費方案額度大",[]],["sec-21-4.4","阿里雲、騰訊雲、華為雲","代表服務：中國市場",[]],["sec-21-4.5","Hetzner、Linode（Akamai）、Vultr、DigitalOcean","代表服務：高 CP 值 VPS",[]]]]]],
+["ch-22","容器、編排與基礎設施即程式碼","",[["ch-22.0","容器","",[["ch-22.0.0","Docker","容器標準；Dockerfile、Docker Compose 本地多服務",[]],["ch-22.0.1","Podman","無常駐程式、相容 Docker",[]],["ch-22.0.2","OrbStack","macOS 上輕量的 Docker Desktop 替代",[]]]],["ch-22.1","編排","",[["ch-22.1.0","Kubernetes（K8s）","容器編排標準；小團隊通常先用 PaaS，確有複雜度才導入",[]],["ch-22.1.1","k3s / kind / minikube","輕量或本地 K8s",[]],["ch-22.1.2","Helm","K8s 套件管理",[]],["ch-22.1.3","Docker Swarm / Nomad","較簡單的編排替代",[]]]],["ch-22.2","GitOps","",[["ch-22.2.0","Argo CD","以 Git 作為部署真實來源",[]],["ch-22.2.1","Flux","以 Git 作為部署真實來源",[]]]],["ch-22.3","IaC","",[["ch-22.3.0","Terraform","最普及的多雲 IaC（已改為 BSL 授權）",[]],["ch-22.3.1","OpenTofu","Terraform 開源分支",[]],["ch-22.3.2","Pulumi","以 TS／Python／Go 寫基礎設施",[]],["ch-22.3.3","AWS CDK / CloudFormation","AWS 原生",[]],["ch-22.3.4","Ansible","設定管理、伺服器佈建",[]]]],["ch-22.4","服務網格","",[["ch-22.4.0","Istio","微服務流量管理",[]],["ch-22.4.1","Linkerd","微服務流量管理",[]]]],["ch-22.5","反向代理 / Web 伺服器","",[["ch-22.5.0","Nginx","",[]],["ch-22.5.1","Caddy（自動 HTTPS）","",[]],["ch-22.5.2","Traefik","",[]],["ch-22.5.3","Apache","",[]]]]]],
+["ch-23","CI/CD","",[["ch-23.0","GitHub Actions","與 GitHub 深度整合、Marketplace 豐富，主流首選",[]],["ch-23.1","GitLab CI/CD","GitLab 一體化 DevOps",[]],["ch-23.2","CircleCI","快速、快取強",[]],["ch-23.3","Buildkite","混合式（自有執行器），大型團隊",[]],["ch-23.4","Jenkins","老牌自架，外掛多但維護成本高",[]],["ch-23.5","Azure Pipelines","微軟生態",[]],["ch-23.6","Bitbucket Pipelines","Atlassian 生態",[]],["ch-23.7","Dagger","以程式碼定義可攜式 CI 管線",[]],["ch-23.8","行動端","Fastlane、EAS Build、Codemagic、Bitrise、Xcode Cloud",[]]]],
+["ch-24","版本控制與程式碼託管","",[["ch-24.0","版本控制","",[["ch-24.0.0","Git","唯一底層標準",[]],["ch-24.0.1","Jujutsu（jj）","相容 Git 的新一代版本控制工具",[]]]],["ch-24.1","託管平台","",[["ch-24.1.0","GitHub","最大開源社群；Actions、Packages、Codespaces、Copilot、Projects",[]],["ch-24.1.1","GitLab","一體化 DevOps 平台，可自架",[]],["ch-24.1.2","Bitbucket","Atlassian 生態（Jira 整合）",[]],["ch-24.1.3","Gitea / Forgejo","輕量自架 Git 服務",[]],["ch-24.1.4","Gitee","中國 Git 託管",[]]]],["ch-24.2","GUI 工具","",[["ch-24.2.0","GitHub Desktop","",[]],["ch-24.2.1","GitKraken","",[]],["ch-24.2.2","Sourcetree","",[]],["ch-24.2.3","Fork","",[]],["ch-24.2.4","lazygit","終端",[]]]],["ch-24.3","分支策略","",[["ch-24.3.0","Git Flow","小團隊推薦 GitHub Flow／Trunk-based",[]],["ch-24.3.1","GitHub Flow","小團隊推薦 GitHub Flow／Trunk-based",[]],["ch-24.3.2","Trunk-based Development","小團隊推薦 GitHub Flow／Trunk-based",[]]]],["ch-24.4","提交規範","",[["ch-24.4.0","Conventional Commits","feat:、fix:、docs:",[]],["ch-24.4.1","commitlint","",[]],["ch-24.4.2","semantic-release","",[]],["ch-24.4.3","Changesets","",[]]]]]],
+["ch-25","建置工具 / 套件管理 / Monorepo","",[["sec-25-1","建置 / 打包工具","",[["sec-25-1.0","Vite","新前端專案預設；開發伺服器極快；底層逐步轉向 Rust 撰寫的 Rolldown",[]],["sec-25-1.1","Webpack","老牌，存量巨大",[]],["sec-25-1.2","Turbopack","Vercel 以 Rust 撰寫，Next.js 新版預設打包器",[]],["sec-25-1.3","Rspack / Rsbuild","字節跳動以 Rust 撰寫、相容 Webpack 生態",[]],["sec-25-1.4","Rolldown","Rust 版 Rollup，Vite 未來核心",[]],["sec-25-1.5","esbuild","Go 撰寫的極速打包器",[]],["sec-25-1.6","SWC","Rust 撰寫的 JS／TS 編譯器（取代 Babel）",[]],["sec-25-1.7","Babel","老牌 JS 轉譯器",[]],["sec-25-1.8","Rollup","函式庫打包",[]],["sec-25-1.9","tsup / tsdown / unbuild","TS 函式庫打包",[]],["sec-25-1.10","Parcel","零設定打包器",[]]]],["sec-25-2","套件管理","",[["sec-25-2.0","JavaScript","",[["sec-25-2.0.0","pnpm","省空間、嚴格、monorepo 友好",[]],["sec-25-2.0.1","npm","",[]],["sec-25-2.0.2","Yarn","",[]],["sec-25-2.0.3","Bun","",[]]]],["sec-25-2.1","Python","",[["sec-25-2.1.0","uv","Rust 撰寫、極快，快速成為新標準",[]],["sec-25-2.1.1","Poetry","",[]],["sec-25-2.1.2","pip","",[]],["sec-25-2.1.3","PDM","",[]],["sec-25-2.1.4","Conda","",[]]]],["sec-25-2.2","PHP","",[["sec-25-2.2.0","Composer","",[]]]],["sec-25-2.3","Java / Kotlin","",[["sec-25-2.3.0","Gradle","",[]],["sec-25-2.3.1","Maven","",[]]]],["sec-25-2.4","Go","",[["sec-25-2.4.0","Go Modules","",[]]]],["sec-25-2.5","Rust","",[["sec-25-2.5.0","Cargo","",[]]]],["sec-25-2.6","Ruby","",[["sec-25-2.6.0","Bundler","",[]]]],["sec-25-2.7",".NET","",[["sec-25-2.7.0","NuGet","",[]]]],["sec-25-2.8","Dart","",[["sec-25-2.8.0","pub","",[]]]],["sec-25-2.9","版本管理器","",[["sec-25-2.9.0","nvm","",[]],["sec-25-2.9.1","fnm","",[]],["sec-25-2.9.2","Volta（Node）","",[]],["sec-25-2.9.3","pyenv（Python）","",[]],["sec-25-2.9.4","mise / asdf（多語言）","",[]]]]]],["sec-25-3","Monorepo","",[["sec-25-3.0","Turborepo","Vercel 出品，任務快取、簡單",[]],["sec-25-3.1","Nx","功能最完整，支援多語言、影響分析",[]],["sec-25-3.2","pnpm workspaces","原生工作區",[]],["sec-25-3.3","Lerna","老牌（現由 Nx 團隊維護）",[]],["sec-25-3.4","Bazel / Pants","超大規模多語言",[]]]]]],
+["ch-26","程式碼品質工具","",[["ch-26.0","JS / TS","",[["ch-26.0.0","ESLint","Linter",[]],["ch-26.0.1","Oxlint","Rust、極快。Linter",[]],["ch-26.0.2","Prettier","Formatter",[]],["ch-26.0.3","tsc","型別 / 靜態分析",[]]]],["ch-26.1","JS / TS（二合一）","",[["ch-26.1.0","Biome","Rust 撰寫，lint + format 一體。Linter",[]]]],["ch-26.2","CSS","",[["ch-26.2.0","Stylelint","Linter",[]],["ch-26.2.1","Prettier","Formatter",[]]]],["ch-26.3","Python","",[["ch-26.3.0","Ruff","極快，取代 Flake8／isort。Linter",[]],["ch-26.3.1","Ruff format","Formatter",[]],["ch-26.3.2","Black","Formatter",[]],["ch-26.3.3","mypy","型別 / 靜態分析",[]],["ch-26.3.4","Pyright","型別 / 靜態分析",[]],["ch-26.3.5","ty","型別 / 靜態分析",[]]]],["ch-26.4","PHP","",[["ch-26.4.0","PHP_CodeSniffer","Linter",[]],["ch-26.4.1","Laravel Pint","Formatter",[]],["ch-26.4.2","PHP CS Fixer","Formatter",[]],["ch-26.4.3","PHPStan / Larastan","型別 / 靜態分析",[]],["ch-26.4.4","Psalm","型別 / 靜態分析",[]]]],["ch-26.5","Java","",[["ch-26.5.0","Checkstyle","Linter",[]],["ch-26.5.1","PMD","Linter",[]],["ch-26.5.2","google-java-format","Formatter",[]],["ch-26.5.3","Spotless","Formatter",[]],["ch-26.5.4","SpotBugs","型別 / 靜態分析",[]],["ch-26.5.5","Error Prone","型別 / 靜態分析",[]]]],["ch-26.6","Go","",[["ch-26.6.0","golangci-lint","Linter",[]],["ch-26.6.1","gofmt","Formatter",[]],["ch-26.6.2","goimports","Formatter",[]],["ch-26.6.3","go vet","型別 / 靜態分析",[]],["ch-26.6.4","staticcheck","型別 / 靜態分析",[]]]],["ch-26.7","Rust","",[["ch-26.7.0","Clippy","Linter",[]],["ch-26.7.1","rustfmt","Formatter",[]],["ch-26.7.2","編譯器本身","型別 / 靜態分析",[]]]],["ch-26.8","Git Hooks 自動化","",[["ch-26.8.0","Husky","",[]],["ch-26.8.1","lint-staged","",[]],["ch-26.8.2","Lefthook","",[]],["ch-26.8.3","pre-commit（Python）","",[]]]],["ch-26.9","程式碼品質平台","",[["ch-26.9.0","SonarQube／SonarCloud","",[]],["ch-26.9.1","Codacy","",[]],["ch-26.9.2","CodeClimate","",[]],["ch-26.9.3","Codecov（覆蓋率）","",[]]]]]],
+["ch-27","測試工具","",[["ch-27.0","單元 / 整合（JS/TS）","",[["ch-27.0.0","Vitest","與 Vite 共用設定、極快，TS 生態成長明顯",[]],["ch-27.0.1","Jest","老牌，存量大",[]],["ch-27.0.2","Node.js test runner / Bun test","內建測試工具",[]],["ch-27.0.3","Testing Library","以使用者視角測試元件（React／Vue／Svelte）",[]],["ch-27.0.4","MSW","Mock Service Worker。攔截網路請求的 API Mock",[]]]],["ch-27.1","單元（其他語言）","",[["ch-27.1.0","pytest（Python）","",[]],["ch-27.1.1","PHPUnit / Pest（PHP）","",[]],["ch-27.1.2","JUnit 5 + Mockito（Java）","",[]],["ch-27.1.3","go test（Go）","",[]],["ch-27.1.4","cargo test（Rust）","",[]],["ch-27.1.5","xUnit（C#）","",[]]]],["ch-27.2","E2E / 瀏覽器","",[["ch-27.2.0","Playwright","新專案優先評估：跨瀏覽器、平行、自動等待、Trace Viewer",[]],["ch-27.2.1","Cypress","互動式除錯佳、中小團隊快速起步",[]],["ch-27.2.2","Selenium / WebdriverIO","老牌、多語言",[]]]],["ch-27.3","行動端","",[["ch-27.3.0","Detox","",[]],["ch-27.3.1","Maestro","",[]],["ch-27.3.2","Appium","",[]],["ch-27.3.3","XCTest","",[]],["ch-27.3.4","Espresso","",[]]]],["ch-27.4","API 測試","",[["ch-27.4.0","Postman / Newman","",[]],["ch-27.4.1","Bruno","",[]],["ch-27.4.2","Playwright APIRequest","",[]],["ch-27.4.3","REST Assured","",[]],["ch-27.4.4","Karate","",[]],["ch-27.4.5","Hurl","",[]]]],["ch-27.5","效能 / 負載","",[["ch-27.5.0","k6","",[]],["ch-27.5.1","JMeter","",[]],["ch-27.5.2","Locust","",[]],["ch-27.5.3","Artillery","",[]],["ch-27.5.4","Gatling","",[]]]],["ch-27.6","視覺回歸","",[["ch-27.6.0","Chromatic（Storybook）","",[]],["ch-27.6.1","Percy","",[]],["ch-27.6.2","Playwright 截圖比對","",[]]]],["ch-27.7","元件開發","",[["ch-27.7.0","Storybook","元件隔離開發與互動測試",[]]]],["ch-27.8","契約測試","",[["ch-27.8.0","Pact","微服務間 API 契約",[]]]],["ch-27.9","資料工廠","",[["ch-27.9.0","Faker","產生測試資料",[]],["ch-27.9.1","Factory Boy（Python）","產生測試資料",[]],["ch-27.9.2","Laravel Factories","產生測試資料",[]]]]]],
+["ch-28","可觀測性 / 監控 / 分析","",[["ch-28.0","一站式 APM","",[["ch-28.0.0","Datadog","整合最全的預設選項，但成本隨規模快速上升",[]],["ch-28.0.1","New Relic","老牌 APM",[]],["ch-28.0.2","Dynatrace","企業級",[]],["ch-28.0.3","Honeycomb","高基數追蹤",[]]]],["ch-28.1","開源路線","",[["ch-28.1.0","Grafana + Prometheus + Loki + Tempo","或 Grafana Cloud。開源友好、成本可控",[]],["ch-28.1.1","OpenTelemetry","可觀測性資料蒐集的開放標準，避免廠商鎖定",[]],["ch-28.1.2","ELK Stack","Elasticsearch + Logstash + Kibana。日誌分析",[]],["ch-28.1.3","Jaeger","分散式追蹤",[]],["ch-28.1.4","Zipkin","分散式追蹤",[]],["ch-28.1.5","SigNoz","開源 APM",[]]]],["ch-28.2","錯誤追蹤","",[["ch-28.2.0","Sentry","錯誤追蹤業界標準（前後端、行動）",[]],["ch-28.2.1","Bugsnag","替代方案",[]],["ch-28.2.2","Rollbar","替代方案",[]]]],["ch-28.3","Uptime / 日誌","",[["ch-28.3.0","Better Stack","服務可用性監測",[]],["ch-28.3.1","UptimeRobot","服務可用性監測",[]],["ch-28.3.2","Checkly","服務可用性監測",[]],["ch-28.3.3","Pingdom","服務可用性監測",[]]]],["ch-28.4","產品分析","",[["ch-28.4.0","PostHog","開源、含 Session Replay、Feature Flags",[]],["ch-28.4.1","Mixpanel","",[]],["ch-28.4.2","Amplitude","",[]]]],["ch-28.5","網站流量","",[["ch-28.5.0","Google Analytics 4","後三者重隱私、免 Cookie 橫幅",[]],["ch-28.5.1","Plausible","後三者重隱私、免 Cookie 橫幅",[]],["ch-28.5.2","Umami","後三者重隱私、免 Cookie 橫幅",[]],["ch-28.5.3","Vercel Analytics","後三者重隱私、免 Cookie 橫幅",[]],["ch-28.5.4","Cloudflare Web Analytics","後三者重隱私、免 Cookie 橫幅",[]]]],["ch-28.6","前端效能","",[["ch-28.6.0","Vercel Speed Insights","Core Web Vitals 監測",[]],["ch-28.6.1","Lighthouse CI","Core Web Vitals 監測",[]]]],["ch-28.7","Feature Flags","",[["ch-28.7.0","LaunchDarkly","功能開關、A/B 測試",[]],["ch-28.7.1","GrowthBook","功能開關、A/B 測試",[]],["ch-28.7.2","Unleash","功能開關、A/B 測試",[]],["ch-28.7.3","Flagsmith","功能開關、A/B 測試",[]],["ch-28.7.4","PostHog","功能開關、A/B 測試",[]]]]]],
+["ch-29","安全 / DevSecOps","",[["ch-29.0","SAST（靜態程式碼分析）","",[["ch-29.0.0","Semgrep","",[]],["ch-29.0.1","CodeQL（GitHub）","",[]],["ch-29.0.2","SonarQube／SonarCloud","",[]],["ch-29.0.3","Snyk Code","",[]]]],["ch-29.1","SCA（依賴漏洞掃描）","",[["ch-29.1.0","Dependabot","",[]],["ch-29.1.1","Renovate（自動更新依賴）","",[]],["ch-29.1.2","Snyk","",[]],["ch-29.1.3","Trivy","",[]],["ch-29.1.4","Grype","",[]],["ch-29.1.5","Socket（供應鏈攻擊偵測）","",[]],["ch-29.1.6","npm audit","",[]],["ch-29.1.7","pip-audit","",[]],["ch-29.1.8","composer audit","",[]]]],["ch-29.2","DAST（動態掃描）","",[["ch-29.2.0","OWASP ZAP","",[]],["ch-29.2.1","Burp Suite","",[]],["ch-29.2.2","Invicti","",[]],["ch-29.2.3","StackHawk","",[]]]],["ch-29.3","Secrets 掃描","",[["ch-29.3.0","GitGuardian","",[]],["ch-29.3.1","TruffleHog","",[]],["ch-29.3.2","Gitleaks","",[]],["ch-29.3.3","GitHub Secret Scanning","",[]]]],["ch-29.4","Secrets 管理","",[["ch-29.4.0","HashiCorp Vault","",[]],["ch-29.4.1","Doppler","",[]],["ch-29.4.2","Infisical","",[]],["ch-29.4.3","1Password Secrets","",[]],["ch-29.4.4","AWS Secrets Manager","",[]],["ch-29.4.5",".env + dotenvx","",[]]]],["ch-29.5","容器 / IaC 安全","",[["ch-29.5.0","Trivy","",[]],["ch-29.5.1","Checkov","",[]],["ch-29.5.2","tfsec","",[]],["ch-29.5.3","Docker Scout","",[]]]],["ch-29.6","WAF / DDoS 防護","",[["ch-29.6.0","Cloudflare","",[]],["ch-29.6.1","AWS WAF","",[]],["ch-29.6.2","Vercel Firewall","",[]]]],["ch-29.7","憑證","",[["ch-29.7.0","Let's Encrypt","免費 HTTPS",[]],["ch-29.7.1","Caddy 自動憑證","",[]]]],["ch-29.8","一體化平台","",[["ch-29.8.0","GitLab Ultimate","",[]],["ch-29.8.1","GitHub Advanced Security","",[]],["ch-29.8.2","Snyk 平台","",[]]]],["ch-29.9","安全標準","",[["ch-29.9.0","OWASP Top 10","",[]],["ch-29.9.1","OWASP ASVS","",[]],["ch-29.9.2","CSP（內容安全政策）","",[]],["ch-29.9.3","CORS","",[]],["ch-29.9.4","速率限制（Rate Limiting）","",[]]]]]]
+]],
+["part-6", "周邊與 AI", "", [
+["ch-30","第三方服務整合","",[["ch-30.0","金流支付","",[["ch-30.0.0","Stripe","",[]],["ch-30.0.1","PayPal","",[]],["ch-30.0.2","Paddle","",[]],["ch-30.0.3","Lemon Squeezy","訂閱制 SaaS，代收稅務",[]],["ch-30.0.4","Apple Pay","",[]],["ch-30.0.5","Google Pay","",[]],["ch-30.0.6","綠界 ECPay","台灣／在地服務",[]],["ch-30.0.7","藍新 NewebPay","台灣／在地服務",[]],["ch-30.0.8","TapPay","台灣／在地服務",[]],["ch-30.0.9","LINE Pay","台灣／在地服務",[]],["ch-30.0.10","街口支付","台灣／在地服務",[]]]],["ch-30.1","電子發票","",[["ch-30.1.0","綠界電子發票","台灣／在地服務",[]],["ch-30.1.1","藍新電子發票","台灣／在地服務",[]],["ch-30.1.2","財政部電子發票平台","台灣／在地服務",[]]]],["ch-30.2","物流","",[["ch-30.2.0","綠界物流（超商取貨）","台灣／在地服務",[]],["ch-30.2.1","黑貓宅急便","台灣／在地服務",[]]]],["ch-30.3","交易 Email","",[["ch-30.3.0","Resend","搭配 React Email",[]],["ch-30.3.1","SendGrid","",[]],["ch-30.3.2","Postmark","",[]],["ch-30.3.3","Amazon SES","",[]],["ch-30.3.4","Mailgun","",[]],["ch-30.3.5","Brevo","",[]]]],["ch-30.4","簡訊 / 通訊","",[["ch-30.4.0","Twilio","",[]],["ch-30.4.1","Vonage","",[]],["ch-30.4.2","三竹簡訊","台灣／在地服務",[]],["ch-30.4.3","LINE Messaging API","台灣／在地服務",[]]]],["ch-30.5","推播通知","",[["ch-30.5.0","Firebase Cloud Messaging（FCM）","",[]],["ch-30.5.1","OneSignal","",[]],["ch-30.5.2","APNs","",[]],["ch-30.5.3","Web Push","",[]]]],["ch-30.6","檔案 / 物件儲存","",[["ch-30.6.0","AWS S3","",[]],["ch-30.6.1","Cloudflare R2","無流出費用",[]],["ch-30.6.2","Google Cloud Storage","",[]],["ch-30.6.3","Backblaze B2","",[]],["ch-30.6.4","Vercel Blob","",[]],["ch-30.6.5","Supabase Storage","",[]]]],["ch-30.7","上傳元件","",[["ch-30.7.0","UploadThing","",[]],["ch-30.7.1","Uppy","",[]],["ch-30.7.2","FilePond","",[]]]],["ch-30.8","圖片 / 媒體處理","",[["ch-30.8.0","Cloudinary","",[]],["ch-30.8.1","imgix","",[]],["ch-30.8.2","ImageKit","",[]],["ch-30.8.3","Sharp","Node.js 函式庫",[]],["ch-30.8.4","Mux","影片",[]]]],["ch-30.9","地圖","",[["ch-30.9.0","Google Maps Platform","",[]],["ch-30.9.1","Mapbox","",[]],["ch-30.9.2","Leaflet","開源",[]],["ch-30.9.3","MapLibre","開源",[]],["ch-30.9.4","OpenLayers","",[]],["ch-30.9.5","OpenStreetMap","",[]],["ch-30.9.6","內政部國土測繪中心 NLSC 圖資","台灣／在地服務",[]],["ch-30.9.7","TGOS","台灣／在地服務",[]]]],["ch-30.10","即時通訊 / 協作","",[["ch-30.10.0","Socket.IO","",[]],["ch-30.10.1","Pusher","",[]],["ch-30.10.2","Ably","",[]],["ch-30.10.3","Liveblocks","",[]],["ch-30.10.4","PartyKit","",[]],["ch-30.10.5","Laravel Reverb","",[]],["ch-30.10.6","Supabase Realtime","",[]]]],["ch-30.11","CAPTCHA / 防機器人","",[["ch-30.11.0","Cloudflare Turnstile","",[]],["ch-30.11.1","Google reCAPTCHA","",[]],["ch-30.11.2","hCaptcha","",[]]]],["ch-30.12","客服 / 聊天","",[["ch-30.12.0","Intercom","",[]],["ch-30.12.1","Crisp","",[]],["ch-30.12.2","Tawk.to","",[]]]]]],
+["ch-31","AI 編程工具","",[["ch-31.0","IDE 整合型","",[["ch-31.0.0","Cursor","AI 原生編輯器（VS Code 分支），IDE 類事實標準",[]],["ch-31.0.1","GitHub Copilot","覆蓋面最廣，支援 VS Code、JetBrains、Visual Studio 等",[]],["ch-31.0.2","Windsurf","AI 原生編輯器",[]],["ch-31.0.3","JetBrains AI Assistant / Junie","JetBrains IDE 整合",[]],["ch-31.0.4","Zed AI","高效能編輯器內建 AI",[]]]],["ch-31.1","終端 / Agent 型","",[["ch-31.1.0","Claude Code","可從終端對整個倉庫執行多步驟重構、除錯與修改",[]],["ch-31.1.1","OpenAI Codex","雲端與 CLI 程式代理",[]],["ch-31.1.2","Gemini CLI","Google 終端 AI",[]],["ch-31.1.3","Aider","開源 AI 程式代理",[]],["ch-31.1.4","Cline","開源 AI 程式代理",[]],["ch-31.1.5","Roo Code","開源 AI 程式代理",[]]]],["ch-31.2","應用產生器（Vibe Coding）","",[["ch-31.2.0","v0（Vercel）","從提示詞產生完整應用原型",[]],["ch-31.2.1","Bolt.new","從提示詞產生完整應用原型",[]],["ch-31.2.2","Lovable","從提示詞產生完整應用原型",[]],["ch-31.2.3","Replit Agent","從提示詞產生完整應用原型",[]],["ch-31.2.4","Firebase Studio","2027-03-22 關閉，已停止建立新工作區，改用 Google AI Studio 或 Antigravity",[]]]],["ch-31.3","程式碼審查","",[["ch-31.3.0","CodeRabbit","AI PR 審查",[]],["ch-31.3.1","Copilot Code Review","AI PR 審查",[]],["ch-31.3.2","Greptile","AI PR 審查",[]]]]]],
+["ch-32","AI / LLM 應用開發","",[["ch-32.0","模型 SDK","",[["ch-32.0.0","OpenAI SDK","官方 API 用戶端",[]],["ch-32.0.1","Anthropic SDK","官方 API 用戶端",[]],["ch-32.0.2","Google Gen AI SDK","官方 API 用戶端",[]]]],["ch-32.1","統一介面","",[["ch-32.1.0","Vercel AI SDK","TS 統一多家模型、串流 UI、工具呼叫；Next.js 整合最佳",[]],["ch-32.1.1","LiteLLM","多模型代理與路由",[]],["ch-32.1.2","OpenRouter","多模型代理與路由",[]]]],["ch-32.2","編排框架","",[["ch-32.2.0","LangChain / LangGraph","鏈與代理流程（Python / JS）",[]],["ch-32.2.1","LlamaIndex","RAG、資料索引",[]],["ch-32.2.2","Mastra","TS 代理框架",[]],["ch-32.2.3","Pydantic AI","Python 型別化代理框架",[]]]],["ch-32.3","協定","",[["ch-32.3.0","MCP","Model Context Protocol。讓 AI 連接外部工具與資料的開放協定",[]]]],["ch-32.4","本地模型","",[["ch-32.4.0","Ollama","本地或自架推論",[]],["ch-32.4.1","LM Studio","本地或自架推論",[]],["ch-32.4.2","llama.cpp","本地或自架推論",[]],["ch-32.4.3","vLLM","本地或自架推論",[]]]],["ch-32.5","模型平台","",[["ch-32.5.0","Hugging Face","模型託管與推論",[]],["ch-32.5.1","Replicate","模型託管與推論",[]],["ch-32.5.2","Together AI","模型託管與推論",[]],["ch-32.5.3","Groq","模型託管與推論",[]]]],["ch-32.6","向量 / RAG","",[["ch-32.6.0","pgvector","檢索增強生成",[]],["ch-32.6.1","Pinecone","檢索增強生成",[]],["ch-32.6.2","Qdrant（見第十五章）","檢索增強生成",[]]]],["ch-32.7","可觀測 / 評估","",[["ch-32.7.0","Langfuse","開源。LLM 追蹤與評估",[]],["ch-32.7.1","LangSmith","LLM 追蹤與評估",[]],["ch-32.7.2","Helicone","LLM 追蹤與評估",[]],["ch-32.7.3","Braintrust","LLM 追蹤與評估",[]]]],["ch-32.8","機器學習","",[["ch-32.8.0","PyTorch","傳統 ML 與資料科學",[]],["ch-32.8.1","TensorFlow","傳統 ML 與資料科學",[]],["ch-32.8.2","scikit-learn","傳統 ML 與資料科學",[]],["ch-32.8.3","Jupyter","傳統 ML 與資料科學",[]],["ch-32.8.4","Pandas","傳統 ML 與資料科學",[]],["ch-32.8.5","NumPy","傳統 ML 與資料科學",[]]]]]],
+["ch-33","低代碼 / 內部工具 / 自動化","",[["ch-33.0","內部工具","",[["ch-33.0.0","Retool","快速建置後台與管理面板",[]],["ch-33.0.1","Appsmith","開源。快速建置後台與管理面板",[]],["ch-33.0.2","ToolJet","開源。快速建置後台與管理面板",[]],["ch-33.0.3","Budibase","快速建置後台與管理面板",[]]]],["ch-33.1","流程自動化","",[["ch-33.1.0","n8n","可自架、AI 節點豐富。串接各服務",[]],["ch-33.1.1","Zapier","串接各服務",[]],["ch-33.1.2","Make","串接各服務",[]],["ch-33.1.3","Pipedream","串接各服務",[]],["ch-33.1.4","Activepieces","串接各服務",[]]]],["ch-33.2","資料表型","",[["ch-33.2.0","Airtable","試算表式資料庫",[]],["ch-33.2.1","NocoDB","開源。試算表式資料庫",[]],["ch-33.2.2","Baserow","試算表式資料庫",[]],["ch-33.2.3","Teable","試算表式資料庫",[]]]],["ch-33.3","網站建置","",[["ch-33.3.0","Webflow","無程式碼網站",[]],["ch-33.3.1","Framer","無程式碼網站",[]],["ch-33.3.2","Wix Studio","無程式碼網站",[]]]],["ch-33.4","企業低代碼","",[["ch-33.4.0","Microsoft Power Apps","企業應用",[]],["ch-33.4.1","OutSystems","企業應用",[]],["ch-33.4.2","Mendix","企業應用",[]]]]]],
+["ch-34","設計 / 協作 / 文件","",[["ch-34.0","UI 設計","",[["ch-34.0.0","Figma","事實標準，Dev Mode 交付",[]],["ch-34.0.1","Penpot","開源",[]],["ch-34.0.2","Sketch","",[]]]],["ch-34.1","圖示 / 素材","",[["ch-34.1.0","Lucide","",[]],["ch-34.1.1","Heroicons","",[]],["ch-34.1.2","Iconify","",[]],["ch-34.1.3","Phosphor","",[]],["ch-34.1.4","Font Awesome","",[]],["ch-34.1.5","unDraw","",[]]]],["ch-34.2","字型","",[["ch-34.2.0","Google Fonts","",[]],["ch-34.2.1","Fontsource","",[]],["ch-34.2.2","中文：思源黑體（Noto Sans TC）","",[]],["ch-34.2.3","jf open 粉圓","",[]],["ch-34.2.4","霞鶩文楷","",[]]]],["ch-34.3","配色 / 設計 token","",[["ch-34.3.0","Coolors","",[]],["ch-34.3.1","Realtime Colors","",[]],["ch-34.3.2","Radix Colors","",[]],["ch-34.3.3","Style Dictionary","",[]]]],["ch-34.4","圖表 / 白板","",[["ch-34.4.0","Excalidraw","",[]],["ch-34.4.1","Mermaid（以文字畫圖）","",[]],["ch-34.4.2","draw.io","",[]],["ch-34.4.3","tldraw","",[]],["ch-34.4.4","Miro","",[]],["ch-34.4.5","FigJam","",[]]]],["ch-34.5","專案管理","",[["ch-34.5.0","Linear","",[]],["ch-34.5.1","Jira","",[]],["ch-34.5.2","GitHub Projects","",[]],["ch-34.5.3","Trello","",[]],["ch-34.5.4","Asana","",[]],["ch-34.5.5","ClickUp","",[]],["ch-34.5.6","Notion","",[]]]],["ch-34.6","團隊溝通","",[["ch-34.6.0","Slack","",[]],["ch-34.6.1","Discord","",[]],["ch-34.6.2","Microsoft Teams","",[]],["ch-34.6.3","LINE","",[]]]],["ch-34.7","知識庫 / 筆記","",[["ch-34.7.0","Notion","",[]],["ch-34.7.1","Confluence","",[]],["ch-34.7.2","Outline","開源",[]],["ch-34.7.3","Obsidian","",[]]]],["ch-34.8","技術文件網站","",[["ch-34.8.0","Docusaurus","",[]],["ch-34.8.1","VitePress","",[]],["ch-34.8.2","Starlight（Astro）","",[]],["ch-34.8.3","Nextra","",[]],["ch-34.8.4","Mintlify","",[]],["ch-34.8.5","GitBook","",[]],["ch-34.8.6","MkDocs Material","",[]]]],["ch-34.9","API 文件","",[["ch-34.9.0","Scalar","",[]],["ch-34.9.1","Redoc","",[]],["ch-34.9.2","Swagger UI","",[]]]]]],
+["ch-35","開發環境與編輯器","",[["ch-35.0","程式碼編輯器","",[["ch-35.0.0","VS Code","",[]],["ch-35.0.1","Cursor","",[]],["ch-35.0.2","Zed","",[]],["ch-35.0.3","Neovim","",[]],["ch-35.0.4","Sublime Text","",[]]]],["ch-35.1","JetBrains IDE","",[["ch-35.1.0","WebStorm（JS）","",[]],["ch-35.1.1","PyCharm（Python）","",[]],["ch-35.1.2","PhpStorm（PHP）","",[]],["ch-35.1.3","IntelliJ IDEA（Java）","",[]],["ch-35.1.4","GoLand","",[]],["ch-35.1.5","Rider（.NET）","",[]],["ch-35.1.6","DataGrip（資料庫）","",[]]]],["ch-35.2","行動開發 IDE","",[["ch-35.2.0","Android Studio","",[]],["ch-35.2.1","Xcode","",[]]]],["ch-35.3","終端機","",[["ch-35.3.0","Windows Terminal","",[]],["ch-35.3.1","iTerm2","",[]],["ch-35.3.2","Warp","",[]],["ch-35.3.3","Ghostty","",[]],["ch-35.3.4","WezTerm","",[]]]],["ch-35.4","Shell 強化","",[["ch-35.4.0","zsh + Oh My Zsh","",[]],["ch-35.4.1","fish","",[]],["ch-35.4.2","Starship 提示列","",[]]]],["ch-35.5","Windows 開發","",[["ch-35.5.0","WSL2","在 Windows 中執行 Linux",[]]]],["ch-35.6","容器化開發環境","",[["ch-35.6.0","Dev Containers","",[]],["ch-35.6.1","GitHub Codespaces","",[]],["ch-35.6.2","Gitpod","",[]]]],["ch-35.7","本地環境","",[["ch-35.7.0","Docker Desktop","",[]],["ch-35.7.1","OrbStack","",[]],["ch-35.7.2","Laravel Herd","",[]],["ch-35.7.3","Laragon","",[]],["ch-35.7.4","XAMPP","",[]],["ch-35.7.5","Local（WordPress）","",[]]]],["ch-35.8","資料庫 GUI","",[["ch-35.8.0","DBeaver","免費",[]],["ch-35.8.1","TablePlus","",[]],["ch-35.8.2","DataGrip","",[]],["ch-35.8.3","pgAdmin","",[]],["ch-35.8.4","Beekeeper Studio","",[]],["ch-35.8.5","Prisma Studio","",[]],["ch-35.8.6","Drizzle Studio","",[]]]],["ch-35.9","瀏覽器開發工具","",[["ch-35.9.0","Chrome DevTools","",[]],["ch-35.9.1","React DevTools","",[]],["ch-35.9.2","Vue DevTools","",[]],["ch-35.9.3","Redux DevTools","",[]]]]]],
+["ch-36","SEO / 效能 / 無障礙 / 國際化","",[["ch-36.0","SEO 基礎","",[["ch-36.0.0","Meta 標籤","",[]],["ch-36.0.1","Open Graph","",[]],["ch-36.0.2","結構化資料","Schema.org JSON-LD",[]],["ch-36.0.3","sitemap.xml","",[]],["ch-36.0.4","robots.txt","",[]],["ch-36.0.5","canonical URL","",[]],["ch-36.0.6","語意化 HTML","",[]]]],["ch-36.1","SEO 工具","",[["ch-36.1.0","Google Search Console","",[]],["ch-36.1.1","Bing Webmaster Tools","",[]],["ch-36.1.2","Ahrefs","",[]],["ch-36.1.3","Semrush","",[]],["ch-36.1.4","Screaming Frog","",[]],["ch-36.1.5","Next.js Metadata API","",[]],["ch-36.1.6","next-sitemap","",[]]]],["ch-36.2","效能指標","",[["ch-36.2.0","Core Web Vitals：LCP","最大內容繪製",[]],["ch-36.2.1","INP（互動至下次繪製）","",[]],["ch-36.2.2","CLS（累計版面位移）","",[]]]],["ch-36.3","效能工具","",[["ch-36.3.0","Lighthouse","",[]],["ch-36.3.1","PageSpeed Insights","",[]],["ch-36.3.2","WebPageTest","",[]],["ch-36.3.3","Chrome DevTools Performance","",[]]]],["ch-36.4","效能手法","",[["ch-36.4.0","圖片最佳化","WebP／AVIF、next/image",[]],["ch-36.4.1","程式碼分割","",[]],["ch-36.4.2","Lazy Loading","",[]],["ch-36.4.3","CDN","",[]],["ch-36.4.4","快取策略","",[]],["ch-36.4.5","字型子集化","",[]]]],["ch-36.5","無障礙（a11y）","",[["ch-36.5.0","WCAG 2.2","",[]],["ch-36.5.1","ARIA","",[]],["ch-36.5.2","axe DevTools","",[]],["ch-36.5.3","WAVE","",[]],["ch-36.5.4","Lighthouse a11y","",[]],["ch-36.5.5","eslint-plugin-jsx-a11y","",[]]]],["ch-36.6","國際化（i18n）","",[["ch-36.6.0","i18next / react-i18next","",[]],["ch-36.6.1","next-intl","",[]],["ch-36.6.2","vue-i18n","",[]],["ch-36.6.3","Paraglide","",[]],["ch-36.6.4","FormatJS","",[]],["ch-36.6.5","Django i18n","",[]],["ch-36.6.6","Laravel Localization","",[]]]],["ch-36.7","翻譯管理","",[["ch-36.7.0","Crowdin","",[]],["ch-36.7.1","Lokalise","",[]],["ch-36.7.2","Tolgee","",[]],["ch-36.7.3","Weblate","",[]]]]]],
+["ch-37","架構模式與選型方法","",[["sec-37-1","架構模式","",[["sec-37-1.0","單體（Monolith）","單一部署單位。何時採用：新專案、小團隊的預設",[]],["sec-37-1.1","模組化單體（Modular Monolith）","單一部署但內部模組邊界清楚。何時採用：成長中的專案，為日後拆分預留彈性",[]],["sec-37-1.2","微服務（Microservices）","多個獨立部署服務。何時採用：大型組織、多團隊、獨立擴展需求",[]],["sec-37-1.3","Serverless","函式即服務、按用量計費。何時採用：流量不穩、事件觸發",[]],["sec-37-1.4","Edge Computing","在離使用者最近的節點執行。何時採用：低延遲、個人化",[]],["sec-37-1.5","Jamstack","預先建置 + API + CDN。何時採用：內容網站",[]],["sec-37-1.6","事件驅動（Event-driven）","以事件解耦服務。何時採用：非同步流程、整合多系統",[]],["sec-37-1.7","CQRS / Event Sourcing","讀寫分離、事件溯源。何時採用：複雜領域、稽核需求",[]],["sec-37-1.8","BFF（Backend for Frontend）","為各前端打造專屬後端。何時採用：多前端（Web／App）",[]],["sec-37-1.9","Clean / Hexagonal Architecture","領域邏輯與基礎設施分離。何時採用：長期維護的大型系統",[]]]],["sec-37-2","選型原則","",[["sec-37-2.0","預設用更少工具","技術債的根源常不是選錯框架，而是在早期把工具堆得太多、太早引入複雜度",[]],["sec-37-2.1","優先選「無聊」的技術","成熟、文件多、社群大",[]],["sec-37-2.2","團隊熟悉度 > 技術潮流","",[]],["sec-37-2.3","評估總擁有成本","授權、託管費用、維運人力、遷移成本",[]],["sec-37-2.4","注意授權變更","Redis、Terraform、Directus 等皆曾變更授權",[]],["sec-37-2.5","以 ADR（架構決策紀錄）記錄選型理由","",[]],["sec-37-2.6","遵循 12-Factor App 原則（設定放環境變數、無狀態程序、日誌即事件流）","",[]]]]]]
+]],
+["part-7", "重點解析與實戰", "", [
+["deep-dive","重點技術深入解析","",[["deep-nextjs","Next.js","",[]],["deep-vercel","Vercel","",[]],["deep-postgresql","PostgreSQL","",[]],["deep-prisma","Prisma","",[]],["deep-strapi","Strapi","",[]],["deep-django","Django（Python）","",[]],["deep-laravel","Laravel（PHP）","",[]],["deep-summary","七項重點技術對照表","",[]]]],
+["stacks","推薦技術棧組合","",[["stacks.0","TS 全端 SaaS","Next.js + TypeScript + Tailwind CSS + shadcn/ui + Prisma（或 Drizzle）+ PostgreSQL（Neon）+ Better Auth／Clerk + Stripe + Resend + Vercel + Sentry",[]],["stacks.1","個人部落格 / 技術部落格","Next.js 或 Astro + MDX + Tailwind CSS + Vercel（需要後台：+ Prisma + PostgreSQL 或 Strapi／Payload）",[]],["stacks.2","內容型企業官網","Next.js／Astro + Strapi（或 Payload、Sanity）+ PostgreSQL + Cloudinary + Vercel",[]],["stacks.3","最快速 MVP","Next.js + Supabase（DB + Auth + Storage）+ Vercel",[]],["stacks.4","Python 全端","Django + DRF + PostgreSQL + Celery + Redis + HTMX 或 React + Docker + Render／Railway",[]],["stacks.5","AI / RAG 應用","FastAPI（或 Next.js + Vercel AI SDK）+ PostgreSQL + pgvector + LangGraph／LlamaIndex + Langfuse",[]],["stacks.6","PHP 全端 / 接案","Laravel + Inertia（React／Vue）或 Livewire + MySQL／PostgreSQL + Redis + Filament + Laravel Cloud／Forge",[]],["stacks.7","台灣電商","Laravel 或 Next.js + PostgreSQL／MySQL + 綠界／藍新金流 + 電子發票 + 超商物流 + Cloudflare",[]],["stacks.8","跨平台 App","Flutter 或 React Native（Expo）+ Supabase／Firebase + FCM 推播",[]],["stacks.9","企業 Java","Spring Boot + PostgreSQL + Redis + Kafka + Docker + Kubernetes + Grafana",[]],["stacks.10","邊緣 / 低成本高流量","Hono 或 Astro + Cloudflare Workers + D1／R2",[]],["stacks.11","內部後台工具","Retool／Appsmith 或 Laravel + Filament 或 Django Admin",[]]]],
+["learning-path","學習路線建議","",[["learning-path.0","1. 網頁基礎","重點：結構、樣式、互動。建議技術：HTML、CSS（Flexbox、Grid、RWD）、JavaScript（DOM、Fetch、async）",[]],["learning-path.1","2. 工具與版本控制","重點：開發流程。建議技術：Git、GitHub、VS Code、終端機、npm／pnpm",[]],["learning-path.2","3. 現代前端","重點：元件化與型別。建議技術：TypeScript、React（或 Vue）、Tailwind CSS、Vite",[]],["learning-path.3","4. 全端框架","重點：前後端整合。建議技術：Next.js（App Router、Server Actions、Route Handlers）",[]],["learning-path.4","5. 資料庫","重點：資料建模與查詢。建議技術：SQL 基礎、PostgreSQL、Prisma（或 Drizzle）",[]],["learning-path.5","6. 認證與安全","重點：使用者系統。建議技術：Session／JWT、OAuth、Better Auth／Auth.js、OWASP Top 10",[]],["learning-path.6","7. 部署上線","重點：讓網站被看見。建議技術：Vercel、環境變數、自訂網域、Neon／Supabase",[]],["learning-path.7","8. 第二後端語言（擇一）","重點：拓展視野。建議技術：Django（Python）或 Laravel（PHP）",[]],["learning-path.8","9. 品質與測試","重點：可維護性。建議技術：ESLint／Biome、Prettier、Vitest、Playwright、GitHub Actions",[]],["learning-path.9","10. 進階","重點：規模化。建議技術：Docker、Redis、訊息佇列、監控（Sentry）、CMS（Strapi）、系統設計",[]]]]
+]],
+["part-8", "延伸主題", "", [
+["ch-38","Web3 / 區塊鏈開發","",[["ch-38.0","智慧合約語言","",[["ch-38.0.0","Solidity","以太坊與 EVM 相容鏈主流語言",[]],["ch-38.0.1","Vyper","Python 風格的 EVM 語言",[]],["ch-38.0.2","Rust","Solana、Anchor 框架。非 EVM 鏈",[]],["ch-38.0.3","Move","Sui、Aptos。非 EVM 鏈",[]]]],["ch-38.1","開發框架","",[["ch-38.1.0","Foundry","Rust 撰寫，以 Solidity 寫測試，速度快，新專案主流",[]],["ch-38.1.1","Hardhat","JS／TS 生態，外掛豐富",[]],["ch-38.1.2","Anchor","Solana 智慧合約框架",[]]]],["ch-38.2","前端函式庫","",[["ch-38.2.0","viem + wagmi","TS 型別安全的以太坊互動，React Hooks",[]],["ch-38.2.1","ethers.js","老牌以太坊函式庫",[]],["ch-38.2.2","RainbowKit","錢包連接 UI",[]],["ch-38.2.3","ConnectKit","錢包連接 UI",[]],["ch-38.2.4","Reown","原 WalletConnect。錢包連接 UI",[]]]],["ch-38.3","合約函式庫","",[["ch-38.3.0","OpenZeppelin Contracts","經審計的 ERC-20／ERC-721 等標準實作",[]]]],["ch-38.4","節點服務","",[["ch-38.4.0","Alchemy","RPC 節點與 API",[]],["ch-38.4.1","Infura","RPC 節點與 API",[]],["ch-38.4.2","QuickNode","RPC 節點與 API",[]]]],["ch-38.5","索引","",[["ch-38.5.0","The Graph","鏈上資料索引查詢",[]],["ch-38.5.1","Ponder","鏈上資料索引查詢",[]]]],["ch-38.6","儲存","",[["ch-38.6.0","IPFS","去中心化儲存",[]],["ch-38.6.1","Arweave","去中心化儲存",[]],["ch-38.6.2","Pinata","去中心化儲存",[]]]],["ch-38.7","安全工具","",[["ch-38.7.0","Slither","合約靜態分析與模糊測試",[]],["ch-38.7.1","Mythril","合約靜態分析與模糊測試",[]],["ch-38.7.2","Echidna","合約靜態分析與模糊測試",[]]]],["ch-38.8","錢包","",[["ch-38.8.0","MetaMask","",[]],["ch-38.8.1","Rabby","",[]],["ch-38.8.2","Phantom（Solana）","",[]]]]]],
+["ch-39","遊戲開發","",[["ch-39.0","Unity","語言：C#。市占最高、跨平台、Asset Store 龐大。適合：行動遊戲、獨立遊戲、AR／VR",[]],["ch-39.1","Godot","語言：GDScript、C#。完全開源（MIT）、輕量、2D 能力強。適合：獨立遊戲、學習",[]],["ch-39.2","Unreal Engine","語言：C++、Blueprint。頂級畫面、Nanite／Lumen。適合：3A 大作、高畫質 3D、影視",[]],["ch-39.3","Phaser","語言：JS／TS。最流行的 HTML5 2D 遊戲框架。適合：網頁遊戲",[]],["ch-39.4","PixiJS","語言：JS／TS。2D WebGL 渲染引擎。適合：網頁互動、2D 遊戲",[]],["ch-39.5","Three.js / Babylon.js / PlayCanvas","語言：JS／TS。網頁 3D。適合：網頁 3D 遊戲",[]],["ch-39.6","Bevy","語言：Rust。ECS 架構、開源。適合：Rust 愛好者",[]],["ch-39.7","Pygame","語言：Python。入門簡單。適合：學習、教學",[]],["ch-39.8","LÖVE","語言：Lua。輕量 2D。適合：小型遊戲、Game Jam",[]],["ch-39.9","GameMaker","語言：GML。2D 專精。適合：2D 獨立遊戲",[]],["ch-39.10","Defold","語言：Lua。輕量、免費。適合：行動、網頁",[]],["ch-39.11","RPG Maker","無程式碼 RPG。適合：RPG 創作",[]],["ch-39.12","周邊工具","",[["ch-39.12.0","Blender（3D 建模）","",[]],["ch-39.12.1","Aseprite（像素美術）","",[]],["ch-39.12.2","Tiled（地圖編輯）","",[]],["ch-39.12.3","FMOD／Wwise（音效）","",[]],["ch-39.12.4","Steamworks（上架 Steam）","",[]],["ch-39.12.5","itch.io（獨立遊戲平台）","",[]]]],["ch-39.13","多人連線","",[["ch-39.13.0","Photon","",[]],["ch-39.13.1","Mirror／Netcode for GameObjects（Unity）","",[]],["ch-39.13.2","Colyseus（Node.js）","",[]],["ch-39.13.3","Nakama","",[]]]]]],
+["ch-40","IoT / 嵌入式","",[["ch-40.0","單板電腦","",[["ch-40.0.0","Raspberry Pi（4／5）","完整 Linux，適合邊緣運算、相機、AI",[]],["ch-40.0.1","Jetson（NVIDIA）","邊緣 AI 推論",[]]]],["ch-40.1","微控制器","",[["ch-40.1.0","ESP32","內建 Wi-Fi／藍牙、便宜，IoT 首選",[]],["ch-40.1.1","Arduino","入門最友善、生態大",[]],["ch-40.1.2","Raspberry Pi Pico","RP2040／RP2350 微控制器",[]],["ch-40.1.3","STM32","工業級",[]]]],["ch-40.2","開發框架 / 語言","",[["ch-40.2.0","Arduino IDE","C／C++ 嵌入式開發",[]],["ch-40.2.1","PlatformIO","C／C++ 嵌入式開發",[]],["ch-40.2.2","ESP-IDF","C／C++ 嵌入式開發",[]],["ch-40.2.3","MicroPython / CircuitPython","在微控制器上寫 Python",[]],["ch-40.2.4","Embassy（Rust）","嵌入式 Rust 與 RTOS",[]],["ch-40.2.5","Zephyr","嵌入式 Rust 與 RTOS",[]],["ch-40.2.6","FreeRTOS","嵌入式 Rust 與 RTOS",[]]]],["ch-40.3","通訊協定","",[["ch-40.3.0","MQTT","IoT 最主流的輕量訊息協定",[]],["ch-40.3.1","HTTP／WebSocket","依距離與功耗選擇",[]],["ch-40.3.2","CoAP","依距離與功耗選擇",[]],["ch-40.3.3","BLE","依距離與功耗選擇",[]],["ch-40.3.4","LoRaWAN","依距離與功耗選擇",[]],["ch-40.3.5","Zigbee","依距離與功耗選擇",[]],["ch-40.3.6","Matter","依距離與功耗選擇",[]]]],["ch-40.4","MQTT Broker","",[["ch-40.4.0","Mosquitto","",[]],["ch-40.4.1","EMQX","",[]],["ch-40.4.2","HiveMQ","",[]]]],["ch-40.5","流程與儀表板","",[["ch-40.5.0","Node-RED","視覺化流程",[]],["ch-40.5.1","Grafana","",[]],["ch-40.5.2","ThingsBoard","",[]]]],["ch-40.6","智慧家庭","",[["ch-40.6.0","Home Assistant","開源智慧家庭平台",[]],["ch-40.6.1","ESPHome","開源智慧家庭平台",[]]]],["ch-40.7","雲端 IoT","",[["ch-40.7.0","AWS IoT Core","大規模裝置管理",[]],["ch-40.7.1","Azure IoT Hub","大規模裝置管理",[]]]],["ch-40.8","資料儲存","",[["ch-40.8.0","InfluxDB","時序感測資料",[]],["ch-40.8.1","TimescaleDB","時序感測資料",[]]]],["ch-40.9","電腦視覺 / 硬體控制","",[["ch-40.9.0","OpenCV","手勢辨識、雲台、機器人",[]],["ch-40.9.1","MediaPipe","手勢辨識、雲台、機器人",[]],["ch-40.9.2","picamera2","手勢辨識、雲台、機器人",[]],["ch-40.9.3","GPIO Zero","手勢辨識、雲台、機器人",[]],["ch-40.9.4","PCA9685（伺服馬達控制）","手勢辨識、雲台、機器人",[]]]]]],
+["ch-41","資料工程","",[["ch-41.0","工作流程編排","",[["ch-41.0.0","Apache Airflow","業界標準 DAG 排程",[]],["ch-41.0.1","Dagster","新一代、開發體驗更好",[]],["ch-41.0.2","Prefect","新一代、開發體驗更好",[]]]],["ch-41.1","資料轉換","",[["ch-41.1.0","dbt","以 SQL 寫資料轉換、版本控制、測試",[]],["ch-41.1.1","SQLMesh","dbt 替代",[]]]],["ch-41.2","資料整合（ELT）","",[["ch-41.2.0","Airbyte","開源。從各來源同步資料到倉儲",[]],["ch-41.2.1","Fivetran","從各來源同步資料到倉儲",[]],["ch-41.2.2","Meltano","從各來源同步資料到倉儲",[]],["ch-41.2.3","dlt","從各來源同步資料到倉儲",[]]]],["ch-41.3","大數據處理","",[["ch-41.3.0","Apache Spark","分散式運算",[]],["ch-41.3.1","Flink（串流）","分散式運算",[]],["ch-41.3.2","Beam","分散式運算",[]]]],["ch-41.4","資料框架","",[["ch-41.4.0","Pandas","單機資料處理",[]],["ch-41.4.1","Polars","Rust、極快。單機資料處理",[]],["ch-41.4.2","DuckDB","單機資料處理",[]]]],["ch-41.5","資料湖格式","",[["ch-41.5.0","Apache Iceberg","開放表格式",[]],["ch-41.5.1","Delta Lake","開放表格式",[]],["ch-41.5.2","Parquet","開放表格式",[]]]],["ch-41.6","串流","",[["ch-41.6.0","Kafka","即時資料管線",[]],["ch-41.6.1","Kafka Connect","即時資料管線",[]],["ch-41.6.2","Debezium（CDC 變更擷取）","即時資料管線",[]]]],["ch-41.7","資料品質","",[["ch-41.7.0","Great Expectations","資料驗證",[]],["ch-41.7.1","Soda","資料驗證",[]],["ch-41.7.2","dbt tests","資料驗證",[]]]],["ch-41.8","BI / 視覺化","",[["ch-41.8.0","Metabase","開源。報表與儀表板",[]],["ch-41.8.1","Apache Superset","報表與儀表板",[]],["ch-41.8.2","Power BI","報表與儀表板",[]],["ch-41.8.3","Tableau","報表與儀表板",[]],["ch-41.8.4","Looker","報表與儀表板",[]],["ch-41.8.5","Grafana","報表與儀表板",[]]]],["ch-41.9","Notebook","",[["ch-41.9.0","Jupyter","互動分析",[]],["ch-41.9.1","Google Colab","互動分析",[]],["ch-41.9.2","Hex","互動分析",[]],["ch-41.9.3","Marimo","互動分析",[]]]]]],
+["ch-42","Email 範本與文件產生","",[["ch-42.0","Email 範本","",[["ch-42.0.0","React Email","以 React 元件寫 Email，搭配 Resend",[]],["ch-42.0.1","MJML","響應式 Email 標記語言",[]],["ch-42.0.2","Maizzle","以 Tailwind 寫 Email",[]],["ch-42.0.3","Laravel Mailable + Markdown Mail","框架內建",[]],["ch-42.0.4","Django 模板","框架內建",[]]]],["ch-42.1","Email 測試","",[["ch-42.1.0","Mailpit","本地攔截測試郵件",[]],["ch-42.1.1","MailHog","本地攔截測試郵件",[]],["ch-42.1.2","Mailtrap","本地攔截測試郵件",[]]]],["ch-42.2","PDF 產生","",[["ch-42.2.0","Puppeteer / Playwright（HTML 轉 PDF）","最彈性，可直接用網頁樣式",[]],["ch-42.2.1","@react-pdf/renderer","以 React 元件產生 PDF",[]],["ch-42.2.2","pdf-lib","JS 底層 PDF 操作",[]],["ch-42.2.3","PDFKit","JS 底層 PDF 操作",[]],["ch-42.2.4","jsPDF","JS 底層 PDF 操作",[]],["ch-42.2.5","WeasyPrint","Python",[]],["ch-42.2.6","ReportLab","Python",[]],["ch-42.2.7","DomPDF","PHP／Laravel",[]],["ch-42.2.8","Snappy","PHP／Laravel",[]],["ch-42.2.9","Browsershot","PHP／Laravel",[]],["ch-42.2.10","Typst","排版語言 / PDF 轉換服務",[]],["ch-42.2.11","Gotenberg","排版語言 / PDF 轉換服務",[]]]],["ch-42.3","Excel / CSV","",[["ch-42.3.0","ExcelJS","JS",[]],["ch-42.3.1","SheetJS","JS",[]],["ch-42.3.2","Papa Parse（CSV）","JS",[]],["ch-42.3.3","openpyxl","Python",[]],["ch-42.3.4","Pandas","Python",[]],["ch-42.3.5","XlsxWriter","Python",[]],["ch-42.3.6","Laravel Excel","PHP",[]],["ch-42.3.7","PhpSpreadsheet","PHP",[]]]],["ch-42.4","Word","",[["ch-42.4.0","docx（JS）","",[]],["ch-42.4.1","python-docx","",[]],["ch-42.4.2","PhpWord","",[]]]],["ch-42.5","圖片產生","",[["ch-42.5.0","Satori / @vercel/og","Next.js 動態 OG 圖。社群分享縮圖",[]]]],["ch-42.6","QR Code / 條碼","",[["ch-42.6.0","qrcode","",[]],["ch-42.6.1","bwip-js","",[]]]]]],
+["ch-43","瀏覽器擴充功能","",[["ch-43.0","標準","Manifest V3（Chrome 已全面要求）；Firefox、Edge、Safari 皆支援 WebExtensions API",[]],["ch-43.1","核心組成","manifest.json、Background Service Worker、Content Scripts（注入網頁）、Popup、Options Page、Side Panel",[]],["ch-43.2","框架","WXT（基於 Vite，支援多瀏覽器、HMR，新專案推薦）、Plasmo（React 優先）、CRXJS（Vite 外掛）",[]],["ch-43.3","常用 API","chrome.storage、chrome.tabs、chrome.runtime（訊息傳遞）、chrome.scripting、chrome.contextMenus、chrome.alarms",[]],["ch-43.4","上架","Chrome Web Store（一次性開發者註冊費）、Firefox Add-ons、Edge Add-ons",[]],["ch-43.5","注意","MV3 背景程式為 Service Worker，會被休眠，狀態要存在 storage；權限越少越容易通過審核；遠端程式碼不可執行",[]]]],
+["ch-44","Bot 開發","",[["ch-44.0","LINE","",[["ch-44.0.0","LINE Messaging API","台灣最重要的通訊平台；支援 Flex Message、Rich Menu、LIFF（LINE 內嵌網頁應用）",[]],["ch-44.0.1","@line/bot-sdk（Node.js）","台灣最重要的通訊平台；支援 Flex Message、Rich Menu、LIFF（LINE 內嵌網頁應用）",[]],["ch-44.0.2","line-bot-sdk","Python／PHP／Java。台灣最重要的通訊平台；支援 Flex Message、Rich Menu、LIFF（LINE 內嵌網頁應用）",[]]]],["ch-44.1","Discord","",[["ch-44.1.0","discord.js","Slash Commands、Embeds、按鈕互動",[]],["ch-44.1.1","discord.py","Slash Commands、Embeds、按鈕互動",[]],["ch-44.1.2","Pycord","Slash Commands、Embeds、按鈕互動",[]]]],["ch-44.2","Telegram","",[["ch-44.2.0","grammY（TS）","Bot API 簡單易用、Mini Apps",[]],["ch-44.2.1","python-telegram-bot","Bot API 簡單易用、Mini Apps",[]],["ch-44.2.2","aiogram","Bot API 簡單易用、Mini Apps",[]],["ch-44.2.3","Telegraf","Bot API 簡單易用、Mini Apps",[]]]],["ch-44.3","Slack","",[["ch-44.3.0","Bolt（JS／Python／Java）","企業內部自動化",[]]]],["ch-44.4","Microsoft Teams","",[["ch-44.4.0","Teams Toolkit","企業",[]],["ch-44.4.1","Bot Framework","企業",[]]]],["ch-44.5","WhatsApp","",[["ch-44.5.0","WhatsApp Business Platform（Cloud API）","國際客服",[]]]],["ch-44.6","跨平台","",[["ch-44.6.0","Chat SDK","一套邏輯多平台",[]],["ch-44.6.1","Botpress","一套邏輯多平台",[]],["ch-44.6.2","Rasa","一套邏輯多平台",[]]]]]],
+["ch-45","爬蟲與瀏覽器自動化","",[["ch-45.0","HTTP 請求 + 解析","",[["ch-45.0.0","BeautifulSoup + httpx／requests（Python）","靜態頁面最快最省資源",[]],["ch-45.0.1","Cheerio（Node.js）","靜態頁面最快最省資源",[]]]],["ch-45.1","爬蟲框架","",[["ch-45.1.0","Scrapy（Python）","大量頁面、排程、重試、代理輪換",[]],["ch-45.1.1","Crawlee（Node.js／Python）","大量頁面、排程、重試、代理輪換",[]]]],["ch-45.2","無頭瀏覽器","",[["ch-45.2.0","Playwright","需要執行 JS 的動態頁面",[]],["ch-45.2.1","Puppeteer","需要執行 JS 的動態頁面",[]],["ch-45.2.2","Selenium","需要執行 JS 的動態頁面",[]]]],["ch-45.3","內容擷取","",[["ch-45.3.0","Readability","擷取文章主體或轉 Markdown（給 LLM 用）",[]],["ch-45.3.1","Trafilatura","擷取文章主體或轉 Markdown（給 LLM 用）",[]],["ch-45.3.2","Firecrawl","擷取文章主體或轉 Markdown（給 LLM 用）",[]],["ch-45.3.3","Jina Reader","擷取文章主體或轉 Markdown（給 LLM 用）",[]]]],["ch-45.4","託管服務","",[["ch-45.4.0","Apify","雲端爬蟲與代理",[]],["ch-45.4.1","Browserbase","雲端爬蟲與代理",[]],["ch-45.4.2","Bright Data","雲端爬蟲與代理",[]],["ch-45.4.3","ScrapingBee","雲端爬蟲與代理",[]]]],["ch-45.5","自動化腳本","",[["ch-45.5.0","Playwright codegen（錄製操作產生程式碼）","重複操作自動化",[]],["ch-45.5.1","AutoHotkey","重複操作自動化",[]],["ch-45.5.2","Selenium IDE","重複操作自動化",[]]]]]],
+["ch-46","開源授權","",[["ch-46.0","MIT","類型：寬鬆。可商用：✅。修改後必須開源？：❌ 僅需保留版權聲明。常見專案：React、Next.js、Laravel、Vue",[]],["ch-46.1","Apache 2.0","類型：寬鬆。可商用：✅。修改後必須開源？：❌ 需保留聲明，含專利授權條款。常見專案：Kubernetes、Prisma、Kafka",[]],["ch-46.2","BSD（2／3-Clause）","類型：寬鬆。可商用：✅。修改後必須開源？：❌。常見專案：Django、Go",[]],["ch-46.3","ISC","類型：寬鬆。可商用：✅。修改後必須開源？：❌。常見專案：npm 許多套件",[]],["ch-46.4","MPL 2.0","類型：弱 Copyleft（檔案層級）。可商用：✅。修改後必須開源？：僅修改過的檔案需開源。常見專案：Firefox、OpenTofu",[]],["ch-46.5","LGPL","類型：弱 Copyleft。可商用：✅。修改後必須開源？：修改函式庫本身需開源，連結使用不需。常見專案：Qt（部分）、FFmpeg（部分）",[]],["ch-46.6","GPL v2／v3","類型：強 Copyleft。可商用：✅。修改後必須開源？：✅ 散布衍生作品需以 GPL 開源。常見專案：Linux、WordPress",[]],["ch-46.7","AGPL v3","類型：網路 Copyleft。可商用：✅。修改後必須開源？：✅ 透過網路提供服務也需開源。常見專案：Grafana、Mastodon、MongoDB（舊）",[]],["ch-46.8","BSL（Business Source License）","類型：Source-available。可商用：⚠️ 有限制。修改後必須開源？：一段時間後轉為開源授權。常見專案：Terraform、Directus",[]],["ch-46.9","SSPL / RSAL / Elastic License","類型：Source-available。可商用：⚠️ 禁止作為託管服務販售。常見專案：MongoDB、Elasticsearch（部分）",[]],["ch-46.10","CC BY / CC BY-SA / CC0","類型：內容授權。可商用：依條款。常見專案：文件、圖片、資料集（不建議用於程式碼）",[]],["ch-46.11","Unlicense / 公有領域","類型：無限制。可商用：✅。修改後必須開源？：❌。常見專案：SQLite",[]]]],
+["x-unity","Unity 套件","",[["x-unity.0","官方套件","",[["x-unity.0.0","Universal Render Pipeline（URP）","新專案的預設渲染管線；內建管線從 6.5 起標為棄用",[],"https://unity.com/topics/render-pipelines-strategy-for-2026"],["x-unity.0.1","High Definition Render Pipeline（HDRP）","高階主機與 PC 畫質",[],"https://docs.unity3d.com/Manual/high-definition-render-pipeline.html"],["x-unity.0.2","Input System","新版輸入，支援鍵盤、手把與觸控",[],"https://docs.unity3d.com/Packages/com.unity.inputsystem@latest"],["x-unity.0.3","uGUI","執行期 UI，Unity 6.6 文件仍列為建議選項",[],"https://docs.unity3d.com/Packages/com.unity.ugui@latest"],["x-unity.0.4","UI Toolkit","類似 HTML／CSS 的 UI，適合大量介面與編輯器工具",[],"https://docs.unity3d.com/Manual/UIElements.html"],["x-unity.0.5","Addressables","非同步載入素材與遠端更新",[],"https://docs.unity3d.com/Packages/com.unity.addressables@latest"],["x-unity.0.6","Cinemachine","智慧鏡頭",[],"https://docs.unity3d.com/Packages/com.unity.cinemachine@latest"],["x-unity.0.7","Timeline","過場動畫編排",[],"https://docs.unity3d.com/Packages/com.unity.timeline@latest"],["x-unity.0.8","Entities（DOTS／ECS）","大量物件的資料導向架構",[],"https://docs.unity3d.com/Packages/com.unity.entities@latest"],["x-unity.0.9","Localization","多語系文字與素材",[],"https://docs.unity3d.com/Packages/com.unity.localization@latest"],["x-unity.0.10","Test Framework","EditMode 與 PlayMode 測試",[],"https://docs.unity3d.com/Packages/com.unity.test-framework@latest"],["x-unity.0.11","AR Foundation","同一套程式支援 ARCore 與 ARKit",[],"https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@latest"]],""],["x-unity.1","連線與服務","",[["x-unity.1.0","Netcode for GameObjects","官方多人連線",[],"https://github.com/Unity-Technologies/com.unity.netcode.gameobjects"],["x-unity.1.1","Unity Gaming Services","登入、雲端存檔、Relay 與排行榜",[],"https://docs.unity.com/"],["x-unity.1.2","Photon Fusion","商用多人連線",[],"https://www.photonengine.com/fusion"],["x-unity.1.3","Mirror","開源多人連線",[],"https://github.com/MirrorNetworking/Mirror"],["x-unity.1.4","Fish-Net","開源多人連線",[],"https://github.com/FirstGearGames/FishNet"]],""],["x-unity.2","變現與行動平台","",[["x-unity.2.0","Unity LevelPlay","廣告聚合，Unity 建議用它取代直接串接 Unity Ads",[],"https://docs.unity.com/en-us/grow/levelplay"],["x-unity.2.1","Unity IAP","跨商店內購",[],"https://docs.unity3d.com/Packages/com.unity.purchasing@latest"],["x-unity.2.2","Google Mobile Ads for Unity","AdMob 外掛",[],"https://developers.google.com/admob/unity/quick-start"],["x-unity.2.3","Google Play Games plugin for Unity","登入、成就與排行榜",[],"https://github.com/playgameservices/play-games-plugin-for-unity"],["x-unity.2.4","Firebase Unity SDK","分析、Crashlytics、FCM 與遠端設定",[],"https://firebase.google.com/docs/unity/setup"],["x-unity.2.5","External Dependency Manager","Unity 官方套件,解決 Android 與 iOS 原生相依;取代 2026-10 封存的 Google EDM4U",[],"https://docs.unity3d.com/Packages/com.unity.external-dependency-manager@latest"]],""],["x-unity.3","社群常用","",[["x-unity.3.0","DOTween","補間動畫",[],"https://dotween.demigiant.com/"],["x-unity.3.1","UniTask","低配置的 async／await",[],"https://github.com/Cysharp/UniTask"],["x-unity.3.2","VContainer","輕量相依注入",[],"https://github.com/hadashiA/VContainer"],["x-unity.3.3","Extenject（Zenject）","老牌相依注入，既有專案常見",[],"https://github.com/Mathijs-Bakker/Extenject"],["x-unity.3.4","R3","響應式程式設計，UniRx 的後繼者",[],"https://github.com/Cysharp/R3"],["x-unity.3.5","Odin Inspector","強化編輯器面板（付費）",[],"https://odininspector.com/"]],""]],"https://docs.unity3d.com/Manual/PackagesList.html"]
+]],
+["part-9", "實戰與職涯", "", [
+["diagrams","架構圖與流程圖（Mermaid）","",[["diagrams-1","典型全端架構總覽","",[]],["diagrams-2","從 Commit 到上線的部署流程","",[]],["diagrams-3","請求生命週期（Next.js + Prisma + PostgreSQL）","",[]]]],
+["decision-tree","技術選型決策樹","",[["decision-tree-1","文字版快速對照","",[]]]],
+["compare","同類工具比較","",[["compare-1","Prisma vs Drizzle","",[]],["compare-2","Django vs Laravel vs Next.js","",[]],["compare-3","Vercel vs Cloudflare vs Zeabur vs Railway vs Render","",[]],["compare-4","Strapi vs Payload vs WordPress vs Sanity","",[]],["compare-5","Flutter vs React Native vs Kotlin Multiplatform","",[]]]],
+["pricing","免費方案與費用估算","",[["pricing-1","常見免費方案限制","",[]],["pricing-2","費用會在哪裡爆增","",[]],["pricing-3","典型規模成本概念","",[]]]],
+["pitfalls","常見錯誤與踩雷","",[["pitfalls-1","Next.js","",[]],["pitfalls-2","Prisma / 資料庫","",[]],["pitfalls-3","Vercel / 部署","",[]],["pitfalls-4","Django","",[]],["pitfalls-5","Laravel","",[]],["pitfalls-6","通用安全踩雷","",[]]]],
+["tutorial","實作範例：從 0 到部署的部落格","",[["tutorial-1","步驟 1：建立 Next.js 專案","",[]],["tutorial-2","步驟 2：建立資料庫（Neon）","",[]],["tutorial-3","步驟 3：安裝並設定 Prisma","",[]],["tutorial-4","步驟 4：建立 Prisma Client 單例","",[]],["tutorial-5","步驟 5：文章列表頁","",[]],["tutorial-6","步驟 6：文章內頁（動態路由 + SEO）","",[]],["tutorial-7","步驟 7：新增文章（Server Action + Zod 驗證）","",[]],["tutorial-8","步驟 8：本地測試","",[]],["tutorial-9","步驟 9：推上 GitHub","",[]],["tutorial-10","步驟 10：部署到 Vercel","",[]],["tutorial-11","步驟 11：下一步可以加的功能","",[]]]],
+["resources","學習資源清單","",[["resources-1","官方文件（最重要的第一手資料）","",[]],["resources-2","免費課程與練習平台","",[]],["resources-3","英文 YouTube 頻道","",[]],["resources-4","中文資源","",[]],["resources-5","進階經典書籍","",[]]]],
+["career","面試與作品集","",[["career-1","作品集建議","",[]],["career-2","好的 README 結構","",[]],["career-3","GitHub 個人頁經營","",[]],["career-4","個人作品集網站","",[]],["career-5","常見技術面試主題","",[]]]],
+["taiwan","台灣在地資源","",[["taiwan-1","技術社群與研討會","",[]],["taiwan-2","開放資料與在地 API","",[]],["taiwan-3","求職與實習平台","",[]],["taiwan-4","競賽與學生計畫","",[]]]]
+]]
+];
+RM.mindNew = 165;
+
+</script>
+<script>/* data/blueprints.js */
+/* 專案架構與檔案樹
+   id｜g 群組｜t 名稱｜en 英文｜lv 難度 1–3｜s 摘要｜use 適用｜no 避免｜flow 資料流（由外到內）｜tree 檔案樹（兩格縮排，「  # 」後面是說明）
+   rules 放檔案的規則｜libs 常搭配的套件（名稱與心智圖一致時會互相連結）｜pats 對應設計模式｜src 依據 */
+RM.bpGroups = {
+  fe: ["網站前端", "在瀏覽器執行的介面怎麼分資料夾"], full: ["全端與內容網站", "前後端放在同一個專案"], be: ["後端與系統", "API、領域邏輯與多服務"],
+  android: ["Android", "Jetpack 與官方建議架構"], flutter: ["Flutter", "同一套 Dart 程式碼跨平台"], apple: ["iOS", "SwiftUI 與大型 App"], cross: ["跨平台與桌面", "共用邏輯或共用介面"], game: ["遊戲與雲端後端", "Unity 與 Firebase"]
+};
+/* 畫面層模式比較：[名稱, 邏輯放哪裡, 資料方向, 常見於, 什麼時候選, 對應檔案樹] */
+RM.bpCompare = [
+["MVC", "Controller 接請求，Model 管資料", "Controller → Model → View", "Laravel、Rails、Spring MVC", "伺服器渲染網站、CRUD 後台", "laravel-mvc"],
+["MVP", "Presenter 持有 View 介面並直接呼叫它", "View ⇄ Presenter → Model", "舊版 Android（XML View）、WinForms", "維護舊專案；新專案改用 MVVM", ""],
+["MVVM", "ViewModel 只公開狀態，不認識 View", "View 訂閱狀態，事件往回送", "Jetpack Compose、SwiftUI、Flutter、WPF", "大多數 App 的預設選擇", "android-mvvm"],
+["MVI", "Reducer 把意圖變成新的單一狀態", "Intent → Reducer → State → View（單向）", "Compose、大型 Android App", "畫面狀態多、需要重現每一步", "android-mvi"],
+["BLoC", "Bloc 收事件、吐出狀態", "Event → Bloc → State（單向）", "Flutter", "多人團隊、要求可追蹤與可測試", "flutter-bloc"],
+["GetX", "GetxController 持有 .obs 變數", "Obx 自動訂閱變數", "Flutter", "小型專案、快速原型、既有 GetX 專案", "flutter-getx"],
+["Redux／Flux", "Reducer 集中管理全域 store", "Action → Store → View（單向）", "React、React Native", "跨頁共享且變化複雜的狀態", "react-feature"],
+["TCA", "Reducer 加上可替換的相依與副作用", "Action → Reducer → State／Effect", "SwiftUI", "大型 iOS App、重視測試", "ios-tca"],
+["VIPER", "拆成 View、Interactor、Presenter、Entity、Router", "各角色透過協定溝通", "UIKit 大型 App", "維護既有大型 UIKit 專案", "ios-viper"],
+["ECS", "資料放 Component，行為放 System", "System 每幀批次處理 Entity", "Unity DOTS、Bevy", "同畫面有上千個同類物件", ""]
+];
+/* 依情況選擇：[情況, 建議, 檔案樹 id] */
+RM.bpPick = [
+["一個人做、想快速上線的網站", "Next.js 全端，依功能分資料夾", "next-fullstack"],
+["部落格、文件或行銷頁", "Astro 內容網站", "astro-content"],
+["登入後使用的後台或工具", "React SPA，依功能分資料夾", "react-feature"],
+["只做 API，團隊三人以內", "三層式架構（Express 或 FastAPI）", "express-layered"],
+["業務規則複雜、要維護很多年", "模組化單體，核心模組用六角架構", "modular-monolith"],
+["多個團隊各自部署", "微服務；沒有這個需求就不要拆", "microservices"],
+["第一個 Android App", "MVVM 加 Repository", "android-mvvm"],
+["一套程式碼做 iOS 與 Android", "Flutter 官方 MVVM，或 Expo", "flutter-mvvm"],
+["沒有後端工程師的 App", "Firebase 加 Cloud Functions", "firebase-backend"],
+["手機遊戲", "Unity，依功能分資料夾並切組件", "unity-game"]
+];
+RM.bps = [
+/* ===== 網站前端 ===== */
+{ id: "react-feature", g: "fe", t: "React SPA：依功能分資料夾", en: "Feature-based React", lv: 1, s: "把同一個功能的畫面、狀態與 API 放在一起，共用的東西才往外移。這是中型 React 專案最常見的整理方式。", use: "後台、儀表板、登入後使用的應用。", no: "需要 SEO 的公開網站，改用 Next.js 或 Astro。",
+  flow: ["頁面路由", "功能元件", "Hook（TanStack Query／Zustand）", "API 用戶端", "後端"],
+  tree: `my-app/
+  public/
+  src/
+    app/
+      main.tsx  # 進入點
+      router.tsx  # 路由表，每頁 lazy 載入
+      providers.tsx  # QueryClient、主題、登入狀態
+    features/
+      auth/
+        api/login.ts
+        components/LoginForm.tsx
+        hooks/useSession.ts
+        index.ts  # 只匯出給外面用的東西
+      orders/
+        api/getOrders.ts  # 請求加 Zod 驗證
+        components/OrderTable.tsx
+        hooks/useOrders.ts  # 包裝 useQuery
+        stores/orderFilter.ts  # 只放介面狀態
+        types.ts
+        index.ts
+    components/ui/  # 按鈕、對話框等無業務邏輯的元件
+    lib/http.ts  # fetch 包裝、錯誤處理
+    styles/
+  tests/e2e/  # Playwright
+  vite.config.ts
+  package.json`,
+  rules: ["功能之間不互相匯入內部檔案，只能透過對方的 index.ts。", "伺服器資料交給 TanStack Query，Zustand 只放介面狀態。", "第二個功能也要用時，才把元件搬到 components。"],
+  libs: ["React", "Vite", "TanStack Query（React Query）", "Zustand", "Zod", "Vitest", "Playwright"], pats: ["custom-hook", "container-presentational", "flux", "optimistic"], src: [["TanStack Query 文件", "https://tanstack.com/query/latest"]] },
+{ id: "fsd", g: "fe", t: "Feature-Sliced Design", en: "FSD", lv: 2, s: "把前端切成固定的層，每層只能匯入比自己低的層。規則明確，適合多人協作的大型前端。", use: "多人維護的大型前端，不限框架。", no: "頁面不到十個的小專案，層數會變成負擔。",
+  flow: ["app", "pages", "widgets", "features", "entities", "shared"],
+  tree: `src/
+  app/  # 進入點、路由、全域樣式與 provider
+    routes/
+    styles/
+    index.tsx
+  pages/  # 一個路由一個 slice
+    product/
+      ui/ProductPage.tsx
+      api/loader.ts
+      index.ts
+  widgets/  # 大型獨立區塊，例如頁首
+    header/
+      ui/Header.tsx
+      index.ts
+  features/  # 會重複使用的使用者動作
+    add-to-cart/
+      ui/AddToCartButton.tsx
+      model/useAddToCart.ts
+      api/addToCart.ts
+      index.ts
+  entities/  # 業務實體
+    product/
+      ui/ProductCard.tsx
+      model/types.ts
+      api/getProduct.ts
+      index.ts
+  shared/  # 與業務無關的基礎程式碼
+    ui/
+    api/client.ts
+    lib/
+    config/`,
+  rules: ["只能往下匯入：pages 可以用 features，反過來不行。", "同一層的 slice 不互相匯入。", "先從 app、pages、shared 三層開始，需要時再加其他層。"],
+  libs: ["React", "Vue", "TanStack Query（React Query）"], pats: ["layered", "container-presentational"], src: [["Feature-Sliced Design 官方說明", "https://feature-sliced.design/docs/get-started/overview"]] },
+{ id: "nuxt-app", g: "fe", t: "Nuxt 全端網站", en: "Nuxt 4 directory structure", lv: 2, s: "Nuxt 4 把前端放進 app 資料夾，伺服器程式放 server，兩邊共用的型別放 shared。元件與 composable 會自動匯入。", use: "Vue 團隊的網站與全端應用。", no: "只需要後台 SPA 時，用 Vite 加 Vue 就夠。",
+  flow: ["pages", "components", "composables／Pinia", "server/api", "資料庫"],
+  tree: `my-nuxt/
+  app/
+    app.vue
+    pages/
+      index.vue
+      products/[id].vue  # 動態路由
+    layouts/default.vue
+    components/ProductCard.vue  # 自動匯入
+    composables/useCart.ts  # 自動匯入
+    stores/user.ts  # Pinia
+    middleware/auth.ts  # 換頁前檢查登入
+    plugins/
+    assets/css/main.css
+  server/
+    api/products/index.get.ts  # GET /api/products
+    api/products/[id].get.ts
+    middleware/log.ts
+    utils/db.ts
+  shared/types/product.ts  # 前後端共用型別
+  public/
+  nuxt.config.ts`,
+  rules: ["檔名就是路由與 HTTP 方法，例如 index.get.ts。", "資料庫連線只放 server，不能從 app 匯入。", "共用型別放 shared，避免前後端各寫一份。"],
+  libs: ["Nuxt", "Vue", "Pinia", "Nuxt UI"], pats: ["render-modes", "custom-hook"], src: [["Nuxt 目錄結構", "https://nuxt.com/docs/4.x/directory-structure"]] },
+/* ===== 全端 ===== */
+{ id: "next-fullstack", g: "full", t: "Next.js 全端網站", en: "Next.js App Router", lv: 2, s: "app 只負責路由與組頁面，業務邏輯放在 features 與 server。讀取用伺服器元件，寫入用 Server Action。", use: "SaaS、電商、需要 SEO 又有登入的網站。", no: "後端要同時服務多個 App 時，另外拆 API 專案。",
+  flow: ["瀏覽器", "proxy.ts", "伺服器元件／Server Action", "server 服務層", "ORM", "PostgreSQL"],
+  tree: `my-saas/
+  src/
+    app/
+      (marketing)/page.tsx  # 括號資料夾不會出現在網址
+      (app)/
+        layout.tsx  # 登入後的共用版面
+        dashboard/
+          page.tsx
+          loading.tsx
+          error.tsx
+          _components/Chart.tsx  # 底線資料夾不會變成路由
+      api/webhooks/stripe/route.ts  # 只給外部服務呼叫
+      layout.tsx
+      globals.css
+    features/
+      billing/
+        actions.ts  # "use server"，先驗證權限與輸入
+        queries.ts
+        schema.ts  # Zod
+        components/PlanPicker.tsx
+    server/
+      db.ts  # ORM 單例
+      auth.ts
+      services/billing.ts  # 不依賴 Next.js，方便測試
+    components/ui/
+    lib/utils.ts
+    proxy.ts  # Next.js 16 起取代 middleware.ts
+  prisma/
+    schema.prisma
+    migrations/
+  tests/
+  next.config.ts
+  .env.example`,
+  rules: ["page.tsx 只組合畫面，不直接寫資料庫查詢細節。", "每個 Server Action 都要自己檢查權限，不能只靠 proxy.ts。", "server 資料夾加上 server-only，避免被打包到瀏覽器。"],
+  libs: ["Next.js", "Prisma", "Drizzle ORM", "Zod", "shadcn/ui", "Tailwind CSS"], pats: ["render-modes", "layered", "optimistic"], src: [["Next.js 專案結構", "https://nextjs.org/docs/app/getting-started/project-structure"], ["Next.js proxy", "https://nextjs.org/docs/app/getting-started/proxy"]] },
+{ id: "astro-content", g: "full", t: "Astro 內容網站（Jamstack）", en: "Islands / Jamstack", lv: 1, s: "建置時把 Markdown 變成靜態 HTML，只有需要互動的元件才載入 JavaScript。", use: "部落格、文件站、行銷頁、作品集。", no: "大量個人化或即時資料的應用。",
+  flow: ["Markdown／CMS", "Content Collections 驗證", "建置", "CDN", "瀏覽器（互動島嶼）"],
+  tree: `my-blog/
+  src/
+    content/
+      blog/first-post.md
+      authors/nick.json
+    content.config.ts  # 定義欄位，建置時檢查
+    pages/
+      index.astro
+      blog/[...slug].astro  # 每篇文章產生一頁
+      rss.xml.ts
+    layouts/Post.astro
+    components/
+      Header.astro  # 純 HTML，零 JavaScript
+      Search.tsx  # 用 client:visible 才載入
+    styles/global.css
+  public/favicon.svg
+  astro.config.mjs`,
+  rules: ["預設寫 .astro 元件，需要互動才用 React 或 Vue。", "內容欄位先在 content.config.ts 定義，寫錯會在建置時失敗。", "表單與留言交給外部服務或 serverless 函式。"],
+  libs: ["Astro", "Tailwind CSS", "Keystatic"], pats: ["islands", "render-modes"], src: [["Astro 專案結構", "https://docs.astro.build/en/basics/project-structure/"]] },
+{ id: "laravel-mvc", g: "full", t: "Laravel 網站（MVC）", en: "Model–View–Controller", lv: 1, s: "請求進入路由，由 Controller 呼叫 Model，再交給 View 顯示。控制器變肥時，把業務邏輯抽到 Action 或 Service。", use: "CRUD 網站、電商、內容後台。", no: "前端互動非常多時，搭配 Inertia 或分離前端。",
+  flow: ["routes", "Middleware", "FormRequest 驗證", "Controller", "Action／Service", "Eloquent Model", "Blade View"],
+  tree: `my-shop/
+  app/
+    Http/
+      Controllers/OrderController.php  # 每個方法只做一件事
+      Requests/StoreOrderRequest.php  # 驗證與授權
+      Resources/OrderResource.php  # API 輸出格式
+    Actions/PlaceOrder.php  # 自己加的業務邏輯層
+    Models/Order.php
+    Policies/OrderPolicy.php  # 誰可以做什麼
+    Jobs/SendInvoice.php  # 背景工作
+    Events/OrderPlaced.php
+    Listeners/NotifyWarehouse.php
+    Providers/AppServiceProvider.php
+  bootstrap/app.php  # 中介層與例外設定
+  config/
+  database/
+    migrations/
+    factories/
+    seeders/
+  resources/views/orders/index.blade.php
+  routes/
+    web.php
+    console.php  # 排程
+  tests/
+    Feature/PlaceOrderTest.php
+    Unit/
+  .env.example`,
+  rules: ["驗證寫在 FormRequest，不寫在 Controller。", "寄信、開發票這類慢工作放進 Job。", "同一段邏輯被兩個地方用到，就抽成 Action。"],
+  libs: ["Laravel", "Filament", "Laravel Queue + Horizon"], pats: ["mvc", "observer", "command"], src: [["Laravel 目錄結構", "https://laravel.com/docs/structure"]] },
+{ id: "django-apps", g: "full", t: "Django 專案（MTV）", en: "Model–Template–View", lv: 1, s: "一個專案由多個 app 組成，每個 app 負責一塊業務。Django 的 View 相當於 MVC 的 Controller。", use: "內容平台、後台系統、資料導向的網站。", no: "只有幾支 API 的小服務，FastAPI 比較輕。",
+  flow: ["urls.py", "View／ViewSet", "Serializer 或 Form", "services", "Model（ORM）", "Template"],
+  tree: `my-site/
+  manage.py
+  config/
+    settings/
+      base.py
+      dev.py
+      prod.py
+    urls.py
+    asgi.py
+  apps/
+    orders/
+      models.py
+      views.py
+      serializers.py  # DRF
+      services.py  # 寫入流程
+      selectors.py  # 查詢
+      urls.py
+      admin.py
+      tasks.py  # Celery
+      migrations/
+      templates/orders/list.html
+      tests/test_services.py
+    users/
+  static/
+  templates/base.html
+  pyproject.toml`,
+  rules: ["一開始就建立自訂 User 模型，之後很難改。", "跨模型的寫入放 services.py，不塞進 View。", "app 之間透過 services 溝通，不直接改對方的資料表。"],
+  libs: ["Django", "Celery", "Django Admin"], pats: ["mvc", "layered", "repository"], src: [["Django 文件", "https://docs.djangoproject.com/"]] },
+/* ===== 後端 ===== */
+{ id: "express-layered", g: "be", t: "三層式 API（Express）", en: "Layered Architecture", lv: 1, s: "Controller 處理 HTTP，Service 處理規則，Repository 處理資料庫。這是理解後端分層最好的起點。", use: "中小型 API、學習專案。", no: "規則很少的 CRUD，層數可以更少。",
+  flow: ["路由", "中介層", "Controller", "Service", "Repository", "資料庫"],
+  tree: `api/
+  src/
+    server.ts  # 只負責啟動
+    app.ts  # 組裝中介層與路由，測試時可直接匯入
+    config/env.ts  # 啟動時驗證環境變數
+    routes/order.routes.ts
+    controllers/order.controller.ts  # 解析請求、回傳狀態碼
+    services/order.service.ts  # 業務規則與交易
+    repositories/order.repository.ts  # 唯一碰資料庫的地方
+    middlewares/
+      auth.ts
+      error-handler.ts  # 統一錯誤格式
+      validate.ts
+    schemas/order.schema.ts
+    jobs/send-email.ts
+    lib/
+      db.ts
+      logger.ts
+  prisma/schema.prisma
+  tests/
+    unit/order.service.test.ts
+    integration/orders.test.ts
+  Dockerfile
+  openapi.yaml`,
+  rules: ["Service 不認識 req 與 res，才能單獨測試。", "只有 Repository 可以匯入資料庫用戶端。", "錯誤往外丟，由 error-handler 統一處理。"],
+  libs: ["Express", "Fastify", "Prisma", "Zod", "Vitest", "BullMQ"], pats: ["layered", "repository", "di", "chain"], src: [["Express 文件", "https://expressjs.com/"]] },
+{ id: "fastapi-domain", g: "be", t: "FastAPI：依領域分資料夾", en: "Domain-based FastAPI", lv: 2, s: "每個領域有自己的 router、schema、service 與 model，用 Depends 注入資料庫連線與登入使用者。", use: "Python API、機器學習模型服務。", no: "需要現成後台與會員系統時，Django 比較快。",
+  flow: ["router", "Depends（驗證、連線）", "service", "SQLAlchemy model", "資料庫"],
+  tree: `api/
+  src/
+    main.py  # 建立 app、掛上 router、lifespan
+    config.py  # pydantic-settings
+    database.py  # engine 與 session
+    orders/
+      router.py
+      schemas.py  # Pydantic 輸入與輸出
+      models.py  # SQLAlchemy
+      service.py
+      dependencies.py  # 例如檢查訂單屬於本人
+      exceptions.py
+    auth/
+      router.py
+      security.py
+    ml/predictor.py  # 啟動時載入模型一次
+  migrations/  # Alembic
+  tests/
+    conftest.py
+    orders/test_router.py
+  pyproject.toml
+  uv.lock
+  Dockerfile`,
+  rules: ["輸入、輸出與資料表模型分開，避免洩漏欄位。", "async 路由裡不要呼叫會阻塞的函式庫。", "權限檢查寫成 dependency，重複使用。"],
+  libs: ["FastAPI", "Pydantic", "Alembic", "pytest"], pats: ["di", "layered", "unit-of-work"], src: [["FastAPI：較大的應用", "https://fastapi.tiangolo.com/tutorial/bigger-applications/"]] },
+{ id: "go-service", g: "be", t: "Go 服務", en: "cmd / internal layout", lv: 2, s: "cmd 放可執行檔的進入點，internal 放不給外部匯入的程式碼。介面由使用它的一方定義。", use: "高併發 API、雲原生工具。", no: "小工具只要一個 main.go，不必套用整套目錄。",
+  flow: ["cmd/api", "HTTP handler", "service", "store 介面", "PostgreSQL"],
+  tree: `orders/
+  cmd/
+    api/main.go  # 讀設定、組裝相依、優雅關閉
+    worker/main.go
+  internal/  # Go 編譯器禁止外部模組匯入
+    order/
+      order.go  # 領域型別與規則
+      service.go
+      service_test.go
+      store.go  # 介面由使用方定義
+    postgres/
+      order_store.go  # 實作 store 介面
+      queries.sql  # sqlc 產生程式碼
+    httpapi/
+      router.go
+      order_handler.go
+      middleware.go
+    config/config.go
+  migrations/0001_init.sql
+  go.mod
+  Dockerfile`,
+  rules: ["套件依業務命名，不要建立 utils 或 common。", "每個會等待的函式第一個參數都是 context.Context。", "相依在 main.go 手動組裝，通常不需要 DI 框架。"],
+  libs: ["Gin", "net/http（標準庫）", "sqlc"], pats: ["hexagonal", "di", "repository"], src: [["Go 模組的組織方式", "https://go.dev/doc/modules/layout"]] },
+{ id: "hexagonal", g: "be", t: "六角架構（Clean Architecture）", en: "Ports & Adapters", lv: 3, s: "領域規則放在最內層，不認識框架與資料庫。外部系統都透過介面（port）接進來，可以替換與單獨測試。範例使用 Spring Boot。", use: "規則複雜、會長期維護、要替換外部系統。", no: "簡單 CRUD，會多寫很多轉換程式碼。",
+  flow: ["Web adapter", "輸入 port（use case）", "領域模型", "輸出 port", "資料庫／金流 adapter"],
+  tree: `payment-service/
+  src/main/java/com/example/payment/
+    domain/  # 純 Java，不匯入 Spring
+      Payment.java  # 實體與不變條件
+      Money.java  # 值物件
+      PaymentFailed.java  # 領域事件
+    application/
+      port/in/CapturePayment.java  # use case 介面
+      port/out/PaymentRepository.java
+      port/out/PaymentGateway.java
+      service/CapturePaymentService.java  # 交易邊界在這裡
+    adapter/
+      in/web/PaymentController.java
+      in/messaging/OrderPlacedListener.java
+      out/persistence/PaymentJpaEntity.java
+      out/persistence/JpaPaymentRepository.java
+      out/gateway/EcpayGateway.java
+    config/BeanConfig.java
+  src/main/resources/
+    application.yml
+    db/migration/V1__init.sql  # Flyway
+  src/test/java/com/example/payment/
+    domain/PaymentTest.java  # 不啟動 Spring，毫秒完成
+    ArchitectureTest.java  # ArchUnit 檢查相依方向
+  build.gradle.kts`,
+  rules: ["相依只能往內：adapter → application → domain。", "JPA 實體與領域實體分開，在 adapter 轉換。", "用 ArchUnit 之類的工具在 CI 檢查方向。"],
+  libs: ["Spring Boot", "Flyway / Liquibase"], pats: ["hexagonal", "ddd", "adapter", "di"], src: [["Hexagonal Architecture（Alistair Cockburn）", "https://alistair.cockburn.us/hexagonal-architecture/"]] },
+{ id: "modular-monolith", g: "be", t: "模組化單體（NestJS）", en: "Modular Monolith", lv: 2, s: "只部署一個程式，但內部依業務切成邊界清楚的模組，彼此只透過公開介面或事件溝通。寫入複雜的模組可以再加上 CQRS。", use: "成長中的產品、一到三個團隊。", no: "很小的專案，直接用三層式。",
+  flow: ["HTTP", "模組 Controller", "Command／Query Handler", "領域", "模組自己的資料表"],
+  tree: `shop/
+  src/
+    main.ts
+    app.module.ts
+    modules/
+      orders/
+        orders.module.ts
+        orders.facade.ts  # 其他模組只能用這個
+        api/orders.controller.ts
+        commands/  # 寫入（CQRS）
+          place-order.command.ts
+          place-order.handler.ts
+        queries/  # 讀取，可以直接查資料庫
+          get-order.query.ts
+          get-order.handler.ts
+        domain/order.ts
+        events/order-placed.event.ts
+        infra/order.repository.ts
+      inventory/
+        inventory.module.ts
+        inventory.facade.ts
+        listeners/on-order-placed.ts
+      payments/
+    shared/
+      database/
+      outbox/  # 事件與資料在同一筆交易寫入
+  test/
+  docker-compose.yml`,
+  rules: ["模組不能查詢別人的資料表，只能呼叫 facade 或聽事件。", "每個模組使用自己的 schema，之後要拆成服務比較容易。", "CQRS 只用在讀寫差異大的模組。"],
+  libs: ["NestJS", "Prisma", "PostgreSQL"], pats: ["modular-monolith", "cqrs", "outbox", "facade", "event-driven"], src: [["NestJS 模組", "https://docs.nestjs.com/modules"], ["NestJS CQRS", "https://docs.nestjs.com/recipes/cqrs"]] },
+{ id: "microservices", g: "be", t: "微服務與 BFF", en: "Microservices with BFF", lv: 3, s: "每個服務有自己的資料庫並獨立部署，前端透過 BFF 或閘道進入，服務之間以事件為主、gRPC 為輔。", use: "多個團隊需要各自發布、負載差異很大。", no: "一個團隊的專案。網路失敗、資料一致性與維運成本都會增加。",
+  flow: ["Web／App", "BFF／閘道", "服務（gRPC）", "事件匯流排", "各服務自己的資料庫"],
+  tree: `platform/
+  apps/
+    web-bff/  # 給網站的聚合 API
+    mobile-bff/  # 給 App 的聚合 API
+  services/
+    order/
+      src/
+      migrations/  # 只有自己能改自己的資料庫
+      Dockerfile
+      catalog-info.yaml  # 負責團隊與文件
+    payment/
+    inventory/
+    notification/  # 收事件後送 FCM 與 Email
+  contracts/  # 服務之間的合約，改動要相容
+    proto/order/v1/order.proto
+    events/order-placed.v1.json
+  libs/
+    telemetry/  # OpenTelemetry 設定
+  deploy/
+    helm/
+    argocd/
+  infra/terraform/
+  docker-compose.yml  # 本機開發`,
+  rules: ["不共用資料庫，也不共用領域模型函式庫。", "跨服務流程用 Saga 補償，消費端必須冪等。", "先有追蹤、集中日誌與自動部署，再開始拆服務。"],
+  libs: ["Apache Kafka", "Kubernetes（K8s）", "OpenTelemetry", "Helm"], pats: ["microservices", "api-gateway", "saga", "outbox", "idempotency", "circuit-breaker"], src: [["microservices.io", "https://microservices.io/patterns/microservices.html"]] },
+{ id: "serverless-edge", g: "be", t: "Serverless 與邊緣 API", en: "Cloudflare Workers + Hono", lv: 2, s: "沒有長期執行的伺服器，請求進來才執行函式。排程與佇列也各是一個進入點。", use: "流量不穩定、全球使用者、小團隊。", no: "長時間運算、需要常駐連線的工作。",
+  flow: ["邊緣節點", "Hono 路由", "service", "D1／KV／R2", "Queue 背景處理"],
+  tree: `edge-api/
+  src/
+    index.ts  # 匯出 fetch、scheduled、queue
+    routes/
+      links.ts
+      auth.ts
+    services/links.ts
+    middleware/rate-limit.ts
+    jobs/
+      daily-report.ts  # Cron 觸發
+      image-resize.ts  # Queue 消費者
+    db/
+      schema.ts  # Drizzle
+  migrations/  # D1 遷移
+  test/links.test.ts
+  wrangler.jsonc  # 綁定 D1、KV、R2、Queue
+  .dev.vars.example  # 本機機密範本`,
+  rules: ["函式不保存狀態，狀態放 D1、KV 或 Durable Objects。", "資源都從綁定取得，不寫死連線字串。", "超過幾秒的工作丟進 Queue。"],
+  libs: ["Hono", "Cloudflare Workers（workerd）", "Drizzle ORM", "Cloudflare D1"], pats: ["serverless", "rate-limit", "producer-consumer"], src: [["Cloudflare Workers 文件", "https://developers.cloudflare.com/workers/"]] },
+{ id: "monorepo", g: "be", t: "Monorepo：網站、App 與 API", en: "Turborepo", lv: 2, s: "多個應用與共用套件放在同一個儲存庫，一次提交就能同時改 API 與用到它的畫面。", use: "TypeScript 團隊同時維護網站、App 與後端。", no: "各專案語言不同又沒有共用程式碼。",
+  flow: ["apps", "packages", "Turborepo 快取", "CI 只建置受影響的專案"],
+  tree: `acme/
+  apps/
+    web/  # Next.js
+    mobile/  # Expo
+    api/  # Hono 或 NestJS
+    docs/
+  packages/
+    api-client/  # 型別安全的 API 用戶端
+    schemas/  # 共用 Zod schema
+    ui/  # 網站元件庫
+    db/  # Drizzle schema 與遷移
+    config-eslint/
+    config-typescript/
+  .github/workflows/ci.yml
+  turbo.json  # 任務相依與快取
+  pnpm-workspace.yaml
+  package.json`,
+  rules: ["apps 可以用 packages，packages 不能用 apps。", "db 只給 api 使用，網站與 App 走 api-client。", "網頁與手機介面分開，共用的是 schema 與邏輯。"],
+  libs: ["Turborepo", "pnpm workspaces", "Next.js", "Expo", "Nx"], pats: ["facade", "adapter"], src: [["Turborepo：儲存庫結構", "https://turborepo.com/docs/crafting-your-repository/structuring-a-repository"]] },
+/* ===== Android ===== */
+{ id: "android-mvvm", g: "android", t: "Android MVVM 加 Jetpack", en: "MVVM + Repository", lv: 2, s: "Google 建議的分層：Compose 畫面訂閱 ViewModel 的 StateFlow，ViewModel 呼叫 Repository，Repository 整合 Room 與網路。", use: "大多數 Android App。", no: "畫面狀態非常複雜時，考慮 MVI。",
+  flow: ["Compose 畫面", "ViewModel（StateFlow）", "UseCase（選用）", "Repository", "Room／Retrofit"],
+  tree: `app/src/main/
+  AndroidManifest.xml
+  java/com/example/notes/
+    NotesApp.kt  # @HiltAndroidApp
+    MainActivity.kt
+    ui/
+      navigation/AppNavigation.kt  # Navigation 3
+      theme/Theme.kt
+      notes/
+        NotesScreen.kt  # 只畫畫面、送出事件
+        NotesViewModel.kt
+        NotesUiState.kt
+    domain/  # 選用，邏輯重複時才加
+      model/Note.kt
+      usecase/SearchNotes.kt
+    data/
+      repository/
+        NoteRepository.kt
+        OfflineFirstNoteRepository.kt
+      local/
+        NoteDatabase.kt  # Room
+        NoteDao.kt
+        NoteEntity.kt
+      remote/
+        NoteApi.kt  # Retrofit
+        NoteDto.kt
+      sync/SyncWorker.kt  # WorkManager
+    messaging/PushService.kt  # FirebaseMessagingService
+    di/DataModule.kt  # Hilt
+app/src/test/java/  # ViewModel 與 Repository 測試
+app/src/androidTest/java/  # Compose UI 測試
+app/google-services.json  # Firebase 設定
+gradle/libs.versions.toml  # 版本集中管理`,
+  rules: ["資料只從 Room 讀，網路結果先寫進 Room。", "ViewModel 不持有 Context、View 或 NavController。", "Entity、DTO 與領域模型分開，在 data 層轉換。"],
+  libs: ["Jetpack Compose", "ViewModel", "Navigation 3", "Room", "Hilt", "WorkManager", "Retrofit", "FCM（Cloud Messaging）"], pats: ["mvvm", "repository", "observer", "di"], src: [["Android App 架構指南", "https://developer.android.com/topic/architecture"]] },
+{ id: "android-mvi", g: "android", t: "Android MVI", en: "Model–View–Intent", lv: 3, s: "畫面只有一個不可變的 State，所有操作都是 Intent，由 reducer 算出下一個 State。每一步都能記錄與重現。", use: "結帳、編輯器等狀態多又互相影響的畫面。", no: "只有列表與詳情的簡單畫面。",
+  flow: ["畫面送出 Intent", "ViewModel", "Reducer", "新的 State", "畫面重組；Effect 處理一次性事件"],
+  tree: `feature/checkout/src/main/java/com/example/checkout/
+  CheckoutContract.kt  # State、Intent、Effect 三個型別
+  CheckoutReducer.kt  # 純函式：(State, Result) -> State
+  CheckoutViewModel.kt  # 收 Intent、跑副作用、呼叫 reducer
+  CheckoutRoute.kt  # 連接 ViewModel 與導覽
+  CheckoutScreen.kt  # 只吃 State 與 onIntent
+  components/
+    AddressSection.kt
+    PaymentSection.kt
+  di/CheckoutModule.kt
+feature/checkout/src/test/java/com/example/checkout/
+  CheckoutReducerTest.kt  # 不需要模擬物件
+  CheckoutViewModelTest.kt
+core/mvi/src/main/java/com/example/mvi/
+  MviViewModel.kt  # 共用基底類別`,
+  rules: ["Reducer 是純函式，不呼叫網路也不讀時間。", "State 用 data class 並保持不可變。", "導覽與 Toast 這類一次性事件要想清楚在旋轉螢幕後的行為。"],
+  libs: ["Jetpack Compose", "ViewModel", "Kotlin Coroutines / Flow", "Turbine"], pats: ["flux", "state", "command"], src: [["Android UI 層指南", "https://developer.android.com/topic/architecture/ui-layer"]] },
+{ id: "android-modules", g: "android", t: "Android 多模組專案", en: "Multi-module app", lv: 3, s: "把 App 切成 feature 與 core 模組，改一個功能只重新編譯少數模組，團隊之間也有明確邊界。", use: "多人團隊、建置時間變長的 App。", no: "剛開始的專案，先用單一模組。",
+  flow: [":app", ":feature:*", ":core:data", ":core:database／:core:network", ":core:model"],
+  tree: `my-app/
+  app/  # 組裝導覽與相依注入
+  feature/
+    home/
+      api/  # 導覽 key，給其他 feature 用
+      impl/  # 畫面與 ViewModel
+    profile/
+      api/
+      impl/
+  core/
+    model/  # 純 Kotlin 資料類別
+    data/  # Repository
+    database/  # Room
+    network/  # Retrofit、OkHttp
+    datastore/
+    designsystem/  # 主題與基本元件
+    notifications/  # FCM 與通知頻道
+    testing/
+  sync/work/  # WorkManager
+  benchmark/  # Macrobenchmark 與 Baseline Profile
+  build-logic/convention/  # 共用 Gradle 設定
+  gradle/libs.versions.toml
+  settings.gradle.kts`,
+  rules: ["feature 的 impl 互不相依，只能用別人的 api。", "core 不能相依 feature。", "重複的 Gradle 設定放 build-logic。"],
+  libs: ["Hilt", "Room", "DataStore", "Navigation 3", "Macrobenchmark / Baseline Profiles"], pats: ["modular-monolith", "di", "facade"], src: [["Android 模組化模式", "https://developer.android.com/topic/modularization/patterns"], ["Now in Android 範例", "https://github.com/android/nowinandroid"]] },
+/* ===== Flutter ===== */
+{ id: "flutter-mvvm", g: "flutter", t: "Flutter 官方建議架構", en: "MVVM, ui by feature / data by type", lv: 2, s: "Flutter 官方範例 Compass 的結構：ui 依功能分，data 依種類分，因為 Repository 會被多個功能使用。", use: "新的 Flutter 專案。", no: "只有一兩頁的原型。",
+  flow: ["View", "ViewModel（ChangeNotifier）", "Repository", "Service", "API／本機資料庫"],
+  tree: `my_app/
+  lib/
+    main_development.dart
+    main_staging.dart
+    main.dart
+    ui/
+      core/
+        themes/theme.dart
+        ui/primary_button.dart  # 共用元件
+      booking/
+        view_models/booking_viewmodel.dart
+        widgets/booking_screen.dart
+        widgets/booking_card.dart
+    domain/
+      models/booking.dart  # freezed 不可變物件
+    data/
+      repositories/
+        booking_repository.dart  # 抽象類別
+        booking_repository_remote.dart
+        booking_repository_local.dart
+      services/
+        api_client.dart
+        local_database.dart
+      model/booking_api_model.dart  # API 原始格式
+    config/dependencies.dart  # provider 組裝
+    routing/router.dart  # go_router
+    utils/
+      command.dart
+      result.dart
+  test/  # 結構對應 lib
+  testing/  # 假物件與測試資料
+  pubspec.yaml`,
+  rules: ["一個 View 對應一個 ViewModel。", "Service 沒有狀態，Repository 才是資料的唯一來源。", "共用元件放 ui/core，不要命名為 widgets，以免和 SDK 混淆。"],
+  libs: ["Flutter", "Provider", "go_router", "Dio", "Drift", "freezed"], pats: ["mvvm", "repository", "command", "di"], src: [["Flutter 架構案例", "https://docs.flutter.dev/app-architecture/case-study"], ["Flutter 架構建議", "https://docs.flutter.dev/app-architecture/recommendations"]] },
+{ id: "flutter-getx", g: "flutter", t: "Flutter 搭配 GetX", en: "GetX pattern", lv: 1, s: "GetX 一個套件包辦狀態、路由與相依注入。每個模組固定三個檔案：binding、controller、view，可用 get_cli 產生。", use: "小型專案、快速原型、維護既有 GetX 專案。", no: "長期維護的新專案：穩定版停在 4.x，5.0 仍是預覽版，且程式會緊密依賴單一套件。",
+  flow: ["GetView", "Obx 訂閱 .obs", "GetxController", "Repository", "Provider（GetConnect／Dio）"],
+  tree: `my_app/
+  lib/
+    main.dart  # GetMaterialApp
+    app/
+      routes/
+        app_pages.dart  # GetPage 清單，綁定 binding
+        app_routes.dart  # 路由名稱常數
+      modules/
+        home/
+          bindings/home_binding.dart  # Get.lazyPut 註冊
+          controllers/home_controller.dart  # final items = <Item>[].obs
+          views/home_view.dart  # extends GetView<HomeController>
+        login/
+          bindings/login_binding.dart
+          controllers/login_controller.dart
+          views/login_view.dart
+      data/
+        models/item_model.dart
+        providers/item_provider.dart  # 呼叫 API
+        repositories/item_repository.dart
+        services/auth_service.dart  # GetxService，整個 App 存活
+      core/
+        middlewares/auth_middleware.dart  # 未登入導回登入頁
+        theme/app_theme.dart
+        translations/app_translations.dart
+      widgets/  # 共用元件
+  test/
+  pubspec.yaml`,
+  rules: ["相依都寫在 binding，不要在 View 裡 Get.put。", "Controller 不直接呼叫 API，一律經過 Repository，之後才換得掉 GetX。", "Obx 只包住會變動的最小範圍。"],
+  libs: ["GetX", "Flutter", "get_cli", "Dio"], pats: ["mvvm", "di", "observer", "repository"], src: [["pub.dev：get", "https://pub.dev/packages/get"], ["pub.dev：get_cli", "https://pub.dev/packages/get_cli"]] },
+{ id: "flutter-bloc", g: "flutter", t: "Flutter Bloc 加 Clean Architecture", en: "BLoC + Clean Architecture", lv: 3, s: "每個功能再分 presentation、domain、data 三層。畫面送事件給 Bloc，Bloc 呼叫 use case 後吐出新狀態。", use: "多人團隊、金融等需要嚴格測試的 App。", no: "小專案，樣板程式碼會比功能還多。",
+  flow: ["Widget 送出 Event", "Bloc", "UseCase", "Repository 介面", "DataSource"],
+  tree: `my_app/
+  lib/
+    main.dart
+    app/
+      app.dart
+      router.dart
+      injection.dart  # get_it + injectable
+    core/
+      error/failure.dart
+      network/dio_client.dart
+      usecase/usecase.dart
+    features/
+      auth/
+        presentation/
+          bloc/
+            auth_bloc.dart
+            auth_event.dart
+            auth_state.dart  # sealed class
+          pages/login_page.dart
+          widgets/login_form.dart
+        domain/  # 純 Dart，不匯入 Flutter
+          entities/user.dart
+          repositories/auth_repository.dart  # 介面
+          usecases/sign_in.dart
+        data/
+          datasources/auth_remote_data_source.dart
+          datasources/auth_local_data_source.dart
+          models/user_model.dart
+          repositories/auth_repository_impl.dart
+  test/features/auth/
+    auth_bloc_test.dart  # bloc_test
+    sign_in_test.dart
+  pubspec.yaml`,
+  rules: ["domain 不匯入 Flutter、Dio 或 Firebase。", "Bloc 之間不直接呼叫，由上層監聽後轉送事件。", "只有一行轉呼叫的 use case 可以省略。"],
+  libs: ["Bloc / flutter_bloc", "get_it / injectable", "freezed", "Dio", "bloc_test / mocktail"], pats: ["hexagonal", "state", "repository", "di"], src: [["Bloc 架構說明", "https://bloclibrary.dev/architecture/"]] },
+/* ===== iOS ===== */
+{ id: "ios-mvvm", g: "apple", t: "iOS SwiftUI 加 MVVM", en: "SwiftUI + Observation", lv: 2, s: "畫面用 SwiftUI，狀態放在 @Observable 的 ViewModel，資料存取抽成 Service。共用程式碼拆成本機 Swift Package。", use: "大多數新的 iOS App。", no: "非常簡單的畫面，直接用 @State 就好。",
+  flow: ["SwiftUI View", "@Observable ViewModel", "Service／Repository", "URLSession／SwiftData"],
+  tree: `MyApp/
+  MyApp.xcodeproj
+  MyApp/
+    App/
+      MyApp.swift  # @main
+      AppDelegate.swift  # APNs 註冊、FCM
+      AppRouter.swift  # NavigationStack 路徑
+    Features/
+      Recipes/
+        RecipeListView.swift
+        RecipeListViewModel.swift  # @MainActor @Observable
+        RecipeDetailView.swift
+        Components/RecipeRow.swift
+    Resources/
+      Assets.xcassets
+      Localizable.xcstrings
+      PrivacyInfo.xcprivacy  # 隱私權清單
+  Packages/
+    Networking/
+      Sources/Networking/APIClient.swift
+      Tests/NetworkingTests/
+    Persistence/  # SwiftData 模型
+    DesignSystem/
+  Widgets/RecipeWidget.swift  # WidgetKit
+  MyAppTests/
+  MyAppUITests/`,
+  rules: ["ViewModel 標上 @MainActor，網路工作用 async／await。", "相依由初始化參數傳入，測試時換成假物件。", "跨功能共用的程式碼放 Packages，編譯器會幫忙守邊界。"],
+  libs: ["SwiftUI", "SwiftData", "WidgetKit", "Swift Package Manager", "APNs"], pats: ["mvvm", "di", "observer"], src: [["Apple：管理模型資料", "https://developer.apple.com/documentation/swiftui/managing-model-data-in-your-app"]] },
+{ id: "ios-tca", g: "apple", t: "iOS TCA", en: "The Composable Architecture", lv: 3, s: "每個功能由 State、Action 與 Reducer 組成，網路與時間等相依可以替換，因此整段流程都能測試。", use: "大型 SwiftUI App、狀態流程複雜。", no: "小團隊或剛學 SwiftUI，學習成本高。",
+  flow: ["View 送出 Action", "Store", "Reducer", "State 與 Effect", "View 更新"],
+  tree: `MyApp/
+  App/MyApp.swift  # 建立根 Store
+  Package.swift  # 每個功能一個 target
+  Sources/
+    AppFeature/
+      AppFeature.swift  # 組合所有子 Reducer
+      AppView.swift
+    CartFeature/
+      CartFeature.swift  # @Reducer：State、Action、body
+      CartView.swift
+    CheckoutFeature/
+    APIClient/
+      APIClient.swift  # 相依介面
+      Live.swift  # 正式實作
+    Models/
+    DesignSystem/
+  Tests/
+    CartFeatureTests/CartFeatureTests.swift  # TestStore`,
+  rules: ["副作用只從 Reducer 回傳的 Effect 發生。", "時間、UUID 與網路都用 @Dependency 注入。", "子功能用 Scope 組合，不互相引用 Store。"],
+  libs: ["The Composable Architecture", "SwiftUI", "Swift Package Manager"], pats: ["flux", "di", "composite"], src: [["TCA 原始碼與文件", "https://github.com/pointfreeco/swift-composable-architecture"]] },
+{ id: "ios-viper", g: "apple", t: "iOS VIPER（UIKit）", en: "View–Interactor–Presenter–Entity–Router", lv: 3, s: "一個畫面拆成五個角色，彼此用協定溝通。常見於較早的大型 UIKit App。", use: "維護既有 VIPER 專案。", no: "新的 SwiftUI 專案，MVVM 或 TCA 更合適。",
+  flow: ["View", "Presenter", "Interactor", "Entity", "Router 負責換頁"],
+  tree: `MyBank/
+  Application/
+    AppDelegate.swift
+    SceneDelegate.swift
+  Modules/
+    Transfer/
+      TransferContracts.swift  # 所有協定放一起
+      TransferViewController.swift  # 被動，只顯示
+      TransferPresenter.swift  # 把資料轉成畫面文字
+      TransferInteractor.swift  # 業務規則
+      TransferRouter.swift  # 組裝模組與換頁
+  Entities/Account.swift
+  Services/
+    TransferService.swift
+    KeychainService.swift
+  Resources/
+  MyBankTests/Transfer/
+    TransferPresenterTests.swift
+    TransferInteractorTests.swift`,
+  rules: ["View 對 Presenter 是強參考，反方向用 weak，避免記憶體洩漏。", "模組由 Router 組裝，外部不直接建立 Presenter。", "用範本產生檔案，減少手寫樣板。"],
+  libs: ["UIKit"], pats: ["mediator", "di", "facade"], src: [["objc.io：Architecting iOS Apps with VIPER", "https://www.objc.io/issues/13-architecture/viper/"]] },
+/* ===== 跨平台 ===== */
+{ id: "expo-feature", g: "cross", t: "React Native 加 Expo Router", en: "Expo feature-based", lv: 2, s: "src/app 只放路由，畫面與邏輯放 features。檔案名稱決定 App 的導覽與深層連結。", use: "已經會 React 的團隊。", no: "大量自訂原生功能或高階圖形的 App。",
+  flow: ["src/app 路由", "feature 畫面", "Hook／store", "API 用戶端", "後端"],
+  tree: `my-app/
+  src/
+    app/
+      _layout.tsx  # 根導覽與 provider
+      (tabs)/
+        _layout.tsx
+        index.tsx
+        settings.tsx
+      (auth)/sign-in.tsx
+      product/[id].tsx  # 同時是深層連結
+      +not-found.tsx
+    features/
+      products/
+        screens/ProductScreen.tsx
+        components/ProductCard.tsx
+        hooks/useProducts.ts
+        api.ts
+      notifications/
+        registerForPush.ts  # expo-notifications
+    components/ui/
+    stores/session.ts
+    lib/
+      api-client.ts
+      storage.ts  # MMKV 或 SecureStore
+    constants/theme.ts
+  assets/
+  modules/  # 自己寫的原生模組
+  app.config.ts
+  eas.json  # 建置與更新通道
+  package.json`,
+  rules: ["src/app 裡每個檔案都是路由，元件不要放進去。", "權杖存 SecureStore，不存 AsyncStorage。", "原生設定寫在 app.config.ts，不手改 ios 與 android 資料夾。"],
+  libs: ["Expo", "Expo Router", "React Native", "MMKV", "FlashList", "Reanimated"], pats: ["custom-hook", "container-presentational"], src: [["Expo：資料夾結構建議", "https://expo.dev/blog/expo-app-folder-structure-best-practices"]] },
+{ id: "kmp", g: "cross", t: "Kotlin Multiplatform", en: "KMP shared module", lv: 3, s: "2026 年的新預設結構：shared 是純函式庫，每個平台各有一個應用模組。介面可以共用，也可以各自用原生。", use: "Android 團隊要共用邏輯到 iOS，又想保留原生體驗。", no: "團隊沒有 Kotlin 經驗。",
+  flow: ["androidApp／iosApp", "shared（ViewModel、Repository）", "expect／actual 平台差異", "Ktor／SQLDelight"],
+  tree: `my-kmp/
+  shared/
+    src/
+      commonMain/kotlin/
+        data/
+          NoteRepository.kt
+          NoteApi.kt  # Ktor
+        domain/Note.kt
+        ui/  # 使用 Compose Multiplatform 時才有
+        Platform.kt  # expect 宣告
+      androidMain/kotlin/Platform.android.kt  # actual
+      iosMain/kotlin/Platform.ios.kt
+      commonTest/kotlin/
+    build.gradle.kts
+  androidApp/
+    src/main/kotlin/MainActivity.kt
+  iosApp/
+    iosApp.xcodeproj
+    iosApp/ContentView.swift
+  desktopApp/  # 選用
+  webApp/  # 選用
+  gradle/libs.versions.toml
+  settings.gradle.kts`,
+  rules: ["iOS 用原生 SwiftUI 時，把 shared 拆成 sharedLogic 與 sharedUI。", "平台差異優先用介面注入，少用 expect／actual。", "有後端時，新增 server 與 core 模組共用模型與驗證。"],
+  libs: ["Kotlin Multiplatform（KMP）", "Ktor", "Room", "Koin"], pats: ["adapter", "repository", "mvvm"], src: [["JetBrains：KMP 新預設結構", "https://blog.jetbrains.com/kotlin/2026/05/new-kmp-default-structure/"]] },
+{ id: "tauri-desktop", g: "cross", t: "Tauri 桌面 App", en: "Web UI + Rust core", lv: 2, s: "前端是一般網頁專案，系統功能寫在 src-tauri 的 Rust command，兩邊用 invoke 溝通，權限要明確開放。", use: "體積要小的桌面工具。", no: "團隊不想碰 Rust 且需要大量 Node 套件時，用 Electron。",
+  flow: ["網頁介面", "invoke", "Rust command", "作業系統／檔案／SQLite"],
+  tree: `my-desktop/
+  src/  # 前端（React、Vue 或 Svelte）
+    main.tsx
+    features/notes/
+    lib/commands.ts  # 集中包裝 invoke
+  src-tauri/
+    src/
+      main.rs
+      lib.rs  # 註冊 command 與外掛
+      commands/notes.rs
+      db.rs
+    capabilities/default.json  # 每個視窗允許的權限
+    icons/
+    tauri.conf.json  # 視窗、打包與更新
+    Cargo.toml
+  index.html
+  package.json`,
+  rules: ["前端不直接碰檔案系統，一律經過 command。", "capabilities 只開放用得到的權限。", "Rust 端要再驗證一次輸入。"],
+  libs: ["Tauri", "Vite"], pats: ["facade", "command", "proxy"], src: [["Tauri 專案結構", "https://v2.tauri.app/start/project-structure/"]] },
+/* ===== 遊戲與雲端後端 ===== */
+{ id: "unity-game", g: "game", t: "Unity 遊戲專案", en: "Feature folders + asmdef", lv: 2, s: "自己的內容全放在一個資料夾，依功能切分並用 Assembly Definition 管理相依。設定值放 ScriptableObject，核心規則寫成不依賴 MonoBehaviour 的 C#。", use: "手機遊戲、獨立遊戲、AR／VR。", no: "Game Jam 等幾天就結束的作品，不必切組件。",
+  flow: ["Bootstrap 場景", "生命週期容器（VContainer）", "系統與狀態機", "MonoBehaviour 顯示", "ScriptableObject 設定"],
+  tree: `MyGame/
+  Assets/
+    _Project/  # 自己的內容，和外掛分開
+      Scenes/
+        Bootstrap.unity  # 最先載入，初始化服務
+        MainMenu.unity
+        Gameplay.unity
+      Core/
+        Core.asmdef
+        GameStateMachine.cs
+        ObjectPool.cs
+      Features/
+        Player/
+          Player.asmdef
+          Scripts/PlayerController.cs
+          Scripts/Health.cs  # 純 C#，可以單元測試
+          Prefabs/Player.prefab
+          Data/PlayerConfig.asset  # ScriptableObject
+        Enemies/
+        Inventory/
+        UI/
+      Services/
+        AdsService.cs  # LevelPlay 或 AdMob
+        AnalyticsService.cs  # Firebase
+        SaveService.cs
+      Art/
+      Audio/
+      Settings/  # URP、Input Actions
+      Tests/
+        EditMode/
+        PlayMode/
+    Plugins/Android/  # 原生外掛與 Manifest
+    AddressableAssetsData/
+  Packages/manifest.json  # 套件版本
+  ProjectSettings/
+  .gitignore  # 忽略 Library、Temp、Logs
+  .gitattributes  # Git LFS 追蹤圖片與音效`,
+  rules: ["每個檔案的 .meta 都要一起提交。", "大型素材走 Addressables，少用 Resources 資料夾。", "廣告、內購與分析包在 Services，遊戲邏輯不直接呼叫 SDK。"],
+  libs: ["Unity", "Addressables", "Input System", "Universal Render Pipeline（URP）", "VContainer", "UniTask", "Cinemachine"], pats: ["state", "object-pool", "command", "observer", "di"], src: [["Unity：專案組織建議", "https://unity.com/how-to/organizing-your-project"]] },
+{ id: "firebase-backend", g: "game", t: "Firebase 後端與 FCM 推播", en: "BaaS + Cloud Functions", lv: 2, s: "App 直接讀寫 Firestore，由安全規則控管權限；推播、付款驗證與定時工作放 Cloud Functions。", use: "MVP、沒有專職後端的團隊、即時同步。", no: "大量關聯查詢或報表，改用 PostgreSQL 或 Firebase SQL Connect。",
+  flow: ["App SDK", "App Check 與 Auth", "Firestore 規則", "Cloud Functions 觸發", "FCM 推播到裝置"],
+  tree: `my-backend/
+  firebase.json  # 部署與模擬器設定
+  .firebaserc  # dev、prod 專案別名
+  firestore.rules  # 權限規則，預設拒絕
+  firestore.indexes.json
+  storage.rules
+  remoteconfig.template.json
+  functions/
+    src/
+      index.ts  # 只負責匯出
+      notifications/
+        onMessageCreated.ts  # 新訊息觸發推播
+        send.ts  # Admin SDK 送 FCM，清掉失效裝置
+      billing/verifyPurchase.ts  # 驗證商店收據
+      scheduled/cleanup.ts
+      shared/admin.ts
+    test/
+    package.json
+  tests/rules.test.ts  # 用模擬器測試安全規則
+  .github/workflows/deploy.yml`,
+  rules: ["安全規則等於後端授權，每條規則都要有測試。", "FCM 正從 registration token 改為 Firebase Installation ID，新專案直接用 FID。", "推播內容不放敏感資料，App 收到後再向後端取詳情。"],
+  libs: ["Firebase", "FCM（Cloud Messaging）", "Cloud Firestore", "Cloud Functions for Firebase", "App Check"], pats: ["serverless", "pubsub", "event-driven", "idempotency"], src: [["FCM：從 token 改用 FID", "https://firebase.google.com/docs/cloud-messaging/migrate/tokens-to-fids"], ["Cloud Functions for Firebase", "https://firebase.google.com/docs/functions"]] }
+];
+
+</script>
 <script>/* data/version.js */
 /* 版本紀錄：最新的放最上面，頁尾與匯出檔會自動使用第一筆。
    第一碼：通過規則或資料格式改變；第二碼：新增功能或內容；第三碼：修正錯誤 */
 RM.versions = [
+{ v: "3.3.0", day: "2026-12-25", t: "技術棧心智圖與架構檔案樹", items: ["新增技術棧心智圖：把技術棧總覽的全部章節變成可展開、搜尋與縮放的圖，手機預設顯示清單", "加入 165 個 App 與 Unity 套件，包含 GetX、Google Play services、Jetpack、Firebase、FCM", "新增架構與檔案樹：29 種網站、App、後端與遊戲架構，附可複製的檔案樹與 MVC、MVVM、MVI 等比較"] },
 { v: "3.2.1", day: "2026-12-23", t: "選項長度不再洩漏答案", items: ["改寫近千題單選題的錯誤選項，正解是最長選項的比例從 75% 降到 8%", "替換意思重複的錯誤選項", "題目、正解與解析都沒有變動，既有進度不受影響"] },
 { v: "3.2.0", day: "2026-12-23", t: "錯題本與更多框架", items: ["新增錯題本：集中列出還沒訂正的題目，可依領域篩選並重練", "框架測驗擴充到 58 個框架、290 題，涵蓋圖鑑中所有標為主流的框架", "職涯路線列出對應的框架測驗"] },
 { v: "3.1.0", day: "2026-12-23", t: "版本號、診斷建議與框架測驗", items: ["新增框架測驗：43 個熱門框架、215 題，全對才通過，並在框架圖鑑標示", "頁尾顯示版本號，並新增更新紀錄頁", "快速診斷完成後列出學習建議：先補哪些領域、從哪個節點開始、原因、預估時數與教材", "診斷結果會保存，下次打開測驗頁仍看得到，並可一鍵排入本週計畫"] },
@@ -8782,7 +9790,7 @@ setInterval(() => { if (S.timer) renderTimer(); }, 1000);
 /* ---------------- 頂部、側欄 ---------------- */
 const NAV = [
   ["路線", "M4 5h6v5H4zM14 14h6v5h-6zM7 10v6.5h7", [["map", "知識樹"], ["careers", "職涯路線"], ["route", "我的路線"], ["graph", "知識圖譜"], ["paths", "學習路徑"]]],
-  ["圖鑑", "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", [["langs", "程式語言"], ["fws", "框架與工具"], ["pats", "設計模式"], ["repos", "GitHub 熱門"], ["oses", "作業系統"], ["hws", "硬體"], ["arch", "系統架構"], ["stack", "技術棧總覽"]]],
+  ["圖鑑", "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", [["langs", "程式語言"], ["fws", "框架與工具"], ["pats", "設計模式"], ["repos", "GitHub 熱門"], ["oses", "作業系統"], ["hws", "硬體"], ["arch", "系統架構"], ["stack", "技術棧總覽"], ["mind", "技術棧心智圖"], ["bps", "架構與檔案樹"]]],
   ["練習", "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16", [["quiz", "測驗"], ["fwquiz", "框架測驗"], ["wrong", "錯題本"], ["assess", "能力評估"], ["cards", "知識卡"], ["dsa", "競程"], ["security", "資安"], ["projects", "專案"]]],
   ["進度", "M4 20V11h4v9M10 20V4h4v16M16 20v-6h4v6", [["plan", "本週計畫"], ["progress", "我的進度"], ["analytics", "學習分析"], ["certs", "證照"], ["proof", "學習證明"]]],
   ["資源", "M5 4h14v16H5zM9 8h6M9 12h6", [["learn", "學習資源"], ["changelog", "更新紀錄"], ["spec", "規格"]]]
@@ -8801,15 +9809,15 @@ function renderTop() {
   $("#domains").innerHTML = CORE.map(li).join("");
   $("#tracks").innerHTML = TRACKS.map(li).join("");
   const base = S.view.split("-")[0];
-  const tab = { d: "map", sec: "security", p: "projects", cert: "certs", lang: "langs", fw: "fws", fwq: "fwquiz", pat: "pats", gh: "repos", os: "oses", hw: "hws", career: "careers" }[base] || base;
+  const tab = { d: "map", sec: "security", p: "projects", cert: "certs", lang: "langs", fw: "fws", fwq: "fwquiz", pat: "pats", gh: "repos", os: "oses", hw: "hws", career: "careers", bp: "bps" }[base] || base;
   const g = NAV.find(x => x[2].some(y => y[0] === tab));
   $("#groups").innerHTML = NAV.map(x => `<a href="#${x[2][0][0]}" ${x === g ? 'aria-current="true"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x[1]}"/></svg>${x[0]}</a>`).join("");
   const key = g ? g[0] : "";
   if ($("#tabs").dataset.g !== key) { $("#tabs").dataset.g = key; $("#tabs").innerHTML = g ? g[2].map(y => `<a href="#${y[0]}">${y[1]}</a>`).join("") : ""; }
   let label = "";
-  $$("#tabs a").forEach(a => { if (a.getAttribute("href") === "#" + tab) { a.setAttribute("aria-current", "page"); label = a.textContent; } else a.removeAttribute("aria-current"); });
+  $$("#tabs a").forEach(a => { if (a.getAttribute("href") === "#" + tab) { a.setAttribute("aria-current", "page"); label = a.textContent; const t = $("#tabs"), l = a.offsetLeft - t.offsetLeft; if (l < t.scrollLeft || l + a.offsetWidth > t.scrollLeft + t.clientWidth) t.scrollLeft = l - 16; } else a.removeAttribute("aria-current"); });
   document.body.dataset.view = S.view.startsWith("d-") ? "domain" : S.view === "map" ? "map" : "page";
-  const id = S.view.slice(base.length + 1), sub = base === "d" && D[id] ? D[id].zh : base === "lang" && LG[id] ? LG[id].t : base === "pat" && PT[id] ? PT[id].t : base === "career" && CAR[id] ? CAR[id].t : S.view === "map" ? "" : label;
+  const id = S.view.slice(base.length + 1), sub = base === "d" && D[id] ? D[id].zh : base === "lang" && LG[id] ? LG[id].t : base === "pat" && PT[id] ? PT[id].t : base === "career" && CAR[id] ? CAR[id].t : base === "bp" && BP[id] ? BP[id].t : S.view === "map" ? "" : label;
   document.title = (sub ? sub + "｜" : "") + "軟體工程師學習地圖";
 }
 
@@ -9192,7 +10200,7 @@ function viewPat(id) {
   <dl class="pdl"><dt>問題</dt><dd>${esc(x.p)}</dd><dt>做法</dt><dd>${esc(x.s)}</dd></dl>
   <div class="two"><div class="card"><h3>適用</h3><p>${esc(x.use)}</p></div><div class="card"><h3>避免</h3><p>${esc(x.no)}</p></div></div>
   ${x.code ? `<div class="sec"><h3>TypeScript 範例</h3>${codeBlock(x.code)}</div>` : ""}
-  <div class="sec"><h3>延伸</h3><p>實際例子：${esc(x.eg)}</p><p>相關模式：${x.rel.map(patA).join("、")}</p><p>對應知識節點：${x.nodes.filter(k => byId[k]).map(nlink).join("、")}</p></div>
+  <div class="sec"><h3>延伸</h3><p>實際例子：${esc(x.eg)}</p><p>相關模式：${x.rel.map(patA).join("、")}</p><p>對應知識節點：${x.nodes.filter(k => byId[k]).map(nlink).join("、")}</p>${RM.bps.some(b => b.pats.includes(id)) ? `<p>專案檔案樹：${RM.bps.filter(b => b.pats.includes(id)).slice(0, 5).map(b => bpA(b.id)).join("、")}</p>` : ""}</div>
   ${pager(RM.pats, RM.pats.indexOf(x), "pat-")}</article>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-xk]"); if (b) put("x." + b.dataset.xk, { st: +b.dataset.xs }); });
@@ -9487,10 +10495,202 @@ function viewStack() {
   <p class="lead">共 ${cs.length} 章，一次讀一章。版本與價格變動快速，選型前請以官方網站為準。</p>
   <div class="field stsel"><label for="st-sel">章節</label><select id="st-sel" class="sel">${parts.map(p => { const o = cs.filter(x => x.part === p).map(x => `<option value="${esc(x.id)}" ${x === c ? "selected" : ""}>${esc(x.t)}</option>`).join(""); return p ? `<optgroup label="${esc(p)}">${o}</optgroup>` : o; }).join("")}</select></div>
   <div class="stwrap"><nav class="stnav" aria-label="技術棧章節"><ol>${parts.map(p => (p ? `<li class="sth">${esc(p)}</li>` : "") + cs.filter(x => x.part === p).map(x => `<li><a href="#stack-${esc(x.id)}" ${x === c ? 'aria-current="page"' : ""}>${esc(x.t)}</a></li>`).join("")).join("")}</ol></nav>
-  <article id="stack-doc" class="stdoc">${doms.length || see ? `<p class="muted stmeta">${doms.length ? "對應領域：" + doms.map(d => `<a href="#d-${d.id}">${esc(d.zh)}</a>`).join("、") : ""}${see ? `${doms.length ? "　" : ""}延伸：<a href="#${see[0]}">${esc(see[1])}</a>` : ""}</p>` : ""}${c.html}
+  <article id="stack-doc" class="stdoc">${doms.length || see ? `<p class="muted stmeta">${doms.length ? "對應領域：" + doms.map(d => `<a href="#d-${d.id}">${esc(d.zh)}</a>`).join("、") : ""}${see ? `${doms.length ? "　" : ""}延伸：<a href="#${see[0]}">${esc(see[1])}</a>` : ""}</p>` : ""}${MD[c.id] ? `<p class="stmeta"><a href="#mind-${c.id}">在心智圖中查看這一章</a>${["ch-10", "ch-37"].includes(c.id) ? `　<a href="#bps">架構與檔案樹</a>` : ""}</p>` : ""}${c.html}
   <div class="pager">${i > 0 ? `<a class="btn" href="#stack-${cs[i - 1].id}">← ${esc(cs[i - 1].t)}</a>` : "<span></span>"}${i < cs.length - 1 ? `<a class="btn" href="#stack-${cs[i + 1].id}">${esc(cs[i + 1].t)} →</a>` : ""}</div></article></div>`;
 }
 function bindStack() { const s = $("#st-sel"); if (s) s.onchange = () => { location.hash = "stack-" + s.value; }; }
+
+/* ---------------- 技術棧心智圖 ---------------- */
+const MD = {}, MNAME = {};
+const mAdd = (a, p) => {
+  const n = { id: a[0], t: a[1], d: a[2], u: a[4] || "", nw: a.length > 4, p, dep: p ? p.dep + 1 : 0, k: [] };
+  MD[n.id] = n; n.k = a[3].map(x => mAdd(x, n));
+  if (!n.k.length) { const s = n.t.replace(/（.*$/, ""); MNAME[n.t] = MNAME[n.t] || n; MNAME[s] = MNAME[s] || n; }
+  return n;
+};
+const MROOT = mAdd(["root", "2026 全端開發技術棧", "", RM.mind], null);
+const mLeaves = n => n.k.length ? n.k.reduce((a, x) => a + mLeaves(x), 0) : 1;
+Object.values(MD).forEach(n => { n.c = mLeaves(n); });
+const MPARTS = MROOT.k.map(n => n.id), MALL = Object.values(MD);
+const MM = { open: new Set(["root", ...MPARTS]), sel: "", q: "", only: false, mode: "", zoom: 1, vis: null };
+const mPath = n => { const r = []; for (let p = n.p; p && p.p; p = p.p) r.unshift(p); return r; };
+const mChap = n => [n, ...mPath(n).reverse()].find(x => (RM.stackToc || []).some(t => t[0] === x.id));
+const mMode = () => MM.mode || (matchMedia("(max-width:900px)").matches ? "list" : "map");
+function mFilter() {
+  const q = MM.q.trim().toLowerCase();
+  if (!q && !MM.only) { MM.vis = null; return 0; }
+  MM.vis = new Set(["root"]); let hits = 0;
+  const add = n => { for (let x = n; x; x = x.p) MM.vis.add(x.id); };
+  MALL.forEach(n => {
+    if (n === MROOT || (MM.only && !n.nw)) return;
+    if (q ? (n.t + " " + (n.k.length ? "" : n.d)).toLowerCase().includes(q) : !n.k.length) { hits++; add(n); }
+  });
+  return hits;
+}
+const mKids = n => MM.vis ? n.k.filter(x => MM.vis.has(x.id)) : n.k;
+const mOpen = n => MM.q.trim() ? mKids(n).length > 0 : MM.open.has(n.id) && n.k.length > 0;
+let mCtx = null;
+function mText(t, f) { mCtx = mCtx || document.createElement("canvas").getContext("2d"); mCtx.font = f + ' "Archivo","Noto Sans TC",sans-serif'; return mCtx.measureText(t).width; }
+const mLab = n => n.t.length > 34 ? n.t.slice(0, 32) + "…" : n.t;
+/* 版面：先算每棵子樹的高度，再由中心往左右兩側擺放 */
+function mLayout() {
+  const out = [], H = d => d === 0 ? 48 : d === 1 ? 38 : 28, GAP = 7;
+  const size = n => {
+    n.w = Math.ceil(mText(mLab(n), n.dep === 0 ? "800 18px" : n.dep === 1 ? "700 16px" : "600 14px")) + 24 + (n.dep && n.k.length ? 32 : 0); n.h = H(n.dep);
+    const ks = mOpen(n) ? mKids(n) : []; n.sh = Math.max(n.h, ks.reduce((a, x) => a + size(x), 0) + GAP * Math.max(0, ks.length - 1));
+    return n.sh;
+  };
+  const place = (n, x, y, dir) => {                                   /* x：靠近中心的那一側 */
+    n.x = dir > 0 ? x : x - n.w; n.y = y + n.sh / 2; n.dir = dir; out.push(n);
+    if (!mOpen(n)) return;
+    const ks = mKids(n), tot = ks.reduce((a, k) => a + k.sh, 0) + GAP * Math.max(0, ks.length - 1); let cy = y + (n.sh - tot) / 2;
+    ks.forEach(k => { place(k, dir > 0 ? n.x + n.w + 40 : n.x - 40, cy, dir); cy += k.sh + GAP; });
+  };
+  size(MROOT);
+  const ps = mKids(MROOT), R = ps.filter(p => MPARTS.indexOf(p.id) < 4), Lf = ps.filter(p => MPARTS.indexOf(p.id) >= 4), PG = 18;
+  const col = (list, dir) => { const tot = list.reduce((a, k) => a + k.sh, 0) + PG * Math.max(0, list.length - 1); let y = -tot / 2; list.forEach(k => { place(k, dir > 0 ? MROOT.w / 2 + 56 : -MROOT.w / 2 - 56, y, dir); y += k.sh + PG; }); };
+  MROOT.x = -MROOT.w / 2; MROOT.y = 0; MROOT.dir = 1; out.push(MROOT); col(R, 1); col(Lf, -1);
+  const x0 = Math.min(...out.map(n => n.x)) - 24, x1 = Math.max(...out.map(n => n.x + n.w)) + 24, y0 = Math.min(...out.map(n => n.y - n.h / 2)) - 24, y1 = Math.max(...out.map(n => n.y + n.h / 2)) + 24;
+  out.forEach(n => { n.x -= x0; n.y -= y0; });
+  return { out, w: x1 - x0, h: y1 - y0 };
+}
+let mL = null;
+function mSVG() {
+  mL = mLayout();
+  const ed = mL.out.filter(n => n.p).map(n => {
+    const p = n.p, dir = n.dir, a = dir > 0 ? p.x + p.w : p.x, b = dir > 0 ? n.x : n.x + n.w, m = (a + b) / 2;
+    return `<path class="me ${n.nw ? "new" : ""}" d="M${a} ${p.y}C${m} ${p.y} ${m} ${n.y} ${b} ${n.y}"/>`;
+  }).join("");
+  const nd = mL.out.map(n => {
+    const has = n.k.length > 0, op = mOpen(n), cls = `mn d${Math.min(n.dep, 3)} ${has ? "" : "leaf"} ${n.nw ? "new" : ""} ${MM.sel === n.id ? "sel" : ""}`;
+    return `<g class="${cls}" data-m="${esc(n.id)}" ${n.dep ? `tabindex="0" role="button" ${has ? `aria-expanded="${op}"` : ""} aria-label="${esc(n.t)}${has ? `，${n.c} 項` : ""}${n.nw ? "，新增" : ""}"` : ""}><title>${esc(n.t)}${n.d ? "\n" + esc(n.d) : ""}</title><rect x="${n.x}" y="${n.y - n.h / 2}" width="${n.w}" height="${n.h}"/><text x="${n.dep ? n.x + 12 : n.x + n.w / 2}" y="${n.y + 5}" ${n.dep ? "" : 'text-anchor="middle"'}>${esc(mLab(n))}</text>${has && n.dep ? `<text class="ct" x="${n.x + n.w - 8}" y="${n.y + 4}" text-anchor="end">${op ? "−" : "+" + n.c}</text>` : ""}</g>`;
+  }).join("");
+  return `<svg id="msvg" width="${mL.w * MM.zoom}" height="${mL.h * MM.zoom}" viewBox="0 0 ${mL.w} ${mL.h}" role="group" aria-label="技術棧心智圖">${ed}${nd}</svg>`;
+}
+const mLinks = n => {
+  const f = RM.fws.find(x => x.t.toLowerCase() === n.t.toLowerCase()), c = mChap(n), bs = RM.bps.filter(b => b.libs.includes(n.t));
+  return [n.u ? `<a href="${esc(n.u)}" target="_blank" rel="noopener">官方文件 ↗</a>` : "", f ? `<a href="#fw-${f.id}">框架圖鑑</a>` : "", c ? `<a href="#stack-${c.id}">讀「${esc(c.t)}」</a>` : "", ...bs.slice(0, 4).map(b => `<a href="#bp-${b.id}">檔案樹：${esc(b.t)}</a>`)].filter(Boolean);
+};
+function mPanel() {
+  const n = MD[MM.sel];
+  if (!n || n === MROOT) return `<h3>點選節點</h3><p>有數字的節點可以展開，點最外層的技術會顯示說明與連結。</p><p><span class="newtag">紅框</span>是文件以外新增的 ${RM.mindNew} 個 App 與 Unity 套件。</p>`;
+  const ls = mLinks(n);
+  return `<p class="muted" style="margin:0">${mPath(n).map(p => esc(p.t)).join(" ／ ")}</p><h3>${esc(n.t)}</h3>${n.nw ? `<span class="newtag">新增</span>` : ""}${n.d ? `<p>${esc(n.d)}</p>` : ""}${n.k.length ? `<p class="muted">底下有 ${n.c} 項</p>` : ""}${ls.length ? `<ul style="padding-left:18px;margin:8px 0">${ls.map(l => `<li style="padding:4px 0">${l}</li>`).join("")}</ul>` : ""}`;
+}
+function mList(n) {
+  return mKids(n).map(x => {
+    if (!x.k.length) return `<li class="mleaf ${MM.sel === x.id ? "sel" : ""}" data-li="${esc(x.id)}"><b>${esc(x.t)}</b> ${x.nw ? `<span class="newtag">新增</span>` : ""}${x.d ? `<p>${esc(x.d)}</p>` : ""}<div class="ln">${mLinks(x).join("")}</div></li>`;
+    const op = mOpen(x); return `<li><button type="button" data-m="${esc(x.id)}" aria-expanded="${op}">${esc(x.t)}<i>${x.c}</i></button>${op ? `<ul>${mList(x)}</ul>` : ""}</li>`;
+  }).join("");
+}
+function viewMind() {
+  const m = mMode();
+  return `<h2>技術棧心智圖</h2>
+  <p class="lead">把《2026 全端開發技術棧總覽》整理成 ${MROOT.c} 個項目，從 ${MPARTS.length} 個分類往外展開。其中 ${RM.mindNew} 個是新增的套件，包含 GetX、Google Play services、Jetpack、Firebase、FCM 與 Unity。</p>
+  <div class="tool"><div class="field grow"><label for="m-q">搜尋</label><input id="m-q" type="search" value="${esc(MM.q)}" placeholder="例如 GetX、FCM、Room" autocomplete="off"></div>
+    <label class="ck"><input type="checkbox" id="m-new" ${MM.only ? "checked" : ""}> 只看新增套件</label>
+    <div class="seg" role="group" aria-label="顯示方式"><button type="button" data-mm="map" aria-pressed="${m === "map"}">心智圖</button><button type="button" data-mm="list" aria-pressed="${m === "list"}">清單</button></div>
+    <button class="btn" type="button" id="m-fold">收合到分類</button></div>
+  <p class="muted" id="m-hit" aria-live="polite" style="margin:4px 0"></p>
+  <div id="m-body"></div>
+  <p>想看這些套件放在專案的哪裡，請看<a href="#bps">架構與檔案樹</a>。</p>`;
+}
+/* 重畫並讓 keep 節點停在原本的畫面位置；center 為 true 時改為置中 */
+function mDraw(keep, center) {
+  const hits = mFilter(), body = $("#m-body"); if (!body) return;
+  $("#m-hit").textContent = MM.vis ? (hits ? `${hits} 個符合` : "找不到相符的項目，換個關鍵字試試。") : "";
+  if (mMode() === "list") { body.innerHTML = `<ul class="mtree">${mList(MROOT)}</ul>`; return; }
+  let box = $("#mbox"), k = MD[keep], old = null;
+  if (box && k && !center && mL && mL.out.includes(k)) old = [k.x * MM.zoom - box.scrollLeft, k.y * MM.zoom - box.scrollTop];
+  if (!box) {
+    body.innerHTML = `<div class="mwrap"><div><div class="row" style="margin-bottom:8px"><button class="btn" type="button" id="m-out" aria-label="縮小">－</button><button class="btn" type="button" id="m-in" aria-label="放大">＋</button><button class="btn" type="button" id="m-fit">看全圖</button><span class="muted">拖曳可移動</span></div><div class="mbox" id="mbox"></div></div><aside class="mpanel" id="mpanel" aria-live="polite"></aside></div>`;
+    box = $("#mbox"); mBindBox(box);
+  }
+  box.innerHTML = mSVG(); $("#mpanel").innerHTML = mPanel();
+  const t = k && mL.out.includes(k) ? k : MROOT, z = MM.zoom;
+  if (old) { box.scrollLeft = t.x * z - old[0]; box.scrollTop = t.y * z - old[1]; }
+  else { box.scrollLeft = (t.x + t.w / 2) * z - box.clientWidth / 2; box.scrollTop = t.y * z - box.clientHeight / 2; }
+}
+function mZoom(z) {
+  const b = $("#mbox"), s = $("#msvg"), o = MM.zoom; z = Math.max(.2, Math.min(1.8, z));
+  const cx = (b.scrollLeft + b.clientWidth / 2) / o, cy = (b.scrollTop + b.clientHeight / 2) / o; MM.zoom = z;
+  s.setAttribute("width", mL.w * z); s.setAttribute("height", mL.h * z); b.scrollLeft = cx * z - b.clientWidth / 2; b.scrollTop = cy * z - b.clientHeight / 2;
+}
+function mPick(id) {
+  const n = MD[id]; if (!n || n === MROOT) return;
+  MM.sel = id;
+  if (n.k.length && !MM.q.trim()) { if (MM.open.has(id)) MM.open.delete(id); else MM.open.add(id); }
+  mDraw(id);
+  const box = $("#mbox"), z = MM.zoom, ks = mOpen(n) ? mKids(n) : [];      /* 展開後讓子節點進入畫面 */
+  if (box && ks.length) {
+    const far = n.dir > 0 ? Math.max(...ks.map(k => k.x + k.w)) + 16 : Math.min(...ks.map(k => k.x)) - 16;
+    if (n.dir > 0) box.scrollLeft = Math.max(box.scrollLeft, Math.min(far * z - box.clientWidth, n.x * z - 16));
+    else box.scrollLeft = Math.min(box.scrollLeft, Math.max(far * z, (n.x + n.w) * z - box.clientWidth + 16));
+  }
+  const e = $(`[data-m="${CSS.escape(id)}"]`); if (e) e.focus({ preventScroll: true });
+}
+let mMoved = false;
+function mBindBox(box) {
+  let s = null;
+  box.addEventListener("pointerdown", e => { mMoved = false; if (e.pointerType === "mouse" && e.button === 0) s = [e.clientX, e.clientY, box.scrollLeft, box.scrollTop]; });
+  box.addEventListener("pointermove", e => { if (!s) return; if (!e.buttons) { s = null; box.classList.remove("drag"); return; } const dx = e.clientX - s[0], dy = e.clientY - s[1]; if (Math.abs(dx) + Math.abs(dy) > 5) { mMoved = true; box.classList.add("drag"); } if (mMoved) { box.scrollLeft = s[2] - dx; box.scrollTop = s[3] - dy; } });
+  ["pointerup", "pointerleave"].forEach(t => box.addEventListener(t, () => { s = null; box.classList.remove("drag"); }));
+  box.addEventListener("keydown", e => { const g = e.target.closest("[data-m]"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); mPick(g.dataset.m); } });
+  $("#m-in").onclick = () => mZoom(MM.zoom * 1.2); $("#m-out").onclick = () => mZoom(MM.zoom / 1.2);
+  $("#m-fit").onclick = () => mZoom(Math.min(1, (box.clientWidth - 4) / mL.w, (box.clientHeight - 4) / mL.h));
+}
+function bindMind(id) {
+  const n = MD[id];
+  if (n && n !== MROOT) { MM.q = ""; if (MM.only && !n.nw) MM.only = false; $("#m-q").value = ""; $("#m-new").checked = MM.only; MM.sel = id; MM.zoom = 1; for (let x = n; x; x = x.p) MM.open.add(x.id); }
+  $("#m-body").onclick = e => { const g = e.target.closest("[data-m]"); if (g && !mMoved) mPick(g.dataset.m); mMoved = false; };
+  $("#m-q").oninput = e => { MM.q = e.target.value; clearTimeout(bindMind.h); bindMind.h = setTimeout(() => { mDraw(); const f = MM.q.trim() && mL && mMode() === "map" && mL.out.find(x => !x.k.length); if (f) { MM.zoom = Math.max(MM.zoom, .9); mDraw(f.id, true); } }, 180); };
+  $("#m-new").onchange = e => { MM.only = e.target.checked; if (MM.only) MALL.forEach(x => { if (x.nw && x.k.length) MM.open.add(x.id); }); mDraw(MM.only ? "x-flutter" : "", true); };
+  $("#m-fold").onclick = () => { MM.open = new Set(["root", ...MPARTS]); MM.sel = ""; MM.q = ""; $("#m-q").value = ""; mDraw(); };
+  $$("[data-mm]").forEach(b => { b.onclick = () => { MM.mode = b.dataset.mm; $$("[data-mm]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("#m-body").innerHTML = ""; mDraw(MM.sel, true); }; });
+  mDraw(n ? id : MM.sel, true);
+  if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => { if ($("#mbox")) mDraw(MM.sel); });
+}
+function mJump(id) {
+  const e = mMode() === "list" && id && ($(`[data-li="${CSS.escape(id)}"]`) || $(`[data-m="${CSS.escape(id)}"]`));
+  if (e) e.scrollIntoView({ block: "center" }); else scrollTo(0, 0);
+}
+
+/* ---------------- 架構與檔案樹 ---------------- */
+const BP = {}; RM.bps.forEach(b => { BP[b.id] = b; });
+const bpLines = b => b.tree.split("\n").map(l => { const i = l.match(/^ */)[0].length / 2, [name, note] = l.trim().split(/ {2}# /); return { i, name, note: note || "" }; });
+const bpTree = b => `<div class="ftree">${bpLines(b).map(l => `<div class="fl" style="--i:${l.i}">${l.name.endsWith("/") ? `<b>${esc(l.name)}</b>` : `<span>${esc(l.name)}</span>`}<em>${esc(l.note)}</em></div>`).join("")}</div>`;
+/* 複製用的純文字版本，使用 ├── 與 └── */
+function bpText(b) {
+  const ls = bpLines(b), more = [];
+  return ls.map((l, k) => {
+    let last = true; for (let j = k + 1; j < ls.length && ls[j].i >= l.i; j++) if (ls[j].i === l.i) { last = false; break; }
+    more[l.i] = !last;
+    const pre = l.i ? more.slice(1, l.i).map(m => m ? "│   " : "    ").join("") + (last ? "└── " : "├── ") : "";
+    return pre + l.name + (l.note ? "  # " + l.note : "");
+  }).join("\n");
+}
+const bpA = id => BP[id] ? `<a href="#bp-${id}">${esc(BP[id].t)}</a>` : "";
+function viewBps() {
+  return `<h2>架構與檔案樹</h2>
+  <p class="lead">${RM.bps.length} 種網站、App、後端與遊戲的常用架構。每種都附可複製的檔案樹、資料流與放檔案的規則。</p>
+  <nav class="cats" aria-label="架構分類">${Object.entries(RM.bpGroups).map(([c, v]) => `<a href="#bps" data-jump="bg-${c}">${esc(v[0])}</a>`).join("")}<a href="#bps" data-jump="bp-cmp">MVC、MVVM、MVI 比較</a></nav>
+  <div class="sec" style="margin-top:12px"><h3>不知道選哪個</h3><table class="tbl combo bpc"><thead><tr><th>情況</th><th>建議</th><th>檔案樹</th></tr></thead><tbody>${RM.bpPick.map(r => `<tr><td data-l="情況"><b>${esc(r[0])}</b></td><td data-l="建議">${esc(r[1])}</td><td data-l="檔案樹">${bpA(r[2])}</td></tr>`).join("")}</tbody></table></div>
+  ${Object.entries(RM.bpGroups).map(([c, v]) => `<div class="sec" id="bg-${c}"><h3>${esc(v[0])}</h3><p class="muted" style="margin:2px 0 10px">${esc(v[1])}</p><div class="agrid">${RM.bps.filter(b => b.g === c).map(b => `<a class="acard" href="#bp-${b.id}"><span class="row" style="justify-content:space-between"><b class="xt">${esc(b.t)}</b>${lvDots(b.lv, 3)}</span><span class="muted cs">${esc(b.en)}</span><span class="cs">${esc(b.use)}</span></a>`).join("")}</div></div>`).join("")}
+  <div class="sec" id="bp-cmp"><h3>畫面層模式比較</h3><p class="muted" style="margin:2px 0 10px">差別在於邏輯放在哪裡，以及資料往哪個方向流動。</p><table class="tbl combo bpc"><thead><tr><th>模式</th><th>邏輯放哪裡</th><th>資料方向</th><th>常見於</th><th>什麼時候選</th><th>檔案樹</th></tr></thead><tbody>${RM.bpCompare.map(r => `<tr><td data-l="模式"><b>${esc(r[0])}</b></td><td data-l="邏輯">${esc(r[1])}</td><td data-l="方向">${esc(r[2])}</td><td data-l="常見於">${esc(r[3])}</td><td data-l="選用">${esc(r[4])}</td><td data-l="檔案樹">${bpA(r[5]) || "—"}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function viewBp(id) {
+  const b = BP[id]; if (!b) return viewBps();
+  return `<article class="entry"><p class="muted"><a href="#bps">架構與檔案樹</a> ／ ${esc(RM.bpGroups[b.g][0])}</p>
+  <div class="ehead"><div><h2>${esc(b.t)}</h2><p class="muted">${esc(b.en)} · 難度 ${lvDots(b.lv, 3)}</p></div></div>
+  <p class="lead">${esc(b.s)}</p>
+  <div class="two"><div class="card"><h3>適用</h3><p>${esc(b.use)}</p></div><div class="card"><h3>避免</h3><p>${esc(b.no)}</p></div></div>
+  <div class="sec"><h3>資料流</h3><ol class="flow">${b.flow.map(x => `<li><span>${esc(x)}</span></li>`).join("")}</ol></div>
+  <div class="sec"><div class="row" style="justify-content:space-between"><h3>檔案樹</h3><button class="btn" type="button" data-bpcopy="${b.id}">複製檔案樹</button></div>${bpTree(b)}<p class="muted">名稱是範例，請換成自己的功能。</p></div>
+  <div class="sec"><h3>放檔案的規則</h3><ul>${b.rules.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>
+  <div class="sec"><h3>延伸</h3><p>常搭配：${b.libs.map(l => MNAME[l] ? `<a href="#mind-${MNAME[l].id}">${esc(l)}</a>` : esc(l)).join("、")}</p><p>相關設計模式：${b.pats.map(patA).join("、")}</p><p>參考：${b.src.map(s => `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])} ↗</a>`).join("、")}</p></div>
+  ${pager(RM.bps, RM.bps.indexOf(b), "bp-")}</article>`;
+}
+document.addEventListener("click", async e => { const b = e.target.closest("[data-bpcopy]"); if (!b) return; try { await navigator.clipboard.writeText(bpText(BP[b.dataset.bpcopy])); toast("已複製檔案樹"); } catch { toast("無法存取剪貼簿"); } });
 
 /* ---------------- AlgoLab 整合 ---------------- */
 const alMap = id => (RM.algolab && RM.algolab.map[id]) || [];
@@ -9949,6 +11149,8 @@ function viewSpec() {
     ["GitHub、作業系統與硬體圖鑑", "#repos", `${RM.repos.items.length} 個專案、${RM.oses.items.length} 個系統、${RM.hws.items.length} 種硬體`],
     ["各領域完整知識樹", "#d-cs", "領域頁：每級含說明、目標、核心觀念、完成標準"],
     ["語言、框架與設計模式圖鑑", "#langs", `${RM.langs.length} 種語言、${RM.fws.length} 個框架與工具、${RM.pats.length} 個設計模式，可標記學習狀態`],
+    ["技術棧心智圖", "#mind", `${MROOT.c} 個項目，可展開、搜尋與縮放；含 ${RM.mindNew} 個新增的 App 與 Unity 套件`],
+    ["架構與檔案樹", "#bps", `${RM.bps.length} 種專案架構，附檔案樹、資料流與規則`],
     ["先修依賴關係", "#paths", `四種關係、${RM.paths.length} 條知識鏈、跨領域先修統計`],
     ["各等級學習目標", "#d-fe", "每個節點 3 項目標與能力檢測"],
     ["實作專案清單", "#projects", `${RM.projects.length} 個專案，四級難度，九項欄位`],
@@ -10412,8 +11614,10 @@ const IDX = [
   ...RM.certs.map(c => ({ l: c.name, sub: "證照・" + c.region, h: "#cert-" + c.id, k: (c.name + " " + c.org + " " + c.note).toLowerCase(), w: c.name.toLowerCase() })),
   ...Object.entries(CATA).flatMap(([k, v]) => v.data.items.map(x => ({ l: x.t, sub: v.t, h: "#" + k + "-" + x.id, k: (x.t + " " + x.s + " " + x.learn + " " + (x.use || "")).toLowerCase(), w: x.t.toLowerCase() }))),
   ...RM.careers.map(c => ({ l: c.t, sub: "職涯路線", h: "#career-" + c.id, k: (c.t + " " + c.en + " " + c.day + " " + c.stages.map(s => s[0]).join(" ")).toLowerCase(), w: (c.t + c.en).toLowerCase() })),
+  ...RM.bps.map(b => ({ l: b.t, sub: "架構與檔案樹", h: "#bp-" + b.id, k: (b.t + " " + b.en + " " + b.s + " 檔案樹 架構").toLowerCase(), w: (b.t + " " + b.en).toLowerCase() })),
   ...RM.goals.map(g => ({ l: g.t, sub: "路線目標", h: "#route", k: (g.t + " " + g.s).toLowerCase(), w: g.t.toLowerCase() })),
-  ...RM.projects.map(p => ({ l: p.t, sub: "專案・" + p.diff, h: "#p-" + p.id, k: (p.t + " " + p.goal + " " + p.stack.join(" ")).toLowerCase(), w: p.t.toLowerCase() }))
+  ...RM.projects.map(p => ({ l: p.t, sub: "專案・" + p.diff, h: "#p-" + p.id, k: (p.t + " " + p.goal + " " + p.stack.join(" ")).toLowerCase(), w: p.t.toLowerCase() })),
+  ...MALL.filter(n => n.p && !n.k.length && !/^part-[79]/.test(mPath(n)[0].id)).map(n => ({ l: n.t, sub: "技術棧心智圖・" + mPath(n).slice(-1)[0].t, h: "#mind-" + n.id, k: n.t.toLowerCase(), w: n.t.toLowerCase() }))
 ];
 let hlIndex = -1;
 function search(q) {
@@ -10477,6 +11681,9 @@ function render() {
   else if (v === "certs" || v.startsWith("cert-")) { el.innerHTML = viewCerts(v.slice(5)); bindCerts(); }
   else if (v === "proof") { el.innerHTML = viewProof(); bindProof(); }
   else if (v === "stack" || v.startsWith("stack-")) { el.innerHTML = viewStack(); bindStack(); }
+  else if (v === "mind" || v.startsWith("mind-")) { el.innerHTML = viewMind(); bindMind(v.slice(5)); }
+  else if (v === "bps") el.innerHTML = viewBps();
+  else if (v.startsWith("bp-")) el.innerHTML = viewBp(v.slice(3));
   else if (v === "account") { el.innerHTML = viewAccount(); bindAccount(); }
   else if (v === "learn" || v.startsWith("learn-")) { if (v === "learn") LF.d = LF.d && location.hash === "#learn" ? "" : LF.d; el.innerHTML = viewLearn(v.slice(6)); bindLearn(); }
   else if (v === "arch" || v.startsWith("arch-")) { el.innerHTML = viewArch(v.slice(5)); bindArch(v.slice(5)); }
@@ -10514,7 +11721,7 @@ function route() {
   const isStack = h === "stack" || /^stack-[\w-]+$/.test(h);
   if (isStack && (S.view === "stack" || S.view.startsWith("stack-")) && RM.stackHTML && $("#stack-doc")) { S.view = S.lastHash = h; render(); stJump(); return; }
   const isArch = h === "arch" || /^arch-[\w-]+$/.test(h) || h === "learn" || /^learn-\w+$/.test(h) || h === "account";
-  const valid = isStack || isArch || ["map", "paths", "dsa", "security", "projects", "progress", "quiz", "fwquiz", "wrong", "spec", "changelog", "plan", "route", "cards", "certs", "proof", "langs", "fws", "pats", "repos", "oses", "hws", "careers", "graph", "assess", "analytics"].includes(h) || /^((?:lang|fws|fwq|fw|pat|repos|gh|oses|os|hws|hw|career|graph)-[\w-]+|d-(\w+)|dsa-[\w-]+|sec-[\w-]+|p-[\w-]+|cert-[\w-]+)$/.test(h);
+  const valid = isStack || isArch || ["map", "paths", "dsa", "security", "projects", "progress", "quiz", "fwquiz", "wrong", "spec", "changelog", "plan", "route", "cards", "certs", "proof", "langs", "fws", "pats", "repos", "oses", "hws", "careers", "graph", "assess", "analytics", "mind", "bps"].includes(h) || /^mind-[\w.-]+$/.test(h) || /^((?:lang|fws|fwq|fw|pat|repos|gh|oses|os|hws|hw|career|graph|bp)-[\w-]+|d-(\w+)|dsa-[\w-]+|sec-[\w-]+|p-[\w-]+|cert-[\w-]+)$/.test(h);
   if (h === "fws") CF.fwc = ""; else if (h.startsWith("fws-")) CF.fwc = RM.fwCats[h.slice(4)] ? h.slice(4) : "";
   else if (h.startsWith("fw-")) Object.assign(CF, { fwc: "", fwl: "", fwt: "", fwq: "" });
   if (h === "graph") GR.d = "";
@@ -10523,6 +11730,7 @@ function route() {
   S.view = valid ? h : "map"; S.lastHash = S.view; S.rendered = true;
   render();
   if (S.view === "stack" || S.view.startsWith("stack-")) stJump();
+  else if (S.view === "mind" || S.view.startsWith("mind-")) mJump(S.view.slice(5));
   else if (S.view.startsWith("p-") || S.view.startsWith("cert-")) { const t = document.getElementById(S.view); if (t) t.scrollIntoView(); }
   else if (S.view.startsWith("fw-") || CATA[cb]) { const t = document.getElementById(S.view); if (t) { t.classList.add("hit"); t.scrollIntoView(); } }
   else if (S.view.startsWith("fws-") || (CNAV[cb] && h.includes("-"))) { const t = $(".cats"); t.scrollIntoView(); const a = $("[aria-current]", t); if (a) t.scrollLeft = a.offsetLeft - 16; }
