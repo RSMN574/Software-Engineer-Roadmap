@@ -185,9 +185,13 @@ body[data-view=domain] .side{display:block}
 .mn:hover rect,.mn:focus rect{stroke:var(--red);stroke-width:3}
 .mn.sel rect{stroke:var(--red);stroke-width:4}
 .me{fill:none;stroke:var(--grey);stroke-width:1.4}.me.new{stroke:var(--red)}
-.mpanel{border-top:4px solid var(--red);padding-top:10px;position:sticky;top:130px}
+.mpanel{border-top:4px solid var(--red);padding-top:10px;position:sticky;top:130px;max-height:calc(100vh - 150px);overflow:auto}
 .mpanel h3{font-size:22px;overflow-wrap:anywhere}.mpanel p{margin:8px 0;font-size:15px}.mpanel .btn{display:inline-flex;align-items:center;text-decoration:none}
 .newtag{color:var(--red);font-weight:700;font-size:13px}
+.rgt{display:inline-block;width:22px;height:22px;line-height:18px;border:2px solid var(--ink);text-align:center;font-size:13px;font-weight:700;flex:none}.rgt.cn{background:var(--ink);color:var(--bg)}
+.mn .rg rect,.mn:hover .rg rect,.mn:focus .rg rect,.mn.sel .rg rect,.mn.new .rg rect{stroke:var(--ink);stroke-width:1.5;fill:var(--bg)}.mn .rg.cn rect{fill:var(--ink)!important}.mn .rg text{font-size:12px;font-weight:700}.mn .rg.cn text{fill:var(--bg)}
+.minfo{margin:10px 0;font-size:15px}.minfo dt{font-weight:700;margin-top:10px}.minfo dd{margin:2px 0 0;overflow-wrap:anywhere}
+.mleaf summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline}
 .mtree,.mtree ul{list-style:none;margin:0;padding:0}.mtree{border-top:2px solid var(--ink);margin-top:10px}
 .mtree ul{border-left:2px solid var(--soft2);margin:0 0 8px 8px;padding-left:12px}
 .mtree button{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;border:0;background:none;padding:6px 0;text-align:left;font-weight:600}
@@ -8553,9 +8557,592 @@ RM.mind = [
 ["resources","學習資源清單","",[["resources-1","官方文件（最重要的第一手資料）","",[]],["resources-2","免費課程與練習平台","",[]],["resources-3","英文 YouTube 頻道","",[]],["resources-4","中文資源","",[]],["resources-5","進階經典書籍","",[]]]],
 ["career","面試與作品集","",[["career-1","作品集建議","",[]],["career-2","好的 README 結構","",[]],["career-3","GitHub 個人頁經營","",[]],["career-4","個人作品集網站","",[]],["career-5","常見技術面試主題","",[]]]],
 ["taiwan","台灣在地資源","",[["taiwan-1","技術社群與研討會","",[]],["taiwan-2","開放資料與在地 API","",[]],["taiwan-3","求職與實習平台","",[]],["taiwan-4","競賽與學生計畫","",[]]]]
+]],
+["part-10", "第三方 SDK", "", [
+["sdk-map","地圖與定位 SDK","在中國大陸，地圖須由有測繪資質的廠商提供，座標使用 GCJ-02（百度再加密為 BD-09），與國際通用的 WGS-84 不同，直接混用會偏移數百公尺。同時服務兩邊的 App 通常把地圖包成介面，再依地區切換實作。",[["sdk-map.0","中國大陸","",[["sdk-map.0.0","高德地圖 SDK","阿里旗下的地圖平台，大陸 App 最常見的選擇之一",[],"https://lbs.amap.com/"],["sdk-map.0.1","百度地圖 SDK","百度的地圖開放平台",[],"https://lbsyun.baidu.com/"],["sdk-map.0.2","騰訊位置服務","騰訊的地圖與定位平台，微信小程序內建地圖就是它",[],"https://lbs.qq.com/"],["sdk-map.0.3","天地圖","由國家基礎地理資訊中心建置的官方地圖服務",[],"https://www.tianditu.gov.cn/"]],""],["sdk-map.1","國際","",[["sdk-map.1.0","Google Maps SDK","全球覆蓋最廣的商用地圖平台",[],"https://developers.google.com/maps"],["sdk-map.1.1","Mapbox Maps SDK","可高度自訂樣式的向量地圖平台",[],"https://docs.mapbox.com/"],["sdk-map.1.2","Apple MapKit","Apple 平台內建的地圖框架",[],"https://developer.apple.com/documentation/mapkit"],["sdk-map.1.3","MapLibre Native","Mapbox GL 原生版的開源分支",[],"https://maplibre.org/"],["sdk-map.1.4","HERE SDK","來自車用地圖領域的定位平台",[],"https://www.here.com/developer"],["sdk-map.1.5","TomTom SDK","以導航與路況見長的地圖平台",[],"https://developer.tomtom.com/"],["sdk-map.1.6","ArcGIS Maps SDKs","Esri 的 GIS 開發套件",[],"https://developers.arcgis.com/"],["sdk-map.1.7","Amazon Location Service","AWS 的地圖與地理服務",[],"https://aws.amazon.com/location/"],["sdk-map.1.8","Kakao Maps","韓國常用的地圖 API",[],"https://apis.map.kakao.com/"],["sdk-map.1.9","NAVER Maps","韓國 NAVER Cloud 的地圖服務",[],"https://www.ncloud.com/product/applicationService/maps"]],""]],""],
+["sdk-pay","支付 SDK","大陸 App 以支付寶、微信支付與銀聯為主，由商戶後端下單、App 喚起錢包，最終結果一律以伺服器收到的非同步通知為準。國際市場以信用卡、Apple Pay、Google Pay 為主，多半透過金流服務商一次接齊。虛擬商品在 App Store 與 Google Play 通常要走平台內購。",[["sdk-pay.0","中國大陸","",[["sdk-pay.0.0","銀聯手機支付控件（雲閃付 SDK）","中國銀聯的 App 支付 SDK，可喚起雲閃付或銀行 App 付款",[],"https://open.unionpay.com/ajweb/product/detail?id=3"],["sdk-pay.0.1","支付寶 App 支付","螞蟻集團的行動支付 SDK",[],"https://open.alipay.com/"],["sdk-pay.0.2","微信支付","騰訊的行動支付，透過微信 OpenSDK 喚起",[],"https://pay.weixin.qq.com/"],["sdk-pay.0.3","數字人民幣","中國人民銀行發行的數位法幣",[],"http://www.pbc.gov.cn/"],["sdk-pay.0.4","Ping++","聚合支付服務商",[],"https://www.pingxx.com/"]],""],["sdk-pay.1","國際","",[["sdk-pay.1.0","Stripe SDK","以開發者體驗聞名的金流平台",[],"https://docs.stripe.com/"],["sdk-pay.1.1","Adyen","大型企業常用的全通路金流平台",[],"https://docs.adyen.com/"],["sdk-pay.1.2","Square SDK","線上與門市收款平台",[],"https://developer.squareup.com/"],["sdk-pay.1.3","Braintree","PayPal 旗下的金流服務",[],"https://developer.paypal.com/braintree/docs"],["sdk-pay.1.4","Klarna","先買後付與分期付款服務",[],"https://docs.klarna.com/"],["sdk-pay.1.5","Airwallex","主打跨境收款與多幣別帳戶的金融平台",[],"https://www.airwallex.com/docs"],["sdk-pay.1.6","Google Pay API","Android 與 Chrome 的錢包付款介面",[],"https://developers.google.com/pay/api"]],""]],""],
+["sdk-login","登入與身分 SDK","大陸 App 以手機號一鍵登入、微信登入為主，且依規定需要實名。國際市場以 Apple、Google 與通行密鑰為主。iOS App 若提供第三方登入，通常也要提供 Sign in with Apple 或同等的隱私登入選項。",[["sdk-login.0","中國大陸","",[["sdk-login.0.0","微信 OpenSDK","微信開放平台的行動 SDK",[],"https://open.weixin.qq.com/"],["sdk-login.0.1","QQ 互聯","騰訊 QQ 的登入與分享 SDK",[],"https://connect.qq.com/"],["sdk-login.0.2","微博開放平台","新浪微博的登入與分享 SDK",[],"https://open.weibo.com/"],["sdk-login.0.3","手機號一鍵登入","由三大電信商閘道驗證本機號碼的登入方式",[],"https://help.aliyun.com/zh/pnvs/"],["sdk-login.0.4","華為帳號服務","華為裝置與鴻蒙的帳號登入",[],"https://developer.huawei.com/consumer/cn/"],["sdk-login.0.5","實人認證","以姓名、身分證號與人臉活體比對確認本人",[],"https://help.aliyun.com/zh/id-verification/"]],""],["sdk-login.1","國際","",[["sdk-login.1.0","Sign in with Apple","Apple 的隱私登入服務",[],"https://developer.apple.com/sign-in-with-apple/"],["sdk-login.1.1","Google 登入","Google 帳號登入",[],"https://developers.google.com/identity"],["sdk-login.1.2","Facebook Login","Meta 帳號登入",[],"https://developers.facebook.com/docs/facebook-login"],["sdk-login.1.3","LINE Login","台灣、日本、泰國常用的登入方式",[],"https://developers.line.biz/en/docs/line-login/"],["sdk-login.1.4","Kakao Login","韓國最普及的社群登入",[],"https://developers.kakao.com/"]],""]],""],
+["sdk-push","推播 SDK","大陸手機多半沒有 Google Play services，FCM 不可靠，必須接各家手機廠商的系統通道，實務上以極光、個推等聚合服務統一管理。國際市場 Android 用 FCM、iOS 用 APNs。iOS 在大陸同樣使用 APNs。",[["sdk-push.0","中國大陸","",[["sdk-push.0.0","極光推送（JPush）","大陸常用的推播聚合服務",[],"https://www.jiguang.cn/push"],["sdk-push.0.1","個推","每日互動旗下的推播服務",[],"https://www.getui.com/"],["sdk-push.0.2","阿里雲移動推送","阿里雲 EMAS 的推播服務",[],"https://help.aliyun.com/zh/document_detail/434659.html"],["sdk-push.0.3","華為 Push Kit","華為與鴻蒙裝置的系統推播",[],"https://developer.huawei.com/consumer/cn/hms/huawei-pushkit"],["sdk-push.0.4","小米推送","小米手機的系統推播通道",[],"https://dev.mi.com/"],["sdk-push.0.5","OPPO 推送","OPPO、一加與 realme 的系統推播通道",[],"https://open.oppomobile.com/"],["sdk-push.0.6","vivo 推送","vivo 與 iQOO 的系統推播通道",[],"https://dev.vivo.com.cn/"],["sdk-push.0.7","榮耀推送","榮耀手機的系統推播通道",[],"https://developer.honor.com/"],["sdk-push.0.8","騰訊移動推送 TPNS（停止新售）","騰訊雲的推播服務，已停止接受新應用",[],"https://cloud.tencent.com/document/product/548"]],""],["sdk-push.1","國際","",[["sdk-push.1.0","FCM SDK","Google 的跨平台推播服務，免費",[],"https://firebase.google.com/docs/cloud-messaging"],["sdk-push.1.1","OneSignal SDK","推播與行銷訊息平台",[],"https://documentation.onesignal.com/"],["sdk-push.1.2","Airship","企業級的客戶互動平台",[],"https://www.airship.com/"],["sdk-push.1.3","Braze","行銷自動化與跨通路訊息平台",[],"https://www.braze.com/docs"],["sdk-push.1.4","Pushwoosh","跨平台推播服務",[],"https://docs.pushwoosh.com/"]],""]],""],
+["sdk-ana","分析與歸因 SDK","大陸常用友盟、神策等服務，裝置識別使用 OAID；國際市場使用 GA4、AppsFlyer 等，iOS 要遵守 ATT，Android 使用廣告 ID。兩邊的資料通常要分開存放。",[["sdk-ana.0","中國大陸","",[["sdk-ana.0.0","友盟+（U-App）","阿里旗下的行動統計平台",[],"https://www.umeng.com/"],["sdk-ana.0.1","神策數據","可私有化部署的使用者行為分析平台",[],"https://www.sensorsdata.cn/"],["sdk-ana.0.2","GrowingIO","以無埋點起家的成長分析平台",[],"https://www.growingio.com/"],["sdk-ana.0.3","TalkingData","行動數據服務商",[],"https://www.talkingdata.com/"],["sdk-ana.0.4","ThinkingData 數數科技","遊戲業常用的分析平台",[],"https://www.thinkingdata.cn/"],["sdk-ana.0.5","OAID 與 MSA SDK","移動安全聯盟的匿名裝置識別碼 SDK",[],"http://www.msa-alliance.cn/"]],""],["sdk-ana.1","國際","",[["sdk-ana.1.0","Comscore SDK","媒體業常用的閱聽眾測量服務",[],"https://github.com/comScore/ComScore-Android"],["sdk-ana.1.1","Nielsen Digital SDK","電視與數位收視率測量公司的 SDK",[],"https://engineeringportal.nielsen.com/"],["sdk-ana.1.2","AppsFlyer SDK","全球市占高的行動歸因平台",[],"https://dev.appsflyer.com/"],["sdk-ana.1.3","Adjust SDK","AppLovin 旗下的行動歸因平台",[],"https://dev.adjust.com/"],["sdk-ana.1.4","Kochava","跨裝置歸因與測量平台",[],"https://www.kochava.com/"],["sdk-ana.1.5","Singular","結合歸因與廣告成本的分析平台",[],"https://www.singular.net/"],["sdk-ana.1.6","Open Measurement SDK","IAB Tech Lab 的廣告可視度測量標準",[],"https://iabtechlab.com/standards/open-measurement-sdk/"],["sdk-ana.1.7","Amplitude SDK","產品分析平台",[],"https://amplitude.com/docs"],["sdk-ana.1.8","Mixpanel SDK","事件導向的產品分析工具",[],"https://docs.mixpanel.com/"]],""]],""],
+["sdk-qa","崩潰監控與熱修復","大陸常見的熱修復在 Google Play 違反政策，在 App Store 也只允許不改變主要功能的直譯程式更新。同一份程式要分別發布時，請用建置變體把熱修復 SDK 排除在國際版之外。",[["sdk-qa.0","中國大陸","",[["sdk-qa.0.0","Bugly","騰訊的應用品質監控平台",[],"https://bugly.tds.qq.com/"],["sdk-qa.0.1","Tinker","微信開源的 Android 熱修復方案",[],"https://github.com/Tencent/tinker"],["sdk-qa.0.2","Shiply","騰訊端服務的發布平台",[],"https://shiply.tds.qq.com/"],["sdk-qa.0.3","Sophix（已停止服務）","阿里雲的移動熱修復，已停止服務",[],"https://help.aliyun.com/document_detail/434883.html"],["sdk-qa.0.4","Matrix（Tencent）","微信開源的效能監控元件",[],"https://github.com/Tencent/matrix"],["sdk-qa.0.5","DoKit","滴滴開源的研發助手",[],"https://github.com/didi/DoKit"]],""],["sdk-qa.1","國際","",[["sdk-qa.1.0","Firebase Crashlytics","Google 的免費崩潰回報服務",[],"https://firebase.google.com/docs/crashlytics"],["sdk-qa.1.1","Sentry SDK","跨平台錯誤與效能監控",[],"https://docs.sentry.io/"],["sdk-qa.1.2","Embrace","專注行動端的可觀測性平台",[],"https://embrace.io/docs/"],["sdk-qa.1.3","EAS Update","Expo 的 OTA 更新服務",[],"https://docs.expo.dev/eas-update/introduction/"],["sdk-qa.1.4","Shorebird","Flutter 的程式碼推送服務",[],"https://docs.shorebird.dev/"]],""]],""],
+["sdk-rtc","即時音視訊與聊天 SDK","選型先看使用者在哪裡：大陸節點品質、跨境線路與內容審核義務，會比功能清單更影響結果。大陸的聊天與直播產品要有內容安全審核。",[["sdk-rtc.0","中國大陸","",[["sdk-rtc.0.0","騰訊雲 TRTC","騰訊雲的即時音視訊服務",[],"https://cloud.tencent.com/product/trtc"],["sdk-rtc.0.1","騰訊雲 IM","騰訊雲的即時通訊服務",[],"https://cloud.tencent.com/product/im"],["sdk-rtc.0.2","聲網","大陸的即時互動平台，海外品牌是 Agora",[],"https://www.shengwang.cn/"],["sdk-rtc.0.3","網易雲信","網易的 IM 與音視訊服務",[],"https://yunxin.163.com/"],["sdk-rtc.0.4","融雲","以 IM 起家的通訊雲",[],"https://www.rongcloud.cn/"],["sdk-rtc.0.5","ZEGO 即構科技","音視訊與互動服務商",[],"https://www.zego.im/"],["sdk-rtc.0.6","環信","老牌 IM 雲服務",[],"https://www.easemob.com/"]],""],["sdk-rtc.1","國際","",[["sdk-rtc.1.0","Agora SDK","聲網的國際版即時互動平台",[],"https://docs.agora.io/"],["sdk-rtc.1.1","LiveKit","開源的 WebRTC 平台",[],"https://docs.livekit.io/"],["sdk-rtc.1.2","Zoom Video SDK","Zoom 的可客製視訊 SDK",[],"https://developers.zoom.us/docs/video-sdk/"],["sdk-rtc.1.3","Daily","可快速嵌入的 WebRTC 服務",[],"https://docs.daily.co/"],["sdk-rtc.1.4","Amazon Chime SDK","AWS 的音視訊開發套件",[],"https://aws.amazon.com/chime/chime-sdk/"],["sdk-rtc.1.5","Sendbird","聊天與 AI 客服平台",[],"https://sendbird.com/docs"],["sdk-rtc.1.6","Stream","聊天、視訊、動態牆與審核 API",[],"https://getstream.io/"]],""]],""],
+["sdk-game","遊戲音效與語音 SDK","音效中介軟體讓音效設計師在自己的工具裡調整聲音，再由遊戲以事件觸發。語音 SDK 處理玩家之間的即時通話。大陸發行的遊戲另外需要版號、實名與防沉迷。",[["sdk-game.0","中國大陸","",[["sdk-game.0.0","騰訊雲 GME（遊戲多媒體引擎）","為遊戲設計的語音服務，全名 Game Multimedia Engine",[],"https://cloud.tencent.com/document/product/607/10835"],["sdk-game.0.1","TapTap SDK","TapTap 遊戲平台的開發者服務",[],"https://developer.taptap.cn/"],["sdk-game.0.2","實名認證與防沉迷","大陸遊戲必要的未成年人保護機制",[],"https://developer.taptap.cn/docs/sdk/anti-addiction/features"],["sdk-game.0.3","渠道 SDK（聚合）","大陸 Android 各應用商店的登入與支付 SDK",[],"https://dev.mi.com/"],["sdk-game.0.4","網易易盾反外掛","網易的內容安全與遊戲安全服務",[],"https://dun.163.com/"]],""],["sdk-game.1","國際","",[["sdk-game.1.0","FMOD Studio","遊戲業常用的音效中介軟體",[],"https://www.fmod.com/"],["sdk-game.1.1","Wwise","Audiokinetic 的專業音效引擎",[],"https://www.audiokinetic.com/"],["sdk-game.1.2","CRIWARE","日本遊戲業常用的影音中介軟體",[],"https://www.criware.com/en/"],["sdk-game.1.3","Oboe","Google 的 Android 低延遲音訊 C++ 函式庫",[],"https://github.com/google/oboe"],["sdk-game.1.4","Vivox","Unity 旗下的遊戲語音與文字聊天",[],"https://docs.unity.com/en-us/vivox-unity"],["sdk-game.1.5","Steam Audio","Valve 開源的空間音訊工具",[],"https://valvesoftware.github.io/steam-audio/"],["sdk-game.1.6","Discord Social SDK","把 Discord 好友與語音帶進遊戲",[],"https://discord.com/developers/docs/discord-social-sdk/overview"],["sdk-game.1.7","Epic Online Services","Epic 的免費跨平台遊戲服務",[],"https://dev.epicgames.com/docs"],["sdk-game.1.8","Easy Anti-Cheat","Epic 旗下的反作弊服務",[],"https://www.easy.ac/"]],""]],""],
+["sdk-ai","端側 AI 推論 SDK","在手機上直接執行模型，可以離線、降低延遲並保護隱私。選型看模型來源（PyTorch、TensorFlow 或 ONNX）、目標硬體（CPU、GPU、NPU）與安裝包大小。",[["sdk-ai.0","大陸開發、國際通用","",[["sdk-ai.0.0","ncnn","騰訊開源、專為手機最佳化的推論框架",[],"https://github.com/Tencent/ncnn"],["sdk-ai.0.1","MNN","阿里開源的輕量推論引擎",[],"https://github.com/alibaba/MNN"],["sdk-ai.0.2","Paddle Lite","百度飛槳的端側推論引擎",[],"https://github.com/PaddlePaddle/Paddle-Lite"],["sdk-ai.0.3","MindSpore Lite","華為昇思的端側推論框架",[],"https://www.mindspore.cn/lite"]],""],["sdk-ai.1","國際","",[["sdk-ai.1.0","LiteRT","Google 的端側推論執行環境，前身是 TensorFlow Lite",[],"https://developers.google.com/edge/litert/overview"],["sdk-ai.1.1","LiteRT-LM","Google 在裝置端執行大型語言模型的框架",[],"https://developers.google.com/edge/litert-lm"],["sdk-ai.1.2","ExecuTorch","PyTorch 官方的端側執行環境",[],"https://docs.pytorch.org/executorch/stable/"],["sdk-ai.1.3","MediaPipe Tasks","Google 的現成視覺與手勢方案",[],"https://developers.google.com/edge/mediapipe/solutions/guide"],["sdk-ai.1.4","ONNX Runtime Mobile","微軟的跨平台推論引擎",[],"https://onnxruntime.ai/docs/tutorials/mobile/"],["sdk-ai.1.5","Core ML SDK","Apple 的端側機器學習框架",[],"https://developer.apple.com/documentation/coreml"],["sdk-ai.1.6","ML Kit SDK","Google 的現成機器學習 API",[],"https://developers.google.com/ml-kit"],["sdk-ai.1.7","Qualcomm AI Engine Direct","高通 NPU 的底層 SDK，又稱 QNN",[],"https://aihub.qualcomm.com/"]],""]],""],
+["sdk-kv","行動端本機儲存 SDK","少量設定用鍵值儲存，結構化資料用資料庫，密碼與 token 要放在 Keychain 或 Keystore 保護的儲存。",[["sdk-kv.0","大陸開發、國際通用","",[["sdk-kv.0.0","MMKV SDK","微信開源的高效能鍵值儲存",[],"https://github.com/Tencent/MMKV"],["sdk-kv.0.1","WCDB","微信開源的 SQLite 資料庫框架",[],"https://github.com/Tencent/wcdb"]],""],["sdk-kv.1","國際","",[["sdk-kv.1.0","ObjectBox","端側物件與向量資料庫",[],"https://objectbox.io/"],["sdk-kv.1.1","Realm（同步服務已終止）","物件導向的行動資料庫",[],"https://github.com/realm"],["sdk-kv.1.2","DataStore SDK","Google 建議的 SharedPreferences 替代品",[],"https://developer.android.com/topic/libraries/architecture/datastore"],["sdk-kv.1.3","SQLCipher","全檔加密的 SQLite",[],"https://www.zetetic.net/sqlcipher/"]],""]],""],
+["sdk-ads","廣告變現 SDK","大陸主要是穿山甲、優量匯、快手與百度，並以聚合平台競價。國際市場以 AdMob、AppLovin MAX、Unity LevelPlay 為主。各家都要在取得使用者同意後才能初始化。",[["sdk-ads.0","中國大陸","",[["sdk-ads.0.0","穿山甲","字節跳動的廣告聯盟，海外品牌是 Pangle",[],"https://www.csjplatform.com/"],["sdk-ads.0.1","GroMore","穿山甲的廣告聚合平台",[],"https://www.csjplatform.com/gromore"],["sdk-ads.0.2","優量匯","騰訊廣告的流量聯盟",[],"https://e.qq.com/dev/index.html"],["sdk-ads.0.3","快手聯盟","快手的廣告與內容聯盟",[],"https://u.kuaishou.com/"],["sdk-ads.0.4","百度聯盟","百度的廣告聯盟，行動端稱百青藤",[],"https://union.baidu.com/"]],""],["sdk-ads.1","國際","",[["sdk-ads.1.0","AdMob SDK","Google 的行動廣告平台",[],"https://developers.google.com/admob"],["sdk-ads.1.1","AppLovin MAX SDK","即時競價的廣告中介平台",[],"https://support.axon.ai/en/max/"],["sdk-ads.1.2","Unity LevelPlay SDK","Unity 的廣告中介平台，前身是 ironSource",[],"https://docs.unity.com/en-us/grow/levelplay"],["sdk-ads.1.3","Pangle","TikTok for Business 的海外廣告網路",[],"https://www.pangleglobal.com/"],["sdk-ads.1.4","Meta Audience Network","Meta 的 App 廣告網路",[],"https://developers.facebook.com/docs/audience-network"],["sdk-ads.1.5","Liftoff Monetize（原 Vungle）","以影音廣告見長的廣告網路",[],"https://liftoff.io/"]],""]],""],
+["sdk-sec","安全、驗證與簡訊 SDK","大陸發送簡訊要先審核簽名與模板，網站要備案才能使用大陸機房與 CDN。國際市場以 Twilio、reCAPTCHA 與 Turnstile 為主。",[["sdk-sec.0","中國大陸","",[["sdk-sec.0.0","極驗 GeeTest","行為驗證服務",[],"https://www.geetest.com/"],["sdk-sec.0.1","騰訊雲驗證碼","騰訊雲的防機器人服務，又稱天御驗證碼",[],"https://cloud.tencent.com/product/captcha"],["sdk-sec.0.2","360 加固保","Android 應用加固服務",[],"https://jiagu.360.cn/"],["sdk-sec.0.3","梆梆安全","企業級行動安全廠商",[],"https://www.bangcle.com/"],["sdk-sec.0.4","阿里雲短信","大陸常用的簡訊服務",[],"https://help.aliyun.com/zh/sms/"],["sdk-sec.0.5","騰訊雲短信","騰訊雲的簡訊服務",[],"https://cloud.tencent.com/product/sms"]],""],["sdk-sec.1","國際","",[["sdk-sec.1.0","Play Integrity SDK","Google 的裝置與 App 完整性檢查",[],"https://developer.android.com/google/play/integrity"],["sdk-sec.1.1","App Attest","Apple 的 App 完整性服務",[],"https://developer.apple.com/documentation/devicecheck"],["sdk-sec.1.2","Twilio Verify","多通路的驗證碼服務",[],"https://www.twilio.com/docs/verify"],["sdk-sec.1.3","FingerprintJS","瀏覽器與裝置識別服務",[],"https://docs.fingerprint.com/"],["sdk-sec.1.4","Guardsquare（DexGuard／iXGuard）","行動 App 加固與測試工具",[],"https://www.guardsquare.com/"]],""]],""]
+]],
+["part-11", "中國大陸生態", "", [
+["cn-app","中國大陸：App 與小程序生態","大陸使用者大量透過微信、支付寶與抖音內的小程序使用服務，Android 則分散在各家廠商的應用商店，沒有 Google Play。鴻蒙 NEXT 不相容 Android App，需要另外開發。",[["cn-app.0","中國大陸","",[["cn-app.0.0","支付寶小程序","支付寶內的小程序平台",[],"https://opendocs.alipay.com/mini/developer"],["cn-app.0.1","抖音小程序","抖音內的小程序平台",[],"https://developer.open-douyin.com/"],["cn-app.0.2","百度智能小程序","百度 App 內的小程序平台",[],"https://smartprogram.baidu.com/"],["cn-app.0.3","快應用","多家手機廠商共同推動的免安裝應用",[],"https://www.quickapp.cn/"],["cn-app.0.4","企業微信與釘釘開放平台","大陸兩大企業協作平台的開發介面",[],"https://developer.work.weixin.qq.com/"],["cn-app.0.5","飛書開放平台","字節跳動的協作平台，海外版為 Lark",[],"https://open.feishu.cn/"],["cn-app.0.6","HMS Core","華為的行動服務，對應 Google Play services",[],"https://developer.huawei.com/consumer/cn/hms"],["cn-app.0.7","DevEco Studio","鴻蒙應用的官方 IDE",[],"https://developer.huawei.com/consumer/cn/deveco-studio/"],["cn-app.0.8","大陸 Android 應用商店","華為、小米、OPPO、vivo、榮耀與應用寶等分發渠道",[],"https://developer.huawei.com/consumer/cn/appgallery/"]],""],["cn-app.1","大陸開發、國際通用","",[["cn-app.1.0","Hippy","騰訊開源的跨平台框架",[],"https://github.com/Tencent/Hippy"],["cn-app.1.1","VasSonic","騰訊開源的 WebView 加速框架",[],"https://github.com/Tencent/VasSonic"]],""]],""],
+["cn-web","中國大陸：前端生態","以下多由大陸團隊開發並開源，不少在國際上也廣泛使用。文件多以簡體中文為主，選型時請確認英文文件與維護狀況。",[["cn-web.0","大陸開發、國際通用","",[["cn-web.0.0","Umi","螞蟻集團的 React 應用框架",[],"https://github.com/umijs/umi/tree/master/packages/umi"],["cn-web.0.1","Ant Design Pro","開箱即用的企業後台方案",[],"https://pro.ant.design/"],["cn-web.0.2","Ant Design Vue","Ant Design 的 Vue 版本",[],"https://www.antdv.com/"],["cn-web.0.3","TDesign","騰訊的企業設計系統",[],"https://github.com/Tencent/tdesign-react/tree/develop"],["cn-web.0.4","Arco Design","字節跳動的企業設計系統",[],"https://arco.design"],["cn-web.0.5","Semi Design","抖音前端團隊的設計系統",[],"https://semi.design"],["cn-web.0.6","NutUI","京東風格的行動端元件庫",[],"https://github.com/jdf2e/nutui-react"],["cn-web.0.7","Ant Design Mobile","Ant Design 的行動端 React 元件",[],"https://github.com/ant-design/ant-design-mobile"],["cn-web.0.8","AntV","螞蟻集團的資料視覺化方案",[],"https://github.com/antvis/g2"],["cn-web.0.9","qiankun","以 single-spa 為基礎的微前端框架",[],"https://www.qiankunjs.com"],["cn-web.0.10","wujie 無界","騰訊開源的微前端框架",[],"https://github.com/Tencent/wujie"],["cn-web.0.11","MicroApp","京東開源的微前端框架",[],"https://github.com/jd-opensource/micro-app"],["cn-web.0.12","ahooks","阿里開源的 React Hooks 函式庫",[],"https://github.com/alibaba/hooks"],["cn-web.0.13","vue-element-plus-admin 類後台範本","以 Element Plus 或 Naive UI 組成的管理後台範本",[],"https://github.com/kailong321200875/vue-element-plus-admin"],["cn-web.0.14","Formily","阿里開源的表單方案",[],"https://github.com/alibaba/formily"],["cn-web.0.15","wangEditor","大陸常用的網頁富文本編輯器",[],"https://www.wangeditor.com/"],["cn-web.0.16","LogicFlow","滴滴開源的流程圖編輯框架",[],"https://site.logic-flow.cn"],["cn-web.0.17","Midway","阿里開源的 Node.js 框架",[],"https://github.com/midwayjs/midway"],["cn-web.0.18","Egg.js","阿里開源的企業級 Node.js 框架",[],"https://github.com/eggjs/egg/tree/next/packages/egg"]],""],["cn-web.1","中國大陸","",[["cn-web.1.0","npmmirror 鏡像","npm 的大陸鏡像站，舊稱淘寶鏡像",[],"https://npmmirror.com/"]],""]],""],
+["cn-back","中國大陸：後端與雲原生","大陸後端以 Java 與 Go 為主，微服務常見組合是 Spring Cloud Alibaba、Nacos、Sentinel、Dubbo 與 RocketMQ。以下專案多為 Apache 或 CNCF 開源專案。",[["cn-back.0","大陸開發、國際通用","",[["cn-back.0.0","Spring Cloud Alibaba","阿里的微服務整合方案",[],"https://github.com/alibaba/spring-cloud-alibaba"],["cn-back.0.1","Nacos","服務註冊與設定中心",[],"https://github.com/alibaba/nacos"],["cn-back.0.2","Sentinel","流量控制與熔斷元件",[],"https://github.com/alibaba/Sentinel"],["cn-back.0.3","Apache Dubbo","高效能 RPC 與微服務框架",[],"https://dubbo.apache.org/"],["cn-back.0.4","Apache Seata","分散式交易方案",[],"https://seata.apache.org/"],["cn-back.0.5","Apache RocketMQ","阿里起源的訊息佇列",[],"https://rocketmq.apache.org/"],["cn-back.0.6","Apache ShardingSphere","資料庫分庫分表與治理工具",[],"https://shardingsphere.apache.org/"],["cn-back.0.7","Druid 連線池","阿里開源的 JDBC 連線池",[],"https://github.com/alibaba/druid"],["cn-back.0.8","XXL-JOB","分散式工作排程平台",[],"https://github.com/xuxueli/xxl-job"],["cn-back.0.9","Hutool","Java 工具函式庫",[],"https://hutool.cn/"],["cn-back.0.10","MyBatis-Plus","MyBatis 增強套件",[],"https://baomidou.com/"],["cn-back.0.11","Fastjson2","阿里開源的 Java JSON 函式庫",[],"https://github.com/alibaba/fastjson2"],["cn-back.0.12","Arthas","阿里開源的 Java 線上診斷工具",[],"https://arthas.aliyun.com/"],["cn-back.0.13","Sa-Token","Java 權限認證框架",[],"https://sa-token.cc/"],["cn-back.0.14","RuoYi 若依","大陸常用的後台快速開發框架",[],"https://github.com/yangzongzhuan/RuoYi-Vue"],["cn-back.0.15","JeecgBoot","低程式碼開發平台",[],"https://github.com/jeecgboot/JeecgBoot"],["cn-back.0.16","Apache SkyWalking","應用效能監控系統",[],"https://skywalking.apache.org/"],["cn-back.0.17","Kratos","B 站開源的 Go 微服務框架",[],"https://pkg.go.dev/github.com/go-kratos/kratos/v2"],["cn-back.0.18","go-zero","大陸團隊開源的 Go 微服務框架",[],"https://pkg.go.dev/github.com/zeromicro/go-zero"],["cn-back.0.19","CloudWeGo Hertz","字節跳動開源的 Go HTTP 框架",[],"https://pkg.go.dev/github.com/cloudwego/hertz"],["cn-back.0.20","CloudWeGo Kitex","字節跳動開源的 Go RPC 框架",[],"https://pkg.go.dev/github.com/cloudwego/kitex"],["cn-back.0.21","Eino","字節跳動開源的 Go AI 應用框架",[],"https://pkg.go.dev/github.com/cloudwego/eino"],["cn-back.0.22","Swoole","PHP 協程網路引擎",[],"https://www.swoole.com/"],["cn-back.0.23","Hyperf","以 Swoole 為基礎的 PHP 框架",[],"https://packagist.org/packages/hyperf/framework"],["cn-back.0.24","ThinkPHP","大陸歷史悠久的 PHP 框架",[],"https://packagist.org/packages/topthink/framework"],["cn-back.0.25","Apache APISIX","雲原生 API 閘道",[],"https://apisix.apache.org/"],["cn-back.0.26","Higress","阿里開源的 AI 與 API 閘道",[],"https://higress.ai/"],["cn-back.0.27","KubeSphere","Kubernetes 管理平台",[],"https://kubesphere.io/"],["cn-back.0.28","Dragonfly P2P（CNCF）","映像檔與檔案的 P2P 分發系統",[],"https://d7y.io/"]],""]],""],
+["cn-data","中國大陸：資料庫與大數據","大陸的政府與金融專案常有國產化（信創）需求，資料庫選型要先確認採購名單與相容模式。",[["cn-data.0","大陸開發、國際通用","",[["cn-data.0.0","OceanBase","螞蟻集團的分散式資料庫",[],"https://github.com/oceanbase/oceanbase"],["cn-data.0.1","PolarDB","阿里雲的雲原生資料庫",[],"https://www.aliyun.com/product/polardb"],["cn-data.0.2","Apache Doris","即時分析資料庫",[],"https://doris.apache.org/"],["cn-data.0.3","StarRocks","高效能分析資料庫",[],"https://www.starrocks.io/"],["cn-data.0.4","Apache Kylin","預先計算的 OLAP 引擎",[],"https://kylin.apache.org/"],["cn-data.0.5","SeaTunnel","資料整合工具",[],"https://seatunnel.apache.org/"],["cn-data.0.6","DolphinScheduler","視覺化工作流程排程",[],"https://dolphinscheduler.apache.org/"]],""],["cn-data.1","中國大陸","",[["cn-data.1.0","達夢資料庫 DM","大陸自研的商用關聯式資料庫",[],"https://www.dameng.com/"],["cn-data.1.1","openGauss","華為開源的企業級資料庫",[],"https://opengauss.org/"],["cn-data.1.2","電科金倉 KingbaseES（原人大金倉）","大陸商用關聯式資料庫",[],"https://www.kingbase.com.cn/"]],""]],""],
+["cn-ai","中國大陸：AI 與大模型","在大陸對公眾提供生成式 AI 服務，需要完成備案並標示 AI 產生內容。多數平台提供 OpenAI 相容 API，切換時主要是改 base URL 與模型名稱。模型更新很快，名稱與價格以官網為準。",[["cn-ai.0","大陸開發、國際通用","",[["cn-ai.0.0","DeepSeek API","深度求索的大模型",[],"https://api-docs.deepseek.com/"],["cn-ai.0.1","Qwen 通義千問","阿里的大模型家族",[],"https://qwen.ai/"],["cn-ai.0.2","Kimi API（月之暗面）","Moonshot AI 的大模型",[],"https://platform.moonshot.cn/"],["cn-ai.0.3","GLM（智譜）","智譜 AI 的大模型平台",[],"https://bigmodel.cn/"],["cn-ai.0.4","MiniMax","大模型與多媒體生成公司",[],"https://www.minimaxi.com/"],["cn-ai.0.5","Dify","開源的 LLM 應用開發平台",[],"https://dify.ai/"],["cn-ai.0.6","FastGPT","開源的知識庫問答平台",[],"https://github.com/labring/FastGPT"],["cn-ai.0.7","RAGFlow","重視文件解析的 RAG 引擎",[],"https://github.com/infiniflow/ragflow"],["cn-ai.0.8","LLaMA-Factory","大模型微調工具",[],"https://github.com/hiyouga/LLaMA-Factory"],["cn-ai.0.9","Xinference","模型部署平台",[],"https://pypi.org/project/xinference/"],["cn-ai.0.10","PaddleOCR","百度開源的文字辨識工具",[],"https://pypi.org/project/paddleocr/"],["cn-ai.0.11","PaddlePaddle 飛槳","百度的深度學習框架",[],"https://www.paddlepaddle.org.cn/"],["cn-ai.0.12","MindSpore 昇思","華為的深度學習框架",[],"https://www.mindspore.cn/"]],""],["cn-ai.1","中國大陸","",[["cn-ai.1.0","阿里雲百煉","阿里雲的大模型平台",[],"https://www.aliyun.com/product/bailian"],["cn-ai.1.1","火山引擎方舟（豆包）","字節跳動的大模型平台",[],"https://www.volcengine.com/product/doubao"],["cn-ai.1.2","百度千帆（文心）","百度的大模型平台",[],"https://cloud.baidu.com/product-s/qianfan_home"],["cn-ai.1.3","騰訊混元","騰訊的大模型",[],"https://cloud.tencent.com/product/hunyuan"],["cn-ai.1.4","訊飛開放平台","科大訊飛的語音與 AI 平台",[],"https://www.xfyun.cn/"],["cn-ai.1.5","ModelScope 魔搭社區","阿里發起的模型社群",[],"https://modelscope.cn/"],["cn-ai.1.6","扣子 Coze（大陸版已改名）","字節跳動的 AI 代理平台",[],"https://www.coze.cn/"],["cn-ai.1.7","Trae","字節跳動的 AI 程式編輯器",[],"https://www.trae.ai/"]],""]],""],
+["cn-game","中國大陸：遊戲引擎與小遊戲","大陸的微信與抖音小遊戲是重要市場，遊戲上架收費需要版號，並落實實名與防沉迷。",[["cn-game.0","大陸開發、國際通用","",[["cn-game.0.0","Cocos Creator","以 TypeScript 開發的跨平台引擎",[],"https://www.cocos.com/"],["cn-game.0.1","LayaAir","以 Web 技術為核心的 3D 引擎",[],"https://layaair.com/"],["cn-game.0.2","HybridCLR","Unity 的 C# 熱更新方案",[],"https://github.com/focus-creative-games/hybridclr"],["cn-game.0.3","xLua","騰訊開源的 Unity Lua 方案",[],"https://github.com/Tencent/xLua"],["cn-game.0.4","YooAsset","Unity 資源管理系統",[],"https://github.com/tuyoogame/YooAsset"],["cn-game.0.5","FairyGUI","跨引擎的 UI 編輯器",[],"https://www.fairygui.com/"]],""],["cn-game.1","中國大陸","",[["cn-game.1.0","團結引擎","Unity 中國以 Unity 2022 LTS 為基礎的引擎",[],"https://unity.cn/tuanjie/tuanjieyinqing"],["cn-game.1.1","微信小遊戲","微信內免安裝的遊戲平台",[],"https://developers.weixin.qq.com/minigame/dev/guide/"],["cn-game.1.2","抖音小遊戲","抖音內的遊戲平台",[],"https://developer.open-douyin.com/"]],""]],""],
+["cn-law","中國大陸：上線與合規","以下是在大陸營運網站或 App 前常見的要求，整理供開發規劃使用，不是法律意見。實際要求請以主管機關公告與當地顧問為準。",[["cn-law.0","中國大陸","",[["cn-law.0.0","ICP 備案","網站使用大陸伺服器或 CDN 前的登記",[],"https://beian.miit.gov.cn/"],["cn-law.0.1","APP 備案","大陸 App 與小程序的登記要求",[],"https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2023/art_920db564162e4312916a01bed6540ad8.html"],["cn-law.0.2","個人信息保護法（PIPL）","大陸的個人資料保護法",[],"http://www.npc.gov.cn/c2/c30834/202108/t20210820_313088.html"],["cn-law.0.3","SDK 合規初始化","在使用者同意隱私政策後才啟動第三方 SDK",[],"https://sdk.caict.ac.cn/official/#/home"],["cn-law.0.4","等級保護（等保 2.0）","大陸的網路安全分級制度",[],"https://www.djbh.net/"],["cn-law.0.5","遊戲版號","網路遊戲上架收費前的出版審批",[],"https://www.nppa.gov.cn/"],["cn-law.0.6","生成式 AI 備案與標識","對公眾提供生成式 AI 服務的要求",[],"https://www.cac.gov.cn/"],["cn-law.0.7","軟體著作權登記","大陸應用商店常要求的權利證明",[],"https://www.ccopyright.com.cn/"]],""]],""]
 ]]
 ];
-RM.mindNew = 645;
+RM.mindNew = 898;
+/* 地區：cn 主要用於中國大陸，cx 大陸團隊開發而國際通用 */
+RM.mindR = {"cn":["sdk-map.0","sdk-map.0.0","sdk-map.0.1","sdk-map.0.2","sdk-map.0.3","sdk-pay.0","sdk-pay.0.0","sdk-pay.0.1","sdk-pay.0.2","sdk-pay.0.3","sdk-pay.0.4","sdk-login.0","sdk-login.0.0","sdk-login.0.1","sdk-login.0.2","sdk-login.0.3","sdk-login.0.4","sdk-login.0.5","sdk-push.0","sdk-push.0.0","sdk-push.0.1","sdk-push.0.2","sdk-push.0.3","sdk-push.0.4","sdk-push.0.5","sdk-push.0.6","sdk-push.0.7","sdk-push.0.8","sdk-ana.0","sdk-ana.0.0","sdk-ana.0.1","sdk-ana.0.2","sdk-ana.0.3","sdk-ana.0.4","sdk-ana.0.5","sdk-qa.0","sdk-qa.0.0","sdk-qa.0.1","sdk-qa.0.2","sdk-qa.0.3","sdk-qa.0.4","sdk-qa.0.5","sdk-rtc.0","sdk-rtc.0.0","sdk-rtc.0.1","sdk-rtc.0.2","sdk-rtc.0.3","sdk-rtc.0.4","sdk-rtc.0.5","sdk-rtc.0.6","sdk-game.0","sdk-game.0.0","sdk-game.0.1","sdk-game.0.2","sdk-game.0.3","sdk-game.0.4","sdk-ads.0","sdk-ads.0.0","sdk-ads.0.1","sdk-ads.0.2","sdk-ads.0.3","sdk-ads.0.4","sdk-sec.0","sdk-sec.0.0","sdk-sec.0.1","sdk-sec.0.2","sdk-sec.0.3","sdk-sec.0.4","sdk-sec.0.5","cn-app.0","cn-app.0.0","cn-app.0.1","cn-app.0.2","cn-app.0.3","cn-app.0.4","cn-app.0.5","cn-app.0.6","cn-app.0.7","cn-app.0.8","cn-web.1","cn-web.1.0","cn-data.1","cn-data.1.0","cn-data.1.1","cn-data.1.2","cn-ai.1","cn-ai.1.0","cn-ai.1.1","cn-ai.1.2","cn-ai.1.3","cn-ai.1.4","cn-ai.1.5","cn-ai.1.6","cn-ai.1.7","cn-game.1","cn-game.1.0","cn-game.1.1","cn-game.1.2","cn-law.0","cn-law.0.0","cn-law.0.1","cn-law.0.2","cn-law.0.3","cn-law.0.4","cn-law.0.5","cn-law.0.6","cn-law.0.7","sec-21-4.4","sec-10-3.1.0","sec-10-2.2.0","ch-24.1.4","x-site.2.3"],"cx":["sdk-ai.0","sdk-ai.0.0","sdk-ai.0.1","sdk-ai.0.2","sdk-ai.0.3","sdk-kv.0","sdk-kv.0.0","sdk-kv.0.1","cn-app.1","cn-app.1.0","cn-app.1.1","cn-web.0","cn-web.0.0","cn-web.0.1","cn-web.0.2","cn-web.0.3","cn-web.0.4","cn-web.0.5","cn-web.0.6","cn-web.0.7","cn-web.0.8","cn-web.0.9","cn-web.0.10","cn-web.0.11","cn-web.0.12","cn-web.0.13","cn-web.0.14","cn-web.0.15","cn-web.0.16","cn-web.0.17","cn-web.0.18","cn-back.0","cn-back.0.0","cn-back.0.1","cn-back.0.2","cn-back.0.3","cn-back.0.4","cn-back.0.5","cn-back.0.6","cn-back.0.7","cn-back.0.8","cn-back.0.9","cn-back.0.10","cn-back.0.11","cn-back.0.12","cn-back.0.13","cn-back.0.14","cn-back.0.15","cn-back.0.16","cn-back.0.17","cn-back.0.18","cn-back.0.19","cn-back.0.20","cn-back.0.21","cn-back.0.22","cn-back.0.23","cn-back.0.24","cn-back.0.25","cn-back.0.26","cn-back.0.27","cn-back.0.28","cn-data.0","cn-data.0.0","cn-data.0.1","cn-data.0.2","cn-data.0.3","cn-data.0.4","cn-data.0.5","cn-data.0.6","cn-ai.0","cn-ai.0.0","cn-ai.0.1","cn-ai.0.2","cn-ai.0.3","cn-ai.0.4","cn-ai.0.5","cn-ai.0.6","cn-ai.0.7","cn-ai.0.8","cn-ai.0.9","cn-ai.0.10","cn-ai.0.11","cn-ai.0.12","cn-game.0","cn-game.0.0","cn-game.0.1","cn-game.0.2","cn-game.0.3","cn-game.0.4","cn-game.0.5","ch-06.4","ch-06.10","ch-06.11","ch-09.1.1","x-vue.4","sec-10-1.8","sec-10-1.9","sec-10-3.1.1","sec-10-3.1.2","sec-13-2.1.4","sec-14-2.1","ch-15.4.4","ch-15.6.4","ch-15.6.5","sec-16-2.2.1","ch-22.5.4","ch-22.5.5","ch-22.0.6","sec-25-1.3","ch-40.4.1","x-rn.5","sec-19-1.4.1","ch-34.2.4"]};
+/* 完整介紹：[能做什麼, 適合, 注意, 開始使用]；字串代表與該節點相同 */
+RM.mindX = {
+"sdk-map.0.0": ["地圖顯示、定位、地點搜尋、路線規劃、導航與軌跡，支援 Android、iOS、鴻蒙、JS API 與小程序，另有約 1 MB 的輕量版地圖 SDK","外送、叫車、門市查詢等在大陸營運的 App","座標為 GCJ-02；初始化前要先完成隱私合規介面的呼叫，商用須另取得授權","在開放平台建立應用、用套件名稱與簽章申請 Key，再整合 SDK"],
+"sdk-map.0.1": ["地圖、定位、檢索、導航、鷹眼軌跡，另有 JS API GL 與供 AI 使用的地圖 Agent、Skills","需要百度地點資料，或已使用百度雲的專案","預設座標是 BD-09，與高德、騰訊互換要轉換","申請 AK，選擇需要的元件後下載 SDK"],
+"sdk-map.0.2": ["地圖、定位、導航、軌跡、WebService API 與小程序外掛","微信小程序、社交與出行類 App","小程序的 map 元件使用 GCJ-02；個人與企業帳號的配額不同","建立 Key，小程序另外設定合法網域"],
+"sdk-map.0.3": ["向量、影像與地形圖磚，提供 JS API 與標準 WMTS 服務","政府專案、GIS 系統、需要官方底圖的網站","圖磚採 CGCS2000，與 WGS-84 幾乎重合；有每日呼叫上限","註冊後申請 tk，可直接接在 Leaflet 或 OpenLayers"],
+"sdk-map.1.0": ["地圖、Places、Routes、街景與 Navigation SDK，支援 Android、iOS、Web 與 Flutter","面向台灣與海外使用者的 App","需綁定帳單並限制 API 金鑰；Android 版依賴 Google Play services，在大陸手機上通常無法使用","在 Google Cloud 啟用 API、建立受限金鑰後整合"],
+"sdk-map.1.1": ["自訂地圖樣式、3D 地形、離線地圖與 Navigation SDK","重視視覺風格、戶外與車載應用","行動版依月活躍使用者計費；GL JS v2 起為專有授權","註冊取得 access token，在 Mapbox Studio 設計樣式"],
+"sdk-map.1.2": ["地圖、標註、搜尋、路線與 Look Around，網站可用 MapKit JS","只支援 Apple 平台的 App","無法用在 Android；在大陸顯示的底圖資料由當地廠商提供","import MapKit，在 SwiftUI 使用 Map"],
+"sdk-map.1.3": ["向量圖磚渲染、自訂樣式、離線資料，支援 Android 與 iOS","想自選圖磚來源、避免綁定單一廠商","只負責渲染，圖磚、搜尋與路線服務要另外準備","加入 maplibre 套件並指定 style URL"],
+"sdk-map.1.4": ["地圖、離線導航、車隊與貨車路線、交通資訊","物流、車隊管理與車載系統","進階導航功能需要另外的授權方案","在 HERE platform 建立專案並取得憑證"],
+"sdk-map.1.5": ["地圖、搜尋、路線、即時路況，提供 Android 與 iOS SDK","導航與交通分析","有部分舊產品已停用，選型前先看文件的停用清單","註冊開發者帳號並建立 API key"],
+"sdk-map.1.6": ["2D 與 3D 地圖、空間分析、離線圖資，支援 JavaScript、Kotlin、Swift、.NET、Qt、Flutter、Unity 與 Unreal","政府、水電、國土與災防等 GIS 系統","正式環境需要授權，學習成本高於一般地圖 SDK","建立 ArcGIS 開發者帳號與 API key"],
+"sdk-map.1.7": ["地圖、地點搜尋、路線、裝置追蹤與地理圍欄","已在 AWS 上、想把權限與帳單集中管理的團隊","地圖渲染搭配 MapLibre，本身不是完整的行動地圖 SDK","在 AWS 主控台建立 API key，前端使用 MapLibre GL"],
+"sdk-map.1.8": ["韓國地圖、地點與路線，提供 Android、iOS v2 與 Web API","以韓國使用者為主的服務","圖資集中在韓國，海外資料有限","在 Kakao Developers 註冊應用取得金鑰"],
+"sdk-map.1.9": ["動態與靜態地圖、地理編碼、路線，提供 Android、iOS 與 Web SDK","韓國市場的 App 與網站","需用 NAVER Cloud Platform 帳號開通","在 NCP 主控台註冊應用並取得 Client ID"],
+"sdk-pay.0.0": ["銀行卡支付、雲閃付跳轉、各家手機 Pay；流程為 App 下單、商戶後端向銀聯取得交易流水號 tn、App 以 tn 喚起控件、銀聯通知後端結果","要接受大陸銀行卡的電商、票務與公共服務","須與收單機構簽約取得商戶號；前端回傳只供顯示，要在後端驗簽或主動查詢；iOS 要設定 URL Scheme 與 LSApplicationQueriesSchemes","在銀聯開放平台註冊、下載控件與測試憑證，先用測試模式 01，上線改成 00"],
+"sdk-pay.0.1": ["App 支付、手機網站支付、掃碼、周期扣款與小程序支付","幾乎所有在大陸收款的 App","訂單字串要在伺服器用私鑰簽章，私鑰不可放在 App；以非同步通知驗簽為準","在開放平台建立應用、簽約 App 支付、設定金鑰。Android 依賴 com.alipay.sdk:alipaysdk-android"],
+"sdk-pay.0.2": ["App、JSAPI、小程序、H5 與 Native 掃碼支付，API v3 使用憑證與 AEAD 加密回呼","微信小程序、公眾號內網頁與一般 App","App 支付要先在微信開放平台通過應用審核並綁定商戶號；回呼要驗簽並做冪等","後端用官方 wechatpay 套件下單，App 以 PayReq 喚起微信"],
+"sdk-pay.0.3": ["錢包支付、子錢包推送、條碼與硬體錢包","政府、公共運輸與大型電商","一般商戶多透過銀行或支付機構接入，不直接對接央行","向合作銀行或支付服務商申請開通"],
+"sdk-pay.0.4": ["用一套 API 接支付寶、微信支付、銀聯等渠道，並提供對帳","想縮短多渠道串接時間的團隊","多一層服務商與費用，合約與資金流程要先確認","註冊後建立應用，後端建立 charge，前端用 SDK 喚起"],
+"sdk-pay.1.0": ["卡片、錢包、訂閱、分帳、稅務與 Payment Element","SaaS、跨境電商與新創","台灣公司目前無法直接開通收款帳號，要先確認公司所在地是否支援；以 webhook 為準","後端建立 PaymentIntent，前端用 PaymentSheet 或 Payment Element"],
+"sdk-pay.1.1": ["線上、App 與實體 POS 整合，支援各國在地支付方式","跨國零售與大型平台","有最低用量與審核，小型專案門檻較高","申請測試帳號，前端使用 Drop-in 元件"],
+"sdk-pay.1.2": ["In-App Payments SDK 用於 App 內付款，Mobile Payments SDK 連接讀卡機收現場款項","門市、餐飲與活動收款","只在部分國家提供收款服務","建立 Square 開發者應用，先用 sandbox 測試"],
+"sdk-pay.1.3": ["卡片、PayPal、Venmo、Apple Pay 與 Google Pay","想同時支援卡片與 PayPal 的 App","Android SDK v4 已在 2026-10 結束支援，請用 v5","後端產生 client token，前端取得 nonce 後送回後端扣款"],
+"sdk-pay.1.4": ["分期、延後付款、Sign in with Klarna，提供行動 SDK","歐美零售電商","各國可用的付款方案與法規不同","可直接接 Klarna，或透過 Stripe、Adyen 啟用"],
+"sdk-pay.1.5": ["多幣別收款、匯兌、發卡與支付 API","亞太出海團隊","可申請的公司所在地與費率要先確認","建立 demo 帳號，前端使用 Drop-in 或行動 SDK"],
+"sdk-pay.1.6": ["取出使用者存在 Google 帳號的卡片，交給金流商扣款","實體商品與服務","不是金流商，仍需 Stripe 等服務處理扣款；數位商品要用 Play Billing","先用 TEST 環境，通過審核後切到 PRODUCTION"],
+"sdk-login.0.0": ["微信登入、分享到好友與朋友圈、喚起小程序、微信支付","幾乎所有面向大陸使用者的 App","行動應用要先通過審核；iOS 必須設定 Universal Links；取得使用者同意後才能初始化","註冊行動應用取得 AppID，後端用 code 換取 access_token 與 unionid"],
+"sdk-login.0.1": ["QQ 登入、分享到 QQ 與 QQ 空間","遊戲與年輕族群的 App","要填寫隱私授權介面，應用需通過審核","在 QQ 互聯建立應用並取得 App ID"],
+"sdk-login.0.2": ["微博登入、分享、話題","內容、媒體與追星社群","進階介面權限需要申請","建立應用並設定授權回呼網址"],
+"sdk-login.0.3": ["免輸入驗證碼取得手機號，並可驗證本機號碼是否一致","想降低註冊流失的 App","要透過行動網路；授權頁樣式受電信商規範，且要備有簡訊驗證碼作為退路","透過阿里雲、極光、創藍等服務商接入"],
+"sdk-login.0.4": ["華為帳號一鍵登入、取得手機號與地址","鴻蒙應用與華為應用市場上架的 App","只在華為裝置上體驗完整","在 AppGallery Connect 開通 Account Kit"],
+"sdk-login.0.5": ["身分核驗、活體偵測、人臉比對","金融、直播、網約車與遊戲實名","人臉屬敏感個人資料，需要單獨同意，並提供其他驗證方式","透過阿里雲、騰訊雲或支付寶的認證服務接入"],
+"sdk-login.1.0": ["隱藏電子郵件、雙重驗證，支援 iOS、Web 與 Android（透過網頁）","上架 App Store 且有第三方登入的 App","姓名與 email 只在第一次授權時回傳，要當下存好；刪除帳號時要撤銷 token","在開發者帳號開啟能力，使用 AuthenticationServices"],
+"sdk-login.1.1": ["Android 透過 Credential Manager，網站透過 Google Identity Services","國際 App 與網站","舊版 Google Sign-In for Android 已停用；依賴 Google 服務，大陸無法使用","建立 OAuth 用戶端，後端驗證 ID token 的 aud 與簽章"],
+"sdk-login.1.2": ["登入、分享與取得公開資料","社群、遊戲與電商","進階權限需要 App Review；iOS 可用 Limited Login 降低追蹤","在 Meta for Developers 建立應用"],
+"sdk-login.1.3": ["LINE 帳號登入、加官方帳號好友","台灣在地服務與會員綁定","取得 email 要另外申請；使用者 ID 依 Provider 區分，跨 Provider 不同","在 LINE Developers 建立 LINE Login channel"],
+"sdk-login.1.4": ["Kakao 帳號登入、訊息分享","韓國市場","取得個人資料要申請商業應用","在 Kakao Developers 註冊應用並設定平台"],
+"sdk-push.0.0": ["自建長連線，加上華為、小米、OPPO、vivo、榮耀、FCM 與 APNs 通道，提供標籤、別名與統計","想用一個後台管理所有手機廠商通道的 App","廠商通道要各自申請金鑰，且有訊息分類與每日數量限制","建立應用取得 AppKey，整合主 SDK 後再加廠商外掛"],
+"sdk-push.0.1": ["推播、使用者分群、一鍵認證與訊息中心","新聞、電商等需要大量觸達的 App","設備識別碼的收集要在隱私政策中揭露","在開發者中心建立應用並整合 SDK"],
+"sdk-push.0.2": ["廠商通道聚合、API 推播與自動化，2026 年底為 4.x 版","後端已在阿里雲的團隊","3.x 升 4.x 要依升級指南調整初始化","在 EMAS 主控台建立應用並下載設定"],
+"sdk-push.0.3": ["系統級通道、訊息分類、鴻蒙實況窗","華為與鴻蒙使用者","未申請分類權益的訊息會被視為行銷訊息並限量","在 AppGallery Connect 開通並設定 SHA-256 指紋"],
+"sdk-push.0.4": ["通知列與透傳訊息，依別名、標籤推送","小米與紅米使用者","公信與私信通道的額度不同，channel 要先申請","在小米開放平台啟用推送服務"],
+"sdk-push.0.5": ["通知列推播與數據統計","OPPO 系手機使用者","新應用要通過審核才有正式權限，通道分類影響數量上限","在 OPPO 開放平台申請推送權限"],
+"sdk-push.0.6": ["系統訊息與營運訊息兩類通知","vivo 系手機使用者","營運訊息每日有數量上限，測試要先加入測試設備","在 vivo 開放平台建立推送應用"],
+"sdk-push.0.7": ["通知與透傳，獨立於華為通道","榮耀使用者","榮耀已與華為分家，要單獨申請，不能沿用華為金鑰","在榮耀開發者平台開通推送服務"],
+"sdk-push.0.8": ["既有應用仍可使用與續費","僅限已接入的舊專案","自 2024-03-31 起停止新應用接入，新專案請改選極光、個推或阿里雲","舊專案應規劃移轉"],
+"sdk-push.1.0": ["通知與資料訊息、主題、裝置群組，支援 Android、iOS 與 Web","國際 App 的預設選擇","舊版 HTTP API 已關閉，要用 HTTP v1；在大陸無法穩定送達","加入 firebase-messaging，後端用服務帳號呼叫 v1 API"],
+"sdk-push.1.1": ["推播、App 內訊息、Email、簡訊與自動化旅程","沒有專職後端的產品團隊","免費方案有功能限制，使用者資料存在第三方","設定 FCM 與 APNs 憑證後整合 SDK"],
+"sdk-push.1.2": ["推播、App 內訊息、錢包票券與實驗","零售、航空等大型品牌","以企業合約為主","向業務申請帳號後整合 SDK"],
+"sdk-push.1.3": ["推播、Email、Content Cards、使用者分群與旅程","有專職行銷團隊的 App","費用高，事件設計要先規劃","建立 workspace 並整合 SDK"],
+"sdk-push.1.4": ["推播、分群、App 內訊息，支援 Flutter、React Native 與 Unity","中小型 App","先確認資料存放區域是否符合需求","建立專案並設定推播憑證"],
+"sdk-ana.0.0": ["使用者統計、事件、留存、渠道分析、推播與分享","想快速看到基礎數據的中小型 App","要在使用者同意隱私政策後才正式初始化，先呼叫 preInit","建立應用取得 AppKey，整合 common 元件"],
+"sdk-ana.0.1": ["全埋點、程式碼埋點、漏斗、留存與自動化營運","重視資料自主的中大型企業","事件模型要先設計，全埋點資料量大","取得資料接收網址後整合開源 SDK"],
+"sdk-ana.0.2": ["無埋點、程式碼埋點、A/B 測試與客戶資料平台，SDK 在 2026 年仍持續更新","網站、小程序與 App 並行的產品","新專案用 V4 SDK，不要混用 V3 文件","建立資料來源並取得 accountId"],
+"sdk-ana.0.3": ["應用統計與廣告監測，5.x 為整合後的統一 SDK","廣告監測與既有客戶","另有 Google Play 專用版本，海外上架不要用一般版","在產品中心建立應用並取得 App ID"],
+"sdk-ana.0.4": ["事件分析、LTV、留存與即時看板，支援 Unity 與 Unreal","手遊公司與出海遊戲","多為企業合約，資料表設計要與數值企劃一起討論","取得接收網址與 App ID 後整合 SDK"],
+"sdk-ana.0.5": ["取得 OAID、VAID 與 AAID，用於大陸 Android 的廣告歸因","在大陸投放廣告的 Android App","使用前要申請憑證並注意期限；使用者可重置或關閉 OAID","到聯盟網站申請，並在使用者同意後才呼叫"],
+"sdk-ana.1.0": ["測量 App、網站與串流影音的觸及人數、停留時間與跨平台收視","新聞、影音與需要對廣告主提供第三方數據的媒體","要先簽約取得 Publisher ID；屬於測量而非產品分析；依各地法規處理同意","Android 依賴 com.comscore:android-analytics，iOS 用 Swift Package Manager（CocoaPods 自 2026-12 停止發布）"],
+"sdk-ana.1.1": ["影音與內容收視測量，結果納入 Nielsen 報告","電視台、串流與大型媒體","需要合約與認證流程","向 Nielsen 取得 App ID 與整合文件"],
+"sdk-ana.1.2": ["安裝歸因、深層連結 OneLink、SKAdNetwork 與防作弊","有投放廣告的 App 與遊戲","iOS 要處理 ATT 與轉換值設定；面向兒童的 App 有額外限制","取得 Dev Key，整合後用測試裝置驗證"],
+"sdk-ana.1.3": ["歸因、深層連結、詐騙防護與自動化","遊戲與電商","選型時要考慮它與廣告平台同屬一家公司","建立 app token 與 event token"],
+"sdk-ana.1.4": ["App、網站、CTV 與戶外廣告的歸因","同時投放電視與 App 的廣告主","功能多，設定較複雜","建立 App GUID 並整合 SDK"],
+"sdk-ana.1.5": ["歸因、成本彙整、ROAS 與素材報表","投放渠道很多的成長團隊","效益取決於成本資料是否接齊","取得 SDK key 後整合，並連接廣告帳號"],
+"sdk-ana.1.6": ["讓多家驗證公司共用同一套 SDK 測量可視度與無效流量","廣告 SDK 開發者與影音 App","一般 App 透過廣告 SDK 間接使用，不必自行整合","向 IAB Tech Lab 註冊取得 SDK"],
+"sdk-ana.1.7": ["事件分析、漏斗、留存、實驗與工作階段重播","產品團隊的決策分析","先定義事件命名規範，費用隨用量成長","建立專案取得 API key"],
+"sdk-ana.1.8": ["漏斗、留存、分群與即時報表","新創與 SaaS","匿名與登入身分的合併要依文件處理","建立專案取得 token"],
+"sdk-qa.0.0": ["崩潰、ANR、Native Crash、卡頓與記憶體分析，專業版支援鴻蒙","大陸 App 的崩潰監控","專業版的套件是 bugly-pro，與舊版 crashreport 不同；另有海外版","註冊產品取得 App ID，並上傳符號表"],
+"sdk-qa.0.1": ["更新 dex、so 與資源，下次啟動生效","自行建置補丁平台的大陸 Android App","不能新增 AndroidManifest 元件；Google Play 不允許動態更新程式碼","加入 Gradle 外掛，產生基準包後再打補丁"],
+"sdk-qa.0.2": ["熱修復、灰度發布、遠端設定與跨平台動態化","不想自建補丁後台的團隊","商用服務；Google Play 版本不可啟用熱修復","在騰訊端服務平台開通並整合 RFix SDK"],
+"sdk-qa.0.3": ["曾支援程式碼、資源與 so 修復","僅供辨識舊專案使用","無法再建立新補丁，既有專案要移轉到 Tinker 或 Shiply","不要用於新專案"],
+"sdk-qa.0.4": ["卡頓、慢函式、I/O、記憶體與電量偵測","需要深入分析效能的 Android 團隊","開源版最近一次發布在 2023 年，使用前先測試新版 Android","加入 matrix 外掛並選擇需要的偵測器"],
+"sdk-qa.0.5": ["App 內的網路、日誌、效能、定位模擬與視覺檢查工具","測試與開發版本","只放在 debug 版本，不要進正式版","以 debugImplementation 加入"],
+"sdk-qa.1.0": ["崩潰、ANR、非致命錯誤與趨勢","國際 App 的預設選擇","混淆後要上傳 mapping 檔或 dSYM；大陸連線不穩","加入 Crashlytics Gradle 外掛並觸發測試崩潰"],
+"sdk-qa.1.1": ["錯誤、追蹤、工作階段重播、剖析，可自行架設","同時有前端、後端與 App 的團隊","正式環境要設定取樣率與個資過濾","建立專案取得 DSN，執行 sentry-wizard"],
+"sdk-qa.1.2": ["以 OpenTelemetry 為基礎，重建完整使用者工作階段","重視行動體驗的中大型 App","商用服務，費用依工作階段計算","註冊取得 App ID 後整合"],
+"sdk-qa.1.3": ["更新 React Native 的 JavaScript 與資源，支援頻道與逐步推出","Expo 與 React Native App","不能更新原生程式碼；更新內容不得改變 App 主要用途","安裝 expo-updates，執行 eas update"],
+"sdk-qa.1.4": ["發布 Dart 程式碼補丁，不必重新上架","需要快速修正的 Flutter App","不能改原生程式與資源；要遵守商店政策","安裝 shorebird CLI，以 shorebird release 建置"],
+"sdk-rtc.0.0": ["通話、會議、互動直播、螢幕分享、錄製與 AI 對話","社交、教育與遠端會議","UserSig 要在伺服器產生，不可把金鑰放在 App","建立應用取得 SDKAppID，先跑官方 Demo"],
+"sdk-rtc.0.1": ["單聊、群組、直播群、離線推播與 UI 元件 TUIKit","需要完整聊天功能的 App","訊息保存天數與群組上限依方案不同","與 TRTC 共用 SDKAppID，可直接使用 TUIKit"],
+"sdk-rtc.0.2": ["語音、視訊、直播、即時訊息與對話式 AI","語音房、直播與線上教育","大陸站與國際站的帳號、主控台分開；Token 由後端簽發","建立專案取得 App ID 與憑證"],
+"sdk-rtc.0.3": ["IM、音視訊通話、直播與簡訊","社交與企業協作","IM 與音視訊是不同 SDK，要注意版本搭配","建立應用取得 App Key"],
+"sdk-rtc.0.4": ["IM、超級群、音視訊、翻譯與全球資料中心","社交出海產品","開發與正式環境的金鑰分開，資料不互通","註冊取得 App Key，由後端取得使用者 token"],
+"sdk-rtc.0.5": ["音視訊、直播、IM、白板、美顏與數位人","直播、語音房與遊戲語音","模組多，先用 UIKit 驗證再自訂","建立專案取得 AppID 與 ServerSecret"],
+"sdk-rtc.0.6": ["單聊、群組、聊天室、客服與推播","電商客服與社群","海外版與大陸版主控台不同","建立應用取得 AppKey"],
+"sdk-rtc.1.0": ["語音、視訊、互動直播、訊號與對話式 AI","全球使用者的語音與直播 App","依分鐘計費，解析度越高越貴；Token 要由後端簽發","建立專案後先用測試模式，再啟用憑證"],
+"sdk-rtc.1.1": ["視訊會議、直播、AI 語音代理，可自行架設或用雲端","想掌握基礎設施或做 AI 語音的團隊","自架要處理 TURN、頻寬與擴展","以 Docker 啟動伺服器，後端簽發 access token"],
+"sdk-rtc.1.2": ["視訊、螢幕分享、聊天、錄製與即時字幕","遠距醫療、教學與客服","與 Zoom Meeting SDK 不同，Video SDK 不使用 Zoom 帳號與會議介面","建立 Video SDK 帳號，後端產生 JWT"],
+"sdk-rtc.1.3": ["預建介面、自訂介面、錄製與電話撥入，也是 Pipecat 的開發商","想在幾天內加入視訊的產品","Deepgram 在 2026-10 宣布收購，導入前先確認產品規劃","建立房間並嵌入 Prebuilt"],
+"sdk-rtc.1.4": ["會議、訊息、電話與媒體管線","已在 AWS 上的團隊","Chime 會議 App 已在 2026-02 停止，SDK 服務不受影響","後端呼叫 CreateMeeting，前端用 SDK 加入"],
+"sdk-rtc.1.5": ["一對一與群組聊天、UIKit、審核、AI 代理","市集、外送與社群 App","產品重心移向 AI 客服，聊天方案與價格要重新確認","建立應用取得 Application ID"],
+"sdk-rtc.1.6": ["各平台 UI 元件、離線支援、內容審核","想快速做出完整聊天介面的團隊","費用依月活躍使用者計算","建立應用取得 API key，後端簽發 user token"],
+"sdk-game.0.0": ["即時語音、3D 與範圍語音、語音訊息、語音轉文字、內容安全、錄製與翻譯，可支援十萬人房間；3.10 版加入鴻蒙與 AI 即時對話","多人連線手遊、大逃殺與 MMO，服務範圍涵蓋全球","鑑權 key 要在伺服器產生；iOS 要處理麥克風權限與音訊工作階段；語音內容要做審核","在騰訊雲建立 GME 應用，整合 Unity、Unreal、Cocos 或原生 SDK，依序 Init、EnterRoom"],
+"sdk-game.0.1": ["TapTap 登入、合規認證、成就、排行榜、雲存檔與聯機","在大陸發行的手遊與獨立遊戲","v4 與舊版 API 不相容；Android 的 Maven 來源已搬到官方倉庫","在開發者中心建立遊戲並取得 Client ID"],
+"sdk-game.0.2": ["對接官方實名系統、限制遊玩時段與儲值","所有在大陸營運的網路遊戲","未成年人僅能在週五、六、日與法定假日 20 到 21 時遊玩；沒有做到可能被下架","可用 TapTap 合規認證或各渠道 SDK 對接"],
+"sdk-game.0.3": ["華為、小米、OPPO、vivo、應用寶、B 站等各有登入、支付與實名介面","在大陸多渠道發行的手遊","每個渠道要打不同的安裝包，並各自過審；iOS 不需要","自行封裝或用 U8SDK、易接等聚合方案"],
+"sdk-game.0.4": ["反外掛、加固、內容審核與驗證碼","競技類手遊與社群產品","加固後要重新測試崩潰率與啟動時間","申請試用並取得產品 ID"],
+"sdk-game.1.0": ["事件式音效、自適應音樂、混音快照、即時調整與剖析，支援 Unity、Unreal 與自製引擎","獨立到大型遊戲","預算低於 60 萬美元且年營收低於 20 萬美元可免費用 Indie 授權，超過要付費；遊戲內必須標示 FMOD 標誌","安裝 FMOD Studio 製作 bank，再匯入 Unity 整合套件並播放事件"],
+"sdk-game.1.1": ["複雜互動音樂、空間音訊、對白管理與大型專案協作","3A 與中大型團隊","製作預算低於 25 萬美元可免費，學習曲線比 FMOD 陡","用 Audiokinetic Launcher 安裝並整合到引擎"],
+"sdk-game.1.2": ["ADX 音效、Sofdec 影片與 LipSync 嘴型同步","日系手遊與格鬥、節奏遊戲","文件與社群以日文為主，授權要洽詢","申請 SDK 或使用獨立開發者方案"],
+"sdk-game.1.3": ["自動在 AAudio 與 OpenSL ES 之間選擇，降低延遲","樂器、錄音與節奏遊戲","只處理輸入輸出，不含混音與音效設計","以 Prefab 加入 com.google.oboe:oboe"],
+"sdk-game.1.4": ["隊伍語音、3D 位置語音、文字聊天與安全工具","Unity 與 Unreal 多人遊戲","同時上線 5,000 人以內免費，超過依區塊計費","在 Unity Dashboard 啟用並安裝套件"],
+"sdk-game.1.5": ["HRTF、遮蔽、反射與殘響模擬","VR 與第一人稱遊戲","即時反射運算吃 CPU，可預先烘焙","下載 Unity、Unreal、FMOD 或 Wwise 外掛"],
+"sdk-game.1.6": ["好友列表、邀請、跨平台訊息與語音","玩家社群在 Discord 的遊戲","部分通訊功能有用量限制，要申請提高","在 Discord Developer Portal 啟用並下載"],
+"sdk-game.1.7": ["登入、好友、配對、大廳、語音與反作弊","跨平台多人遊戲，不限使用 Unreal","要設定 Epic 帳號與各平台的身分對應","在 Epic Developer Portal 建立產品"],
+"sdk-game.1.8": ["偵測竄改與外掛，隨 Epic Online Services 免費提供","PC 競技遊戲","要做伺服器端驗證搭配；Linux 與 Steam Deck 需另外啟用","在 EOS 入口設定並整合用戶端"],
+"sdk-ai.0.0": ["無第三方依賴，支援 CPU 與 Vulkan GPU，用 pnnx 轉換 PyTorch 與 ONNX 模型","影像辨識、美顏與偵測等即時應用","以 C++ 為主，部分運算子要自行處理；GPU 走 Vulkan","下載預編譯函式庫，用 pnnx 轉檔後以 ncnn::Net 載入"],
+"sdk-ai.0.1": ["支援 CPU、GPU 與 NPU，另有 MNN-LLM 在手機執行大型語言模型與擴散模型","電商視覺、端側 LLM","不同後端的運算子支援度不同，要逐一驗證精度","用 MNNConvert 轉檔，再整合 Android 或 iOS 函式庫"],
+"sdk-ai.0.2": ["支援 Arm、Metal、OpenCL 與多種 NPU，如麒麟、昇騰、瑞芯微","使用飛槳模型或大陸晶片的嵌入式裝置","非飛槳模型要先用 X2Paddle 轉換","用 opt 工具最佳化模型後載入"],
+"sdk-ai.0.3": ["支援 CPU、GPU 與麒麟、昇騰 NPU，鴻蒙系統內建","鴻蒙應用","生態集中在華為裝置","用轉換工具產生 .ms 模型"],
+"sdk-ai.1.0": ["執行 .tflite 模型，以 CompiledModel API 自動使用 CPU、GPU 或 NPU，支援 Android、iOS、Web、桌面與嵌入式","Android App 的影像、語音與文字模型","TensorFlow Lite 套件只剩維護更新，新專案請用 CompiledModel，舊的 Interpreter 僅為相容保留；Android 最低 minSdk 24","加入 com.google.ai.edge.litert:litert，既有 .tflite 模型可直接使用；PyTorch 用 litert-torch 轉換"],
+"sdk-ai.1.1": ["執行 Gemma 等模型，支援工具呼叫與多模態，涵蓋 Android、iOS、Web、桌面與物聯網","離線助理、摘要與隱私敏感的功能","模型檔很大，要規劃下載、記憶體與低階手機的退路","下載 .litertlm 模型後以 Engine 與 Conversation 執行"],
+"sdk-ai.1.2": ["用 torch.export 匯出，支援 XNNPACK、Core ML、Qualcomm、Vulkan 等後端","團隊以 PyTorch 訓練模型","各後端要分別匯出與測試","pip install executorch，匯出 .pte 檔後在 App 載入"],
+"sdk-ai.1.3": ["臉部、手部、姿勢、物件偵測與分割，支援 Android、iOS、Web 與 Python","濾鏡、健身與手勢操作","大型語言模型請用 LiteRT-LM；即時影像要注意執行緒","加入 com.google.mediapipe:tasks-vision 並放入 .task 模型"],
+"sdk-ai.1.4": ["執行 ONNX 模型，支援 NNAPI、XNNPACK、Core ML 與 QNN","模型來自多種訓練框架，或要共用伺服器與行動端","完整版體積較大，可自訂建置只留需要的運算子","加入 com.microsoft.onnxruntime:onnxruntime-android"],
+"sdk-ai.1.5": ["自動分配 CPU、GPU 與 Neural Engine","只做 Apple 平台的 App","模型要用 coremltools 轉換","把 .mlpackage 拖進 Xcode，會產生型別安全的類別"],
+"sdk-ai.1.6": ["條碼、文字辨識、臉部、翻譯與 GenAI 功能","不想自己訓練模型的 App","部分模型透過 Google Play services 下載，在大陸要用內建模型版本","加入對應的 com.google.mlkit 套件"],
+"sdk-ai.1.7": ["直接使用 Hexagon NPU，延遲與耗電表現佳","旗艦 Snapdragon 裝置與硬體廠商","綁定高通晶片，通常透過 LiteRT 或 ONNX Runtime 間接使用較省事","可先在 Qualcomm AI Hub 取得已最佳化的模型"],
+"sdk-kv.0.0": ["以 mmap 與 protobuf 實作，讀寫快、支援多行程與加密，涵蓋 Android、iOS、macOS、Windows、鴻蒙，並有 Flutter 與 React Native 套件","取代 SharedPreferences 或 AsyncStorage，存設定與小型快取","不適合大量結構化資料或查詢；加密金鑰要自行保管；資料全部載入記憶體，不要存大檔","Android 加入 com.tencent:mmkv，啟動時呼叫 MMKV.initialize，再用 MMKV.defaultMMKV() 讀寫"],
+"sdk-kv.0.1": ["ORM、加密、損毀修復與全文檢索，支援 Swift、Kotlin、Java、C++ 與鴻蒙","聊天記錄等大量本機資料","2.x 與 1.x 的 API 差異大","依平台加入 WCDB 套件並定義資料模型"],
+"sdk-kv.1.0": ["物件存取、關聯、向量搜尋與選用的同步，支援 Kotlin、Swift、Dart、Go、Python 與 C++","物聯網、離線優先與端側 RAG","核心函式庫不是開源，同步功能為商用","加入 Gradle 外掛並定義 @Entity"],
+"sdk-kv.1.1": ["物件即時更新、反應式查詢","既有專案","MongoDB 已在 2025-09-30 終止 Atlas Device Sync，只剩社群維護的本機資料庫，新專案建議 Room、SQLDelight 或 ObjectBox","既有專案移除同步相依後改用社群分支"],
+"sdk-kv.1.2": ["以協程與 Flow 非同步讀寫，提供 Preferences 與 Proto 兩種","新的 Android 與 KMP 專案","同一檔案只能有一個實例；不適合頻繁的大量寫入","加入 androidx.datastore:datastore-preferences"],
+"sdk-kv.1.3": ["以 AES-256 加密整個資料庫，可搭配 Room 與 GRDB","醫療、金融等需要靜態加密的 App","金鑰要存在 Keystore 或 Keychain，不能寫死","加入 net.zetetic:sqlcipher-android"],
+"sdk-ads.0.0": ["開屏、插屏、激勵影片、資訊流與內容聯盟","大陸 App 與小遊戲變現","帳號、應用與廣告位都要審核，誘導點擊會被封禁","建立應用與廣告位，整合 SDK 後用測試廣告驗證"],
+"sdk-ads.0.1": ["聚合優量匯、快手、百度等來源，支援競價與瀑布流","接了兩家以上廣告的 App","各家 SDK 版本要依相容表搭配","在穿山甲後台啟用聚合並加入各家 Adapter"],
+"sdk-ads.0.2": ["開屏、插屏、激勵影片與原生廣告","大陸 App 變現","要遵守廣告樣式與關閉按鈕規範","註冊開發者帳號並建立廣告位"],
+"sdk-ads.0.3": ["激勵影片、全螢幕、資訊流與短影音內容","工具、小說與遊戲 App","與其他聯盟並用時建議透過聚合平台","註冊後建立應用與廣告位"],
+"sdk-ads.0.4": ["資訊流、開屏、激勵影片與搜尋廣告","內容與工具類 App、網站","網站與 App 的申請資格不同","註冊帳號並通過媒體審核"],
+"sdk-ads.1.0": ["橫幅、插頁式、獎勵、原生與開屏廣告，內建中介","國際 App 變現的起點","開發時一定要用測試廣告 ID；歐洲使用者要用 UMP SDK 取得同意","註冊應用與廣告單元，整合 Google Mobile Ads SDK"],
+"sdk-ads.1.1": ["整合多家廣告網路、A/B 測試與報表","休閒遊戲與高流量 App","每加一家網路，安裝包與隱私揭露都會增加","建立廣告單元並安裝需要的 Adapter"],
+"sdk-ads.1.2": ["競價、瀑布流、獎勵影片與跨平台報表","以 Unity 製作的手遊","舊文件仍寫 ironSource，API 要看新版","在 Package Manager 安裝 Ads Mediation 套件"],
+"sdk-ads.1.3": ["激勵影片、插屏與原生廣告","亞洲與中東市場的遊戲","與大陸的穿山甲是不同帳號與 SDK","註冊後可透過 MAX 或 AdMob 中介接入"],
+"sdk-ads.1.4": ["透過競價中介提供插頁式、獎勵與原生廣告","Facebook 投放量大的市場","iOS 未同意追蹤的流量填充率很低，只能透過競價使用","在 Monetization Manager 建立版位"],
+"sdk-ads.1.5": ["獎勵影片、插頁式與可試玩廣告","手遊","舊名 Vungle 仍出現在套件名稱","建立應用與 placement，透過中介接入"],
+"sdk-sec.0.0": ["滑動、點選與無感驗證，搭配風控規則","登入、註冊與搶購頁面","一定要在後端做二次驗證，第 3 代與第 4 代不相容","建立驗證事件取得 captcha_id"],
+"sdk-sec.0.1": ["滑塊與無感驗證，支援網站、App 與小程序","已在騰訊雲的網站與小程序","票據只能驗一次，後端要呼叫查詢介面","建立驗證並取得 CaptchaAppId"],
+"sdk-sec.0.2": ["防反編譯、防竄改與防除錯","在大陸應用商店上架的 Android App","加固後要重新簽章；可能影響啟動速度，且可能被 Google Play 視為可疑","上傳安裝包加固後重新簽章與測試"],
+"sdk-sec.0.3": ["加固、金鑰白盒、執行期威脅感知與合規檢測","銀行與政府 App","以專案合約為主","聯絡廠商取得評估"],
+"sdk-sec.0.4": ["驗證碼、通知、行銷簡訊與國際簡訊","在大陸發送驗證碼","簽名與模板要審核；要加上發送頻率限制以防盜刷","申請簽名與模板，用 RAM 子帳號金鑰呼叫 API"],
+"sdk-sec.0.5": ["驗證碼、通知與行銷，支援國際地區","騰訊雲與微信生態的產品","簽名要提供資質證明","建立應用、簽名與正文模板"],
+"sdk-sec.1.0": ["判斷是否為正版 App、未竄改的裝置與有效授權","遊戲、金融與防濫用","結果要在伺服器解密驗證；大陸手機沒有 Google Play 時無法使用","在 Play Console 連結雲端專案後呼叫 API"],
+"sdk-sec.1.1": ["以硬體金鑰證明請求來自正版 App","高風險操作與防濫用 API","要在後端驗證憑證鏈與計數器，並分批推出","使用 DCAppAttestService 產生金鑰"],
+"sdk-sec.1.2": ["簡訊、語音、WhatsApp、Email、TOTP 與通行密鑰","全球使用者的登入驗證","國際簡訊單價差異大，要防簡訊盜刷","建立 Verify Service 後呼叫兩支 API"],
+"sdk-sec.1.3": ["產生穩定的訪客 ID，偵測機器人與竄改","防詐騙與多帳號偵測","屬於個人資料，要依法告知；開源版準確度低於商用版","安裝 @fingerprintjs/fingerprintjs 試用"],
+"sdk-sec.1.4": ["程式混淆、字串加密與執行期自我保護","金融與付費內容 App","商用授權；開源的 ProGuard 與 R8 只做基本混淆","向廠商申請試用並接進建置流程"],
+"cn-app.0.0": ["小程序開發、會員、支付、芝麻信用與生活服務入口","生活繳費、票務與線下零售","語法與微信相近但不相同，可用 Taro 或 uni-app 共用程式碼","在開放平台建立小程序並下載 IDE"],
+"cn-app.0.1": ["短影音掛載、直播間掛載、團購與支付","本地生活、內容與短劇","類目資質審核嚴格","在抖音開放平台建立並使用開發者工具"],
+"cn-app.0.2": ["可被百度搜尋收錄的小程序","依賴搜尋流量的內容站","流量小於微信與抖音，先評估投入","註冊開發者並下載工具"],
+"cn-app.0.3": ["以前端技術開發、從系統入口啟動","廠商渠道導流","主要靠廠商生態，各家行為有差異","安裝快應用開發工具"],
+"cn-app.0.4": ["內部應用、機器人、審批與通訊錄同步","企業內部系統","權限由企業管理員授予，IP 白名單要先設定","在管理後台建立自建應用"],
+"cn-app.0.5": ["機器人、多維表格、文件與審批 API","內部工具與自動化","飛書與 Lark 的網域與應用分開","建立企業自建應用並申請權限"],
+"cn-app.0.6": ["推播、帳號、地圖、內購與分析","華為手機與海外華為使用者","與 GMS 並存時要在執行期判斷可用的服務","在 AppGallery Connect 建立應用並下載 agconnect 設定"],
+"cn-app.0.7": ["ArkTS、ArkUI 開發，預覽、模擬器與簽章","鴻蒙 NEXT 原生開發","與 Android Studio 是不同工具鏈，AAR 不能直接使用","從華為開發者網站下載並申請除錯憑證"],
+"cn-app.0.8": ["各自審核、上架與更新","在大陸發行 Android App","需要 APP 備案、隱私政策與軟體著作權等文件；各店審核標準不同","以企業身分註冊各平台開發者帳號"],
+"cn-app.1.0": ["以 React 或 Vue 開發，渲染成原生元件","需要動態更新的內容頁面","社群小於 React Native","建立專案並整合原生 SDK"],
+"cn-app.1.1": ["平行載入、範本快取，加快 App 內網頁首屏","以 WebView 為主的內容頁","後端也要配合輸出格式；更新頻率低","整合用戶端 SDK 並調整伺服器回應"],
+"cn-web.0.0": ["約定式路由、外掛、資料流與請求整合","Ant Design 體系的後台系統","約定較多，離開生態的成本高","npx create-umi@latest"],
+"cn-web.0.1": ["版面、權限、ProTable 與 ProForm 等進階元件","中後台管理系統","樣式與結構固定，客製品牌要多花時間","用 pro-cli 建立專案"],
+"cn-web.0.2": ["完整的桌面端元件","Vue 後台","由社群維護，4.2.6 之後自 2024-11 起沒有新版，新專案可比較 Element Plus 或 TDesign","npm install ant-design-vue"],
+"cn-web.0.3": ["Vue、React、小程序與行動端元件，設計資源齊全","需要多端一致的企業產品","各框架版本的元件進度不同","npm install tdesign-react 或 tdesign-vue-next"],
+"cn-web.0.4": ["React 與 Vue 元件、設計實驗室與素材市場","中後台系統","功能更新較少，新專案先看發布紀錄","npm install @arco-design/web-react"],
+"cn-web.0.5": ["React 元件、超過 3,000 個設計 token、Figma 轉程式碼","重視主題客製的 React 後台","以 React 為主","npm install @douyinfe/semi-ui"],
+"cn-web.0.6": ["Vue、React 與 Taro 小程序元件","行動電商頁面","各版本主版號不同步","npm install @nutui/nutui-react"],
+"cn-web.0.7": ["手勢、彈層、表單與清單元件","行動網頁與內嵌 H5","不能直接用在小程序","npm install antd-mobile"],
+"cn-web.0.8": ["G2 統計圖、G6 關係圖、X6 流程編輯、L7 地理視覺化與 S2 表格","後台報表、流程圖與知識圖譜","各套件主版本更新大，升級前看遷移指南","npm install @antv/g2"],
+"cn-web.0.9": ["HTML entry 載入子應用、JS 沙箱與樣式隔離","整合多個舊系統的後台","與 Vite 開發模式的相容要額外處理","npm install qiankun，註冊子應用後呼叫 start"],
+"cn-web.0.10": ["以 iframe 做 JS 隔離、Web Components 做樣式隔離","子應用技術棧差異大的系統","更新頻率較低，先測試彈窗與路由同步","npm install wujie"],
+"cn-web.0.11": ["用類 Web Components 標籤嵌入子應用","想以最少改動接入微前端","沙箱行為要針對第三方套件測試","npm install @micro-zoe/micro-app"],
+"cn-web.0.12": ["useRequest、表格、防抖、狀態與瀏覽器事件","React 專案的通用 Hooks","useRequest 與 TanStack Query 功能重疊，擇一使用","npm install ahooks"],
+"cn-web.0.13": ["權限路由、多語、主題與常用頁面","快速啟動內部系統","範本自帶大量程式碼，刪除不需要的部分再開發","下載範本後依文件移除示範頁面"],
+"cn-web.0.14": ["以 JSON Schema 驅動、欄位聯動與設計器","欄位多、聯動複雜的表單","學習曲線陡，最近一版在 2025-05；簡單表單用 React Hook Form 即可","npm install @formily/core @formily/react"],
+"cn-web.0.15": ["圖片上傳、表格與程式碼區塊，支援 Vue 與 React","後台文章編輯","v5 自 2022 年底後沒有新版，新專案建議改用 Tiptap","npm install @wangeditor/editor"],
+"cn-web.0.16": ["拖拉節點、自訂樣式、BPMN 與執行引擎","審批流程與工作流設計器","與 React Flow 相比，國際社群較小","npm install @logicflow/core"],
+"cn-web.0.17": ["依賴注入、Koa、Express 與 Serverless 部署","阿里雲上的 Node.js 服務","國際社群以 NestJS 為主","npm init midway"],
+"cn-web.0.18": ["以 Koa 為基礎，約定目錄、外掛與多程序管理","既有 Egg 專案","新專案可優先比較 Midway 與 NestJS","npm init egg"],
+"cn-web.1.0": ["加速下載 npm 套件與 Electron、Node.js 等二進位檔","大陸網路環境的開發與 CI","舊網域 registry.npm.taobao.org 已停用；發布套件仍要用官方登錄站","npm config set registry https://registry.npmmirror.com"],
+"cn-back.0.0": ["整合 Nacos 註冊與設定、Sentinel 限流、Seata 交易與 RocketMQ","大陸常見的 Java 微服務","版本必須與 Spring Boot、Spring Cloud 對應，先查相容表","匯入 spring-cloud-alibaba-dependencies BOM"],
+"cn-back.0.1": ["服務發現、動態設定、命名空間，3.x 加入 MCP 與 AI 相關的註冊能力","微服務架構","要開啟鑑權並限制內網存取，曾有未授權存取的案例","以 Docker 啟動單機模式，正式環境用叢集加外部資料庫"],
+"cn-back.0.2": ["限流、熔斷、熱點參數與系統保護，附控制台","高流量服務與秒殺","規則預設只在記憶體，要接 Nacos 等來源持久化","加入 starter 並啟動控制台"],
+"cn-back.0.3": ["Triple 協定相容 gRPC，支援 Java、Go、Rust 與 Node.js","大型內部服務呼叫","只有少量服務時，HTTP API 較簡單","加入 dubbo-spring-boot-starter 並設定註冊中心"],
+"cn-back.0.4": ["AT、TCC、Saga 與 XA 模式","跨服務資料一致性","AT 模式有全域鎖成本，能用事件最終一致就不必使用","部署 Seata Server 並在入口加 @GlobalTransactional"],
+"cn-back.0.5": ["順序訊息、延遲訊息、交易訊息與重試","訂單、支付等業務訊息","資料串流分析仍以 Kafka 生態較完整","啟動 NameServer 與 Broker，再用 SDK 收發"],
+"cn-back.0.6": ["分片、讀寫分離、加密與脫敏，可用 JDBC 或 Proxy","單表資料量過大的系統","跨片查詢受限，先評估索引、分區與歸檔","加入 JDBC 驅動並撰寫 YAML 規則"],
+"cn-back.0.7": ["SQL 監控、防火牆與加密","需要內建 SQL 監控頁的 Java 專案","監控頁必須設密碼並限制來源；Spring Boot 預設的 HikariCP 更輕量","加入 druid-spring-boot-3-starter"],
+"cn-back.0.8": ["網頁管理排程、分片廣播、失敗重試與日誌","定時對帳、報表與同步","要更改預設帳密與 accessToken，不可暴露公網","匯入資料表、部署調度中心，再接執行器"],
+"cn-back.0.9": ["日期、加密、HTTP、檔案與 JSON 等工具","中小型 Java 專案","功能多，建議只引入需要的模組","加入 cn.hutool:hutool-all"],
+"cn-back.0.10": ["免寫 SQL 的 CRUD、條件建構器、分頁與程式碼產生","大陸最常見的 Java 資料存取組合之一","條件串接欄位名稱時要防 SQL 注入","加入 mybatis-plus-spring-boot3-starter"],
+"cn-back.0.11": ["高速序列化與 JSONPath","重視 JSON 效能的服務","第 1 代有多次反序列化漏洞，要升級並避免開啟 autoType","加入 com.alibaba.fastjson2:fastjson2"],
+"cn-back.0.12": ["不重啟即可查看方法參數、反編譯與火焰圖","正式環境除錯","權限很大，用完要關閉並管制存取","下載 arthas-boot.jar 並附加到行程"],
+"cn-back.0.13": ["登入、權限、單一登入、OAuth 2.0 與踢人下線","覺得 Spring Security 太重的專案","國際社群資源較少","加入 starter 後呼叫 StpUtil.login"],
+"cn-back.0.14": ["使用者、角色、選單、字典、排程與程式碼產生","外包與內部管理系統","預設帳密與金鑰一定要改；大量複製的程式碼要自行維護","匯入 SQL 後啟動後端與 Vue 前端"],
+"cn-back.0.15": ["線上表單、報表、大屏、流程與 AI 應用","需求變動快的企業系統","平台綁定程度高，要留意安全公告","以 Docker Compose 啟動後用線上開發建表"],
+"cn-back.0.16": ["分散式追蹤、指標、日誌與拓撲，Java 免改程式碼","微服務監控","儲存成本要規劃，也可接收 OpenTelemetry","啟動 OAP 與 UI，Java 加上 agent 參數"],
+"cn-back.0.17": ["protobuf 定義 API、HTTP 與 gRPC、中介軟體","Go 微服務","有既定分層，小專案用 Gin 或 Chi 較簡單","go install 安裝 kratos 指令後 kratos new"],
+"cn-back.0.18": ["goctl 產生程式碼，內建限流、熔斷與快取","高併發 API","程式結構受產生器約束","安裝 goctl，撰寫 .api 檔產生服務"],
+"cn-back.0.19": ["高效能路由、Netpoll 網路庫與中介軟體","高流量 HTTP 服務","預設網路庫在 Windows 等環境會改用標準庫","安裝 hz 工具產生專案"],
+"cn-back.0.20": ["Thrift、Protobuf 與 gRPC，支援負載均衡與熔斷","內部高效能 RPC","需要 IDL 管理流程","安裝 kitex 工具並由 IDL 產生程式碼"],
+"cn-back.0.21": ["元件抽象、圖編排、Agent 與串流","用 Go 開發 LLM 應用","整合數量少於 LangChain","go get 安裝後選擇模型元件"],
+"cn-back.0.22": ["協程、HTTP、WebSocket 與常駐程序","需要高併發的 PHP 服務","常駐記憶體，要避免全域狀態洩漏","用 pecl 安裝擴充"],
+"cn-back.0.23": ["協程、依賴注入、gRPC 與微服務元件","大陸常見的高效能 PHP 專案","與 PHP-FPM 的寫法不同，套件要支援協程","composer create-project hyperf/hyperf-skeleton"],
+"cn-back.0.24": ["路由、ORM 與範本","維護大陸既有 PHP 專案","舊版有遠端執行漏洞，務必更新","composer create-project topthink/think"],
+"cn-back.0.25": ["動態路由、外掛、限流、驗證與 AI 閘道","API 閘道與 Kubernetes Ingress","要更改 Admin API 預設金鑰並限制來源","用 Docker 啟動後以 Admin API 建立路由"],
+"cn-back.0.26": ["以 Envoy 與 Istio 為基礎，支援多家 LLM 代理與 Wasm 外掛","LLM 流量管理與 K8s 入口","功能更新快，升級前先看變更紀錄","以 Docker 或 Helm 安裝"],
+"cn-back.0.27": ["多叢集、多租戶、DevOps 與監控介面","想用圖形介面管理 K8s 的團隊","授權與開源範圍曾在 2025 年調整，導入前要確認","依文件用 Helm 安裝核心"],
+"cn-back.0.28": ["加速容器映像與模型檔下載","大型叢集與 AI 模型分發","與同名的 Redis 相容資料庫 Dragonfly 是不同專案","用 Helm 部署並設定 containerd"],
+"cn-data.0.0": ["MySQL 與 Oracle 相容、多租戶、交易與分析混合、向量查詢","金融核心系統與大量交易","部署與資源需求較高，小型專案用單機 MySQL 即可","以 Docker 啟動 oceanbase-ce 試用"],
+"cn-data.0.1": ["儲存與運算分離，相容 MySQL 與 PostgreSQL","阿里雲上流量變動大的系統","完整能力在雲端版，開源版功能不同","在阿里雲建立叢集"],
+"cn-data.0.2": ["MySQL 協定、即時匯入、湖倉查詢與半結構化資料","即時報表與使用者行為分析","不適合高頻單筆交易","部署 FE 與 BE，用 MySQL 用戶端連線"],
+"cn-data.0.3": ["向量化引擎、物化檢視、直接查詢 Iceberg 資料湖","即時儀表板與湖倉分析","與 Doris 同源但已各自發展，語法有差異","以 Docker 啟動單機版試用"],
+"cn-data.0.4": ["以 Cube 加速固定維度的查詢","超大資料量的固定報表","維度多時建置成本高，新專案常改用 Doris 或 StarRocks","依文件用 Docker 啟動"],
+"cn-data.0.5": ["批次與串流同步，支援大量連接器與 CDC","異質資料庫同步","連接器成熟度不一，要先測試","撰寫設定檔後用 Zeta 引擎執行"],
+"cn-data.0.6": ["拖拉 DAG、多租戶與補數","資料平台排程","以圖形介面為主，偏好程式碼定義可選 Airflow 或 Dagster","以 Docker 啟動 standalone"],
+"cn-data.1.0": ["Oracle 相容語法、叢集與安全標記","政府與國企的國產化專案","商用授權；ORM 要使用對應方言","向官網下載試用版"],
+"cn-data.1.1": ["源自 PostgreSQL，加強多核效能與安全","信創專案","與新版 PostgreSQL 的擴充不相容","以容器或安裝包部署"],
+"cn-data.1.2": ["相容 Oracle、MySQL 與 PostgreSQL 模式","政府與能源業","建立資料庫時要選對相容模式","向官網申請授權"],
+"cn-ai.0.0": ["對話、推理、工具呼叫與上下文快取，權重開放","重視成本的 LLM 應用","官方 API 的資料存放在大陸，敏感資料可改用自架或其他雲端託管","用 OpenAI SDK，把 base_url 改為 https://api.deepseek.com"],
+"cn-ai.0.1": ["文字、視覺、語音、程式與嵌入模型，多數提供開放權重","自架模型、多語與端側應用","旗艦 Max 系列多為 API 限定，授權依模型不同","透過阿里雲百煉 API，或用 Ollama、vLLM 執行開放權重"],
+"cn-ai.0.2": ["長上下文、程式與 Agent 任務，相容 OpenAI API","長文件處理與程式代理","大陸站與國際站的帳號、網域分開","建立 API key 並更換 base URL"],
+"cn-ai.0.3": ["對話、多模態、圖像、語音與 GLM Coding Plan","程式輔助與中文應用","大陸平台與國際平台 Z.ai 分開","在 BigModel 建立 API key"],
+"cn-ai.0.4": ["文字、語音合成、音樂與影片生成","配音、角色扮演與影片","各模態計價方式不同","建立 API key 後呼叫"],
+"cn-ai.0.5": ["視覺化工作流、RAG、Agent、模型管理與 API 發布","快速製作內部 AI 工具","授權對多租戶轉售有限制；自架要處理升級與備份","git clone 後用 docker compose 啟動"],
+"cn-ai.0.6": ["文件處理、RAG 與工作流","客服與企業知識庫","商用版與社群版功能不同，授權限制 SaaS 轉售","用 Docker Compose 部署"],
+"cn-ai.0.7": ["版面辨識、表格擷取、引用來源與 Agent","大量 PDF 與掃描文件","需要較多記憶體","用 Docker Compose 啟動"],
+"cn-ai.0.8": ["LoRA、QLoRA、DPO 與網頁介面","在單機微調開放權重模型","資料品質比參數更影響結果","安裝後執行 llamafactory-cli webui"],
+"cn-ai.0.9": ["以統一 API 部署 LLM、嵌入、語音與圖像模型","私有化部署多種模型","要自行規劃 GPU 分配","用 pip 安裝後執行 xinference-local"],
+"cn-ai.0.10": ["多語 OCR、版面分析與文件解析","票據、文件與中文辨識","正體中文與直排文字要用自己的資料驗證","pip install paddleocr"],
+"cn-ai.0.11": ["訓練、推論與產業模型庫","使用百度模型或大陸晶片的專案","研究社群以 PyTorch 為主","依官網選擇 CPU 或 GPU 版本安裝"],
+"cn-ai.0.12": ["支援昇騰晶片、分散式訓練與端側部署","使用昇騰硬體的團隊","離開華為硬體後優勢有限","依官網指令安裝"],
+"cn-ai.1.0": ["Qwen 與第三方模型 API、應用編排與知識庫","阿里雲客戶與 Qwen 應用","國際站稱為 Model Studio，金鑰不互通","開通後建立 API key"],
+"cn-ai.1.1": ["豆包大模型、Seedance 影片、Seedream 圖像與語音","多模態與內容生成","模型以接入點或模型名稱呼叫，舊版會下線","在方舟主控台開通模型並建立 API key"],
+"cn-ai.1.2": ["文心大模型、第三方模型與應用開發","百度雲客戶","新舊版 API 的驗證方式不同","建立應用與 API key"],
+"cn-ai.1.3": ["文字、圖像、影片與 3D 生成","騰訊雲與微信生態","部分模型開放權重，授權對地區有限制","在騰訊雲開通並取得金鑰"],
+"cn-ai.1.4": ["語音辨識、合成、評測與星火大模型","中文語音、方言與教育","以 WebSocket 簽章驗證，要在伺服器產生","建立應用取得 APPID 與 APIKey"],
+"cn-ai.1.5": ["模型、資料集與線上體驗","在大陸下載模型","模型授權仍要逐一查看","pip install modelscope，用指令下載模型"],
+"cn-ai.1.6": ["視覺化建立智慧體與工作流","不寫程式的 AI 機器人","大陸版 coze.cn 已改名為 TRAE 輕量版並調整定位，國際版為 coze.com，另有開源的 Coze Studio","先確認要用的版本再註冊"],
+"cn-ai.1.7": ["對話、程式補全與代理模式","想試用 AI IDE 的開發者","大陸版與國際版的模型不同，使用前閱讀資料蒐集條款","下載安裝後匯入 VS Code 設定"],
+"cn-game.0.0": ["2D 與 3D、小遊戲、Web、Android、iOS 與鴻蒙","小遊戲與輕量手遊","目前以 3.8 LTS 為主；2.x 專案升級要改寫","安裝 Cocos Dashboard 後建立專案"],
+"cn-game.0.1": ["2D、3D、小遊戲與網頁遊戲","微信小遊戲與網頁 3D","國際社群與教學較少","下載 LayaAir IDE"],
+"cn-game.0.2": ["擴充 IL2CPP，直接執行更新的 C# 組件","需要熱更新的 Unity 手遊","iOS 與 Google Play 的政策風險要自行評估；進階功能為商用版","從 Package Manager 加入後執行安裝器"],
+"cn-game.0.3": ["以 Lua 撰寫與熱更新邏輯","維護既有 Lua 專案","新專案多改用 HybridCLR","匯入專案並產生綁定程式碼"],
+"cn-game.0.4": ["資源打包、版本管理與熱更新","小遊戲與需要分包的手遊","功能與 Addressables 重疊，擇一使用","由 OpenUPM 或 Git 加入套件"],
+"cn-game.0.5": ["視覺化製作 UI，支援 Unity、Cocos、Laya 與 Unreal","美術與程式分工的團隊","多一套編輯器流程，與 uGUI 混用要注意層級","下載編輯器並匯入執行期套件"],
+"cn-game.1.0": ["微信與抖音等小遊戲、鴻蒙與車機平台，另有虛擬幾何體與 TuanjieGI","要發布小遊戲、鴻蒙或車機","與國際版 Unity 6 分支不同，專案互轉與外掛相容要先測試","下載團結 Cowork 安裝引擎"],
+"cn-game.1.1": ["社交關係鏈、廣告、虛擬支付與排行榜","輕度遊戲與快速驗證","首包大小有限制，要用分包與遠端資源；內購需要版號","Cocos、Laya 可直接匯出，Unity 與團結引擎用 WebAssembly 轉換"],
+"cn-game.1.2": ["短影音與直播導流、廣告變現","適合短影音傳播的遊戲","平台 API 與微信不同，要另外適配","在抖音開放平台建立小遊戲"],
+"cn-law.0.0": ["登記主體、網域與負責人，取得備案號","主機位於大陸的網站","需要大陸主體或符合資格的文件；沒有備案的網域無法使用大陸節點","透過阿里雲、騰訊雲等接入商送件"],
+"cn-law.0.1": ["登記 App 名稱、套件名稱、簽章與網域","在大陸提供服務的 App","未備案的 App 不得上架，備案號要在 App 內標示並連結備案系統","透過雲端接入商或應用商店提交"],
+"cn-law.0.2": ["規範告知、同意、最小必要、敏感資料與出境","所有處理大陸使用者資料的產品","境外業者也可能適用；資料出境要評估適用的程序","先盤點蒐集的欄位、用途與第三方 SDK"],
+"cn-law.0.3": ["首次啟動彈窗、延遲初始化、SDK 清單揭露","所有上架大陸應用商店的 App","同意前讀取裝置識別碼是最常見的退件原因","把各 SDK 的 init 集中到同意後的單一入口，並用檢測工具驗證"],
+"cn-law.0.4": ["依系統重要性定級、備案、測評與整改","政府、金融、醫療與大型平台","測評由有資質的機構執行，要預留時間","先定級，再找測評機構做差距分析"],
+"cn-law.0.5": ["由出版單位送審取得版號","在大陸收費營運的遊戲","申請時間長且不確定，會影響發行計畫","與具資質的出版單位合作"],
+"cn-law.0.6": ["服務備案、內容標識與安全評估","在大陸上線的 AI 產品","內容要有顯式與隱式標識","選用已備案的模型，並向網信部門辦理登記"],
+"cn-law.0.7": ["登記軟體名稱、版本與部分原始碼","上架大陸 Android 商店","名稱要與上架的 App 一致","向中國版權保護中心申請"],
+"sec-1-5.0": ["語法簡潔，標準庫完整，資料科學、AI、網頁與自動化套件最豐富","AI、資料分析、腳本與後端 API","CPU 密集運算較慢，要靠原生擴充或多行程；專案一定要用虛擬環境","安裝 uv，執行 uv init 與 uv run"],
+"sec-1-5.1": ["部署容易，Laravel 與 WordPress 生態龐大，8.x 起有 JIT 與更完整的型別","網站、CMS、電商與接案","舊教學常有不安全寫法，要用 PDO 參數化查詢","安裝 PHP 與 Composer，或用 Laravel Herd"],
+"sec-1-5.2": ["JVM 效能穩定，工具鏈成熟，虛擬執行緒改善高併發寫法","企業系統、金融與大型後端","冷啟動與記憶體用量較高，選 LTS 版本","安裝 LTS JDK，用 Gradle 或 Maven 建專案"],
+"sec-1-5.3": ["空值安全、協程、與 Java 完全互通，可跨平台","Android、後端與 Kotlin Multiplatform","編譯較慢，協程的取消與例外要另外學","用 Android Studio 或 IntelliJ IDEA 建立專案"],
+"sec-1-5.4": ["語法少、編譯快、單一執行檔，內建 goroutine","雲端服務、CLI、閘道與微服務","錯誤處理較冗長，泛型能力有限","安裝 Go，執行 go mod init"],
+"sec-1-5.5": ["無垃圾回收的記憶體安全，效能接近 C++","系統程式、WebAssembly、高效能服務與工具","所有權概念學習曲線陡，編譯時間長","用 rustup 安裝後 cargo new"],
+"ch-38.0.2": "sec-1-5.5",
+"sec-1-5.6": [".NET 跨平台，語言特性豐富，工具完整","企業後端、Unity 遊戲與 Windows 應用","注意 .NET 版本的支援期限","安裝 .NET SDK，執行 dotnet new"],
+"sec-1-5.7": ["型別安全、async/await 與 actor，Apple 平台首選","iOS、macOS 與伺服器端 Swift","嚴格並行檢查會讓舊專案出現大量警告","安裝 Xcode 建立 App 專案"],
+"sec-1-5.8": ["支援 AOT 與熱重載，空值安全，有 record 與模式比對","Flutter App","Flutter 以外的生態較小","安裝 Flutter SDK 即包含 Dart"],
+"sec-1-5.9": ["語法優雅，開發速度快，Rails 生態成熟","新創產品、內部系統","效能與人才數量不如其他主流語言","用 mise 或 rbenv 安裝後 gem install rails"],
+"sec-1-5.10": ["在 Erlang VM 上執行，容錯與大量連線能力強","即時通訊、聊天與物聯網後端","函數式思維與社群規模是主要門檻","安裝 Elixir 後用 mix new"],
+"ch-02.0": ["工具類別優先，設計 token 用 CSS 變數定義，v4 改用 CSS 設定","需要快速開發且風格一致的產品","類別字串冗長，重複樣式要抽成元件；動態拼接的類別不會被產生","npm install tailwindcss @tailwindcss/vite"],
+"ch-02.9": ["現成格線、元件與 JavaScript 外掛","後台、原型與傳統網站","外觀容易千篇一律，要自訂 Sass 變數","npm install bootstrap 或使用 CDN"],
+"ch-02.4": ["即時產生的原子化 CSS 引擎，可用預設集模擬 Tailwind","Vue、Nuxt 與重視建置速度的專案","生態與編輯器整合小於 Tailwind","npm install -D unocss"],
+"ch-03.0": ["事件驅動的 JavaScript 執行環境，npm 生態最大，內建測試與 TypeScript 型別移除","API、即時服務、工具與 SSR","避免阻塞事件迴圈，正式環境使用 LTS","用 fnm 或 nvm 安裝 LTS 版本"],
+"ch-03.2": ["預設權限隔離，內建 TypeScript、格式化與測試，相容 npm","邊緣函式、腳本與重視安全的服務","部分依賴原生模組的 npm 套件要測試","安裝後執行 deno init"],
+"ch-04.0": ["元件化 UI、Hooks、Server Components，React Compiler 可自動記憶化","中大型互動網站、跨平台團隊","只是 UI 函式庫，路由與資料請求要另選；避免濫用 useEffect","用 Next.js 或 npm create vite@latest 選 React"],
+"ch-04.1": ["漸進式框架，單檔元件、Composition API、官方路由與狀態管理","中小型到大型網站、既有頁面逐步導入","新專案用 Composition API，避免與 Options API 混寫","npm create vue@latest"],
+"ch-04.2": ["編譯期框架，輸出體積小，Svelte 5 以 runes 管理反應性","互動頁面、內容網站與小型團隊","套件生態小於 React，舊教學多為 Svelte 4 寫法","npx sv create"],
+"ch-04.3": ["完整框架，內建路由、表單、DI 與 HTTP，採用 signals","大型企業應用與長期維護的系統","概念較多，每年兩個主版本要規劃升級","npm install -g @angular/cli 後 ng new"],
+"ch-04.4": ["細粒度反應性，不用虛擬 DOM，語法接近 React","重視執行效能的互動介面","不能解構 props，生態較小","npx degit solidjs/templates/ts my-app"],
+"ch-04.6": ["約 3 KB 的 React 相容函式庫","嵌入式小工具與效能敏感頁面","部分 React 新功能不支援","npm create preact"],
+"ch-04.7": ["直接在 HTML 屬性寫互動","伺服器渲染網站的小型互動","邏輯變複雜時應改用完整框架","用 CDN script 標籤引入"],
+"ch-04.8": ["以 HTML 屬性發送請求並替換片段","後端渲染的內部系統與 CRUD","不適合離線與高度互動介面，後端要回傳 HTML","引入單一 script 檔"],
+"ch-04.9": ["簡化 DOM 操作與 Ajax 的老牌函式庫","維護舊網站與外掛","新專案通常用原生 API 即可","npm install jquery"],
+"ch-04.10": ["輕量的 Web Components 開發函式庫","跨框架共用的設計系統","SSR 與表單整合要另外處理","npm install lit"],
+"sec-5-1.0": ["App Router、Server Components、Server Actions、ISR 與圖片最佳化","SEO 網站、SaaS 與全端 React","快取行為要讀懂文件，自架時部分功能要自行處理","npx create-next-app@latest"],
+"sec-5-1.1": ["Vue 全端框架，自動匯入、檔案路由與 Nitro 伺服器","需要 SSR 的 Vue 網站","自動匯入會隱藏相依，要善用型別與 DevTools","npm create nuxt@latest"],
+"sec-5-1.2": ["Svelte 全端框架，表單 action、load 與多種部署 adapter","內容站與中小型產品","選對 adapter，並分清楚伺服器與通用 load","npx sv create"],
+"sec-5-1.3": ["內容優先，預設不送 JavaScript，可混用各家元件","部落格、文件與行銷網站","高互動應用不適合，island 要指定載入時機","npm create astro@latest"],
+"sec-5-1.5": ["以 TanStack Router 為核心的全端框架，型別安全路由與伺服器函式","重視型別安全的 React 應用","社群與範例少於 Next.js","依官方文件用 create 指令建立"],
+"ch-06.0": ["把元件原始碼複製到專案，以 Radix 或 Base UI 與 Tailwind 組成","想完全掌控樣式的產品","元件更新要自行合併","npx shadcn@latest init"],
+"ch-06.3": ["完整的 React 元件庫，含 Data Grid 與日期元件","後台與企業系統","樣式覆寫較複雜，進階元件為付費版","npm install @mui/material @emotion/react @emotion/styled"],
+"ch-06.4": ["企業級 React 元件，表格與表單功能完整","中後台管理系統","風格鮮明，整體體積較大","npm install antd"],
+"ch-06.5": ["百餘個 React 元件與 Hooks，內建表單與通知","後台與 SaaS","需要 PostCSS 設定","npm install @mantine/core @mantine/hooks"],
+"ch-06.6": ["以樣式屬性撰寫的無障礙 React 元件","想快速做出一致介面的團隊","v3 與 v2 的 API 差異大","npm install @chakra-ui/react"],
+"ch-06.10": ["Vue 3 的桌面端元件庫","Vue 管理後台","行動端要改用 Vant 等元件","npm install element-plus"],
+"ch-06.11": ["以 TypeScript 撰寫的 Vue 3 元件庫，主題客製容易","重視型別與主題的 Vue 後台","SSR 要額外設定樣式蒐集","npm install naive-ui"],
+"ch-06.12": ["遵循 Material Design 的 Vue 元件庫","Vue 企業應用","升級主版本的改動較多","npm create vuetify@latest"],
+"ch-06.17": ["獨立開發、測試與展示元件","設計系統與元件庫","story 要隨元件維護，否則很快過期","npm create storybook@latest"],
+"ch-27.7.0": "ch-06.17",
+"sec-7-1.0": ["極簡的 React 全域狀態，選擇器控制重繪","中小型全域狀態","伺服器資料應交給 TanStack Query","npm install zustand"],
+"sec-7-1.1": ["Redux 官方寫法，含 slice、thunk 與 RTK Query","狀態流程複雜、需要追蹤的大型應用","小專案會顯得笨重","npm install @reduxjs/toolkit react-redux"],
+"sec-7-1.2": ["以原子為單位組合狀態","狀態零散且互相衍生的介面","原子過多時要有命名與檔案規範","npm install jotai"],
+"sec-7-1.5": ["狀態機與狀態圖","付款、精靈流程等步驟嚴謹的互動","需要先學狀態機概念","npm install xstate @xstate/react"],
+"sec-7-1.6": ["Vue 官方狀態管理，型別推論佳","Vue 3 應用","解構 state 要用 storeToRefs","npm install pinia"],
+"sec-7-2.0": ["快取、重新驗證、重試、樂觀更新與無限捲動","任何會讀取 API 的前端","query key 設計與 staleTime 是關鍵","npm install @tanstack/react-query"],
+"sec-7-2.1": ["輕量的資料請求 Hooks，先回快取再更新","以讀取為主的 React 網站","複雜變更流程功能少於 TanStack Query","npm install swr"],
+"sec-7-2.4": ["前後端共用型別，不必產生程式碼","全 TypeScript 的單一團隊專案","對外公開 API 應使用 OpenAPI","npm install @trpc/server @trpc/client"],
+"ch-08.0": ["以非受控元件降低重繪，搭配 Zod 驗證","欄位多的 React 表單","第三方受控元件要用 Controller 包裝","npm install react-hook-form"],
+"ch-08.5": ["TypeScript 結構驗證並推導型別","表單、API 輸入與環境變數驗證","前端在意體積可用 Zod Mini 或 Valibot","npm install zod"],
+"ch-08.9": ["以型別註記驗證資料，核心用 Rust 撰寫","FastAPI、設定管理與 LLM 結構化輸出","v1 與 v2 的 API 不同","uv add pydantic"],
+"ch-09.0.0": ["React、Vue 與原生 JS 的動畫函式庫，前身是 Framer Motion","版面轉場、手勢與捲動動畫","要尊重 prefers-reduced-motion","npm install motion"],
+"ch-09.0.1": ["時間軸、捲動觸發與 SVG 動畫，所有外掛已免費","行銷網站與複雜動畫","元件卸載時要清除動畫","npm install gsap"],
+"ch-09.1.0": ["以 Canvas 繪製的常用圖表","簡單儀表板","大量資料點要抽樣，並提供文字替代","npm install chart.js"],
+"ch-09.1.1": ["圖表種類多，支援大量資料、地圖與 3D 擴充","資料大屏與後台報表","按需匯入以縮小體積","npm install echarts"],
+"ch-09.1.3": ["資料綁定與視覺化的底層工具","完全客製的互動圖表","學習曲線陡，一般圖表用現成函式庫","npm install d3"],
+"ch-09.2.0": ["WebGL 與 WebGPU 的 3D 函式庫","產品展示、互動 3D 網站","要釋放 geometry 與 texture，注意行動裝置效能","npm install three"],
+"ch-09.2.1": ["用 React 元件描述 Three.js 場景","React 專案中的 3D","每幀更新不要用 setState，改用 useFrame 操作 ref","npm install three @react-three/fiber"],
+"x-weblib.0.0": ["以 ProseMirror 為基礎的無樣式編輯器","文件、留言與 CMS 編輯","部分協作與 AI 功能為付費","npm install @tiptap/react @tiptap/starter-kit"],
+"x-weblib.3.1": ["CRDT 協作資料結構，可離線合併","多人編輯與白板","文件歷史會成長，要規劃儲存與權限","npm install yjs"],
+"x-vue.4": ["有贊開源的行動端 Vue 元件庫，另有小程序版","行動電商與 H5 頁面","桌面版面不適合","npm install vant"],
+"x-vue.1": ["200 多個 Composition API 工具函式","所有 Vue 3 專案","SSR 時要注意瀏覽器 API","npm install @vueuse/core"],
+"sec-10-1.0": ["自繪引擎，一套 Dart 程式碼涵蓋行動、桌面與 Web","需要一致外觀與快速開發的跨平台 App","安裝包比原生大，平台新功能要等套件或自行寫 channel","安裝 Flutter SDK，執行 flutter create"],
+"sec-10-1.1": ["用 React 開發，渲染成原生元件，預設新架構","已有 React 團隊的 App","原生模組升級要留意相容性","npx create-expo-app@latest"],
+"sec-10-1.2": ["React Native 的框架與雲端服務，含路由、建置與 OTA 更新","大多數新的 React Native 專案","自訂原生程式碼要用 development build，不能用 Expo Go","npx create-expo-app@latest"],
+"sec-10-1.3": ["共用商業邏輯，介面可用原生或 Compose Multiplatform","有 Android 團隊、想逐步共用程式碼","iOS 除錯與建置時間要適應","用 Kotlin Multiplatform 精靈產生專案"],
+"sec-10-1.5": ["以網頁技術製作 App，外掛存取原生功能","表單與內容型 App","複雜動畫與大量清單的體驗不如原生","npm init @capacitor/app@latest"],
+"sec-10-1.8": ["字節跳動開源的跨平台 UI 框架，雙執行緒架構","重視首屏與流暢度的 App","2025 年才開源，套件仍在成長","npm create rspeedy@latest"],
+"sec-10-1.9": ["騰訊以 Kotlin Multiplatform 開發的跨端 UI 框架，涵蓋 Android、iOS、鴻蒙與 Web","要同時支援鴻蒙的 Kotlin 團隊","國際社群小，文件以中文為主","依文件用範本建立專案"],
+"sec-10-2.0.0": ["宣告式 UI，涵蓋所有 Apple 平台","新的 iOS 與 macOS App","新 API 需要較新的系統版本，複雜清單要測效能","在 Xcode 建立 App 專案"],
+"x-ios.0.0": "sec-10-2.0.0",
+"sec-10-2.0.1": ["成熟的 iOS 命令式 UI 框架","維護既有 App 與需要細部控制的畫面","可用 UIHostingController 與 SwiftUI 混用","在 Xcode 選擇 Storyboard 或純程式碼"],
+"x-ios.0.1": "sec-10-2.0.1",
+"sec-10-2.1.0": ["Android 官方宣告式 UI，搭配 Material 3","新的 Android App","要理解重組與穩定性，正式版才量測效能","在 Android Studio 選 Empty Activity"],
+"x-jetpack.0.0": "sec-10-2.1.0",
+"sec-10-2.2.0": ["鴻蒙原生語言與宣告式 UI 框架","鴻蒙 NEXT 應用","ArkTS 比 TypeScript 嚴格，不能直接使用一般 npm 套件","安裝 DevEco Studio 建立專案"],
+"sec-10-3.1.0": ["在微信內執行，提供登入、支付、訂閱訊息與雲開發","大陸的零售、服務與活動","主體與類目要審核，主套件大小有限制，合法網域要備案","註冊取得 AppID 並安裝微信開發者工具"],
+"sec-10-3.1.1": ["用 React 或 Vue 開發多端小程序與 H5","同時要上微信、支付寶與抖音的團隊","各平台差異仍要條件編譯與實機測試","npm install -g @tarojs/cli 後 taro init"],
+"sec-10-3.1.2": ["用 Vue 開發小程序、H5 與 App，uni-app x 可編譯成原生","以 Vue 為主、需要多端發布","App 端外掛品質不一，部分工具綁定 HBuilderX","npx degit dcloudio/uni-preset-vue#vite-ts my-app"],
+"ch-11.0": ["以 Chromium 與 Node.js 製作桌面應用","功能完整的跨平台桌面軟體","體積與記憶體較大，要啟用 contextIsolation 與沙箱","npm init electron-app@latest"],
+"ch-11.1": ["Rust 後端加系統 WebView，體積小，也支援行動端","重視體積與安全的桌面工具","各系統 WebView 行為不同，要跨平台測試","npm create tauri-app@latest"],
+"x-flutter.0.0": ["狀態管理、路由與依賴注入合一","小型 Flutter App 與快速原型","全域存取容易讓架構鬆散，大型專案多選 Riverpod 或 Bloc","flutter pub add get"],
+"x-flutter.0.1": ["編譯期安全的狀態與依賴注入，支援非同步與自動釋放","中大型 Flutter App","2.x 與 3.x 寫法不同，建議使用程式碼產生","flutter pub add flutter_riverpod"],
+"x-flutter.0.2": ["以事件與狀態分離邏輯，容易測試","多人協作、流程嚴謹的 Flutter App","樣板程式較多，簡單狀態用 Cubit","flutter pub add flutter_bloc"],
+"x-flutter.1.2": ["Flutter 常用 HTTP 客戶端，攔截器、取消、上傳與下載進度","需要 token 更新與重試的 App","要設定逾時並統一處理 DioException","flutter pub add dio"],
+"x-flutter.1.0": ["Flutter 官方維護的宣告式路由","需要深層連結與 Web 網址的 App","分清楚 go 與 push，登入導向用 redirect","flutter pub add go_router"],
+"x-flutter.2.0": ["型別安全的 SQLite 函式庫，支援反應式查詢與遷移","離線優先的 Flutter App","改結構時要寫遷移並測試","flutter pub add drift drift_flutter"],
+"x-gms.0.0": ["由 Google 更新的 Android 系統服務，提供定位、登入與地圖等 API","國際版 Android App","大陸手機與部分裝置沒有，要先檢查可用性並準備替代方案","依功能加入個別的 play-services 套件"],
+"x-gms.2.0": ["Google Play 的內購與訂閱函式庫","販售數位商品","購買後三天內要確認，否則會自動退款；Google 會淘汰舊版本","加入 com.android.billingclient:billing-ktx"],
+"x-gms.0.3": ["條碼、文字、臉部辨識與翻譯的現成 API","快速加入端側辨識","注意選擇內建模型或由 Google Play services 下載","加入對應的 com.google.mlkit 套件"],
+"x-jetpack.1.0": ["在旋轉等設定變更時保留畫面狀態","所有 Android 畫面","不要持有 Activity 或 View；程序被終止要用 SavedStateHandle","加入 lifecycle-viewmodel-compose"],
+"x-jetpack.1.2": ["以 Dagger 為基礎的 Android 依賴注入","中大型 Android App","KMP 專案不適用，可改用 Koin","加入 Hilt Gradle 外掛並標註 @HiltAndroidApp"],
+"x-jetpack.2.0": ["SQLite 的型別安全抽象層，支援 Flow、遷移與 KMP","結構化本機資料","改 schema 要提供 Migration，並匯出 schema 做測試","加入 room-runtime 與 KSP 編譯器"],
+"x-jetpack.2.1": ["以協程與 Flow 取代 SharedPreferences","使用者設定","同一檔案只能建立一個實例","加入 androidx.datastore:datastore-preferences"],
+"x-jetpack.2.2": ["保證執行的背景工作，可設定網路與充電條件","同步、上傳與備份","不適合準時的鬧鐘；大陸廠商的省電機制可能延後執行","加入 work-runtime-ktx 並實作 CoroutineWorker"],
+"x-jetpack.3.0": ["影音播放、編輯與媒體工作階段，內含 ExoPlayer","影音與音樂 App","要釋放 player，背景播放用 MediaSessionService","加入 media3-exoplayer 與 media3-ui"],
+"x-jetpack.3.1": ["簡化相機開發並處理裝置差異","拍照、掃描與影像分析","仍要在多款實機測試","加入 camera-camera2 與 camera-lifecycle"],
+"x-android.1": ["以介面宣告 HTTP API","Android 與 JVM 的 REST 用戶端","KMP 專案請改用 Ktor Client","加入 retrofit 與 kotlinx.serialization 轉換器"],
+"x-android.2": ["連線池、HTTP/2、快取與攔截器","Android 網路層","共用同一個 client；記錄攔截器不可在正式版印出 token","加入 com.squareup.okhttp3:okhttp"],
+"x-android.6": ["以協程實作的圖片載入，支援 Compose 與 KMP","使用 Compose 的 App","2.x 升 3.x 要改套件座標","加入 io.coil-kt.coil3:coil-compose"],
+"x-android.8": ["Kotlin 的輕量依賴注入，不需要程式碼產生","KMP 與中小型 App","預設在執行期才發現缺少的相依，要加上檢查測試","加入 koin-android 或 koin-compose"],
+"x-android.10": ["自動偵測 Android 記憶體洩漏","開發版本","只放在 debugImplementation","加入 leakcanary-android 即自動啟用"],
+"x-firebase.0.0": ["電子郵件、電話、社群與匿名登入","快速加入登入功能","後端要驗證 ID token；依賴 Google，大陸不穩定","在主控台啟用登入方式並加入 SDK"],
+"x-firebase.0.1": ["即時同步的文件資料庫，支援離線","聊天、協作與行動 App","依讀寫次數計費，安全規則一定要寫並測試","建立資料庫並先撰寫安全規則"],
+"x-firebase.1.0": ["免費跨平台推播，支援主題與資料訊息","國際 App","舊版 API 已關閉，改用 HTTP v1；大陸要改用廠商通道","加入 firebase-messaging 並取得裝置 token"],
+"x-firebase.1.2": ["不重新上架即可調整參數與功能開關","漸進推出與實驗","不可存放機密；要設定預設值與快取時間","在主控台建立參數，App 內 fetchAndActivate"],
+"x-firebase.2.0": ["即時崩潰與 ANR 報告","國際 App","記得上傳符號檔","加入 Crashlytics SDK 與 Gradle 外掛"],
+"x-ios.0.2": ["以 Swift 巨集定義模型的持久化框架","iOS 17 以上的新 App","複雜遷移與大量資料要先測試，必要時用 Core Data","用 @Model 標註類別並設定 modelContainer"],
+"x-ios.0.6": ["以 async/await 處理內購與訂閱","App Store 數位商品","交易要驗證並呼叫 finish，後端接 App Store Server Notifications","在 Xcode 建立 StoreKit 設定檔測試"],
+"x-ios.0.7": ["主畫面、鎖定畫面與即時動態小工具","需要快速瀏覽的資訊","更新次數有系統預算","在 Xcode 新增 Widget Extension"],
+"x-ios.0.9": ["在 Apple 裝置執行機器學習模型","影像、文字與聲音辨識","模型大小影響安裝包，要測試舊機型","用 coremltools 轉換並加入 Xcode"],
+"x-rn.5": ["微信開源的鍵值儲存，以 mmap 實作，React Native 版為 react-native-mmkv，可加密","取代 AsyncStorage 存設定、token 快取與小型資料","不適合大量或需要查詢的資料；機密仍建議搭配 Keychain","npm install react-native-mmkv"],
+"x-rn.2": ["在 UI 執行緒執行動畫","手勢與流暢轉場","要設定 Babel 或 worklets 外掛","npx expo install react-native-reanimated"],
+"x-rn.4": ["Shopify 的高效能清單","長清單與動態牆","元件會重複使用，內部狀態要隨項目重設","npx expo install @shopify/flash-list"],
+"x-rn.6": ["以 SQLite 為基礎的反應式資料庫","大量資料的離線 App","同步協定要自行實作後端","npm install @nozbe/watermelondb"],
+"x-growth.0": ["跨平台訂閱管理與收據驗證","有訂閱制的 App","超過免費額度依營收抽成","建立專案、連接商店金鑰並安裝 purchases SDK"],
+"x-growth.1": ["推播、Email、簡訊與 App 內訊息","不想自建推播後台的團隊","使用者資料存在第三方，要更新隱私揭露","建立 App 並設定 FCM 與 APNs"],
+"ch-30.5.1": "x-growth.1",
+"sec-12-1.0": ["極簡的 Node.js 網頁框架，中介軟體生態最大","學習後端與小型 API","結構要自行規劃，驗證與安全標頭要另外加","npm install express"],
+"sec-12-1.1": ["以 schema 驗證與高效能序列化見長","重視效能的 Node.js API","外掛的封裝範圍要理解","npm install fastify"],
+"sec-12-1.2": ["模組、DI 與裝飾器架構，整合 GraphQL、佇列與微服務","大型 TypeScript 後端","樣板較多，小型 API 會過重","npm i -g @nestjs/cli 後 nest new"],
+"sec-12-1.3": ["輕量、以 Web 標準為基礎，可跑在各種執行環境","邊緣函式與輕量 API","大型專案要自訂目錄規範","npm create hono@latest"],
+"sec-12-2.0": ["內建 ORM、後台、驗證與遷移","內容系統、後台與快速開發","非同步支援仍不完整，注意 N+1 查詢","uv add django 後 django-admin startproject"],
+"sec-12-2.1": ["以型別產生驗證與 OpenAPI 文件，支援非同步","API 與 AI 服務","不要在 async 函式做阻塞操作；後台與 ORM 要自選","uv add \"fastapi[standard]\""],
+"sec-12-2.2": ["輕量的 Python 網頁框架","小型服務與原型","擴充品質不一，大型專案要自訂結構","uv add flask"],
+"sec-12-3.0": ["ORM、佇列、排程、驗證與範本一應俱全","PHP 全端與接案","正式環境關閉 debug，並快取設定與路由","composer create-project laravel/laravel"],
+"sec-12-3.1": ["元件化的企業級 PHP 框架","大型長期專案","學習曲線高於 Laravel","composer create-project symfony/skeleton"],
+"sec-12-4.0": ["自動設定的 Java 後端框架，含安全、資料與監控","企業系統與微服務","注意版本支援期限與自動設定的隱藏行為","在 start.spring.io 產生專案"],
+"sec-12-4.1": ["為容器與原生映像最佳化的 Java 框架","Serverless 與 Kubernetes","原生映像建置久，反射要另外設定","用 quarkus CLI 建立專案"],
+"sec-12-5.1": ["Go 常用的 HTTP 框架","REST API","驗證與專案結構要自行規劃","go get github.com/gin-gonic/gin"],
+"sec-12-5.2": ["簡潔的 Go 網頁框架，錯誤集中處理","API 與中小型服務","生態略小於 Gin","go get github.com/labstack/echo/v4"],
+"sec-12-6.0.0": ["Tokio 團隊的 Rust 網頁框架，以型別擷取請求","高效能且重視正確性的 API","型別錯誤訊息較難讀","cargo add axum tokio"],
+"sec-12-6.1.0": ["高效能 .NET 網頁框架，含 Minimal API、SignalR 與 Blazor","企業後端","每年一個主版本，選 LTS","dotnet new webapi"],
+"sec-12-6.2.0": ["約定優於設定，內建 Hotwire、佇列與快取","快速打造完整產品","大型專案要控制模型肥大","gem install rails 後 rails new"],
+"sec-12-6.3.0": ["Elixir 框架，LiveView 可少寫 JavaScript 完成即時介面","即時應用","需要學 Elixir 與 OTP","mix archive.install hex phx_new"],
+"sec-13-1.0": ["以資源與 HTTP 動詞設計 API","大多數公開 API","版本、分頁與錯誤格式要先約定","先寫 OpenAPI 文件再實作"],
+"sec-13-1.1": ["由用戶端指定欄位，單一端點與強型別 schema","多端共用、關聯資料複雜","要處理 N+1、查詢深度與快取","用 GraphQL Yoga 或 Apollo Server 起步"],
+"sec-13-1.2": ["以 Protobuf 與 HTTP/2 進行高效能 RPC 與串流","內部微服務","瀏覽器要透過 gRPC-Web 或 Connect","撰寫 .proto 後產生程式碼"],
+"sec-13-1.4": ["雙向長連線","聊天、協作與遊戲","要處理重連、心跳與水平擴展","瀏覽器用 new WebSocket，後端用 ws 或 Socket.IO"],
+"sec-13-2.1.0": ["API 除錯、測試與協作平台","團隊共用 API 集合","集合預設同步到雲端，注意機密","下載桌面版並匯入 OpenAPI"],
+"sec-13-2.1.4": ["大陸團隊開發的 API 設計、除錯、Mock 與測試整合工具","想用一套工具管理 API 流程","國際版為 Apidog；敏感資料先確認存放位置","下載後匯入 OpenAPI 或 Postman 集合"],
+"sec-14-1.0": ["功能最完整的開源關聯式資料庫，支援 JSONB、全文搜尋與 pgvector","大多數新專案的預設選擇","連線數要用連線池，定期檢查 vacuum 與索引","docker run postgres 或使用 Neon、Supabase"],
+"sec-14-1.1": ["普及度高、讀取效能好、主機商支援完整","網站、WordPress 與電商","字元集用 utf8mb4，注意隔離等級差異","docker run mysql"],
+"sec-14-1.3": ["單一檔案的嵌入式資料庫","行動 App、桌面與小型網站","同時只能有一個寫入者，開啟 WAL 模式","多數語言已內建驅動"],
+"sec-14-2.1": ["PingCAP 開源的分散式 SQL，相容 MySQL，另有 TiFlash 分析引擎","資料量大、需要水平擴展","自增主鍵可能造成熱點，單機規模用 MySQL 即可","使用 TiDB Cloud 免費方案或 tiup playground"],
+"sec-14-2.0": ["相容 PostgreSQL 協定的分散式 SQL","跨區高可用","授權已改為商用條款，交易要實作重試","用雲端試用或單機啟動"],
+"sec-14-3.0": ["運算與儲存分離的 Serverless Postgres，支援分支","預覽環境與流量不固定的專案","閒置後有喚醒延遲，要用連線池網址","建立專案並取得連線字串"],
+"sec-10-3.2.1": ["Postgres、Auth、Storage、即時訂閱與 Edge Functions","快速打造產品後端","一定要設定 RLS 政策","建立專案後 npx supabase init"],
+"sec-14-3.1": "sec-10-3.2.1",
+"ch-18.0": "sec-10-3.2.1",
+"sec-14-4.0": ["雲端資料倉儲，運算與儲存分離","企業分析","倉儲未自動暫停會持續計費","申請試用帳號"],
+"sec-14-4.2": ["Serverless 資料倉儲","大量資料分析","依掃描量計費，用分區與叢集降低成本","在 Google Cloud 主控台查詢公開資料集"],
+"sec-14-4.3": ["高速欄式分析資料庫","日誌、事件與即時報表","不適合頻繁更新單筆資料","docker run clickhouse/clickhouse-server"],
+"sec-14-4.4": ["嵌入式分析資料庫，直接查詢 Parquet 與 CSV","本機資料分析","不是多人寫入的伺服器資料庫","uv add duckdb"],
+"ch-41.4.2": "sec-14-4.4",
+"ch-15.0.0": ["文件型資料庫，聚合管線、交易與向量搜尋","結構多變的資料","沒有 schema 約束也要設計索引與驗證","建立 Atlas 免費叢集"],
+"ch-15.2.0": ["記憶體資料結構，用於快取、佇列、排行榜與限流","需要低延遲的資料","設定過期與記憶體上限，授權近年多次變動","docker run redis"],
+"sec-20-1.2": "ch-15.2.0",
+"ch-15.2.1": ["由 Linux 基金會維護的 Redis 分支，BSD 授權","想避開 Redis 授權變動","新功能與 Redis 逐漸分歧","docker run valkey/valkey"],
+"ch-15.3.0": ["分散式全文搜尋與日誌分析","大型搜尋與日誌","記憶體需求高，中文要設定分詞器","以 Docker 啟動單節點"],
+"ch-15.3.1": ["開箱即用的即時搜尋，容錯拼字","站內搜尋","超大資料量不如 Elasticsearch","docker run getmeili/meilisearch"],
+"ch-15.4.4": ["Zilliz 開源的分散式向量資料庫","大量向量檢索","叢集版元件多，小型資料用 pgvector 即可","pip install pymilvus，先用 Milvus Lite"],
+"ch-15.4.0": ["在 PostgreSQL 儲存與搜尋向量","已使用 Postgres 的 RAG","大量資料要建立 HNSW 索引並調整參數","CREATE EXTENSION vector"],
+"ch-32.6.0": "ch-15.4.0",
+"ch-15.4.2": ["Rust 撰寫的向量資料庫，過濾能力強","需要條件過濾的語意搜尋","要規劃記憶體與量化","docker run qdrant/qdrant"],
+"ch-32.6.2": "ch-15.4.2",
+"ch-15.5.0": ["圖資料庫，使用 Cypher 查詢","關係分析、推薦與知識圖譜","不適合一般交易資料，社群版無叢集","docker run neo4j"],
+"ch-15.6.5": ["濤思數據開源的時序資料庫，為物聯網設計","工業與感測器資料","建模採一裝置一表，與一般資料庫不同","docker run tdengine/tdengine"],
+"ch-15.6.4": ["清華大學起源的時序資料庫","工業物聯網與邊緣端","社群以工業應用為主","下載發行版啟動 standalone"],
+"sec-16-1.0": ["宣告式 schema、型別安全查詢與遷移","TypeScript 後端","複雜查詢要用原生 SQL，注意版本遷移","npx prisma init"],
+"sec-16-1.1": ["貼近 SQL 的 TypeScript ORM，體積小","Serverless 與熟悉 SQL 的團隊","關聯查詢語法與文件要花時間熟悉","npm install drizzle-orm"],
+"sec-16-2.0.1": ["Python 最完整的 ORM 與 SQL 工具","FastAPI 與 Flask 專案","非同步時要避免延遲載入","uv add sqlalchemy"],
+"sec-16-2.1.0": ["Laravel 的 Active Record ORM","Laravel 專案","用 with 預先載入以避免 N+1","隨 Laravel 內建"],
+"sec-16-2.2.0": ["Java 的物件關聯對映與 Repository 抽象","Spring 專案","注意延遲載入、批次更新與 N+1","加入 spring-boot-starter-data-jpa"],
+"sec-16-2.2.1": ["自行撰寫 SQL 的對映框架，Plus 版提供免寫 SQL 的 CRUD","需要掌控 SQL 的 Java 專案，大陸使用普遍","字串拼接 ${} 有 SQL 注入風險，要用 #{}","加入 mybatis-plus-spring-boot3-starter"],
+"sec-16-2.3.0": ["Go 最常用的 ORM","Go 後端","零值更新與隱式行為要留意","go get gorm.io/gorm"],
+"sec-17-1.0": ["全球使用最多的 CMS，外掛與佈景主題豐富","部落格、企業網站與電商","外掛是主要資安風險，要更新並減少數量","用 Local 或 Docker 在本機安裝"],
+"sec-17-2.0": ["開源 Node.js Headless CMS，自動產生 REST 與 GraphQL","需要自架的內容後端","v4 與 v5 的 API 不同，權限要逐項設定","npx create-strapi@latest"],
+"sec-10-3.2.0": ["Google 的 App 後端平台，驗證、資料庫、推播與分析","國際行動 App 與原型","依用量計費且綁定平台，大陸無法穩定使用","在主控台建立專案並安裝 CLI"],
+"ch-18.1": "sec-10-3.2.0",
+"ch-18.2": ["開源後端平台，可自架","想自行掌控資料的 App","自架要負責備份與更新","用 Docker 安裝或使用雲端版"],
+"ch-18.3": ["單一執行檔的後端，內含 SQLite、驗證與後台","個人專案與小型 App","無法水平擴展","下載執行檔後 ./pocketbase serve"],
+"sec-19-1.0.1": ["TypeScript 驗證框架，外掛支援組織、2FA 與通行密鑰","自行保管使用者資料的網站","要自行維護資料表與安全更新","npm install better-auth"],
+"sec-19-1.1.0": ["現成登入元件與使用者管理","想快速上線的 SaaS","費用依活躍使用者增加，資料在第三方","npm install @clerk/nextjs"],
+"sec-19-1.1.1": ["企業級身分平台，支援 SSO 與規則","B2B 與企業登入","進階功能費用較高","建立 tenant 與 application"],
+"sec-19-1.2.0": ["開源身分伺服器，支援 OIDC 與 SAML","自架單一登入","部署與升級需要專人維護","docker run quay.io/keycloak/keycloak start-dev"],
+"sec-20-1.0": ["分散式事件串流平台","事件驅動、日誌與資料管線","維運複雜，小型工作佇列用不到","用 Docker 啟動 KRaft 單節點"],
+"sec-20-1.1": ["支援多種路由模式的訊息代理","工作佇列與系統整合","消費者要手動確認並設定死信佇列","docker run rabbitmq:management"],
+"sec-20-2.0": ["以 Redis 為基礎的 Node.js 工作佇列","寄信、轉檔與排程","Redis 要設為不淘汰資料，工作要可重複執行","npm install bullmq"],
+"sec-20-2.1": ["Python 分散式工作佇列","Django 與資料處理的背景工作","設定項目多，工作要冪等","uv add celery"],
+"sec-20-2.6": ["可長時間執行、可恢復的工作流程引擎","訂單、付款等多步驟流程","工作流程程式碼必須具決定性","temporal server start-dev"],
+"sec-21-1.0": ["Next.js 原廠的前端雲，預覽部署與邊緣網路","前端與全端 JavaScript","留意流量與函式費用，設定支出上限","連接 GitHub 儲存庫即可部署"],
+"sec-21-1.1": ["靜態與前端網站託管，表單與函式","行銷網站與 Jamstack","建置分鐘與流量有上限","連接儲存庫或 netlify deploy"],
+"sec-21-1.2": ["邊緣運算與靜態託管，整合 D1、R2 與 KV","全球低延遲服務","執行環境不是完整 Node.js，注意 CPU 限制","npm create cloudflare@latest"],
+"sec-21-2.0": ["簡單的 PaaS，支援網站、資料庫與排程","小型後端","免費方案會休眠","連接儲存庫建立 Web Service"],
+"sec-21-2.1": ["介面直覺的 PaaS","原型與小型產品","依用量計費","railway init 後 railway up"],
+"sec-21-2.4": ["台灣團隊開發的部署平台，中文介面","台灣與亞洲的個人專案","方案與區域先看官網","連接 GitHub 後選擇服務"],
+"sec-21-4.0": ["服務最齊全的雲端平台","企業與大型系統","帳單與權限複雜，先設定預算警示與 MFA","建立帳號並啟用 IAM Identity Center"],
+"sec-21-4.1": ["資料分析、AI 與 Kubernetes 見長","資料與容器應用","專案與計費帳戶要分環境","安裝 gcloud CLI"],
+"sec-21-4.2": ["與 Microsoft 365、Entra ID 整合","企業與 .NET 團隊","資源命名與訂閱要先規劃","安裝 az CLI"],
+"ch-22.0.0": ["以容器封裝應用與相依","開發環境一致與部署","映像要用非 root 使用者與多階段建置","安裝 Docker Desktop 或 OrbStack"],
+"ch-22.1.0": ["容器編排、擴展與自我修復","多服務、需要高可用的團隊","維運成本高，小型專案用 PaaS","本機用 kind 或 minikube 練習"],
+"ch-22.3.0": ["宣告式基礎設施管理","多雲與可重複的環境","授權為 BSL；狀態檔要遠端儲存並鎖定","安裝後 terraform init"],
+"ch-22.5.0": ["高效能網頁伺服器與反向代理","靜態檔案、負載平衡與 TLS","設定錯誤容易造成路徑外洩，改完先 nginx -t","用套件管理員或 Docker 安裝"],
+"ch-22.5.1": ["自動申請與更新 HTTPS 的伺服器","自架網站與小型服務","進階模組要自行編譯","撰寫三行 Caddyfile 即可啟動"],
+"ch-22.5.4": ["阿里以 Nginx 為基礎的分支，加入動態模組與健康檢查","既有阿里體系與高流量站台","版本會落後 Nginx 主線，留意安全更新","從原始碼編譯安裝"],
+"ch-23.0": ["與 GitHub 整合的 CI/CD","GitHub 上的專案","第三方 action 用 commit SHA 鎖定，權限設最小","新增 .github/workflows/ci.yml"],
+"ch-24.0.0": ["分散式版本控制","所有軟體專案","不要改寫已共享的歷史，機密不可提交","git init"],
+"ch-24.1.0": ["程式碼託管、審查、議題與自動化","開源與團隊協作","啟用分支保護與 Dependabot","建立儲存庫並推送"],
+"ch-24.1.4": ["大陸的程式碼託管平台","大陸團隊與開源鏡像","公開儲存庫會經過審核","註冊後可從 GitHub 匯入"],
+"sec-25-1.0": ["以原生 ESM 提供快速開發伺服器，正式版由 Rolldown 打包","大多數前端專案","環境變數只有 VITE_ 開頭會暴露給前端","npm create vite@latest"],
+"sec-25-1.1": ["外掛最完整的打包工具","維護既有大型專案","設定複雜，新專案多用 Vite 或 Rspack","npm install -D webpack webpack-cli"],
+"sec-25-1.3": ["字節跳動以 Rust 開發、相容 Webpack 的打包工具","想加速既有 Webpack 專案","少數外掛不相容，要逐一確認","npm create rsbuild@latest"],
+"sec-25-2.0.0": ["以硬連結節省磁碟，相依嚴格","單體儲存庫與大型專案","隱含相依會報錯，要補進 package.json","corepack enable pnpm"],
+"sec-25-2.1.0": ["Rust 撰寫的 Python 套件、版本與專案管理工具","所有新的 Python 專案","提交 uv.lock 以確保一致","依官網指令安裝後 uv init"],
+"ch-26.0.0": ["可擴充的 JavaScript 與 TypeScript 檢查","前端與 Node.js","新版使用 flat config，舊設定要遷移","npm init @eslint/config@latest"],
+"ch-26.1.0": ["格式化與檢查合一的 Rust 工具","想簡化工具鏈的專案","規則與外掛少於 ESLint","npx @biomejs/biome init"],
+"ch-26.3.0": ["極快的 Python 檢查與格式化工具","所有 Python 專案","逐步啟用規則，避免一次大量改動","uvx ruff check"],
+"ch-27.0.0": ["與 Vite 共用設定的測試框架，相容 Jest API","前端單元與元件測試","DOM 測試要設定 jsdom 或瀏覽器模式","npm install -D vitest"],
+"ch-27.0.1": ["普及的 JavaScript 測試框架","既有專案與 React Native","ESM 支援設定較麻煩","npm install -D jest"],
+"ch-27.1.0": ["Python 測試框架，fixture 與參數化","所有 Python 專案","fixture 範圍要控制，避免測試互相影響","uv add --dev pytest"],
+"ch-27.2.0": ["跨瀏覽器端對端測試，自動等待與追蹤檢視","關鍵使用者流程","用角色選擇器，不要依賴固定等待時間","npm init playwright@latest"],
+"ch-45.2.0": "ch-27.2.0",
+"ch-27.2.1": ["互動式端對端與元件測試","前端團隊","跨網域與多分頁限制較多","npm install -D cypress"],
+"ch-27.5.0": ["以 JavaScript 撰寫負載測試","API 效能驗證","只測試自己有權限的系統","安裝後 k6 run script.js"],
+"ch-28.2.0": ["錯誤追蹤、效能與工作階段重播","正式環境的前後端與 App","設定取樣率並遮蔽個資","npx @sentry/wizard@latest"],
+"ch-28.1.1": ["廠商中立的追蹤、指標與日誌標準","想避免綁定監控廠商","要規劃取樣與屬性數量","安裝對應語言的自動檢測套件"],
+"ch-28.4.0": ["產品分析、功能開關、實驗與重播合一，可自架","新創產品團隊","事件量影響費用","安裝 posthog-js 並設定金鑰"],
+"ch-28.7.4": "ch-28.4.0",
+"ch-28.5.0": ["以事件為基礎的網站與 App 分析","行銷與流量分析","要處理同意模式；大陸訪客資料可能不完整","建立資料串流並透過 GTM 安裝"],
+"x-site.2.3": ["百度的網站分析工具，可看百度搜尋關鍵字與來源","以大陸訪客為主的網站","要在隱私政策揭露，國際訪客載入較慢","註冊後加入追蹤程式碼"],
+"ch-30.0.0": ["卡片、錢包、訂閱、發票與分帳","SaaS 與跨境電商","台灣公司無法直接開通，webhook 要驗簽與冪等","用測試金鑰與 stripe listen 開發"],
+"ch-30.0.1": ["全球知名的電子錢包與收款服務","跨境買家與數位商品","台灣帳號有使用限制，爭議款要預留時間","在開發者後台建立 sandbox 應用"],
+"ch-30.0.6": ["台灣常用金流，支援信用卡、ATM、超商與物流","台灣中小型電商","CheckMacValue 要在後端計算，以背景通知為準","用官方測試商店代號串接"],
+"ch-30.0.7": ["台灣金流服務，支援信用卡、ATM、超商與多種錢包","台灣電商與定期定額","交易資料要以 AES 加密並驗證雜湊","申請測試商店並取得 HashKey 與 HashIV"],
+"ch-30.0.9": ["台灣與日本常用的行動支付","面向 LINE 使用者的商店","付款授權後要呼叫 confirm 才會請款","申請 sandbox 並取得 Channel ID"],
+"ch-30.3.0": ["以開發者體驗為主的寄信 API","交易信與 React Email","要設定 SPF、DKIM 與 DMARC","npm install resend"],
+"ch-30.4.0": ["簡訊、語音、WhatsApp 與驗證","全球通訊","各國發送規範不同，防範簡訊盜刷","取得測試號碼與金鑰"],
+"ch-30.6.1": ["相容 S3 的物件儲存，不收流出費","圖片與檔案下載","部分 S3 進階功能不支援","建立 bucket 後用 S3 SDK 連線"],
+"ch-30.6.0": ["業界標準的物件儲存","檔案、備份與資料湖","封鎖公開存取，用預簽網址上傳","建立 bucket 並設定 IAM 權限"],
+"ch-30.9.0": ["全球地圖、地點與路線 API","台灣與海外的地圖功能","金鑰要限制來源並設定配額；大陸無法使用","啟用帳單與 Maps JavaScript API"],
+"ch-30.9.2": ["輕量的網頁地圖函式庫","簡單標記與圖磚地圖","向量圖磚與 3D 請用 MapLibre","npm install leaflet"],
+"ch-30.9.3": ["開源向量地圖渲染，支援 3D 地形","自選圖資的網站與 App","圖磚與地理編碼要另找來源","npm install maplibre-gl"],
+"ch-30.9.1": ["自訂樣式的地圖平台","重視視覺的地圖","GL JS v2 以後需要 token 並計費","npm install mapbox-gl"],
+"ch-30.10.0": ["自動重連、房間與廣播的即時通訊函式庫","聊天與通知","多台伺服器要用 Redis adapter；與純 WebSocket 不相容","npm install socket.io"],
+"ch-31.0.0": ["以 VS Code 為基礎的 AI 編輯器","日常開發與重構","AI 產生的程式碼仍要審查與測試","下載後匯入 VS Code 設定"],
+"ch-35.0.1": "ch-31.0.0",
+"ch-31.0.1": ["編輯器內的補全、對話與代理","使用 GitHub 的團隊","確認組織的資料與授權政策","在編輯器安裝擴充並登入"],
+"ch-31.1.0": ["在終端機、IDE 與網頁執行的程式代理","跨檔案修改、除錯與自動化","先看差異再合併，權限依需要開放","依官網指令安裝後在專案目錄執行 claude"],
+"ch-32.0.0": ["OpenAI 官方 SDK，也常用來連接相容 API","LLM 應用","金鑰只放後端，設定逾時與用量上限","npm install openai 或 uv add openai"],
+"ch-32.0.1": ["Claude 模型的官方 SDK，支援工具使用與串流","對話、代理與文件分析","金鑰只放後端，善用提示快取降低成本","npm install @anthropic-ai/sdk"],
+"ch-32.1.0": ["統一多家模型的 TypeScript SDK，含串流 UI","Next.js 等前端的 AI 功能","主版本更新快，升級前看遷移指南","npm install ai"],
+"ch-32.2.0": ["LLM 整合元件與可持久化的代理圖","多步驟代理與 RAG","抽象較多，簡單呼叫直接用模型 SDK","uv add langgraph"],
+"ch-32.2.1": ["以資料連接與檢索為主的 LLM 框架","文件問答","先建立評估資料再調整檢索","uv add llama-index"],
+"ch-32.3.0": ["讓 AI 應用連接工具與資料的開放協定","提供工具給多種 AI 用戶端","只連接可信任的伺服器，工具要限制權限","用官方 SDK 建立伺服器，以 MCP Inspector 測試"],
+"ch-32.4.0": ["一行指令在本機執行開放權重模型","開發測試與離線使用","高併發服務改用 vLLM；不要把埠口暴露到公網","安裝後 ollama run 模型名稱"],
+"ch-32.4.3": ["高吞吐量的 LLM 推論伺服器","正式環境自架模型","需要足夠的 GPU 記憶體","uv pip install vllm 後 vllm serve"],
+"ch-32.5.0": ["模型、資料集與展示空間平台","尋找與分享模型","檢查授權與模型來源，優先使用 safetensors","安裝 huggingface_hub 並登入"],
+"ch-32.8.0": ["主流深度學習框架","研究、訓練與微調","CUDA 版本要對應，端側部署用 ExecuTorch","依官網選擇器產生安裝指令"],
+"ch-32.8.1": ["Google 的機器學習框架","既有專案與完整部署流程","新研究多以 PyTorch 為主；行動端改用 LiteRT","uv add tensorflow"],
+"ch-32.8.2": ["傳統機器學習工具箱","分類、迴歸與分群","前處理要放進 Pipeline 以免資料外洩","uv add scikit-learn"],
+"ch-32.8.4": ["表格資料處理","資料清理與分析","資料量大時改用 Polars 或 DuckDB","uv add pandas"],
+"ch-41.4.0": "ch-32.8.4",
+"ch-42.3.4": "ch-32.8.4",
+"ch-33.1.0": ["可自架的流程自動化工具，支援 AI 節點","串接各種服務","授權限制轉售；自架要保護憑證","npx n8n 或用 Docker"],
+"ch-34.0.0": ["協作式 UI 設計與原型工具","設計與工程協作","善用變數與 Dev Mode 對應設計 token","在瀏覽器建立檔案"],
+"ch-35.0.0": ["擴充豐富的免費編輯器","大多數語言","擴充過多會變慢，只裝可信任的擴充","官網下載"],
+"ch-35.2.0": ["Android 官方 IDE，含模擬器與剖析工具","Android 與 KMP","記憶體需求高，建議 16 GB 以上","官網下載後安裝 SDK"],
+"ch-35.2.1": ["Apple 平台官方 IDE","iOS 與 macOS","只能在 Mac 執行，上架有最低版本要求","從 App Store 安裝"],
+"ch-39.0": ["跨平台遊戲引擎，2D、3D 與 XR，使用 C#","手遊、獨立遊戲與互動展示","注意授權方案與營收門檻；大陸小遊戲與鴻蒙使用團結引擎","安裝 Unity Hub 並選擇 LTS 版本"],
+"ch-39.1": ["免費開源引擎，GDScript 與 C#","2D 與中小型 3D 遊戲","主機平台移植要靠第三方","官網下載單一執行檔"],
+"ch-39.2": ["高畫質 3D 引擎，藍圖與 C++","3A、影視與建築視覺化","硬體需求高，營收超過門檻要付權利金","從 Epic Games Launcher 安裝"],
+"ch-39.3": ["HTML5 2D 遊戲框架","網頁小遊戲與教學","大型 3D 不適合","npm create @phaserjs/game@latest"],
+"ch-39.12.3": ["兩大遊戲音效中介軟體，事件式觸發與自適應音樂。FMOD 較容易上手，Wwise 功能較深","音效需求超過引擎內建能力的遊戲","都有小型團隊免費方案，超過預算或營收門檻要付費","先用官方 Unity 或 Unreal 範例專案試做"],
+"ch-39.13.0": ["雲端多人連線服務，有 Fusion、Quantum 與 PUN","手遊與中小型多人遊戲","依同時上線人數計費，大陸要使用專屬版本","建立 App ID 並匯入 SDK"],
+"ch-39.12.4": ["Steam 的成就、雲端存檔、好友與上架工具","PC 遊戲發行","每款要付上架費用，並預留審核時間","註冊 Steamworks 合作夥伴"],
+"x-unity.0.0": ["Unity 跨平台渲染管線","手機、Switch 與大多數新專案","內建管線的 shader 要轉換","建立專案時選 URP 範本"],
+"x-unity.0.5": ["Unity 的資源位址化與遠端載入","需要分包或熱更新資源的遊戲","載入後要釋放 handle，避免記憶體洩漏","用 Package Manager 安裝"],
+"x-unity.3.0": ["Unity 補間動畫外掛","UI 與簡單動作","物件銷毀時要終止動畫","從 Asset Store 匯入並執行設定"],
+"x-unity.3.1": ["Unity 的低配置 async/await","取代 Coroutine","一定要傳入取消權杖","透過 Git URL 或 OpenUPM 安裝"],
+"ch-40.1.0": ["內建 Wi-Fi 與藍牙的低價微控制器","物聯網與感測器","電源與腳位限制要看資料手冊","用 Arduino IDE 或 ESP-IDF 燒錄"],
+"ch-40.0.0": ["可執行 Linux 的單板電腦","閘道、媒體中心與教學","SD 卡容易損壞，重要用途改用 SSD","用 Raspberry Pi Imager 寫入系統"],
+"ch-40.3.0": ["輕量的發布訂閱協定","物聯網訊息","要使用 TLS 與帳密，依需求選 QoS","用 Mosquitto 在本機測試"],
+"ch-40.4.1": ["大陸團隊 EMQ 開發的大規模 MQTT 平台","大量裝置連線","5.9 起授權改為 BSL，叢集使用前先看條款","docker run emqx/emqx"],
+"ch-41.0.0": ["以 Python 定義的工作流程排程","資料管線","不適合即時串流；DAG 檔內避免重運算","用官方 Docker Compose 啟動"],
+"ch-41.1.0": ["以 SQL 管理資料轉換、測試與文件","資料倉儲建模","模型分層與命名要先約定","uv add dbt-core 加上對應的 adapter"],
+"ch-41.3.0": ["分散式批次與串流運算","大量資料處理","小資料用 DuckDB 或 Polars 更快","uv add pyspark"],
+"ch-41.8.0": ["簡單好用的開源 BI","內部報表","連接唯讀帳號，並控制權限","docker run metabase/metabase"],
+"ch-38.0.0": ["以太坊智慧合約語言","EVM 鏈上應用","部署後難以修改，上線前要測試與稽核","安裝 Foundry 後 forge init"],
+"ch-38.1.0": ["Rust 撰寫的合約開發與測試工具","Solidity 專案","主網私鑰不可放在檔案","依官網安裝 foundryup"],
+"ch-30.4.3": ["官方帳號的訊息、圖文選單與 webhook","台灣客服與通知","主動推播有則數費用；LINE Notify 已停止服務","在 LINE Developers 建立 channel 並驗證簽章"],
+"ch-44.0.0": "ch-30.4.3",
+"ch-45.2.1": ["控制 Chrome 的 Node.js 函式庫","截圖、PDF 與自動化","遵守網站條款與 robots，部署要準備瀏覽器","npm install puppeteer"],
+"ch-45.1.0": ["Python 爬蟲框架，管線與中介層完整","大量結構化擷取","控制速度並遵守網站規範；動態頁面要搭配瀏覽器","uv add scrapy"],
+"x-site.1.0": ["不改程式碼即可管理追蹤標籤","行銷追蹤","權限要管控，任意自訂 HTML 等於可執行程式碼","建立容器並加入兩段程式碼"],
+"x-site.2.0": ["追蹤 Meta 廣告成效與再行銷","Facebook 與 Instagram 投放","需要使用者同意，建議搭配 Conversions API","在事件管理工具建立資料集"],
+"x-site.4.0": ["免費的熱圖與工作階段重播","改善網站體驗","要遮蔽敏感欄位並告知使用者","建立專案並加入程式碼"],
+"sec-21-4.4": ["大陸三大雲端平台：阿里雲產品最齊全，騰訊雲與微信、音視訊、遊戲整合佳，華為雲常見於政企與鴻蒙生態","在大陸提供服務的網站、App 與小程序後端","大陸節點需要 ICP 備案與實名認證；大陸站與國際站的帳號、金鑰分開，金鑰改用子帳號","完成實名認證後，先用輕量伺服器或函式運算試做"]
+};
+/* 安裝指令 */
+RM.mindI = {"x-react.0.0":"npm install @tanstack/react-router","x-react.0.1":"npm install wouter","x-react.0.2":"npm install @tanstack/react-table","x-react.0.3":"npm install @tanstack/react-virtual","x-react.0.4":"npm install react-virtuoso","x-react.0.5":"npm install ag-grid-community","x-react.1.0":"npm install @dnd-kit/react","x-react.1.1":"npm install cmdk","x-react.1.2":"npm install sonner","x-react.1.3":"npm install vaul","x-react.1.4":"npm install embla-carousel","x-react.1.5":"npm install react-day-picker","x-react.1.6":"npm install @xyflow/react","x-react.1.7":"npm install @floating-ui/react","x-react.2.0":"npm install class-variance-authority","x-react.2.1":"npm install tailwind-merge","x-react.2.2":"npm install clsx","x-react.2.3":"npm install tw-animate-css","x-react.3.0":"npm install usehooks-ts","x-react.3.1":"npm install immer","x-react.3.2":"npm install nuqs","x-react.3.3":"npm install react-error-boundary","x-react.3.4":"npm install react-scan","x-vue.0":"npm install vue-router","x-vue.2":"npm install @pinia/colada","x-vue.3":"npm install reka-ui","x-vue.5":"npm install quasar","x-vue.6":"npm install @nuxt/content","x-vue.7":"npm install @nuxt/image","x-vue.8":"npm install @vue/test-utils","x-vue.9":"npm install unplugin-vue-components","x-weblib.0.1":"npm install lexical","x-weblib.0.2":"npm install prosemirror-view","x-weblib.0.3":"npm install quill","x-weblib.0.4":"npm install slate","x-weblib.0.5":"npm install @codemirror/view","x-weblib.0.6":"npm install monaco-editor","x-weblib.1.0":"npm install shiki","x-weblib.1.1":"npm install react-markdown","x-weblib.1.2":"npm install @mdx-js/mdx","x-weblib.1.3":"npm install markdown-it","x-weblib.1.4":"npm install katex","x-weblib.1.5":"npm install dompurify","x-weblib.2.0":"npm install date-fns","x-weblib.2.1":"npm install dayjs","x-weblib.2.2":"npm install luxon","x-weblib.2.3":"npm install es-toolkit","x-weblib.2.4":"npm install lodash","x-weblib.2.5":"npm install rxjs","x-weblib.2.6":"npm install nanoid","x-weblib.2.7":"npm install fuse.js","x-weblib.3.0":"npm install dexie","x-weblib.3.2":"npm install @automerge/automerge","x-weblib.3.3":"npm install @tanstack/db","x-weblib.3.4":"npm install comlink","x-weblib.4.0":"npm install hls.js","x-weblib.4.1":"npm install video.js","x-weblib.4.2":"npm install wavesurfer.js","x-weblib.4.3":"npm install tone","x-weblib.4.4":"npm install swiper","x-weblib.4.5":"npm install lenis","x-weblib.4.6":"npm install animejs","x-weblib.4.7":"npm install @rive-app/canvas","x-weblib.4.8":"npm install konva","x-weblib.4.9":"npm install fabric","x-weblib.4.10":"npm install @fullcalendar/core","ch-09.3.1":"npm install deck.gl","ch-09.3.2":"npm install react-map-gl","ch-09.3.3":"npm install @turf/turf","ch-09.3.4":"npm install cesium","ch-09.3.5":"npm install h3-js","x-flutter.7.0":"flutter pub add signals","x-flutter.7.1":"flutter pub add flutter_hooks","x-flutter.7.2":"flutter pub add flutter_svg","x-flutter.7.3":"flutter pub add fl_chart","x-flutter.7.4":"flutter pub add lottie","x-flutter.7.5":"flutter pub add rive","x-flutter.7.6":"flutter pub add flutter_animate","x-flutter.7.7":"flutter pub add image_picker","x-flutter.7.8":"flutter pub add camera","x-flutter.7.9":"flutter pub add mobile_scanner","x-flutter.7.10":"flutter pub add webview_flutter","x-flutter.7.11":"flutter pub add url_launcher","x-flutter.7.12":"flutter pub add share_plus","x-flutter.7.13":"flutter pub add connectivity_plus","x-flutter.7.14":"flutter pub add local_auth","x-flutter.7.15":"flutter pub add just_audio","x-flutter.7.16":"flutter pub add video_player","x-flutter.7.17":"flutter pub add workmanager","x-flutter.7.18":"flutter pub add app_links","x-flutter.7.19":"flutter pub add supabase_flutter","x-flutter.7.20":"flutter pub add purchases_flutter","x-flutter.7.21":"flutter pub add sentry_flutter","x-flutter.7.22":"flutter pub add pigeon","x-flutter.7.23":"flutter pub add flutter_rust_bridge","x-flutter.7.24":"flutter pub add very_good_analysis","x-flutter.7.25":"flutter pub add widgetbook","x-rn.11.0":"npm install react-native-screens","x-rn.11.1":"npm install react-native-safe-area-context","x-rn.11.2":"npm install @shopify/react-native-skia","x-rn.11.3":"npm install react-native-svg","x-rn.11.4":"npm install @gorhom/bottom-sheet","x-rn.11.5":"npm install tamagui","x-rn.11.6":"npm install react-native-paper","x-rn.11.7":"npm install react-native-unistyles","x-rn.11.8":"npm install react-native-keyboard-controller","x-rn.11.9":"npm install @legendapp/list","x-rn.11.10":"npm install expo-sqlite","x-rn.11.11":"npm install expo-secure-store","x-rn.11.12":"npm install expo-image","x-rn.11.13":"npm install expo-updates","x-rn.11.14":"npm install @react-native-async-storage/async-storage","x-rn.11.15":"npm install react-native-nitro-modules","x-rn.11.16":"npm install @testing-library/react-native","x-node.0.0":"npm install pino","x-node.0.1":"npm install winston","x-node.0.2":"npm install @t3-oss/env-core","x-node.0.3":"npm install dotenv","x-node.1.0":"npm install helmet","x-node.1.1":"npm install jose","x-node.1.2":"npm install argon2","x-node.1.3":"npm install @simplewebauthn/server","x-node.1.4":"npm install rate-limiter-flexible","x-node.1.5":"npm install @arcjet/node","x-node.2.0":"npm install pg","x-node.2.1":"npm install postgres","x-node.2.2":"npm install ioredis","x-node.2.3":"npm install kafkajs","x-node.2.4":"npm install pg-boss","x-node.2.5":"npm install croner","x-node.3.0":"npm install nodemailer","x-node.3.1":"npm install multer","x-node.3.2":"npm install undici","x-node.3.3":"npm install effect","x-node.3.4":"npm install tsx","x-node.3.6":"npm install @graphql-codegen/cli","x-node.3.7":"npm install openapi-typescript","x-node.3.8":"npm install orval","x-node.3.9":"npm install testcontainers","x-python.0":"uv add uvicorn","x-python.1":"uv add gunicorn","x-python.2":"uv add granian","x-python.3":"uv add starlette","x-python.4":"uv add httpx","x-python.5":"uv add aiohttp","x-python.6":"uv add asyncpg","x-python.7":"uv add psycopg","x-python.8":"uv add pydantic-settings","x-python.9":"uv add taskiq","x-python.10":"uv add apscheduler","x-python.11":"uv add structlog","x-python.12":"uv add loguru","x-python.13":"uv add tenacity","x-python.14":"uv add typer","x-python.15":"uv add rich","x-python.16":"uv add authlib","x-python.17":"uv add pillow","x-python.18":"uv add streamlit","x-python.19":"uv add gradio","x-python.20":"uv add reflex","x-python.21":"uv add hypothesis","x-python.22":"uv add channels","x-python.23":"uv add django-debug-toolbar","x-python.24":"uv add django-filter","x-python.25":"uv add drf-spectacular","x-php.0":"composer require livewire/livewire","x-php.1":"composer require inertiajs/inertia-laravel","x-php.2":"composer require laravel/octane","x-php.3":"composer require laravel/scout","x-php.4":"composer require laravel/cashier","x-php.5":"composer require laravel/pulse","x-php.6":"composer require laravel/telescope","x-php.7":"composer require laravel/pennant","x-php.8":"composer require laravel/passport","x-php.9":"composer require laravel/sail","x-php.10":"composer require spatie/laravel-permission","x-php.11":"composer require spatie/laravel-medialibrary","x-php.12":"composer require spatie/laravel-data","x-php.13":"composer require barryvdh/laravel-debugbar","x-php.14":"composer require guzzlehttp/guzzle","x-php.15":"composer require monolog/monolog","x-php.16":"composer require nesbot/carbon","x-php.17":"composer require rector/rector","x-php.18":"composer require api-platform/core","x-go.0":"go get github.com/spf13/cobra","x-go.1":"go get github.com/spf13/viper","x-go.2":"go get go.uber.org/zap","x-go.3":"go get github.com/rs/zerolog","x-go.4":"go get github.com/jackc/pgx/v5","x-go.5":"go get github.com/redis/go-redis/v9","x-go.6":"go get github.com/stretchr/testify","x-go.7":"go get github.com/go-playground/validator/v10","x-go.8":"go get go.uber.org/fx","x-go.9":"go get github.com/a-h/templ","x-go.10":"go get connectrpc.com/connect","x-go.11":"go get github.com/pressly/goose/v3","x-go.12":"go get github.com/hibiken/asynq","x-go.13":"go get github.com/riverqueue/river","x-go.14":"go get github.com/charmbracelet/bubbletea","x-go.15":"go get github.com/danielgtaylor/huma/v2","x-rust.0":"cargo add tokio","x-rust.1":"cargo add serde","x-rust.2":"cargo add tower","x-rust.3":"cargo add reqwest","x-rust.4":"cargo add tonic","x-rust.5":"cargo add tracing","x-rust.6":"cargo add anyhow","x-rust.7":"cargo add thiserror","x-rust.8":"cargo add clap","x-rust.9":"cargo add rayon","x-rust.10":"cargo add leptos","x-rust.11":"cargo add dioxus","x-rust.12":"cargo add ratatui","x-rust.13":"cargo add wasm-bindgen","x-rust.14":"cargo add pyo3","x-dotnet.3":"dotnet add package mediatr","x-dotnet.4":"dotnet add package masstransit","x-dotnet.5":"dotnet add package polly","x-dotnet.6":"dotnet add package serilog","x-dotnet.7":"dotnet add package fluentvalidation","x-dotnet.8":"dotnet add package hangfire","x-dotnet.9":"dotnet add package refit","x-dotnet.10":"dotnet add package yarp.reverseproxy","x-dotnet.11":"dotnet add package mudblazor","x-ruby.0":"bundle add turbo-rails","x-ruby.1":"bundle add stimulus-rails","x-ruby.2":"bundle add devise","x-ruby.3":"bundle add pundit","x-ruby.4":"bundle add rspec","x-ruby.5":"bundle add rubocop","x-ruby.6":"bundle add solid_queue","x-ruby.7":"bundle add kamal","x-ruby.8":"bundle add puma","ch-28.6.3":"npm install web-vitals","ch-26.0.4":"npm install knip","ch-26.0.5":"npm install typescript-eslint","ch-26.0.6":"npm install dependency-cruiser","ch-26.0.7":"npm install publint","ch-27.6.4":"npm install backstopjs","ch-32.0.3":"npm install @mistralai/mistralai","ch-32.0.4":"npm install cohere-ai","ch-32.0.5":"npm install ollama","ch-32.2.4":"uv add openai-agents","ch-32.2.5":"uv add claude-agent-sdk","ch-32.2.6":"uv add google-adk","ch-32.2.7":"uv add agent-framework","ch-32.2.8":"uv add crewai","ch-32.2.9":"uv add haystack-ai","ch-32.2.10":"uv add dspy","ch-32.2.11":"uv add smolagents","ch-32.2.12":"uv add agno","ch-32.2.13":"uv add semantic-kernel","ch-32.3.2":"uv add fastmcp","ch-32.3.3":"npm install @modelcontextprotocol/inspector","ch-32.4.6":"npm install @huggingface/transformers","ch-32.4.7":"npm install @mlc-ai/web-llm","ch-32.6.3":"uv add docling","ch-32.6.4":"uv add unstructured","ch-32.6.5":"uv add markitdown","ch-32.6.6":"uv add ragas","ch-32.6.7":"uv add sentence-transformers","ch-32.7.4":"npm install promptfoo","ch-32.7.5":"uv add deepeval","ch-32.7.6":"uv add arize-phoenix","ch-32.7.7":"uv add opik","ch-32.8.6":"uv add transformers","ch-32.8.7":"uv add peft","ch-32.8.8":"uv add unsloth","ch-32.8.9":"uv add jax","ch-32.8.10":"uv add keras","ch-32.8.11":"uv add xgboost","ch-32.8.12":"uv add lightgbm","ch-32.8.13":"uv add mlflow","ch-32.8.14":"uv add wandb","ch-32.8.15":"uv add onnxruntime","ch-32.8.16":"uv add ultralytics","ch-32.8.17.0":"npm install @assistant-ui/react","ch-32.8.17.1":"npm install @copilotkit/react-core","ch-32.8.17.2":"uv add livekit-agents","ch-32.8.17.3":"uv add pipecat-ai","ch-32.8.17.5":"npm install @elevenlabs/elevenlabs-js","ch-32.8.17.6":"uv add instructor","ch-36.6.7":"npm install @lingui/core","ch-36.6.8":"npm install @jsverse/transloco","ch-39.15.0":"npm install @dimforge/rapier3d","ch-39.15.1":"npm install matter-js","ch-39.15.3":"npm install kaplay","ch-39.15.4":"npm install excalibur","ch-39.15.5":"npm install howler","ch-39.15.6":"npm install bitecs","ch-38.2.5":"npm install @solana/kit","ch-38.2.6":"npm install @privy-io/react-auth","ch-42.5.1":"npm install html-to-image","ch-42.5.2":"npm install html2canvas","ch-44.5.1":"npm install baileys","ch-44.4.2":"npm install @microsoft/agents-hosting","ch-45.0.2":"uv add lxml","ch-45.0.3":"uv add selectolax","ch-45.0.4":"uv add curl-cffi","ch-45.1.2":"uv add crawl4ai","ch-45.1.3":"go get github.com/gocolly/colly/v2","ch-41.4.3":"uv add pyarrow","ch-41.4.4":"uv add dask","ch-41.4.5":"uv add ibis-framework","x-site.1.3":"npm install @qwik.dev/partytown","x-site.2.6":"npm install @segment/analytics-next","x-site.3.3":"npm install @grafana/faro-web-sdk","x-site.4.3":"npm install rrweb","x-site.5.5":"npm install prebid.js","x-weblib.5.0":"npm install core-js","x-weblib.5.1":"npm install highlight.js","x-weblib.5.2":"npm install prismjs","x-weblib.5.3":"npm install marked","x-weblib.5.4":"npm install xregexp","x-weblib.5.5":"npm install @loadable/component","x-weblib.5.6":"npm install lit-html","x-weblib.5.7":"npm install lit-element","x-weblib.5.8":"npm install @noble/hashes","x-weblib.5.10":"npm install crypto-js","sec-25-1.11":"npm install @module-federation/enhanced"};
 
 </script>
 <script>/* data/blueprints.js */
@@ -9437,6 +10024,7 @@ core/mvi/src/main/java/com/example/mvi/
 /* 版本紀錄：最新的放最上面，頁尾與匯出檔會自動使用第一筆。
    第一碼：通過規則或資料格式改變；第二碼：新增功能或內容；第三碼：修正錯誤 */
 RM.versions = [
+{ v: "3.5.0", day: "2026-12-25", t: "加入第三方 SDK 與中國大陸生態，並附完整介紹", items: ["新增「第三方 SDK」：地圖、支付、登入、推播、分析、崩潰監控、音視訊、遊戲音效、端側 AI、儲存、廣告與安全，每類都分成中國大陸與國際", "新增「中國大陸生態」：小程序、前端、後端、資料庫、AI、遊戲與上線合規", "心智圖加上地區標示與篩選，可只看中國大陸，或排除大陸項目", "553 個項目有完整介紹：能做什麼、適合情境、注意事項與開始使用", "其他套件補上安裝指令與同類項目"] },
 { v: "3.4.0", day: "2026-12-25", t: "心智圖加入 480 個套件與工具", items: ["新增 React、Vue、網頁函式庫、Kotlin Multiplatform、Node.js、Python、Laravel、Java、Go、Rust、.NET、Ruby 與 Elixir 等 12 個套件分類", "補強 Flutter、React Native、AI 應用、資料庫、Kubernetes、可觀測性、安全、地圖、Unity 與 Godot 等分支", "新增網站交付、追蹤與廣告分類：CDN、標籤管理、行銷像素、RUM、熱圖、廣告聯播與機器人防護", "標出授權變更、改名或已停止更新的套件"] },
 { v: "3.3.0", day: "2026-12-25", t: "技術棧心智圖與架構檔案樹", items: ["新增技術棧心智圖：把技術棧總覽的全部章節變成可展開、搜尋與縮放的圖，手機預設顯示清單", "加入 165 個 App 與 Unity 套件，包含 GetX、Google Play services、Jetpack、Firebase、FCM", "新增架構與檔案樹：29 種網站、App、後端與遊戲架構，附可複製的檔案樹與 MVC、MVVM、MVI 等比較"] },
 { v: "3.2.1", day: "2026-12-23", t: "選項長度不再洩漏答案", items: ["改寫近千題單選題的錯誤選項，正解是最長選項的比例從 75% 降到 8%", "替換意思重複的錯誤選項", "題目、正解與解析都沒有變動，既有進度不受影響"] },
@@ -10516,8 +11104,11 @@ function bindStack() { const s = $("#st-sel"); if (s) s.onchange = () => { locat
 
 /* ---------------- 技術棧心智圖 ---------------- */
 const MD = {}, MNAME = {};
+const MRG = {}; Object.entries(RM.mindR).forEach(([k, v]) => v.forEach(i => { MRG[i] = k; }));
+const MRT = { cn: "中國大陸", cx: "大陸開發、國際通用" };
+const mX = n => { const x = RM.mindX[n.id]; return typeof x === "string" ? RM.mindX[x] : x; };
 const mAdd = (a, p) => {
-  const n = { id: a[0], t: a[1], d: a[2], u: a[4] || "", nw: a.length > 4, p, dep: p ? p.dep + 1 : 0, k: [] };
+  const n = { id: a[0], t: a[1], d: a[2], u: a[4] || "", nw: a.length > 4, r: MRG[a[0]] || "", p, dep: p ? p.dep + 1 : 0, k: [] };
   MD[n.id] = n; n.k = a[3].map(x => mAdd(x, n));
   if (!n.k.length) { const s = n.t.replace(/（.*$/, ""); MNAME[n.t] = MNAME[n.t] || n; MNAME[s] = MNAME[s] || n; }
   return n;
@@ -10526,17 +11117,17 @@ const MROOT = mAdd(["root", "2026 全端開發技術棧", "", RM.mind], null);
 const mLeaves = n => n.k.length ? n.k.reduce((a, x) => a + mLeaves(x), 0) : 1;
 Object.values(MD).forEach(n => { n.c = mLeaves(n); });
 const MPARTS = MROOT.k.map(n => n.id), MALL = Object.values(MD);
-const MM = { open: new Set(["root", ...MPARTS]), sel: "", q: "", only: false, mode: "", zoom: 1, vis: null };
+const MM = { open: new Set(["root", ...MPARTS]), sel: "", q: "", only: false, reg: "", mode: "", zoom: 1, vis: null };
 const mPath = n => { const r = []; for (let p = n.p; p && p.p; p = p.p) r.unshift(p); return r; };
 const mChap = n => [n, ...mPath(n).reverse()].find(x => (RM.stackToc || []).some(t => t[0] === x.id));
 const mMode = () => MM.mode || (matchMedia("(max-width:900px)").matches ? "list" : "map");
 function mFilter() {
   const q = MM.q.trim().toLowerCase();
-  if (!q && !MM.only) { MM.vis = null; return 0; }
+  if (!q && !MM.only && !MM.reg) { MM.vis = null; return 0; }
   MM.vis = new Set(["root"]); let hits = 0;
   const add = n => { for (let x = n; x; x = x.p) MM.vis.add(x.id); };
   MALL.forEach(n => {
-    if (n === MROOT || (MM.only && !n.nw)) return;
+    if (n === MROOT || (MM.only && !n.nw) || (MM.reg && (n.k.length || (MM.reg === "no" ? n.r : n.r !== MM.reg)))) return;
     if (q ? (n.t + " " + (n.k.length ? "" : n.d)).toLowerCase().includes(q) : !n.k.length) { hits++; add(n); }
   });
   return hits;
@@ -10550,7 +11141,7 @@ const mLab = n => n.t.length > 34 ? n.t.slice(0, 32) + "…" : n.t;
 function mLayout() {
   const out = [], H = d => d === 0 ? 48 : d === 1 ? 38 : 28, GAP = 7;
   const size = n => {
-    n.w = Math.ceil(mText(mLab(n), n.dep === 0 ? "800 18px" : n.dep === 1 ? "700 16px" : "600 14px")) + 24 + (n.dep && n.k.length ? 32 : 0); n.h = H(n.dep);
+    n.w = Math.ceil(mText(mLab(n), n.dep === 0 ? "800 18px" : n.dep === 1 ? "700 16px" : "600 14px")) + 24 + (n.dep && n.k.length ? 32 : 0) + (n.r ? 26 : 0); n.h = H(n.dep);
     const ks = mOpen(n) ? mKids(n) : []; n.sh = Math.max(n.h, ks.reduce((a, x) => a + size(x), 0) + GAP * Math.max(0, ks.length - 1));
     return n.sh;
   };
@@ -10577,7 +11168,7 @@ function mSVG() {
   }).join("");
   const nd = mL.out.map(n => {
     const has = n.k.length > 0, op = mOpen(n), cls = `mn d${Math.min(n.dep, 3)} ${has ? "" : "leaf"} ${n.nw ? "new" : ""} ${MM.sel === n.id ? "sel" : ""}`;
-    return `<g class="${cls}" data-m="${esc(n.id)}" ${n.dep ? `tabindex="0" role="button" ${has ? `aria-expanded="${op}"` : ""} aria-label="${esc(n.t)}${has ? `，${n.c} 項` : ""}${n.nw ? "，新增" : ""}"` : ""}><title>${esc(n.t)}${n.d ? "\n" + esc(n.d) : ""}</title><rect x="${n.x}" y="${n.y - n.h / 2}" width="${n.w}" height="${n.h}"/><text x="${n.dep ? n.x + 12 : n.x + n.w / 2}" y="${n.y + 5}" ${n.dep ? "" : 'text-anchor="middle"'}>${esc(mLab(n))}</text>${has && n.dep ? `<text class="ct" x="${n.x + n.w - 8}" y="${n.y + 4}" text-anchor="end">${op ? "−" : "+" + n.c}</text>` : ""}</g>`;
+    return `<g class="${cls}" data-m="${esc(n.id)}" ${n.dep ? `tabindex="0" role="button" ${has ? `aria-expanded="${op}"` : ""} aria-label="${esc(n.t)}${has ? `，${n.c} 項` : ""}${n.r ? "，" + MRT[n.r] : ""}${n.nw ? "，新增" : ""}"` : ""}><title>${esc(n.t)}${n.d ? "\n" + esc(n.d) : ""}</title><rect x="${n.x}" y="${n.y - n.h / 2}" width="${n.w}" height="${n.h}"/><text x="${n.dep ? n.x + 12 : n.x + n.w / 2}" y="${n.y + 5}" ${n.dep ? "" : 'text-anchor="middle"'}>${esc(mLab(n))}</text>${n.r ? `<g class="rg ${n.r}"><rect x="${n.x + n.w - (has ? 58 : 27)}" y="${n.y - 10}" width="20" height="20"/><text x="${n.x + n.w - (has ? 48 : 17)}" y="${n.y + 5}" text-anchor="middle">陸</text></g>` : ""}${has && n.dep ? `<text class="ct" x="${n.x + n.w - 8}" y="${n.y + 4}" text-anchor="end">${op ? "−" : "+" + n.c}</text>` : ""}</g>`;
   }).join("");
   return `<svg id="msvg" width="${mL.w * MM.zoom}" height="${mL.h * MM.zoom}" viewBox="0 0 ${mL.w} ${mL.h}" role="group" aria-label="技術棧心智圖">${ed}${nd}</svg>`;
 }
@@ -10585,24 +11176,34 @@ const mLinks = n => {
   const f = RM.fws.find(x => x.t.toLowerCase() === n.t.toLowerCase()), c = mChap(n), bs = RM.bps.filter(b => b.libs.includes(n.t));
   return [n.u ? `<a href="${esc(n.u)}" target="_blank" rel="noopener">官方文件 ↗</a>` : "", f ? `<a href="#fw-${f.id}">框架圖鑑</a>` : "", c ? `<a href="#stack-${c.id}">讀「${esc(c.t)}」</a>` : "", ...bs.slice(0, 4).map(b => `<a href="#bp-${b.id}">檔案樹：${esc(b.t)}</a>`)].filter(Boolean);
 };
+const mTag = n => n.r ? `<span class="rgt ${n.r}">陸</span> <span class="muted">${MRT[n.r]}</span>` : "";
+/* 介紹：手寫欄位、安裝指令與同組項目 */
+function mInfo(n) {
+  if (n.k.length) return "";
+  const x = mX(n), c = RM.mindI[n.id], sib = x || n.nw ? n.p.k.filter(y => y !== n && !y.k.length).slice(0, 8) : [];
+  const rows = [...(x ? [["能做什麼", x[0]], ["適合", x[1]], ["注意", x[2]], ["開始使用", x[3]]] : []), ...(c ? [["安裝", c]] : [])].map(([a, b]) => `<dt>${a}</dt><dd>${a === "安裝" ? `<code>${esc(b)}</code>` : esc(b)}</dd>`);
+  if (sib.length) rows.push(`<dt>同類</dt><dd>${sib.map(y => `<a href="#mind-${esc(y.id)}">${esc(y.t)}</a>`).join("、")}</dd>`);
+  return rows.length ? `<dl class="minfo">${rows.join("")}</dl>` : "";
+}
 function mPanel() {
   const n = MD[MM.sel];
-  if (!n || n === MROOT) return `<h3>點選節點</h3><p>有數字的節點可以展開，點最外層的技術會顯示說明與連結。</p><p><span class="newtag">紅框</span>是文件以外新增的 ${RM.mindNew} 個套件與工具。</p>`;
+  if (!n || n === MROOT) return `<h3>點選節點</h3><p>有數字的節點可以展開，點最外層的技術會顯示說明與連結。</p><p><span class="newtag">紅框</span>是文件以外新增的 ${RM.mindNew} 個套件與工具。</p><p><span class="rgt cn">陸</span> 主要用於中國大陸<br><span class="rgt cx">陸</span> 大陸團隊開發，國際也通用</p>`;
   const ls = mLinks(n);
-  return `<p class="muted" style="margin:0">${mPath(n).map(p => esc(p.t)).join(" ／ ")}</p><h3>${esc(n.t)}</h3>${n.nw ? `<span class="newtag">新增</span>` : ""}${n.d ? `<p>${esc(n.d)}</p>` : ""}${n.k.length ? `<p class="muted">底下有 ${n.c} 項</p>` : ""}${ls.length ? `<ul style="padding-left:18px;margin:8px 0">${ls.map(l => `<li style="padding:4px 0">${l}</li>`).join("")}</ul>` : ""}`;
+  return `<p class="muted" style="margin:0">${mPath(n).map(p => esc(p.t)).join(" ／ ")}</p><h3>${esc(n.t)}</h3>${mTag(n)} ${n.nw ? `<span class="newtag">新增</span>` : ""}${n.d ? `<p>${esc(n.d)}</p>` : ""}${mInfo(n)}${n.k.length ? `<p class="muted">底下有 ${n.c} 項</p>` : ""}${ls.length ? `<ul style="padding-left:18px;margin:8px 0">${ls.map(l => `<li style="padding:4px 0">${l}</li>`).join("")}</ul>` : ""}`;
 }
 function mList(n) {
   return mKids(n).map(x => {
-    if (!x.k.length) return `<li class="mleaf ${MM.sel === x.id ? "sel" : ""}" data-li="${esc(x.id)}"><b>${esc(x.t)}</b> ${x.nw ? `<span class="newtag">新增</span>` : ""}${x.d ? `<p>${esc(x.d)}</p>` : ""}<div class="ln">${mLinks(x).join("")}</div></li>`;
-    const op = mOpen(x); return `<li><button type="button" data-m="${esc(x.id)}" aria-expanded="${op}">${esc(x.t)}<i>${x.c}</i></button>${op ? `<ul>${mList(x)}</ul>` : ""}</li>`;
+    if (!x.k.length) return `<li class="mleaf ${MM.sel === x.id ? "sel" : ""}" data-li="${esc(x.id)}"><b>${esc(x.t)}</b> ${mTag(x)} ${x.nw ? `<span class="newtag">新增</span>` : ""}${x.d ? `<p>${esc(x.d)}</p>` : ""}${(i => i && `<details ${MM.sel === x.id ? "open" : ""}><summary>${mX(x) ? "完整介紹" : "安裝與同類"}</summary>${i}</details>`)(mInfo(x))}<div class="ln">${mLinks(x).join("")}</div></li>`;
+    const op = mOpen(x); return `<li><button type="button" data-m="${esc(x.id)}" aria-expanded="${op}">${esc(x.t)}${x.r ? ` <span class="rgt ${x.r}">陸</span>` : ""}<i>${x.c}</i></button>${op && x.d ? `<p class="muted">${esc(x.d)}</p>` : ""}${op ? `<ul>${mList(x)}</ul>` : ""}</li>`;
   }).join("");
 }
 function viewMind() {
   const m = mMode();
   return `<h2>技術棧心智圖</h2>
-  <p class="lead">把《2026 全端開發技術棧總覽》整理成 ${MROOT.c} 個項目，從 ${MPARTS.length} 個分類往外展開。其中 ${RM.mindNew} 個是新增的套件與工具，涵蓋 React、Vue、Node.js、Python、Laravel、Java、Go、Rust、.NET、App、AI 與遊戲。</p>
-  <div class="tool"><div class="field grow"><label for="m-q">搜尋</label><input id="m-q" type="search" value="${esc(MM.q)}" placeholder="例如 GetX、FCM、Room" autocomplete="off"></div>
+  <p class="lead">把《2026 全端開發技術棧總覽》整理成 ${MROOT.c} 個項目，從 ${MPARTS.length} 個分類往外展開。其中 ${RM.mindNew} 個是新增的套件與工具，涵蓋各語言與框架、第三方 SDK 與中國大陸生態。${Object.keys(RM.mindX).length} 個項目有完整介紹。</p>
+  <div class="tool"><div class="field grow"><label for="m-q">搜尋</label><input id="m-q" type="search" value="${esc(MM.q)}" placeholder="例如 銀聯、LiteRT、FMOD" autocomplete="off"></div>
     <label class="ck"><input type="checkbox" id="m-new" ${MM.only ? "checked" : ""}> 只看新增套件</label>
+    <div class="field"><label for="m-reg">地區</label><select id="m-reg" class="sel">${[["", "全部"], ["cn", "中國大陸"], ["cx", "大陸開發、國際通用"], ["no", "排除大陸項目"]].map(o => `<option value="${o[0]}" ${MM.reg === o[0] ? "selected" : ""}>${o[1]}</option>`).join("")}</select></div>
     <div class="seg" role="group" aria-label="顯示方式"><button type="button" data-mm="map" aria-pressed="${m === "map"}">心智圖</button><button type="button" data-mm="list" aria-pressed="${m === "list"}">清單</button></div>
     <button class="btn" type="button" id="m-fold">收合到分類</button></div>
   <p class="muted" id="m-hit" aria-live="polite" style="margin:4px 0"></p>
@@ -10655,11 +11256,12 @@ function mBindBox(box) {
 }
 function bindMind(id) {
   const n = MD[id];
-  if (n && n !== MROOT) { MM.q = ""; if (MM.only && !n.nw) MM.only = false; $("#m-q").value = ""; $("#m-new").checked = MM.only; MM.sel = id; MM.zoom = 1; for (let x = n; x; x = x.p) MM.open.add(x.id); }
+  if (n && n !== MROOT) { MM.q = ""; if (MM.only && !n.nw) MM.only = false; MM.reg = ""; $("#m-reg").value = ""; $("#m-q").value = ""; $("#m-new").checked = MM.only; MM.sel = id; MM.zoom = 1; for (let x = n; x; x = x.p) MM.open.add(x.id); }
   $("#m-body").onclick = e => { const g = e.target.closest("[data-m]"); if (g && !mMoved) mPick(g.dataset.m); mMoved = false; };
-  $("#m-q").oninput = e => { MM.q = e.target.value; clearTimeout(bindMind.h); bindMind.h = setTimeout(() => { mDraw(); const f = MM.q.trim() && mL && mMode() === "map" && mL.out.find(x => !x.k.length); if (f) { MM.zoom = Math.max(MM.zoom, .9); mDraw(f.id, true); } }, 180); };
+  $("#m-q").oninput = e => { MM.q = e.target.value; clearTimeout(bindMind.h); bindMind.h = setTimeout(() => { mDraw(); const f = MM.q.trim() && mL && mMode() === "map" && (l => l.find(x => { const w = MM.q.trim().toLowerCase(), t = x.t.toLowerCase(); return t.startsWith(w) || t.split(/[^a-z0-9]+/).includes(w); }) || l[0])(mL.out.filter(x => !x.k.length)); if (f) { MM.zoom = Math.max(MM.zoom, .9); mDraw(f.id, true); } }, 180); };
   $("#m-new").onchange = e => { MM.only = e.target.checked; if (MM.only) MALL.forEach(x => { if (x.nw) for (let y = x.p; y; y = y.p) MM.open.add(y.id); }); mDraw(MM.only ? "x-flutter" : "", true); };
-  $("#m-fold").onclick = () => { MM.open = new Set(["root", ...MPARTS]); MM.sel = ""; MM.q = ""; $("#m-q").value = ""; mDraw(); };
+  $("#m-reg").onchange = e => { MM.reg = e.target.value; if (MM.reg === "cn" || MM.reg === "cx") MALL.forEach(x => { if (x.r === MM.reg) for (let y = x.p; y; y = y.p) MM.open.add(y.id); }); mDraw("", true); };
+  $("#m-fold").onclick = () => { MM.reg = ""; $("#m-reg").value = ""; MM.open = new Set(["root", ...MPARTS]); MM.sel = ""; MM.q = ""; $("#m-q").value = ""; mDraw(); };
   $$("[data-mm]").forEach(b => { b.onclick = () => { MM.mode = b.dataset.mm; $$("[data-mm]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("#m-body").innerHTML = ""; mDraw(MM.sel, true); }; });
   mDraw(n ? id : MM.sel, true);
   if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => { if ($("#mbox")) mDraw(MM.sel); });
