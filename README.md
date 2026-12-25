@@ -8,6 +8,8 @@
 
 - **路線**：35 個領域、175 個節點的知識樹，7 條分階段的職涯路線、個人路線、知識圖譜
 - **圖鑑**：26 種程式語言、111 個框架與工具、69 個設計模式、113 個 GitHub 熱門專案、34 個作業系統、33 種硬體、系統架構與技術棧總覽
+- **技術棧心智圖**：技術棧總覽的全部章節，加上 165 個 App 與 Unity 套件（GetX、Google Play services、Jetpack、Firebase、FCM 等），可展開、搜尋與縮放
+- **架構與檔案樹**：29 種網站、App、後端與遊戲的專案架構，附可複製的檔案樹、資料流與規則
 - **練習**：1,745 題節點測驗、58 個框架共 290 題的框架測驗、錯題本、能力評估、知識卡、競程、資安、40 個專案
 - **進度**：每週計畫、學習紀錄、學習分析、證照對照、學習證明
 - **資源**：309 個學習地點，可依領域、語言與費用篩選
@@ -23,7 +25,7 @@
 
 ## 修改內容
 
-所有資料與程式都在 `index.html`。每個 `<script>` 區塊開頭的註解標示它的用途，例如 `data/langs.js`（語言）、`data/frameworks.js`（框架）、`data/patterns.js`（設計模式）、`data/nodes7.js`（第 24 到 35 領域）、`data/extend.js`（既有節點的補充）、`data/catalog2.js`（GitHub 專案、作業系統、硬體）與 `app.js`（畫面與邏輯）。
+所有資料與程式都在 `index.html`。每個 `<script>` 區塊開頭的註解標示它的用途，例如 `data/langs.js`（語言）、`data/frameworks.js`（框架）、`data/patterns.js`（設計模式）、`data/nodes7.js`（第 24 到 35 領域）、`data/extend.js`（既有節點的補充）、`data/catalog2.js`（GitHub 專案、作業系統、硬體）、`data/mindmap.js`（心智圖）、`data/blueprints.js`（架構與檔案樹）與 `app.js`（畫面與邏輯）。
 
 - 題目與子題只能加在陣列最後面：學習紀錄是用順序編號儲存的，插入或刪除會讓舊紀錄對錯位置。
 - GitHub 星數是快照，更新時一併修改 `RM.repoDay`。
