@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- 單一檔案版：所有資料與程式都在這個檔案中；進度存在瀏覽器（localStorage）。 -->
 <title>軟體工程師學習地圖</title>
-<meta name="claude:search" content="互動式軟體工程師學習路線圖：24 個核心領域加 13 個專精領域、5 個等級共 185 個知識節點，題庫 1825 題，以知識樹顯示先修與跨領域關係。另有 26 種程式語言、111 個框架與工具、69 個設計模式、113 個 GitHub 熱門專案、34 個作業系統與 33 種硬體的圖鑑，技術棧心智圖，180 個電腦與圖形專有名詞，31 種專案架構的檔案樹，33 條職涯路線、64 條技能路線與 6 份最佳實務檢查表，附範例程式與選用建議。可搜尋、測驗、間隔複習、追蹤進度並產生學習證明。黑白底配紅色的瑞士風格版面。">
+<meta name="claude:search" content="互動式軟體工程師學習路線圖：24 個核心領域加 13 個專精領域、5 個等級共 185 個知識節點，題庫 1855 題，以知識樹顯示先修與跨領域關係。另有 26 種程式語言、111 個框架與工具、69 個設計模式、113 個 GitHub 熱門專案、34 個作業系統與 33 種硬體的圖鑑，技術棧心智圖，271 個電腦與圖形專有名詞，31 種專案架構的檔案樹，35 條職涯路線、69 條技能路線與 6 份最佳實務檢查表，附範例程式與選用建議。可搜尋、測驗、間隔複習、追蹤進度並產生學習證明。黑白底配紅色的瑞士風格版面。">
 <meta name="description" content="繁體中文的互動式軟體工程師學習路線圖：知識樹、程式語言、框架、設計模式、測驗與進度追蹤。">
 <meta property="og:title" content="軟體工程師學習地圖">
-<meta property="og:description" content="185 個知識節點、1825 題測驗、33 條職涯路線，以及語言、框架、GitHub 專案、作業系統與硬體圖鑑。">
+<meta property="og:description" content="185 個知識節點、1855 題測驗、35 條職涯路線，以及語言、框架、GitHub 專案、作業系統與硬體圖鑑。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4002b'/%3E%3Cpath d='M7 9h8v5H7zM17 18h8v5h-8zM11 14v6.5h6' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -97,7 +97,7 @@ body[data-view=map] .hero{display:grid}
 <section class="hero">
   <div>
     <h1>軟體工程師學習地圖</h1>
-    <p>24 個核心領域、13 個專精領域與 33 條職涯路線。每個節點的題目都答對過，才算通過。</p>
+    <p>24 個核心領域、13 個專精領域與 35 條職涯路線。每個節點的題目都答對過，才算通過。</p>
     <p class="row"><button class="btn" type="button" data-tour="0">看網站導覽</button><a class="btn" href="#guide">全站目錄</a></p>
   </div>
   <div class="kpis" aria-live="polite">
@@ -402,6 +402,9 @@ td.yes{box-shadow:inset 4px 0 var(--ok)}td.nope{box-shadow:inset 4px 0 var(--no)
 .tlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:0 28px}.tlist li{border-top:1px solid var(--soft2);min-width:0}.tlist a{display:block;padding:10px 0;min-height:44px;color:inherit;text-decoration:none;overflow-wrap:anywhere}.tlist b{font-size:17px}.tlist .ten{font-size:14px}.tlist .tss{display:block;font-size:15px;line-height:1.55}.tlist a:hover b,.tlist a:focus-visible b{text-decoration:underline}
 .tdl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:0;margin:16px 0;max-width:820px}.tdl dt,.tdl dd{border-top:1px solid var(--soft2);padding:10px 0;margin:0}.tdl dt{font-weight:700}
 @media(max-width:700px){.tdl{grid-template-columns:minmax(0,1fr)}.tdl dd{border-top:0;padding-top:0}.tool .seg{flex:1 1 100%}.tool .seg [data-tk]{flex:1 1 auto;padding:0 4px;font-size:14px;white-space:nowrap}.combo.tmt td{padding-left:8.5em}}
+.calg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:0 16px}.calg .sel{width:100%;min-height:44px}.calg [aria-invalid=true]{border-color:var(--red)}.calo{border-left:4px solid var(--ink);padding:2px 0 2px 16px;margin:14px 0}.calo p{margin:4px 0}.calr{font-size:18px}.calr b{font-size:30px;font-variant-numeric:tabular-nums}.calp{flex-wrap:wrap;margin:8px 0}
+.csol{padding-left:1.4em}.csol>li{margin:0 0 16px}
+#cal-llm summary{display:list-item;cursor:pointer;min-height:44px;padding:10px 0;font-weight:700}
 .adl dt{font-weight:700;margin-top:10px}.adl dd{margin:2px 0 0}
 .aflow li{margin:6px 0}
 label.opt{display:flex;gap:10px;align-items:flex-start;padding:5px 0;min-height:40px}
@@ -12094,7 +12097,7 @@ RM.stds.forEach(x => { const e = RM.stdX[x.id]; Object.assign(x, e); e.sty.forEa
    RM.guideGo：[想做的事, [[頁面, 顯示文字], …]]；RM.tour：[網址, 要框起來的元素, 標題, 說明] */
 RM.guide = {
   map: "37 個領域的完整知識樹，點節點看教材、先修與測驗", careers: "各種職位要學什麼、依什麼順序學", route: "選一個目標，產生自己的學習順序", graph: "看節點之間的先修與關聯", paths: "依程度與方向整理的學習順序", skills: "單一語言、框架或工具的分階段路線", checks: "上線、審查與資安前的勾選清單", stds: "主題、平臺與框架的規則、檔案樹與不應該的例子", claudemd: "選擇技術，產生給 Claude Code 使用的專案規則",
-  langs: "比較程式語言的用途與特色", fws: "框架與工具的介紹與選擇建議", pats: "常見設計模式與使用時機", repos: "值得閱讀的 GitHub 專案", oses: "各種作業系統的用途與差異", hws: "電腦、手機與開發板的硬體", terms: "硬體、軟體、CUDA、DLSS 等名詞的白話解釋", arch: "知名產品、作業系統與硬體如何運作", cmp: "把 2 到 4 個類似產品放在一起比較", vs: "React 與 Vue、Firebase 與 Supabase 等選擇的差異", stack: "一份文件看完各領域的主流技術", mind: "可展開與搜尋的套件和工具地圖", bps: "各種專案架構與可複製的檔案樹", agskills: "GitHub 上給開發 Agent 使用的 skills",
+  langs: "比較程式語言的用途與特色", fws: "框架與工具的介紹與選擇建議", pats: "常見設計模式與使用時機", repos: "值得閱讀的 GitHub 專案", oses: "各種作業系統的用途與差異", hws: "電腦、手機與開發板的硬體", terms: "硬體、軟體、CUDA、DLSS 等名詞的白話解釋", calc: "估算模型需要的顯示記憶體、升頻解析度與記憶體頻寬", cudasetup: "Windows、WSL 與 Linux 的安裝步驟和常見錯誤", tmquiz: "20 個名詞分類，每類 5 題", arch: "知名產品、作業系統與硬體如何運作", cmp: "把 2 到 4 個類似產品放在一起比較", vs: "React 與 Vue、Firebase 與 Supabase 等選擇的差異", stack: "一份文件看完各領域的主流技術", mind: "可展開與搜尋的套件和工具地圖", bps: "各種專案架構與可複製的檔案樹", agskills: "GitHub 上給開發 Agent 使用的 skills",
   quiz: "快速診斷程度，或練習各領域的題目", fwquiz: "每個框架 5 題，全對才通過", wrong: "集中重練答錯的題目", assess: "依方向抽題，評估目前能力", cards: "用卡片複習重要觀念", dsa: "演算法與競程題型", security: "合法環境中的資安練習", projects: "可以放進作品集的專案題目",
   plan: "安排這週要學的節點", progress: "查看、匯出與匯入學習進度", analytics: "學習時數、正確率與弱點", certs: "證照和學習節點的對照", proof: "整理可以給別人看的學習成果",
   learn: "依領域、語言與費用尋找教材", guide: "所有頁面的目錄與逐步導覽", changelog: "每個版本改了什麼", spec: "網站功能與通過規則"
@@ -12102,7 +12105,8 @@ RM.guide = {
 RM.guideGo = [
   ["完全新手，不知道從哪裡開始", [["quiz", "先做快速診斷"], ["route", "選擇目標"], ["plan", "排進本週計畫"]]],
   ["想應徵某個職位", [["careers", "看職涯路線"], ["assess", "評估能力"], ["projects", "做作品"], ["proof", "整理學習證明"]]],
-  ["看不懂顯示卡或處理器的規格", [["terms", "專有名詞"], ["hws", "硬體圖鑑"], ["vs", "技術對比"]]],
+  ["看不懂顯示卡或處理器的規格", [["terms", "專有名詞"], ["hws", "硬體圖鑑"], ["vs", "技術對比"], ["tmquiz", "名詞測驗"]]],
+  ["想開始寫 CUDA 或執行本機 AI", [["cudasetup", "安裝 CUDA"], ["calc", "估算顯示記憶體"], ["projects", "做作品"]]],
   ["想學一個語言或框架", [["skills", "技能路線"], ["fws", "框架圖鑑"], ["fwquiz", "框架測驗"]]],
   ["準備開始一個新專案", [["vs", "比較技術"], ["stds", "開發規範"], ["bps", "架構與檔案樹"], ["claudemd", "產生 CLAUDE.md"]]],
   ["想知道知名產品怎麼做的", [["arch", "架構拆解"], ["cmp", "產品比較"]]],
@@ -15920,10 +15924,545 @@ RM.vs.push(
   src: [["RISC-V 規格", "https://docs.riscv.org/reference/isa/"], ["x86-64 psABI", "https://gitlab.com/x86-psABIs/x86-64-ABI"], ["Arm：A64 指令集入門", "https://developer.arm.com/documentation/102374/latest/"]] }
 );
 </script>
+<script>/* data/nodes9.js */
+/* CPU 與 GPU 領域第二批：較難的題目（只能接在題庫後面）、技能路線、作品、職涯與教材 */
+Object.entries({
+"cpu-0": [
+["RV32I 用 lui 加 addi 載入 32 位元常數。當低 12 位元大於等於 0x800 時，為什麼 lui 的立即值要先加 1？", ["addi 會把 12 位元立即值做符號擴展，等於多減了 4096，要先補回來", "lui 執行時會自動把結果減去 4096，所以組譯器要先加上這個差額", "addi 遇到進位時會把第 12 位元清除，必須由 lui 重新設定一次", "處理器規定兩條指令的立即值加總必須是偶數，加 1 是為了對齊"], 0, "addi 的立即值是有號數。0x800 到 0xFFF 會被當成負數，因此高位要先加 1 來抵銷。"],
+["兩個 32 位元有號整數相加，哪些敘述正確？", ["正數加負數不可能發生有號溢位", "兩個正數相加得到負數，代表發生溢位", "最高位有進位時，一定代表有號溢位", "有號與無號加法可以共用同一個加法器"], [0, 1, 3], "進位旗標反映無號溢位，和有號溢位是兩件事。二補數讓兩種加法使用同一個電路。", "m"],
+["RISC-V 機器碼 0x00A00093 是 addi x1, x0, N。N 的十進位是多少？", [], ["10"], "I 型指令的最高 12 位元是立即值，0x00A 就是 10。", "f"]],
+"cpu-1": [
+["為什麼 x86-64 的作業系統核心要用 -mno-red-zone 編譯？", ["中斷會直接使用目前的堆疊，可能覆寫葉函式放在紅區的資料", "紅區只存在於使用者行程的分頁表，核心存取時一定發生頁面錯誤", "核心的堆疊向上成長，編譯器計算出來的紅區方向會剛好相反", "啟用紅區會讓編譯器停止使用 callee-saved 暫存器，拖慢系統呼叫"], 0, "System V ABI 允許葉函式使用 rsp 下方 128 位元組而不調整 rsp。核心模式的中斷會把資料推到同一個位置。"],
+["內嵌組合語言修改了記憶體與某個暫存器，卻沒有寫在 clobber 清單，可能發生什麼事？", ["編譯器把該暫存器中的舊值當成仍然有效", "編譯器把記憶體讀取移到組合語言之前", "組譯器會拒絕產生目的檔並指出是哪一行", "關閉最佳化時看起來正常，開啟後才出錯"], [0, 1, 3], "編譯器完全相信清單，不會檢查組合語言內容，因此錯誤常在最佳化後才出現。", "m"],
+["Linux x86-64（System V ABI）第五個整數參數放在哪個暫存器？", [], ["r8", "%r8"], "順序是 rdi、rsi、rdx、rcx、r8、r9。", "f"]],
+"cpu-2": [
+["單一位元的控制訊號從 50 MHz 時脈域送到 200 MHz 時脈域，最基本的安全作法是？", ["在接收端用兩級正反器同步，降低亞穩態傳播的機率", "在傳送端加上一個鎖存器，讓訊號維持在穩定的準位", "把兩個時脈接到同一個多工器，切換時就不會有時序問題", "在接收端用組合邏輯偵測邊緣，減少一個週期的延遲"], 0, "接收端可能剛好在訊號變化時取樣。兩級同步器給亞穩態時間收斂。多位元資料則要用握手或非同步 FIFO。"],
+["有完整資料轉送的五級管線，哪些情況仍需要暫停或清除指令？", ["載入指令的下一條立刻使用載入的值", "分支方向預測錯誤，已抓取錯誤路徑的指令", "乘法器需要多個週期，後面的指令要用它的結果", "兩條相鄰的 add，後一條使用前一條的結果"], [0, 1, 2], "相鄰的 add 可以從 EX/MEM 轉送。其他三種在需要資料時，結果還不存在或指令本來就不該執行。", "m"],
+["理想 CPI 為 1。載入占 20%，其中一半造成 1 週期暫停；分支占 15%，其中 20% 猜錯並損失 2 週期。實際 CPI 是多少？", [], ["1.16"], "1 + 0.2 × 0.5 × 1 + 0.15 × 0.2 × 2 = 1.16。", "f"]],
+"cpu-3": [
+["x 與 y 初始為 0。核心甲執行 x=1 再讀 y，核心乙執行 y=1 再讀 x，都用一般的 mov。在 x86 上兩邊都讀到 0 可能嗎？", ["可能，寫入還在各自的 store buffer，後面的讀取已先完成", "不可能，x86 的 TSO 保證所有核心看到完全相同的讀寫順序", "不可能，MESI 會在讀取之前強制等待其他核心的寫入完成", "只在兩個變數位於同一條快取行，而且核心有同步多執行緒時可能"], 0, "TSO 允許較晚的讀取越過較早的寫入（不同位址）。要避免就需要 mfence 或帶 lock 的指令。"],
+["哪些方法可以減少分支預測錯誤造成的損失？", ["把難以預測的條件改寫成條件搬移或遮罩運算", "先依條件把資料排序或分組，讓結果連續相同", "把迴圈內不變的條件移到迴圈外面判斷", "在每個分支前加入記憶體屏障，等待條件算完"], [0, 1, 2], "記憶體屏障會讓管線停頓，只會更慢。前三種分別移除分支、提高可預測性與減少分支次數。", "m"],
+["L1 命中需要 4 個週期，未命中率 5%，未命中時額外花 100 個週期。平均記憶體存取時間是幾個週期？", [], ["9"], "4 + 0.05 × 100 = 9。", "f"]],
+"cpu-4": [
+["核心寫入分頁表並啟用分頁後，下一條指令立刻發生頁面錯誤。最可能的原因是？", ["目前執行的程式所在位址，沒有在新的分頁表中建立對應", "分頁表的頁面沒有設定成可執行，處理器因此無法走訪它", "TLB 的容量不足，裝不下核心與使用者空間的全部對應", "啟用分頁後處理器會回到最低權限，不能再執行核心程式"], 0, "啟用的瞬間 PC 仍是原本的位址，常見作法是先建立恆等映射，跳到新位址後再移除。"],
+["中斷處理常式應該做哪些事？", ["保存並還原會用到的暫存器", "清除或確認裝置的中斷來源", "把耗時工作交給一般執行緒處理", "等待另一個相同優先權的中斷先完成"], [0, 1, 2], "在處理常式中等待同級中斷會造成死結，因為它要等目前的常式結束才能執行。", "m"],
+["RISC-V 的 Sv39 使用幾層分頁表？", [], ["3"], "39 位元的虛擬位址包含 12 位元頁內位移，以及三段各 9 位元的索引。", "f"]],
+"gpu-0": [
+["手機 GPU 常用分塊算繪（tile-based rendering），主要是為了減少什麼？", ["反覆讀寫外部記憶體所耗費的頻寬與電力", "頂點著色器需要處理的三角形總數量", "著色器編譯時在驅動程式中占用的時間", "CPU 送出繪製呼叫時產生的系統呼叫次數"], 0, "把畫面切成小塊並在晶片內的記憶體完成深度與混色，最後才寫出一次。中途讀回畫面會破壞這個優勢。"],
+["場景大量重複繪製同一個像素，哪些作法有幫助？", ["不透明物體由近到遠繪製，提早通過深度測試淘汰", "先畫一次只有深度的通道，再計算著色", "把被建築物完全擋住的物體先剔除", "把不透明物體全部改成半透明並開啟混色"], [0, 1, 2], "半透明必須逐層混色，無法靠深度測試省下著色，會讓情況更糟。", "m"],
+["BC7 壓縮每個像素使用 8 位元。一張 4096×4096、沒有 mipmap 的材質占多少 MiB？", [], ["16"], "4096 × 4096 × 1 位元組 = 16,777,216 位元組，也就是 16 MiB。未壓縮的 RGBA8 是 64 MiB。", "f"]],
+"gpu-1": [
+["核心函式越界，但錯誤代碼直到後面的 cudaMemcpy 才回傳。要找出真正出錯的核心函式，應該怎麼做？", ["用 CUDA_LAUNCH_BLOCKING=1 或 compute-sanitizer 重跑", "檢查 cudaMemcpy 的來源與目的指標，因為錯誤一定出在這個呼叫", "提高 nvcc 的最佳化等級，讓編譯器在編譯時指出越界的陣列", "把核心函式拆到不同的串流執行，錯誤就會改成同步回報"], 0, "核心函式非同步執行，錯誤會在之後的呼叫才回報。同步執行可以縮小範圍，compute-sanitizer 可以指出存取位置。"],
+["想讓同一個執行檔支援新舊不同的 GPU，哪些作法有效？", ["編譯時指定多個 sm_ 目標，內嵌多份 cubin", "內嵌一份 PTX，讓驅動程式為新 GPU 即時編譯", "執行時查詢 Compute Capability，再選擇實作", "只為最新的 sm_ 編譯，讓舊 GPU 自動降級執行"], [0, 1, 2], "較新目標的 cubin 不能在舊 GPU 上執行，不存在自動降級。", "m"],
+["網格為 (4, 3)，區塊為 (16, 8)，這次呼叫總共啟動幾個執行緒？", [], ["1536"], "4 × 3 × 16 × 8 = 1536。", "f"]],
+"gpu-2": [
+["核心函式在 if (threadIdx.x < 16) 裡呼叫 __syncthreads()，區塊大小是 64。會發生什麼事？", ["行為沒有定義，可能永遠等待，因為不是所有執行緒都會到達", "只有進入 if 的 16 個執行緒互相同步，其餘的照常往下執行", "編譯器會自動把同步點移到 if 外面，因此結果仍然正確", "其餘 48 個執行緒會先結束，同步點隨後被驅動程式忽略"], 0, "__syncthreads() 要求區塊內所有執行緒都執行到。只有部分執行緒要同步時，需要改寫流程或使用範圍較小的同步方式。"],
+["要讓串流乙的核心函式等串流甲的複製完成，哪些作法正確？", ["在甲記錄事件，再讓乙呼叫 cudaStreamWaitEvent", "把複製與核心函式放進同一個串流依序執行", "CPU 呼叫 cudaStreamSynchronize 等甲完成後，再送出乙", "在乙的核心函式開頭呼叫 __syncthreads()"], [0, 1, 2], "__syncthreads() 只在單一區塊內有效。使用事件可以讓 CPU 不必等待，通常效率最好。", "m"],
+["一批資料上傳 4 毫秒、運算 6 毫秒、下載 4 毫秒，三個階段可以完全重疊。穩定後每隔幾毫秒完成一批？", [], ["6"], "管線化後的間隔由最慢的階段決定，也就是運算的 6 毫秒。單一批的延遲仍是 14 毫秒。", "f"]],
+"gpu-3": [
+["核心函式用 atomicAdd 讓所有執行緒累加到同一個計數器，速度很慢。優先考慮哪一種改法？", ["先在每個區塊內彙總，再由每個區塊只做一次原子加法", "把計數器移到固定記憶體，讓 CPU 分擔一部分原子運算", "提高每個區塊的執行緒數量，讓原子運算自動合併成一次", "改用雙精度計數器，減少捨入誤差造成的重複運算"], 0, "所有執行緒搶同一個位址會排隊。先做區塊內歸約能把競爭次數降到區塊數，也可以直接使用 cub::DeviceReduce。"],
+["Roofline 圖顯示核心函式落在斜線區，也就是受記憶體頻寬限制。哪些作法可能有效？", ["改用較小的資料型別，減少每個元素的位元組", "合併兩個讀取相同資料的核心函式", "分塊處理，讓資料在快取中重複使用", "把加法與乘法換成融合乘加指令"], [0, 1, 2], "融合乘加提高的是運算上限，受頻寬限制時幫助很小。前三種都能減少搬移的資料或增加每位元組的運算。", "m"],
+["記憶體頻寬為 1000 GB/s，核心函式每讀取 8 位元組做 2 次浮點運算。受頻寬限制的效能上限是多少 GFLOPS？", [], ["250"], "運算強度是 2 ÷ 8 = 0.25 FLOP/byte，乘以 1000 GB/s 等於 250 GFLOPS。", "f"]],
+"gpu-4": [
+["啟用時間性升頻後，火花與煙霧等半透明粒子拖出殘影。最直接的改善是？", ["提供反應遮罩，讓這些像素減少使用歷史畫面", "提高升頻的銳化強度，讓殘影的邊緣變得清楚", "關閉每幀的次像素抖動，讓取樣位置維持固定", "把粒子的動態向量全部設為零，當成靜止的背景"], 0, "半透明物體通常沒有寫入正確的動態向量與深度，歷史畫面因此對不準。反應遮罩告訴演算法哪些地方要偏向目前的畫面。"],
+["光線追蹤占用太多時間，哪些作法能降低成本？", ["降低每個像素的光線數，再交給降噪器處理", "用一半解析度追蹤反射，之後再升頻合成", "粗糙表面改用探針或環境貼圖，不追蹤光線", "每一幀都從頭重建所有靜態物體的 BVH"], [0, 1, 2], "靜態物體的 BVH 只要建一次。每幀重建會增加成本，只有會變形的物體需要更新。", "m"],
+["輸出為 2560×1440，升頻的品質模式每邊縮放為三分之二。內部算繪的高度是多少像素？", [], ["960"], "1440 × 2 ÷ 3 = 960，因此內部解析度約為 1707×960。", "f"]]
+}).forEach(([id, q]) => RM.nodes.find(n => n.id === id).q.push(...q));
+
+[
+["embedded-c", "sys", "嵌入式 C 與 RTOS", "在微控制器上用 C 控制硬體，並用 Zephyr 等即時系統管理多個工作。", ["iot-1", "rtos-2"], ["c", "assembly"], "https://docs.zephyrproject.org/latest/develop/getting_started/index.html", [
+ ["暫存器與週邊", "volatile、位元操作、GPIO、時脈與重設", "不用函式庫，直接寫暫存器讓 LED 閃爍"],
+ ["中斷與 DMA", "中斷優先權、環形緩衝區、DMA 傳輸、臨界區段", "用 UART 中斷接收資料，連續一小時不掉字"],
+ ["RTOS 任務", "任務與優先權、佇列與號誌、互斥鎖與優先權繼承、堆疊大小", "用 Zephyr 拆出感測、通訊與顯示三個執行緒"],
+ ["裝置樹與設定", "devicetree、Kconfig、west、板級支援", "同一份程式在兩塊不同的開發板上執行"],
+ ["除錯與省電", "SWD 與 GDB、HardFault 分析、睡眠模式、邏輯分析儀", "量測平均電流，並讓電池壽命達到自己訂的目標"],
+ ["上線準備", "看門狗、韌體更新與回復、單元測試、靜態分析", "做一次中途斷電的更新測試，裝置仍能開機"]], "能從規格書寫出驅動程式，並用量測數據說明時序、堆疊與耗電都在預算內。"],
+["reversing", "sys", "除錯與逆向工程", "沒有原始碼或只有當機紀錄時，找出程式做了什麼。只分析自己擁有或取得授權的程式。", ["cpu-1", "sec-0"], ["assembly", "c", "linux"], "https://github.com/NationalSecurityAgency/ghidra", [
+ ["GDB 除錯", "中斷點與監看點、堆疊回溯、core dump、反向執行", "只用一份 core dump 找出當機原因"],
+ ["二進位檔案", "ELF 與 PE、區段與符號、動態連結、strip", "用 readelf 與 objdump 畫出程式載入後的配置"],
+ ["靜態分析", "Ghidra、反編譯、交叉參考、還原資料結構", "還原自己編譯並移除符號的程式，再和原始碼比對"],
+ ["動態分析", "strace 與 ltrace、Frida、隔離的虛擬機、網路紀錄", "記錄一個程式的檔案與網路行為"],
+ ["找出弱點", "緩衝區溢位、釋放後使用、模糊測試、Sanitizer", "對自己的解析器做模糊測試並修好找到的錯誤"]], "能把一段沒有符號的函式還原成可讀的 C，並用動態執行驗證自己的推論。"],
+["linux-driver", "sys", "Linux 驅動程式與 eBPF", "寫核心模組控制硬體，或用 eBPF 在不改核心的情況下觀察與擴充系統。", ["rtos-0", "rtos-4"], ["c", "linux"], "https://docs.kernel.org/driver-api/index.html", [
+ ["第一個核心模組", "模組載入與卸載、printk、Makefile、版本相容", "在虛擬機寫一個可以載入與卸載的模組"],
+ ["字元裝置", "file_operations、copy_to_user、ioctl、錯誤碼與清理", "做一個有讀寫功能的裝置檔並測試錯誤輸入"],
+ ["裝置模型", "platform driver、裝置樹、probe 與 remove、受管理的資源", "替 I2C 感測器寫驅動並接上既有子系統"],
+ ["並行與中斷", "spinlock 與 mutex、工作佇列、等待佇列、lockdep", "開啟 lockdep 與 KASAN 做壓力測試"],
+ ["eBPF 觀察", "bpftrace、libbpf 與 CO-RE、kprobe 與 tracepoint、map", "找出系統中延遲最高的磁碟存取"],
+ ["eBPF 網路", "XDP、tc、驗證器限制、環形緩衝區", "用 XDP 統計封包，並比較開啟前後的 CPU 使用率"]], "能說明何時該寫驅動、何時用 eBPF 就夠，並通過 lockdep 與 KASAN 的檢查。"],
+["python-gpu", "sys", "用 Python 寫 GPU 程式", "不寫 C++ 也能使用 GPU：從 CuPy 的陣列運算，到 Numba 與 Triton 的自訂核心函式。", ["cs-1", "gpu-0"], ["python", "python-data", "cuda"], "https://docs.cupy.dev/en/latest/install.html", [
+ ["CuPy 陣列", "和 NumPy 相同的介面、廣播、記憶體池、CPU 與 GPU 之間搬移", "把一段 NumPy 程式換成 CuPy 並核對結果"],
+ ["正確量測", "非同步執行、量測前同步、預熱、傳輸時間", "畫出資料大小與加速倍數的關係，找出划算的起點"],
+ ["Numba 核心函式", "numba-cuda 的 @cuda.jit、索引、原子操作、共享記憶體", "用 Numba 寫出曼德博集合並和 CuPy 比較"],
+ ["Triton", "@triton.jit、區塊與遮罩、BLOCK_SIZE、自動調校", "寫出向量加法與矩陣乘法，並和 PyTorch 內建比較"],
+ ["和其他工具合作", "DLPack、零複製、PyTorch 張量、多 GPU", "讓 CuPy 與 PyTorch 共用同一塊顯示記憶體"]], "能判斷何時用現成函式庫、何時自己寫核心函式，並附上同步後的量測數據。"],
+["shaders", "sys", "著色器與 WebGPU", "用 GLSL、HLSL 與 WGSL 控制每個像素，並在瀏覽器使用 GPU。", ["gpu-0", "game-0"], ["vulkan", "javascript"], "https://thebookofshaders.com/", [
+ ["片段著色器", "座標正規化、距離函數、顏色混合、時間動畫", "只用片段著色器畫出會動的圖案"],
+ ["光照與材質", "法線、Blinn-Phong、物理材質、色彩空間", "做出金屬與粗糙度可調的球體"],
+ ["三種語言", "GLSL、HLSL、WGSL 的型別與綁定、SPIR-V、跨編譯", "把同一個著色器移植成三種語言"],
+ ["WebGPU", "裝置與佇列、綁定群組、算繪管線、不支援時的替代方案", "在瀏覽器畫出有光照的模型"],
+ ["運算著色器", "工作群組、儲存緩衝區、原子操作、讀回結果", "用 WebGPU 模擬十萬個粒子"],
+ ["除錯與效能", "RenderDoc、過度繪製、精度修飾、分支成本", "把每幀時間降到 16.7 毫秒以內並附截圖"]], "能從參考圖片寫出著色器，並說明每個階段花了多少時間。"]
+].forEach(([id, g, t, s, pre, rel, url, st, ok]) => RM.skills.push({ id, g, t, s, pre, rel, url, st: st.map(([t, c, p]) => ({ t, c: c.split("、"), p })), ok }));
+
+RM.projects.push(
+{ id: "boot-os", t: "從零寫開機程式", diff: "Expert", lv: 4,
+  goal: "從處理器上電後的第一條指令開始，自己完成開機、印出文字、處理中斷並載入一個小程式。",
+  stack: ["C 與組合語言", "QEMU", "RISC-V 或 x86-64 交叉編譯器", "GDB", "連結器腳本"],
+  feats: ["設定堆疊並進入 C 的 main", "用 UART 或畫面印出文字", "處理計時器中斷與例外", "啟用分頁並切換到較低權限", "載入並執行一個使用者程式"],
+  arch: `上電 ── 開機程式 ── 核心初始化 ──┬── UART 輸出
+                              ├── 中斷與例外處理
+                              ├── 分頁表
+                              └── 載入 ELF ── 使用者程式`,
+  steps: ["用連結器腳本決定記憶體配置", "在 QEMU 印出第一行字", "加入例外處理並印出錯誤原因", "加入計時器中斷", "建立分頁表", "載入 ELF 並用系統呼叫輸出文字"],
+  test: ["在 QEMU 自動執行並比對輸出文字", "故意存取無效位址，要印出原因與位址", "連續執行十分鐘，計時器次數誤差在 1% 內"],
+  accept: ["一個指令就能建置並在 QEMU 啟動", "例外訊息包含原因、PC 與錯誤位址", "使用者程式無法讀取核心的記憶體", "README 附開機流程圖與記憶體配置"],
+  ext: ["支援多核心啟動", "加入簡單的檔案系統", "在真正的開發板上執行"], needs: ["cpu-1"], proves: ["cpu-4", "rtos-0"] },
+{ id: "simd-image", t: "用 SIMD 加速影像處理", diff: "Advanced", lv: 3,
+  goal: "用向量指令加速灰階、模糊與縮放，並用數據證明快了多少、為什麼。",
+  stack: ["C++ 或 Rust", "AVX2 與 NEON intrinsics", "Google Benchmark 或 criterion", "perf"],
+  feats: ["同一介面有純量與向量兩種版本", "執行時偵測 CPU 並選擇版本", "正確處理寬度不是向量倍數的尾端", "多執行緒分塊處理"],
+  arch: `影像 ── 分塊 ──┬── 純量版（對照答案）
+             ├── AVX2 版
+             └── NEON 版 ── 比對誤差 ── 效能報告`,
+  steps: ["完成純量版與測試", "量測並找出熱點", "寫出第一個向量版", "處理尾端與對齊", "加入執行時偵測", "加上多執行緒並找出記憶體頻寬的極限"],
+  test: ["寬度 1 到 100 的影像都和純量版一致", "用 AddressSanitizer 確認沒有越界讀取", "量測至少重複 30 次並列出變異"],
+  accept: ["至少一個濾鏡比開啟最佳化的純量版快 3 倍", "在不支援 AVX2 的模擬環境仍能正確執行", "報告說明瓶頸是運算還是記憶體頻寬"],
+  ext: ["加入 AVX-512 或 SVE", "和編譯器自動向量化比較", "加上 GPU 版本對照"], needs: ["cpu-1"], proves: ["cpu-3", "perf-1"] },
+{ id: "ray-tracer", t: "光線追蹤器", diff: "Expert", lv: 4,
+  goal: "從 CPU 版的路徑追蹤開始，再移到 GPU，做出有反射、折射與柔和陰影的畫面。",
+  stack: ["C++ 或 Rust", "CUDA、Vulkan 或 WebGPU", "OBJ 或 glTF 模型", "PNG 或 EXR 輸出"],
+  feats: ["球體與三角形求交", "漫射、金屬與玻璃材質", "用 BVH 加速", "漸進式取樣，畫面隨時間變乾淨", "可調整相機與景深"],
+  arch: `場景 ── 建立 BVH ── 產生光線 ── 走訪與求交 ── 材質取樣 ──┐
+                       ↑____________ 反彈 ____________┘
+                                   累加 ── 色調映射 ── 輸出`,
+  steps: ["在 CPU 畫出一顆球", "加入材質與反彈", "支援三角形與模型檔", "加入 BVH 並量測加速", "移植到 GPU", "加入降噪或重要性取樣"],
+  test: ["BVH 與逐一檢查的結果相同", "能量守恆：白爐測試不會變亮或變暗", "相同亂數種子產生相同圖片"],
+  accept: ["能算繪至少十萬個三角形的模型", "附 BVH 前後與 CPU、GPU 的時間比較", "README 附三張不同取樣數的圖片"],
+  ext: ["使用硬體光線追蹤介面", "即時互動並加入時間性降噪", "支援紋理與環境光"], needs: ["gpu-0"], proves: ["gpu-1", "gpu-4"] },
+{ id: "local-llm", t: "在自己的電腦執行語言模型", diff: "Expert", lv: 4,
+  goal: "先用現成工具執行並量測模型，再自己寫一個小型推論引擎，弄清楚每一步花了多少時間。",
+  stack: ["llama.cpp", "Python", "C++ 與 CUDA，或 Triton", "開放權重的小型模型"],
+  feats: ["比較三種量化的速度與品質", "量測首字時間與每秒 token 數", "自製引擎能載入權重並產生文字", "KV 快取", "在本機提供 API"],
+  arch: `提示 ── 分詞 ── 預填 ──┬── KV 快取
+                    ↓        ↑
+                   解碼一個 token ── 取樣 ── 輸出
+                    ↑__________________↓`,
+  steps: ["用 llama.cpp 執行模型並記錄數據", "估算顯示記憶體並和實際比較", "用 CPU 寫出能動的前向運算", "加入 KV 快取並量測差異", "把矩陣乘法移到 GPU", "加入量化並比較品質"],
+  test: ["每一層輸出和參考實作的誤差在容許範圍", "溫度為 0 時，有無 KV 快取的輸出相同", "上下文滿時會拒絕或截斷，不會當機"],
+  accept: ["自製引擎能產生通順的句子", "報告列出顯示卡、模型、量化、上下文與版本", "說明瓶頸在運算還是記憶體頻寬，並附證據", "沒有把模型權重放進程式庫"],
+  ext: ["加入連續批次處理", "實作推測解碼", "支援 LoRA 權重"], needs: ["gpu-1"], proves: ["gpu-2", "gpu-3"] }
+);
+
+RM.goals.push(
+{ id: "icdesign", t: "數位 IC 設計與驗證工程師", s: "用硬體描述語言設計晶片中的數位電路，並在送去製造前證明它是對的。", targets: ["cpu-3", "cpu-4", "qa-2"] },
+{ id: "graphics", t: "圖形程式工程師", s: "寫著色器與算繪引擎，讓畫面好看，而且在時間預算內完成。", targets: ["gpu-4", "game-3", "perf-2"] }
+);
+RM.careers.push(
+{ id: "icdesign", goal: "icdesign", g: "special", t: "數位 IC 設計與驗證工程師", en: "Digital IC Design and Verification Engineer", day: "把規格寫成 SystemVerilog，跑模擬與合成，追時序問題，並用覆蓋率與隨機測試找出錯誤。驗證的人力常比設計還多。", fwq: ["pytest", "docker"], stages: [
+  ["數位邏輯與計算機組織", "看得懂時序圖與狀態機，是所有面試的起點。", ["cs-2", "cpu-0"], [], "能畫出有限狀態機並說明設定與保持時間"],
+  ["RTL 設計", "硬體是同時運作的，寫法和一般程式不同。", ["cpu-1", "cpu-2"], ["riscv-core"], "能寫出可合成的管線化電路並讀懂時序報告"],
+  ["驗證方法", "晶片不能事後修補，因此大部分時間花在找錯。", ["qa-0", "qa-1", "qa-2"], ["riscv-core"], "能寫出隨機測試、斷言與覆蓋率目標，並認識 UVM 的架構"],
+  ["微架構與效能", "理解快取與亂序執行，才能做出合理的取捨。", ["cpu-3", "perf-1"], ["perf-lab"], "能用模型評估一個設計決定值不值得"],
+  ["從 RTL 到晶片", "合成、擺放繞線、時脈與功耗會反過來限制設計。", ["cpu-4", "linux-1"], ["boot-os"], "能用開源工具完成一次流程，並說明面積、時脈與功耗"]] },
+{ id: "graphics", goal: "graphics", g: "special", t: "圖形程式工程師", en: "Graphics Programmer", day: "寫著色器與算繪流程，和美術一起調整畫面，再用分析工具把每一幀壓進 16.7 毫秒。", fwq: ["threejs", "unreal", "unity"], stages: [
+  ["數學與 C++", "向量、矩陣與記憶體配置每天都會用到。", ["game-0", "pl-2", "dsa-1"], ["algo-viz"], "能推導相機的投影矩陣"],
+  ["圖形管線", "知道資料怎麼從頂點走到像素，才能找出畫面錯誤。", ["gpu-0", "game-1"], ["ray-tracer"], "能不靠引擎畫出有光照的模型"],
+  ["引擎與畫質技術", "陰影、反射與後製都有品質與成本的取捨。", ["game-3", "gpu-4"], ["platformer"], "能在引擎中加入自訂的算繪通道"],
+  ["效能分析", "先看時間花在哪裡，再決定要改什麼。", ["perf-0", "perf-2", "gpu-3"], ["perf-lab"], "能用 RenderDoc 或 Nsight 說明每個通道的時間"],
+  ["光線追蹤與神經渲染", "新技術改變快，要能讀論文與 SDK 文件。", ["hpc-3", "ai-2"], ["ray-tracer"], "能整合升頻技術並處理殘影問題"]] }
+);
+RM.paths.push(
+{ id: "graphics", t: "圖形程式鏈", steps: [["遊戲數學", "game-0", "Prerequisite"], ["GPU 架構與圖形管線", "gpu-0", "Prerequisite"], ["圖形與效能", "game-3", "Prerequisite"], ["即時算繪與神經渲染", "gpu-4", "Advanced"]] }
+);
+RM.learn.items.push(
+["ebpfio", "什麼是 eBPF", "https://ebpf.io/what-is-ebpf/", "docs", "en", "free", ["rtos", "obs"], "eBPF 的觀念、工具鏈與延伸文件。"],
+["ghidra", "Ghidra", "https://github.com/NationalSecurityAgency/ghidra", "docs", "en", "free", ["cpu", "sec"], "開源的逆向工程工具，內附教材與範例。"],
+["cocotb", "cocotb", "https://docs.cocotb.org/en/stable/", "docs", "en", "free", ["cpu", "qa"], "用 Python 寫 Verilog 測試平臺。"],
+["uvm", "UVM 參考實作", "https://www.accellera.org/downloads/standards/uvm", "docs", "en", "free", ["cpu", "qa"], "業界常用的驗證方法學，可下載官方函式庫。"],
+["tinytapeout", "Tiny Tapeout", "https://tinytapeout.com/", "course", "en", "freemium", ["cpu"], "把自己的小型設計做成真正的晶片，教材免費，製作要付費。"],
+["cupydoc", "CuPy 安裝與使用", "https://docs.cupy.dev/en/latest/install.html", "docs", "en", "free", ["gpu", "datasci"], "用和 NumPy 相同的寫法在 GPU 上運算。"],
+["numbacuda", "Numba-CUDA 文件", "https://nvidia.github.io/numba-cuda/", "docs", "en", "free", ["gpu"], "用 Python 函式寫 CUDA 核心函式。"],
+["tritondoc", "Triton 教學", "https://triton-lang.org/main/getting-started/tutorials/01-vector-add.html", "docs", "en", "free", ["gpu", "ai"], "從向量加法開始學 Triton。"],
+["hlsldoc", "HLSL 文件", "https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl", "docs", "en", "free", ["gpu", "game"], "DirectX 著色語言的官方參考。"],
+["wgsl", "WGSL 規格", "https://gpuweb.github.io/gpuweb/wgsl/", "docs", "en", "free", ["gpu", "fe"], "WebGPU 著色語言的規格。"],
+["pbrt", "Physically Based Rendering", "https://www.pbr-book.org/", "book", "en", "free", ["gpu", "game"], "物理式算繪的完整教科書，可以線上閱讀。"],
+["llamacpprepo", "llama.cpp", "https://github.com/ggml-org/llama.cpp", "docs", "en", "free", ["gpu", "ai"], "在自己的電腦執行語言模型的 C/C++ 專案。"],
+["llama2c", "llama2.c", "https://github.com/karpathy/llama2.c", "docs", "en", "free", ["gpu", "ai"], "用單一 C 檔案完成推論，適合閱讀原理。"]
+);
+</script>
+<script>/* data/terms2.js */
+/* 專有名詞第二批：選購、畫質、本機 AI、組裝、行動裝置、網路。欄位和 terms.js 相同 */
+RM.termCats.push(
+["buy", "hw", "顯示卡世代與選購", "看懂型號、世代與規格表，買之前先看這些。"],
+["pc", "hw", "組裝電腦", "主機板、電源、散熱與記憶體怎麼搭配。"],
+["mob", "hw", "手機、相機與音訊", "手機與耳機規格表上的字。"],
+["net", "hw", "網路與無線", "Wi-Fi、藍牙、5G 與連線品質。"],
+["gset", "sw", "遊戲畫質設定", "設定選單裡每一項在做什麼，先關哪一個。"],
+["lai", "sw", "本機 AI", "在自己的電腦執行語言模型會遇到的名詞。"]
+);
+Object.assign(RM.termNodes, { buy: ["gpu-0", "gpu-4"], pc: ["cs-2", "cpu-0"], mob: ["mobile-0", "iot-0"], net: ["net-0", "net-2"], gset: ["game-3", "gpu-4"], lai: ["ai-3", "gpu-3"] });
+Object.assign(RM.termSrc, {
+ nvcmp: ["NVIDIA：GeForce 各世代比較", "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"],
+ rdna: ["AMD：RDNA 架構", "https://www.amd.com/en/technologies/rdna.html"],
+ arcb: ["Intel：Arc B 系列", "https://www.intel.com/content/www/us/en/products/docs/discrete-gpus/arc/desktop/b-series/overview.html"],
+ rebar: ["Intel：什麼是 Resizable BAR", "https://www.intel.com/content/www/us/en/support/articles/000090831/graphics.html"],
+ atx3: ["Intel：ATX 3 電源設計指南", "https://cdrdv2-public.intel.com/336521/336521_Rev2p1a.pdf"],
+ xmp: ["Corsair：XMP 與 EXPO 的差別", "https://www.corsair.com/us/en/explorer/diy-builder/memory/xmp-vs-expo-whats-the-difference"],
+ wifi7: ["Wi-Fi 聯盟：Wi-Fi CERTIFIED 7", "https://www.wi-fi.org/news-events/newsroom/wi-fi-alliance-introduces-wi-fi-certified-7"],
+ bt: ["Bluetooth SIG：Core 6.3", "https://www.bluetooth.com/blog/just-released-bluetooth-core-6-3/"],
+ usbpd: ["USB-IF：USB Power Delivery", "https://www.usb.org/usb-charger-pd"],
+ g5: ["3GPP：5G 系統概覽", "https://www.3gpp.org/technologies/5g-system-overview"],
+ vrs: ["Microsoft：可變速率著色", "https://devblogs.microsoft.com/directx/variable-rate-shading-a-scalpel-in-a-world-of-sledgehammers/"],
+ llamacpp: ["llama.cpp", "https://github.com/ggml-org/llama.cpp"],
+ gguf: ["GGUF 檔案格式", "https://github.com/ggml-org/ggml/blob/master/docs/gguf.md"]
+});
+RM.terms.push(...[
+/* 顯示卡世代與選購 */
+["gpugen", "buy", "顯示卡世代", "GPU generation", "同一代顯示卡共用一種架構，決定支援哪些功能。", "廠商每隔約兩年推出新架構，更新光線追蹤核心、AI 核心與編碼器。型號開頭的數字通常就是世代。", "RTX 50 系列使用 Blackwell，RX 9000 系列使用 RDNA 4。", "新一代的入門卡不一定比上一代的高階卡快，要看實測。", "rtx rtcore tensorcore geforce radeon arcgpu", "nvcmp"],
+["geforce", "buy", "GeForce 型號命名", "Ti, SUPER, Laptop GPU", "型號的前兩碼是世代，後兩碼是同代中的等級。", "RTX 5070 是 50 系列的 70 級。Ti 與 SUPER 代表同級的加強版，核心數或記憶體比較多。", "RTX 5070 是 12 GB，RTX 5070 Ti 是 16 GB。", "名稱相近不代表規格相近。RTX 5060 Ti 同時有 8 GB 與 16 GB 兩種版本，下單前要看容量。", "rtx vram lapgpu", "nvcmp"],
+["radeon", "buy", "Radeon 與 RDNA", "AMD Radeon RX", "AMD 的遊戲顯示卡系列與它的架構。", "RX 9000 系列使用 RDNA 4，加強光線追蹤與 AI 運算，FSR 的 AI 版本就是用這些單元加速。", "RX 9070 XT 的 XT 代表同級的加強版。", "AMD 的串流處理器和 NVIDIA 的 CUDA 核心算法不同，數量不能直接比較。", "fsr rocm smx", "rdna"],
+["arcgpu", "buy", "Intel Arc", "Intel Arc graphics", "Intel 的獨立顯示卡系列。", "A 系列代號 Alchemist，B 系列代號 Battlemage。核心單位叫做 Xe 核心，並支援 XeSS。", "Arc B580 有 12 GB 顯示記憶體。", "Arc 很依賴 Resizable BAR，舊主機板不支援時效能會明顯下降。", "xess rebar", "arcb"],
+["aib", "buy", "公版與非公版", "Founders Edition, AIB partner card", "同一顆 GPU，由原廠或板卡廠做成不同的卡。", "板卡廠自行設計散熱器、供電與出廠時脈，價格、噪音與尺寸因此不同。", "華碩、微星、技嘉的同型號顯示卡。", "出廠超頻版通常只快幾個百分點，散熱、噪音與保固更值得比較。", "oc slotsize", ""],
+["lapgpu", "buy", "筆電顯示卡", "Laptop GPU", "名稱和桌上型相同，但晶片、記憶體與功耗通常較小。", "筆電廠可以在允許的範圍內設定功耗上限，同一型號在不同筆電會有不同效能。", "桌上型 RTX 5090 有 32 GB，筆電版是 24 GB。", "比較筆電時要查整機的顯示卡功耗與實測，不能拿桌上型的評測當參考。", "tgp geforce", "nvcmp"],
+["tgp", "buy", "TGP 與 TBP", "Total graphics power, total board power", "整張顯示卡的功耗上限。", "包含 GPU、顯示記憶體與供電電路。NVIDIA 稱為 TGP，AMD 與 Intel 稱為 TBP。", "RTX 5090 為 575 W，RTX 5070 為 250 W。", "TDP 常指晶片本身的散熱設計，和整張卡的功耗不同。瞬間功耗還可能更高。", "tdp psu pwrconn", "nvcmp"],
+["buswidth", "buy", "記憶體匯流排寬度", "Memory bus width", "GPU 與顯示記憶體之間一次能傳多少位元。", "總頻寬等於寬度乘以每腳位速率再除以 8。寬度也影響能裝多少容量。", "規格表寫 128、192、256 位元。", "只看寬度不夠，GDDR7 的 192 位元可能比 GDDR6 的 256 位元還快。", "bandwidth gddr vram", ""],
+["rebar", "buy", "Resizable BAR", "Resizable Base Address Register", "讓 CPU 一次存取全部顯示記憶體，而不是每次 256 MB。", "這是 PCIe 的功能，需要 CPU、主機板與顯示卡都支援，並在 UEFI 開啟 Above 4G Decoding。", "AMD 平臺稱為 Smart Access Memory。", "不是每款遊戲都會變快，少數遊戲甚至會變慢，驅動程式會依遊戲決定是否啟用。", "pcie vram uefi", "rebar"],
+["pwrconn", "buy", "8-pin 與 12V-2x6", "PCIe power connectors", "把電源的電直接送到顯示卡的接頭。", "一個 8-pin 最多 150 W，12V-2x6 最多 600 W。12V-2x6 改良了 12VHPWR 的針腳長度，沒插到底時不會大量供電。", "多數高階 RTX 50 顯示卡。", "接頭必須完全插到底，並避免在接頭旁邊急彎。轉接線要使用電源或顯示卡附的。", "psu tgp", "atx3"],
+["pcielane", "buy", "PCIe 通道數", "PCIe x8, x16", "顯示卡實際使用幾條 PCIe 通道。", "有些中低階顯示卡只接 8 條。插在舊版 PCIe 的主機板時，頻寬會再減半。", "Arc B580 使用 PCIe 4.0 x8。", "插槽長度是 x16，不代表晶片用了 16 條。顯示記憶體足夠時影響通常不大。", "pcie vram", "arcb"],
+["slotsize", "buy", "顯示卡尺寸", "Card length and slot width", "長度與厚度決定機殼裝不裝得下。", "厚度以插槽數表示，2.5 槽的卡會擋住下方一到兩個插槽。過重的卡要加支撐架。", "規格頁的長、寬、高與佔用槽數。", "量機殼時要扣掉前方風扇或水冷排的厚度，也要預留電源線的彎曲空間。", "aib mobo airflow", ""],
+["drvbranch", "buy", "Game Ready 與 Studio 驅動", "Driver branches", "同一張顯示卡的兩種驅動程式發行節奏。", "Game Ready 配合新遊戲推出，Studio 以創作軟體的穩定性為主。兩者都能玩遊戲，也都能執行 CUDA。", "NVIDIA 驅動程式下載頁。", "切換驅動不會讓 GPU 多出新功能，出問題時改用上一個穩定版本更有效。", "driver cudatk", ""],
+/* 組裝電腦 */
+["mobo", "pc", "主機板與尺寸", "Motherboard, ATX, mATX, ITX", "連接所有零件的電路板，尺寸決定插槽數量。", "ATX 最大、插槽最多，mATX 次之，Mini-ITX 只有一條 PCIe 插槽。", "B 開頭的主流款與 X、Z 開頭的高階款。", "大主機板不會讓電腦變快，差別在擴充性、供電與連接埠。", "chipset socket vrm", ""],
+["socket", "pc", "CPU 腳位", "CPU socket", "CPU 與主機板的插座規格，不同就裝不上。", "AMD 的 AM5 與 Intel 的 LGA 系列各自對應特定世代。", "AM5、LGA1851。", "腳位相同也不保證能用，還要確認主機板的 BIOS 版本支援那顆 CPU。", "mobo uefi", ""],
+["chipset", "pc", "晶片組", "Chipset", "主機板上管理 USB、SATA 與額外 PCIe 通道的晶片。", "它也決定能不能超頻。CPU 直連的插槽不經過晶片組，速度較穩定。", "AMD 的 X870、B850，Intel 的 Z890、B860。", "晶片組等級越高不代表遊戲越快。", "mobo pcie oc", ""],
+["vrm", "pc", "主機板供電", "Voltage regulator module", "把 12 V 轉成 CPU 需要的約 1 V 電壓。", "由多相電路輪流供電，相數與散熱片越好，長時間滿載時越穩定。", "主機板規格寫的 14+2 相。", "廠商的相數算法不一致，要看實測溫度。", "mobo oc throttle", ""],
+["psu", "pc", "電源供應器與 80 PLUS", "Power supply unit", "把市電轉成零件使用的直流電。", "80 PLUS 金牌、白金等標章表示轉換效率。瓦數要涵蓋 CPU、顯示卡與瞬間峰值。", "850 W 金牌全模組電源。", "80 PLUS 只評效率，不代表用料與保護功能的好壞。", "tgp pwrconn", "atx3"],
+["cooler", "pc", "空冷與水冷", "Air cooling, AIO liquid cooling", "把 CPU 的熱帶到空氣中的兩種方式。", "空冷用熱導管與鰭片，水冷用水把熱帶到冷排。最後都靠風扇排熱。", "塔式散熱器、240 或 360 mm 一體式水冷。", "水冷不一定比較安靜，還有水泵壽命的問題。好的塔扇已足夠多數 CPU。", "tdp throttle paste airflow", ""],
+["paste", "pc", "導熱膏", "Thermal paste", "填滿 CPU 與散熱器之間的微小空隙。", "金屬表面不平整，空氣導熱很差，導熱膏取代這層空氣。", "安裝散熱器前擠一粒豆子大小。", "塗得越多越好是誤解。散熱器底部的保護膜忘了撕，溫度會直接飆高。", "cooler", ""],
+["airflow", "pc", "機殼風道", "Case airflow", "讓冷空氣進來、熱空氣出去的路徑。", "常見配置是前方與下方進風，後方與上方排風。進風略多於排風可以減少灰塵。", "網孔前面板的機殼。", "風扇越多不一定越涼，方向互相打架時效果更差。", "cooler slotsize", ""],
+["oc", "pc", "超頻", "Overclocking", "讓晶片以高於標準的時脈執行。", "提高時脈往往也要提高電壓，功耗與溫度會快速上升。現代 CPU 與 GPU 出廠時已接近極限。", "Intel K 系列、AMD Ryzen 搭配支援的主機板。", "超頻可能影響保固，並造成偶發的計算錯誤，工作用電腦不建議。", "cpufreq undervolt vrm", ""],
+["undervolt", "pc", "降壓", "Undervolting", "維持時脈但降低電壓，減少功耗與溫度。", "每顆晶片體質不同，出廠電壓留有餘裕。降低後熱量減少，反而能維持更久的高時脈。", "顯示卡工具中的電壓與頻率曲線。", "電壓太低會當機，每次調整後都要做壓力測試。", "oc tdp throttle", ""],
+["xmp", "pc", "XMP 與 EXPO", "Memory overclock profiles", "一鍵套用記憶體廠標示的高速設定。", "設定存在記憶體模組上。XMP 來自 Intel，EXPO 來自 AMD，要在 UEFI 裡手動開啟。", "標示 DDR5-6000 的記憶體。", "沒有開啟時，記憶體會以較低的標準速度執行。它屬於超頻，不保證每塊主機板都能穩定。", "dram ramtiming uefi oc", "xmp"],
+["ramtiming", "pc", "記憶體時序", "CAS latency, CL", "記憶體收到要求後等幾個週期才回應。", "實際延遲約等於 CL 乘以 2000 再除以速率。DDR5-6000 CL30 是 10 奈秒。", "記憶體標示的 CL30-36-36。", "CL 數字要搭配速率一起看。DDR5 的 CL 比 DDR4 大，換算成時間卻差不多。", "dram xmp latency", ""],
+["m2", "pc", "M.2 插槽", "M.2 slot", "主機板上插 SSD 或無線網卡的小型插槽。", "M.2 只是形狀，裡面可能走 PCIe 或 SATA。2280 代表寬 22、長 80 mm。", "主機板說明書的 M2_1、M2_2。", "有些 M.2 插槽會和 PCIe 或 SATA 埠共用通道，插了之後另一個會停用。", "ssd pcie mobo", ""],
+["post", "pc", "POST 與除錯燈", "Power-on self-test", "開機時檢查 CPU、記憶體與顯示卡的程序。", "主機板用燈號或代碼表示停在哪一關，是判斷不開機原因最快的方法。", "主機板上的 CPU、DRAM、VGA、BOOT 四顆燈。", "新的 DDR5 平臺第一次開機要做記憶體訓練，可能黑畫面數分鐘，不一定是故障。", "uefi mobo dram", ""],
+["cpubneck", "pc", "CPU 與 GPU 搭配", "CPU and GPU balance", "哪一個先到極限，就由它決定幀數。", "解析度越高，GPU 負擔越重。追求高幀數的 1080p 遊戲則常受 CPU 限制。", "顯示卡使用率長期低於 90%，常代表 CPU 是瓶頸。", "網路上的瓶頸百分比計算機不可靠，應看自己的遊戲與解析度的實測。", "bottleneck fps low1", ""],
+/* 手機、相機與音訊 */
+["sensor", "mob", "感光元件尺寸", "Image sensor size", "接收光線的面積，越大通常越不容易有雜訊。", "尺寸以 1/1.3 吋、1 吋等分數表示，分母越小面積越大。", "手機主鏡頭標示 1/1.28 吋。", "這個吋數沿用舊的攝影管標示，不是真正的對角線長度。", "pixbin aperture isp", ""],
+["aperture", "mob", "光圈", "Aperture, f-number", "鏡頭進光的開口大小，數字越小開口越大。", "f/1.8 的進光量約是 f/2.5 的兩倍，因為進光量和數字的平方成反比。", "手機規格的 f/1.6。", "手機與相機的 f 值相同時，背景模糊程度不同，因為感光元件大小不同。", "sensor dof", ""],
+["pixbin", "mob", "像素合併", "Pixel binning", "把相鄰幾個小像素當成一個大像素使用。", "4 合 1 可以把 4800 萬像素變成 1200 萬，換取較少雜訊。", "2 億像素手機預設輸出 1200 萬像素。", "像素數高不等於畫質好，光線不足時差別更大。", "sensor isp", ""],
+["ois", "mob", "光學防手震", "Optical image stabilization", "用會移動的鏡片或感光元件抵銷手的晃動。", "陀螺儀偵測晃動後，馬達往反方向移動，讓快門可以開更久。", "夜拍與長焦鏡頭。", "電子防手震靠裁切畫面對齊，適合錄影，無法救回單張照片的模糊。", "sensor", ""],
+["zoom", "mob", "光學變焦與數位變焦", "Optical and digital zoom", "光學變焦靠鏡頭，數位變焦靠裁切後放大。", "手機切換不同焦距的鏡頭，中間的倍率用裁切與多張合成補上。潛望鏡頭用稜鏡讓光路轉彎。", "5 倍長焦、100 倍變焦。", "超高倍率大多是數位放大，細節可能由演算法推測出來。", "upscale isp", ""],
+["isp", "mob", "影像訊號處理器與計算攝影", "ISP, computational photography", "拍照時負責降噪、合成與調色的硬體。", "按下快門前後會拍多張，對齊並合成，再由 ISP 與 NPU 處理。", "夜景模式、HDR 合成。", "同一顆感光元件在不同手機的照片差很多，原因多半在這裡。", "npu socx hdr", ""],
+["rawfmt", "mob", "RAW 與 Log", "RAW photo, log video", "保留較多原始資訊，讓後製空間更大的格式。", "RAW 保存尚未完全處理的感光資料，Log 用對數曲線壓縮亮度範圍。", "DNG 照片、Log 影片。", "直接看會覺得灰暗，不後製的人用一般格式反而更好看。", "hdr isp", ""],
+["ltpo", "mob", "LTPO", "Low-temperature polycrystalline oxide", "讓手機螢幕能在 1 到 120 Hz 之間變動的面板技術。", "畫面靜止時降低更新率省電，捲動時提高更新率。", "旗艦手機的常亮螢幕。", "更新率高不等於 LTPO，一般 120 Hz 面板可能只能切換幾個固定檔位。", "hz oled vrr", ""],
+["iprate", "mob", "IP 防護等級", "Ingress protection", "兩個數字分別表示防塵與防水能力。", "IP68 的 6 是完全防塵，8 是可持續浸水，深度與時間由廠商標示。", "手機、耳機與戶外裝置。", "測試使用靜止淡水與新品。海水、熱水與老化的膠條都不在保證範圍，保固也常不含泡水。", "fastchg", ""],
+["fastchg", "mob", "快充與 USB PD", "USB Power Delivery", "充電器與裝置先協商電壓與電流，再提高功率。", "PD 是跨品牌標準，目前最高 240 W。PPS 可以細調電壓，減少裝置發熱。", "100 W 充電器搭配筆電。", "充電器、線材與裝置要都支援，速度由最低的一個決定。廠商的私有快充通常要用原廠配件。", "usb4", "usbpd"],
+["qi2", "mob", "Qi2 無線充電", "Qi2", "用磁鐵對準線圈的無線充電標準。", "對準後能量損失較少，原本的規格為 15 W，後續版本提高到 25 W。", "磁吸行動電源與車架。", "無線充電仍然比有線慢，也比較熱。", "fastchg", ""],
+["samplerate", "mob", "取樣率與位元深度", "Sample rate, bit depth", "每秒記錄幾次聲音，以及每次用幾個位元。", "44.1 kHz 能表示約 22 kHz 以下的聲音，已超過人耳範圍。16 位元約有 96 dB 的動態範圍。", "CD 為 44.1 kHz／16 位元，高解析音訊為 96 kHz／24 位元。", "聽音樂時更高的數字很難分辨，錄音與混音時才真正需要餘裕。", "dac btcodec", ""],
+["btcodec", "mob", "藍牙音訊編碼", "SBC, AAC, LDAC, aptX, LC3", "壓縮聲音以便用藍牙傳送的方法。", "耳機與手機會選擇雙方都支援的編碼。LC3 用在新的 LE Audio。", "Android 開發者選項的藍牙編碼。", "只有手機支援 LDAC 沒有用，耳機也要支援。耳機單體與貼合度的影響更大。", "bluetooth leaudio samplerate", ""],
+["anc", "mob", "主動降噪", "Active noise cancellation", "產生相反的聲波抵銷外界噪音。", "麥克風收到噪音後，由晶片計算反向訊號。對持續的低頻聲最有效。", "飛機引擎聲、捷運行駛聲。", "人聲與突然的聲音不容易消除，主要靠耳塞的物理隔音。", "btcodec latency", ""],
+["dac", "mob", "DAC、擴大機與阻抗", "Digital-to-analog converter", "把數位訊號變成能推動耳機的電流。", "DAC 負責轉換，擴大機負責放大。阻抗高或靈敏度低的耳機需要較大的輸出。", "手機的 USB-C 小尾巴、桌上型 DAC。", "多數手機耳機不需要額外擴大機。音量已經夠大時，加裝不會變好聽。", "samplerate", ""],
+/* 網路與無線 */
+["mbps", "net", "Mbps 與 MB/s", "Megabits and megabytes per second", "網路用位元計算，檔案用位元組計算，相差 8 倍。", "1000 Mbps 的網路，下載速度上限約為 125 MB/s，扣掉協定負擔後更低。", "電信方案寫 500 Mbps，下載工具顯示 60 MB/s。", "小寫 b 是位元，大寫 B 是位元組。", "bandwidth", ""],
+["routerap", "net", "數據機、路由器與 AP", "Modem, router, access point", "分別負責接上外網、分配網路與提供無線訊號。", "家用機器常把三者做在一起。電信業者的機器若已在路由，自己的路由器可以改成 AP 模式。", "光纖數據機後面接的 Wi-Fi 機器。", "兩臺都在做路由會形成雙重 NAT，連線遊戲與遠端連線容易出問題。", "nat wifigen mesh", ""],
+["wifigen", "net", "Wi-Fi 世代", "Wi-Fi 4 to Wi-Fi 7", "以數字表示無線網路的版本。", "每一代提高通道寬度、調變與多人同時使用的效率。裝置會用雙方都支援的版本連線。", "Wi-Fi 6E 多了 6 GHz 頻段。", "盒子上的 BE19000 是各頻段的理論加總，單一裝置達不到。", "wifi7 wband routerap", "wifi7"],
+["wifi7", "net", "Wi-Fi 7 與 MLO", "IEEE 802.11be, multi-link operation", "讓裝置同時使用多個頻段的 Wi-Fi 版本。", "MLO 可以在頻段之間分流或快速切換，通道最寬 320 MHz，並使用 4096-QAM。", "支援 6 GHz 的路由器與新手機。", "手機與路由器都要支援才有效。外網只有 500 Mbps 時，換機器不會讓下載更快。下一代 Wi-Fi 8 仍在制定。", "wifigen wband", "wifi7"],
+["wband", "net", "頻段與通道寬度", "2.4, 5, 6 GHz bands", "頻率越高速度越快，但穿牆能力越差。", "2.4 GHz 傳得遠但擁擠，5 GHz 平衡，6 GHz 乾淨但距離短。通道越寬越快，也越容易互相干擾。", "路由器設定的 80 或 160 MHz。", "2.4 GHz 的 Wi-Fi 和 5G 行動網路沒有關係，5 GHz 也不等於 5G。", "wifigen fiveg", ""],
+["mesh", "net", "網狀 Wi-Fi", "Mesh Wi-Fi", "多臺路由器組成同一個網路，走到哪裡都能連。", "節點之間用無線或網路線回傳資料，裝置會切換到訊號較好的節點。", "三件裝的家用路由器。", "無線回傳會佔用頻寬。能拉網路線當回傳時，效果遠好於增加節點。", "routerap wband ethcable", ""],
+["ethcable", "net", "乙太網路與網路線", "Ethernet, Cat 5e, Cat 6", "用線連接，延遲低又穩定。", "Cat 5e 可跑 1 與 2.5 Gbps，Cat 6 在較短距離可跑 10 Gbps。", "主機板的 2.5G 網路孔。", "整段路徑要都支援才有效，中間一臺 1G 交換器就會限制全部。", "mbps bandwidth", ""],
+["lagjit", "net", "延遲、抖動與丟包", "Ping, jitter, packet loss", "三個決定連線遊戲與通話品質的數字。", "延遲是來回時間，抖動是延遲的變動，丟包是沒有送達的比例。", "遊戲中的 ping 30 ms、丟包 0%。", "下載很快不代表延遲低。換更高速率的方案通常不會降低 ping。", "latency bufbloat ethcable", ""],
+["bufbloat", "net", "緩衝膨脹", "Bufferbloat", "有人大量上傳或下載時，延遲突然升高。", "設備把封包排進很長的佇列，其他封包只能等待。智慧佇列管理（SQM）可以限制佇列長度。", "家人備份照片時，視訊開始卡頓。", "問題在佇列，不在頻寬大小。要在滿載時測延遲才看得出來。", "lagjit routerap", ""],
+["nat", "net", "NAT 與 CGNAT", "Network address translation", "讓多臺裝置共用一個公開 IP 位址。", "路由器記錄每條連線並改寫位址。CGNAT 則由電信業者再共用一次。", "遊戲主機顯示的 NAT 類型。", "NAT 不是防火牆的替代品。在 CGNAT 之下，自己設定連接埠轉發不會生效。", "ipv6 routerap", ""],
+["ipv6", "net", "IPv4 與 IPv6", "Internet Protocol versions", "網路位址的兩個版本，IPv6 的數量多非常多。", "IPv4 為 32 位元，已經不夠分配。IPv6 為 128 位元，每臺裝置都能有自己的公開位址。", "2001:db8::1 這種寫法。", "IPv6 不需要 NAT，因此更要確認路由器的防火牆有開啟。", "nat", ""],
+["bluetooth", "net", "藍牙版本", "Bluetooth Classic, Bluetooth LE", "短距離低功耗的無線連接。", "Classic 用於傳統音訊，LE 用於手環、感測器與新的音訊。6.0 起加入 Channel Sounding，可以更準確測距。", "目前核心規格為 6.3。", "版本號高不代表音質好，許多功能是選配，要看產品列出的項目。", "btcodec leaudio uwb", "bt"],
+["leaudio", "net", "LE Audio 與 Auracast", "Bluetooth LE Audio", "用低功耗藍牙傳聲音的新架構。", "使用 LC3 編碼。Auracast 能把聲音廣播給附近不限數量的耳機。", "助聽器、機場登機門的廣播。", "手機、作業系統與耳機都要支援，目前仍常切回傳統藍牙。", "bluetooth btcodec", ""],
+["uwb", "net", "NFC 與 UWB", "Near-field communication, ultra-wideband", "一個用來感應，一個用來精準定位。", "NFC 距離只有幾公分，用於付款與門禁。UWB 量測訊號飛行時間，誤差可到數十公分以下。", "手機支付、數位車鑰匙、尋物標籤。", "尋物標籤平常靠藍牙被附近的手機發現，靠近時才用 UWB 指引方向。", "bluetooth", ""],
+["fiveg", "net", "5G：Sub-6 與毫米波", "5G NR, SA, NSA", "第五代行動網路，速度與涵蓋取決於頻段。", "Sub-6 涵蓋較廣，毫米波很快但容易被擋住。SA 使用 5G 核心網路，NSA 仍依靠 4G 核心。", "手機狀態列的 5G 圖示。", "顯示 5G 不一定比 4G 快，要看頻寬與基地臺的使用人數。", "wband lagjit", "g5"],
+["esim", "net", "eSIM", "Embedded SIM", "焊在手機裡、用下載方式開通的 SIM。", "掃描 QR Code 或透過 App 下載電信業者的設定，可以保存多組並切換。", "出國時購買的行動數據方案。", "換手機要重新轉移，不能直接拔下來。購買前先確認手機沒有電信鎖。", "fiveg", ""],
+/* 遊戲畫質設定 */
+["preset", "gset", "畫質預設", "Graphics preset", "一次調整所有畫質選項的組合。", "先選中或高，再依幀數單獨調整。最高與高的差別往往很難看出，幀數卻差很多。", "低、中、高、極致。", "不同遊戲的「高」沒有共同標準，不能跨遊戲比較。", "fps benchmark texq", ""],
+["texq", "gset", "材質品質", "Texture quality", "物體表面圖片的解析度。", "主要使用顯示記憶體，容量足夠時幾乎不影響幀數。", "牆面、衣服與文字的清晰度。", "超過顯示記憶體容量時會突然嚴重卡頓，這時要先降這一項，而不是降解析度。", "vram bcn aniso", ""],
+["bcn", "gset", "材質壓縮", "Texture compression, BC7, ASTC", "讓圖片在顯示記憶體中也保持壓縮。", "以固定大小的區塊編碼，GPU 可以直接讀取任意位置，不必先解壓縮整張圖。", "電腦用 BC7，手機常用 ASTC。", "PNG 與 JPEG 載入後要完整解壓縮，不能節省顯示記憶體。", "texq vram", ""],
+["shadowq", "gset", "陰影品質", "Shadow maps, cascades", "陰影的解析度與距離。", "從光源的角度先畫一次深度圖，再判斷每個像素有沒有被擋住。遠近會分成幾張不同解析度。", "樹影、人物腳下的影子。", "通常是影響最大的選項之一，從極致降到高最划算。", "raytracing drawcall", ""],
+["ao", "gset", "環境光遮蔽", "Ambient occlusion, SSAO, HBAO", "讓角落與縫隙變暗，物體看起來更有重量。", "SSAO 依畫面深度估計周圍有多少遮擋，成本低但看不到畫面外的東西。", "桌腳與地板交界處的陰影。", "它是近似的效果，不是真正的陰影。開啟光線追蹤全域光照時常會被取代。", "gi shadowq", ""],
+["ssr", "gset", "螢幕空間反射", "Screen-space reflections", "用畫面上已有的內容做出反射。", "沿著反射方向在深度圖中搜尋，找到就取用那裡的顏色。", "積水地面、光滑地板。", "畫面外或被擋住的東西反射不出來，轉動視角時反射會消失。光線追蹤反射沒有這個問題。", "raytracing ao", ""],
+["vrs", "gset", "可變速率著色", "Variable rate shading", "在不顯眼的地方用較少次的著色計算。", "一次計算套用到 2×2 甚至 4×4 個像素，邊緣仍維持完整解析度。", "天空、暗處與快速移動的畫面。", "它降低的是著色次數，不是輸出解析度。DirectX 12 分成 Tier 1 與 Tier 2 兩種支援程度。", "shader upscale dynres", "vrs"],
+["dynres", "gset", "動態解析度", "Dynamic resolution scaling", "依目前負擔自動調整內部算繪解析度。", "設定目標幀數後，畫面複雜時降低解析度，輕鬆時再提高。", "遊戲機的效能模式。", "常和升頻一起使用，但它決定的是輸入解析度，升頻負責把畫面重建回來。", "upscale fps", ""],
+["lod", "gset", "細節層級與可視距離", "Level of detail, draw distance", "遠處的物體改用較簡單的模型。", "依距離切換不同面數的模型，或直接不畫。距離越遠 CPU 與 GPU 負擔都越重。", "遠方的樹突然變清楚，稱為彈出。", "受 CPU 限制時，降低可視距離與人群密度比降低解析度有用。", "drawcall meshsh cpubneck", ""],
+["tess", "gset", "曲面細分", "Tessellation", "在 GPU 上把粗糙的模型切成更多三角形。", "搭配位移貼圖，讓地面與牆壁有真正的凹凸。", "石板路、雪地足跡。", "新遊戲逐漸改用網格著色器或虛擬幾何，但老遊戲仍常見到這個選項。", "meshsh raster", ""],
+["volfog", "gset", "體積光與體積霧", "Volumetric lighting", "計算光線穿過霧氣或灰塵的樣子。", "把視野切成許多小格，計算每一格的光線與密度再累加。", "森林中的光束。", "成本隨解析度增加，品質從最高降一級通常幾乎看不出差別。", "gi raytracing", ""],
+["dof", "gset", "景深", "Depth of field", "模擬相機對焦，讓前景或背景模糊。", "依每個像素的深度決定模糊程度。", "過場動畫的人物特寫。", "遊戲中的景深屬於風格選擇，關閉可以看清楚遠處，也能提升一點幀數。", "aperture mblur", ""],
+["mblur", "gset", "動態模糊", "Motion blur", "依移動速度讓畫面模糊，看起來較流暢。", "使用動態向量沿移動方向混合顏色。物體模糊與鏡頭模糊是兩種效果。", "賽車遊戲、30 FPS 的主機遊戲。", "它不會提高幀數。高幀數時通常不需要，容易動暈的人可以先關閉鏡頭模糊。", "mv fps", ""],
+["bloom", "gset", "泛光", "Bloom", "讓很亮的地方向外擴散光暈。", "擷取超過亮度門檻的部分，模糊後再加回畫面。", "霓虹燈、太陽。", "泛光模擬的是鏡頭與眼睛的散射，不會讓螢幕真的更亮，和 HDR 無關。", "hdr", ""],
+["chroma", "gset", "色差與底片顆粒", "Chromatic aberration, film grain", "刻意加入相機鏡頭的缺點，營造電影感。", "色差讓邊緣的紅藍分離，顆粒加上隨機雜點。", "恐怖遊戲與電影風格的作品。", "幾乎不影響幀數，但會降低清晰度，也可能干擾升頻的重建。", "upscale dof", ""],
+["fovset", "gset", "視野角度", "Field of view", "畫面能看到多寬的範圍。", "角度越大，看到的物體越多，GPU 與 CPU 負擔也會增加。", "第一人稱射擊遊戲設定 90 到 110 度。", "有些遊戲用水平角度，有些用垂直角度，數字相同但看到的不一樣。", "lod", ""],
+["fpscap", "gset", "幀數上限", "Frame rate cap", "限制每秒最多算繪幾幀。", "設在螢幕更新率以下幾幀，可以留在可變更新率的範圍內，也能降低功耗與噪音。", "144 Hz 螢幕設為 141。", "上限不會讓低幀數變高，但能讓幀時間更平均。", "vrr frametime vsync reflex", ""],
+/* 本機 AI */
+["openw", "lai", "開放權重模型", "Open-weight model", "可以下載模型檔案，在自己的電腦執行。", "公開的是訓練後的參數，訓練資料與程式不一定公開。", "Llama、Qwen、Gemma、Mistral 等系列。", "開放權重不等於開源，商業使用前要看授權條款。", "infer gguf", ""],
+["param", "lai", "參數量", "Parameters, 7B, 70B", "模型中可以調整的數字總數，B 代表十億。", "權重大小約等於參數量乘以每個參數的位元組。7B 用 FP16 約 14 GB，用 4 位元約 4 GB。", "模型名稱中的 8B、32B。", "參數多不一定比較聰明，新的小模型常勝過舊的大模型。", "quant vram qname", ""],
+["gguf", "lai", "GGUF", "GGUF file format", "把權重、分詞器與設定放在同一個檔案的模型格式。", "檔案可以直接對應到記憶體載入，並支援多種量化。", "llama.cpp 與以它為基礎的桌面軟體。", "GGUF 是檔案格式，不是模型，也不是量化方法。safetensors 則常用於 PyTorch 與 GPU 伺服器。", "llamacpp quant qname", "gguf"],
+["llamacpp", "lai", "本機推論引擎", "llama.cpp and similar runtimes", "載入模型檔案並產生文字的程式。", "llama.cpp 用 C/C++ 撰寫，可以在 CPU、NVIDIA、AMD 與 Apple 晶片上執行。許多桌面軟體都是它的介面。", "在筆電上離線聊天。", "同一個模型在不同引擎與參數下，速度與輸出都可能不同，比較時要固定版本。", "gguf offload cudaw", "llamacpp"],
+["qname", "lai", "量化代號", "Q4_K_M, Q8_0", "檔名中表示每個參數用幾位元的代號。", "Q4 約 4 位元，K 是較新的分組方式，S、M、L 是同級的小、中、大。", "常見的起點是 Q4_K_M，記憶體足夠再選 Q5 或 Q6。", "檔案大小會比純粹計算略大，因為部分層保留較高精度。低於 4 位元時品質通常明顯下降。", "quant int8 gguf", "llamacpp"],
+["offload", "lai", "GPU 卸載", "Layer offloading", "把模型的一部分放進顯示記憶體，其餘留在主記憶體。", "放進 GPU 的層數越多越快。留在 CPU 的部分受主記憶體頻寬限制。", "推論工具的 GPU layers 設定。", "只差一兩 GB 裝不下，速度就可能掉到幾分之一，縮小模型或上下文通常更划算。", "vram bandwidth llamacpp", "llamacpp"],
+["ctxlen", "lai", "上下文長度", "Context window", "模型一次能參考多少 token。", "KV 快取會隨長度線性成長，因此上下文越長越吃顯示記憶體，第一個字也出得越慢。", "8K、128K 上下文。", "支援很長不代表每一段都記得好，也不代表你的顯示卡放得下。", "kvcache tokenz vram ttft", ""],
+["tokenz", "lai", "Token 與分詞器", "Tokenizer", "模型處理文字的最小單位。", "分詞器把文字切成片段並換成編號。同一段中文在不同模型的 token 數可能差很多。", "計費、上下文長度與速度都用 token 計算。", "一個 token 不等於一個字，也不等於一個英文單字。", "ctxlen ttft", ""],
+["prefill", "lai", "預填與解碼", "Prefill and decode", "先讀完提示，再一個一個產生答案。", "預填可以平行處理，主要吃運算能力。解碼每次只產生一個 token，主要受記憶體頻寬限制。", "提示很長時，要等一下才開始出字。", "因此兩張運算能力相同、記憶體頻寬不同的卡，出字速度可以差很多。", "ttft bandwidth kvcache", ""],
+["specdec", "lai", "推測解碼", "Speculative decoding", "小模型先猜幾個字，大模型一次檢查。", "猜對就能一次前進多個 token，猜錯則從錯的地方重來，搭配正確的驗收方式不會改變輸出的分布。", "本機推論工具的 draft model 選項。", "小模型太常猜錯時反而更慢，還要額外的顯示記憶體。", "prefill throughput", ""],
+["lora", "lai", "LoRA 與 QLoRA", "Low-rank adaptation", "只訓練少量額外參數來調整模型。", "在原本的權重旁加上兩個小矩陣，原模型不變。QLoRA 再把原模型量化，讓單張顯示卡也能訓練。", "幾十到幾百 MB 的風格或任務檔案。", "LoRA 適合學語氣與格式，要讓模型知道最新資料，使用檢索通常更可靠。", "quant raglocal mixprec", ""],
+["raglocal", "lai", "RAG 與嵌入向量", "Retrieval-augmented generation", "先找出相關資料，再交給模型回答。", "嵌入模型把文字變成向量，用距離找出相近的段落，附在提示裡。", "用本機模型詢問自己的文件。", "找錯段落時，模型仍會寫出流暢的錯誤答案，要先檢查檢索的品質。", "ctxlen lora", ""],
+["sampling", "lai", "溫度與 Top-p", "Temperature, nucleus sampling", "控制模型選字時的隨機程度。", "溫度越低越固定。Top-p 只保留機率加總到指定比例的候選。", "寫程式用低溫度，發想用較高的溫度。", "溫度設為 0 也不保證每次完全相同，平行運算的順序與硬體都可能造成差異。", "infer", ""],
+["batching", "lai", "連續批次處理", "Continuous batching", "多個人的要求共用同一次 GPU 運算。", "每產生一個 token 就重新安排，做完的離開，新的加入，提高 GPU 使用率。", "多人使用的推論伺服器，例如 vLLM。", "它提高的是總吞吐量，不會讓單一使用者的速度變快。", "throughput prefill moe", ""],
+["distill", "lai", "蒸餾", "Knowledge distillation", "讓小模型學習大模型的輸出。", "小模型以大模型的答案或機率分布當作訓練目標，用較少參數達到接近的能力。", "名稱含有 distill 的模型。", "蒸餾會產生新的模型，量化只是用較低精度保存同一個模型。", "quant param", ""]
+].map(([id, c, t, en, s, how, eg, note, rel, src]) => ({ id, c, t, en, s, how, eg, note, rel: rel ? rel.split(" ") : [], src })));
+Object.assign(RM.termTab, {
+ gpugen: ["NVIDIA 各世代", ["系列", "架構", "光線追蹤核心", "張量核心", "AV1 編碼"], [["RTX 50", "Blackwell", "第 4 代", "第 5 代", "支援"], ["RTX 40", "Ada Lovelace", "第 3 代", "第 4 代", "支援"], ["RTX 30", "Ampere", "第 2 代", "第 3 代", "不支援"], ["RTX 20", "Turing", "第 1 代", "第 2 代", "不支援"], ["GTX 16", "Turing", "不支援", "不支援", "不支援"], ["GTX 10", "Pascal", "不支援", "不支援", "不支援"]], "nvcmp"],
+ radeon: ["AMD 各世代", ["系列", "架構", "主要改變"], [["RX 9000", "RDNA 4", "加強光線追蹤與 AI 運算"], ["RX 7000", "RDNA 3", "採用小晶片設計"], ["RX 6000", "RDNA 2", "加入光線追蹤與 Infinity Cache"], ["RX 5000", "RDNA", "第一代 RDNA"]], "rdna"],
+ arcgpu: ["Arc B 系列桌上型", ["型號", "Xe 核心", "顯示記憶體頻寬"], [["Arc B580", "20", "456 GB/s"], ["Arc B570", "18", "380 GB/s"]], "arcb"],
+ pwrconn: ["接頭與最大功率", ["接頭", "最大持續功率"], [["PCIe 插槽本身", "75 W"], ["6-pin", "75 W"], ["8-pin", "150 W"], ["12V-2x6", "依線材標示為 150、300、450 或 600 W"]], "atx3"],
+ wifigen: ["Wi-Fi 世代比較", ["名稱", "標準", "頻段", "最大通道寬度", "理論上限"], [["Wi-Fi 4", "802.11n", "2.4、5 GHz", "40 MHz", "600 Mbps"], ["Wi-Fi 5", "802.11ac", "5 GHz", "160 MHz", "6.9 Gbps"], ["Wi-Fi 6", "802.11ax", "2.4、5 GHz", "160 MHz", "9.6 Gbps"], ["Wi-Fi 6E", "802.11ax", "2.4、5、6 GHz", "160 MHz", "9.6 Gbps"], ["Wi-Fi 7", "802.11be", "2.4、5、6 GHz", "320 MHz", "46 Gbps"]], ""],
+ param: ["權重大約多大", ["參數量", "FP16", "8 位元", "4 位元"], [["8B", "16 GB", "8 GB", "4 GB"], ["14B", "28 GB", "14 GB", "7 GB"], ["32B", "64 GB", "32 GB", "16 GB"], ["70B", "140 GB", "70 GB", "35 GB"]], ""],
+ preset: ["幀數不夠時先調哪一項", ["選項", "對幀數的影響", "對畫面的影響"], [["光線追蹤", "很大", "依遊戲而定"], ["陰影品質", "大", "降一級不明顯"], ["體積光與霧", "大", "降一級不明顯"], ["升頻", "大", "品質模式變化小"], ["可視距離", "中，主要吃 CPU", "遠處較明顯"], ["材質品質", "小，但吃顯示記憶體", "明顯"], ["各向異性過濾", "很小", "明顯，建議開到 16 倍"]], ""]
+});
+RM.termRead.push(
+["電源", "850 W 80 PLUS 金牌，ATX 3.1，原生 12V-2x6", ["psu", "pwrconn", "tgp"]],
+["記憶體", "DDR5-6000 CL30，32 GB（16 GB × 2），支援 EXPO", ["dram", "ramtiming", "dual", "xmp"]],
+["路由器", "Wi-Fi 7 BE9300，三頻，2.5G WAN，支援 MLO", ["wifigen", "wband", "ethcable", "wifi7"]],
+["手機相機", "5000 萬像素，1/1.3 吋，f/1.7，OIS，5 倍長焦", ["pixbin", "sensor", "aperture", "ois", "zoom"]],
+["本機模型", "Qwen 32B Q4_K_M GGUF，上下文 32K", ["param", "qname", "gguf", "ctxlen", "offload"]]
+);
+Object.assign(RM.termVs, { "gddr-hbm": ["gddr", "hbm", "vram", "buswidth", "bandwidth"], "gfx-api": ["api3d", "vulkan", "directx", "opengl", "webgpu", "shader"], "sync": ["vrr", "vsync", "lfc", "tearing", "fpscap", "hz"], "panels": ["oled", "hdr", "hz", "ltpo", "ppi"] });
+</script>
+<script>/* data/termquiz.js */
+/* 名詞測驗：每個名詞分類 5 題，格式和節點題庫相同。只能接在後面，成績用題號保存 */
+RM.termq = {
+cpu: [
+["兩顆 CPU 都是 5 GHz，單核心跑同一個程式卻差 30%。最合理的解釋是？", ["每個週期完成的指令數不同，微架構比時脈更能說明差距", "指令集版本不同，同一個執行檔會被轉換成不同的長度", "核心數量不同，單核心程式會自動分給其他閒置的核心", "快取容量不同，時脈會隨容量變大而自動降低到一半"], 0, "效能約等於 IPC 乘以時脈。單核心程式不會自動使用其他核心。"],
+["同步多執行緒（SMT）讓 8 核心顯示成 16 個執行緒，實際意義是？", ["兩個執行緒共用一個核心的運算單元，填補閒置的空檔", "每個核心內有兩套完整的運算單元，效能剛好變成兩倍", "作業系統把一個執行緒切成兩半，交給兩個核心執行", "核心在兩個執行緒之間固定輪流，每個各用一毫秒"], 0, "多出的執行緒通常只增加約一到三成的吞吐量，依工作而定。"],
+["Spectre 類攻擊能讀到不該讀的資料，靠的是哪一種機制留下的痕跡？", ["推測執行雖然取消了結果，快取內容卻已經改變", "作業系統把其他行程的分頁表誤設成可以寫入", "加密指令執行時會把金鑰暫存在一般暫存器", "虛擬記憶體把兩個行程對應到同一段程式碼"], 0, "被取消的指令不會改變暫存器，但會影響快取，攻擊者用時間差推測內容。"],
+["哪些屬於微架構的設計，而不是指令集規定？", ["分支預測器的大小", "暫存器的名稱與數量", "亂序執行的重排緩衝區", "L2 快取的容量"], [0, 2, 3], "程式看得到的暫存器由指令集規定，其餘是廠商可以自由決定的實作。", "m"],
+["AVX2 的向量暫存器寬 256 位元，一次能處理幾個 32 位元浮點數？", [], ["8"], "256 ÷ 32 = 8。", "f"]],
+gpu: [
+["NVIDIA 標示 6000 個 CUDA 核心，AMD 標示 4000 個串流處理器，可以推論什麼？", ["無法直接推論，兩家的計算單位與每週期工作量不同", "NVIDIA 的運算能力是 1.5 倍，因為核心數就是上限", "AMD 的時脈一定比較高，才能用較少核心達到相同效能", "NVIDIA 的顯示記憶體頻寬較大，因為核心需要資料"], 0, "核心數只適合在同一代、同一架構內比較。"],
+["張量核心（Tensor Core）主要加速哪一種運算？", ["小矩陣相乘再累加，也就是神經網路最常見的運算", "光線與三角形的求交，也就是光線追蹤的主要成本", "影片的動態估計與熵編碼，也就是串流的主要工作", "頂點座標轉換與裁切，也就是光柵化前的準備工作"], 0, "光線求交由光線追蹤核心負責，影片由 NVENC 等編碼器負責。"],
+["直播時改用硬體編碼器，對遊戲幀數影響很小。原因是？", ["編碼器是獨立電路，不占用一般的著色器核心", "編碼器會降低遊戲解析度，因此省下算繪時間", "編碼工作會轉交給 CPU 的閒置執行緒完成", "編碼器只在畫面靜止時運作，不影響遊戲"], 0, "仍會使用一些記憶體頻寬，所以影響很小但不是零。"],
+["哪些工作適合用 FPGA，而不是 GPU？", ["需要固定且極低延遲的網路封包處理", "晶片量產前驗證自己的處理器設計", "訓練一個有數百億參數的語言模型", "直接連接大量特殊的感測器訊號"], [0, 1, 3], "大型模型訓練需要高浮點吞吐量與成熟的函式庫，適合 GPU。", "m"],
+["一張有 32 GB 顯示記憶體的卡，用 FP16 只放權重，最多約能放多少十億個參數？（以 10 億位元組計）", [], ["16"], "FP16 每個參數 2 位元組，32 ÷ 2 = 16。實際上還要留空間給 KV 快取。", "f"]],
+mem: [
+["兩個執行緒各自更新陣列中相鄰的整數，彼此不共用資料，卻比單執行緒慢。這是？", ["偽共享，兩個整數在同一條快取行，擁有權來回轉移", "死結，兩個執行緒互相等待對方釋放記憶體的鎖", "分頁錯誤，相鄰整數落在兩個不同的虛擬記憶體分頁", "記憶體洩漏，執行緒結束之後沒有把陣列還給系統"], 0, "把兩個變數隔開到不同的快取行就能解決。"],
+["單條 32 GB 換成兩條 16 GB，內建顯示卡的遊戲幀數明顯提高。原因是？", ["兩條組成雙通道，記憶體頻寬加倍", "兩條的總容量較大，減少了載入時間", "兩條的時序較低，CPU 時脈因此提高", "兩條會啟用 ECC，減少重新計算的次數"], 0, "內顯沒有自己的顯示記憶體，非常依賴主記憶體頻寬。"],
+["HBM 的每腳位速率比 GDDR 低，頻寬卻更高。為什麼？", ["HBM 的介面寬度大得多，並以先進封裝靠近 GPU", "HBM 會壓縮所有資料，因此實際傳輸量減少一半", "HBM 使用 SRAM 製作，存取時不需要重新整理", "HBM 直接接在 CPU 上，不需要經過 PCI Express"], 0, "HBM4 一個堆疊的介面寬度就有 2048 位元。"],
+["哪些做法能改善程式的區域性？", ["按照記憶體順序走訪二維陣列", "把常一起使用的欄位放在一起", "用鏈結串列取代連續的陣列", "把大矩陣切成能放進快取的小塊"], [0, 1, 3], "鏈結串列的節點散在各處，每次跳躍都可能造成快取未命中。", "m"],
+["DDR5-6000 雙通道，總寬度 128 位元，理論頻寬是多少 GB/s？", [], ["96"], "6000 MT/s × 128 ÷ 8 = 96,000 MB/s，也就是 96 GB/s。", "f"]],
+bus: [
+["PCIe 5.0 x4 的 SSD 插在 PCIe 4.0 x4 的插槽，會怎麼樣？", ["可以使用，但速度上限降到約 8 GB/s", "無法開機，必須先更新 SSD 的韌體", "可以使用，並自動改用 8 條通道補足", "可以使用，速度完全不受插槽版本影響"], 0, "PCIe 向下相容，兩端以共同支援的最高版本連線。"],
+["DMA 帶來的主要好處是？", ["裝置直接讀寫記憶體，CPU 不必逐一搬移資料", "裝置之間共用同一條時脈線，因此不會互相干擾", "資料在傳輸前自動壓縮，減少匯流排的使用量", "作業系統可以把記憶體分頁移到裝置中執行"], 0, "CPU 只要設定來源、目的與長度，完成後由中斷通知。"],
+["同樣是 USB-C 接頭，有些不能外接螢幕。最正確的說明是？", ["接頭只是形狀，支援的功能由裝置與線材決定", "不能外接的接頭是舊的 USB-A，只是外觀相同", "所有 USB-C 都能外接，只要換上更粗的線材", "螢幕訊號只能走 HDMI，USB-C 都需要轉換晶片"], 0, "要看規格是否列出 DisplayPort 替代模式、USB4 或 Thunderbolt。"],
+["哪些是 I2C 的特性？", ["只用兩條訊號線", "用位址區分多個裝置", "需要上拉電阻", "每個裝置要有獨立的選擇線"], [0, 1, 2], "獨立的選擇線（CS）是 SPI 的特性。", "m"],
+["PCIe 5.0 每條通道每方向約 4 GB/s，x16 的單向頻寬約是多少 GB/s？", [], ["64", "63"], "4 × 16 = 64，扣除編碼負擔後約 63 GB/s。", "f"]],
+chip: [
+["不同廠商都標示「3 奈米」，可以得出什麼結論？", ["名稱是行銷用的世代代號，不能直接比較密度與效能", "電晶體的閘極長度都剛好是 3 奈米，因此效能相同", "兩家的晶片面積相同，差別只在封裝方式與散熱", "3 奈米代表使用三層金屬，層數越少速度就越快"], 0, "比較時要看電晶體密度、實測效能與功耗。"],
+["把大晶片拆成多個小晶片，最直接的製造優點是？", ["單顆面積變小，良率提高，壞掉時損失也較小", "小晶片之間不需要連線，因此完全沒有延遲", "小晶片可以不經過測試，直接封裝之後出貨", "小晶片的功耗會隨數量增加而按比例減少"], 0, "代價是晶片之間的連線有額外延遲與功耗。"],
+["筆電剛開始很快，十分鐘後變慢並維持穩定。最可能是？", ["溫度或功耗達到限制，處理器自動降低時脈", "SSD 的寫入壽命用完，系統改用記憶體執行", "作業系統偵測到閒置，把程式移到背景執行", "電池充滿之後，電源供應器會停止供應電力"], 0, "短時間評測看不出降頻，要看長時間的持續效能。"],
+["關於 TDP，哪些敘述正確？", ["主要用來選擇散熱能力", "廠商的定義並不完全相同", "短時間的實際功耗可能更高", "等於整臺電腦的總用電量"], [0, 1, 2], "整臺電腦還包含顯示卡、主機板、硬碟與電源轉換損失。", "m"],
+["一片晶圓可切出 200 顆晶片，其中 160 顆合格，良率是百分之幾？", [], ["80"], "160 ÷ 200 = 80%。", "f"]],
+disp: [
+["可變更新率（VRR）解決的是什麼問題？", ["螢幕等顯示卡完成一幀再更新，減少撕裂與卡頓", "螢幕自動提高亮度，讓暗部的細節更容易看見", "顯示卡自動提高解析度，讓靜止畫面更加清晰", "螢幕固定在最高更新率，讓滑鼠移動更加順暢"], 0, "幀數變動時，螢幕的更新時間也跟著改變。"],
+["顯示卡輸出 200 FPS，螢幕只有 60 Hz，沒有開啟同步。可能看到什麼？", ["同一次更新中出現兩幀的內容，畫面有水平斷層", "每一幀都完整顯示，但是播放速度變成慢動作", "螢幕自動提升到 200 Hz，並且亮度稍微降低", "顯示卡停止輸出，直到幀數降到 60 以下為止"], 0, "這就是畫面撕裂。幀數上限、垂直同步或 VRR 都能改善。"],
+["螢幕標示支援 HDR，HDR 效果卻不明顯。最常見的原因是？", ["峰值亮度與分區調光不足，只能接收訊號", "HDR 只能用在 4K 解析度，較低的都無效", "HDR 需要關閉可變更新率才能正確顯示", "HDR 內容必須用光碟播放，不能用串流"], 0, "能接收 HDR 訊號，不代表面板有足夠的亮度與對比。"],
+["哪些設定會增加顯示介面需要的頻寬？", ["提高解析度", "提高更新率", "從 8 位元改成 10 位元色彩", "開啟 DSC 壓縮"], [0, 1, 2], "DSC 的目的是減少頻寬需求。", "m"],
+["144 Hz 的螢幕，兩次更新之間約隔幾毫秒？請四捨五入到小數第一位。", [], ["6.9"], "1000 ÷ 144 ≈ 6.94。", "f"]],
+os: [
+["程式讀取檔案時需要系統呼叫，主要因為？", ["硬體由核心管理，一般程式沒有直接存取的權限", "檔案內容必須先轉成機器碼，才能交給程式使用", "系統呼叫比一般函式更快，適合處理大量的資料", "檔案存在快取記憶體，只有編譯器知道它的位置"], 0, "切換到核心模式有成本，所以常用緩衝區減少呼叫次數。"],
+["分頁錯誤（page fault）發生時，通常代表什麼？", ["需要的分頁目前沒有對應，由核心決定載入或終止程式", "記憶體晶片已經損壞，核心會把整臺電腦的電源關閉", "程式的原始碼有語法錯誤，需要重新編譯之後再執行", "快取行被其他核心修改，需要從主記憶體再讀取一次"], 0, "多數分頁錯誤是正常的，例如第一次使用剛配置的記憶體。"],
+["容器與虛擬機最主要的差別是？", ["容器共用主機的核心，虛擬機各有自己的核心", "容器只能執行網頁，虛擬機才能執行資料庫", "容器需要硬體虛擬化，虛擬機完全用軟體模擬", "容器沒有檔案系統，虛擬機才有獨立的磁碟"], 0, "因此容器啟動快、隔離較弱，虛擬機則相反。"],
+["哪些情況適合使用輪詢，而不是中斷？", ["資料持續高速到達，每次都有工作可做", "等待時間極短，切換的成本比等待還高", "裝置一天只回報一次，其餘時間在睡眠", "延遲要求極低，可以專用一個核心等待"], [0, 1, 3], "很少發生的事件用中斷，處理器才能睡眠省電。", "m"],
+["分頁大小為 4 KB，配置 1 MB 的記憶體需要幾個分頁？", [], ["256"], "1024 KB ÷ 4 KB = 256。", "f"]],
+lang: [
+["連結時出現 undefined reference，代表什麼？", ["編譯器看到宣告，但連結器找不到函式的實作", "函式的內容有語法錯誤，編譯器無法產生結果", "程式執行時讀取了沒有初始化的指標變數", "函式庫的授權不符，連結器因此拒絕使用它"], 0, "常見原因是漏了函式庫、順序錯誤，或 C 與 C++ 的名稱修飾不同。"],
+["函式庫更新後，原始碼不用改，但舊的執行檔會當機。破壞的是？", ["ABI，例如結構的大小或欄位順序改變", "API，例如函式的名稱與參數型別改變", "ISA，例如處理器少了一個暫存器可用", "IR，例如編譯器改用新的中間表示格式"], 0, "API 是原始碼層級，ABI 是編譯後的二進位層級。"],
+["即時編譯（JIT）相較於預先編譯，獨有的優勢是？", ["可以依執行時收集到的資訊做最佳化", "啟動時間一定較短，因為不需要編譯", "產生的檔案較小，因為不含任何機器碼", "不需要可執行的記憶體，因此較為安全"], 0, "代價是啟動較慢、需要額外記憶體。"],
+["哪些方法能避免兩個執行緒同時修改變數造成的錯誤？", ["使用原子操作", "使用互斥鎖", "把變數宣告成 volatile", "讓每個執行緒使用自己的副本再合併"], [0, 1, 3], "C 與 C++ 的 volatile 不保證原子性，也不建立執行緒之間的順序。", "m"],
+["10 個 C 檔案各產生一個目的檔，只修改其中 1 個內容，增量建置要重新編譯幾個檔案？", [], ["1"], "只重新編譯改過的檔案，再重新連結。修改標頭檔時才會影響多個檔案。", "f"]],
+cuda: [
+["nvidia-smi 顯示 CUDA 13.5，但 nvcc 找不到。最可能的情況是？", ["只裝了驅動程式，還沒有安裝 CUDA Toolkit", "顯示卡太舊，不支援編譯 CUDA 的程式", "驅動程式的版本太舊，需要先更新再重新開機", "PyTorch 已經占用 nvcc，要先關閉才能使用"], 0, "nvidia-smi 顯示的是驅動程式最高支援的版本。也可能是裝了但沒有加入 PATH。"],
+["把共享記憶體想成 CPU 的哪一種東西最接近？", ["由程式自己管理內容的小型快取", "由作業系統管理的交換空間", "由編譯器自動分配的暫存器", "由硬體管理的多核心共用快取"], 0, "它在晶片內、速度快、容量小，內容完全由程式決定。"],
+["占用率 100% 但核心函式仍然很慢，最合理的解釋是？", ["執行緒都在等記憶體，頻寬已經用滿", "占用率代表使用率，慢的一定是 CPU 端", "占用率過高會讓 GPU 自動降低到一半時脈", "占用率達到 100% 後，會改成單精度運算"], 0, "占用率只表示駐留的執行緒數，不代表運算單元忙碌。"],
+["哪些可以在 AMD GPU 上使用？", ["HIP", "OpenCL", "SYCL（使用支援的編譯器）", "官方的 CUDA 驅動程式"], [0, 1, 2], "CUDA 驅動程式只支援 NVIDIA GPU。", "m"],
+["區塊大小為 128 個執行緒，等於幾個 warp？", [], ["4"], "NVIDIA 的 warp 是 32 個執行緒，128 ÷ 32 = 4。", "f"]],
+gfx: [
+["遊戲第一次進入新場景時瞬間卡頓，之後就正常。最可能是？", ["第一次使用時才編譯著色器與管線狀態", "螢幕的更新率第一次切換時需要重新校正", "顯示記憶體的頻寬在開始時會被限制一半", "網路第一次連線時需要下載玩家的帳號資料"], 0, "預先編譯與快取管線可以避免。"],
+["CPU 時間花在送出上萬個繪製呼叫。優先考慮？", ["合併或使用實例化，減少繪製呼叫的數量", "降低輸出解析度，減少需要著色的像素", "提高材質解析度，讓每次呼叫處理更多資料", "改用較大的顯示記憶體，讓呼叫排隊更久"], 0, "降低解析度減輕的是 GPU，不會減少 CPU 送出的呼叫。"],
+["SPIR-V 是什麼？", ["著色器的中間格式，由驅動程式再轉成機器碼", "一種著色語言，語法和 C++ 幾乎完全相同", "Vulkan 的除錯工具，會列出錯誤的呼叫順序", "材質的壓縮格式，可以在 GPU 上直接讀取"], 0, "HLSL 與 GLSL 都能編譯成 SPIR-V。"],
+["Vulkan 與 DirectX 12 相較於舊介面，哪些事改由程式負責？", ["資源狀態與同步", "記憶體配置", "預先建立管線狀態", "把三角形轉成像素"], [0, 1, 2], "光柵化仍由硬體固定功能完成。", "m"],
+["1024×1024 的材質，完整的 mipmap 從這一層到 1×1，共有幾層？", [], ["11"], "1024 是 2 的 10 次方，加上 1×1 共 11 層。", "f"]],
+up: [
+["開啟補幀後顯示 120 FPS，操作感卻像 60 FPS。原因是？", ["補出來的幀不包含新的輸入，還需要多等一幀", "螢幕只有 60 Hz，因此無法顯示超過 60 的幀數", "升頻降低了解析度，滑鼠的靈敏度也跟著下降", "補幀會關閉可變更新率，使畫面固定在 60 FPS"], 0, "補幀改善流暢度，不會降低延遲，適合原本幀數就足夠的情況。"],
+["DLAA 和 DLSS 超解析度的差別是？", ["DLAA 以原生解析度算繪，只用 AI 做反鋸齒", "DLAA 用在 AMD 顯示卡，DLSS 用在 NVIDIA", "DLAA 會產生額外的幀，DLSS 則只處理單張", "DLAA 處理光線追蹤的雜訊，DLSS 處理解析度"], 0, "DLAA 重視畫質，不會提升幀數。"],
+["升頻後遠處的細鐵絲網閃爍，最可能的原因是？", ["內部解析度太低，單幀取樣不到這麼細的物體", "顯示記憶體不足，鐵絲網的材質被系統刪除", "螢幕的更新率太高，人眼看不清楚細小物體", "補幀的倍數太高，把鐵絲網畫成其他的顏色"], 0, "改用品質模式，或更新到較新的模型，通常可以改善。"],
+["時間性升頻需要遊戲提供哪些資料？", ["動態向量", "深度", "每幀的抖動偏移", "玩家的帳號名稱"], [0, 1, 2], "這些資料讓演算法把前幾幀對齊到目前的畫面。", "m"],
+["輸出 3840×2160，升頻的效能模式每邊縮放 50%，實際算繪的像素是輸出的百分之幾？", [], ["25"], "0.5 × 0.5 = 0.25。", "f"]],
+rt: [
+["光線追蹤遊戲仍需要降噪，原因是？", ["每個像素只追蹤少數光線，結果充滿雜點", "顯示介面傳輸時會加入雜訊，需要事後移除", "光線追蹤核心使用低精度運算，會產生色偏", "螢幕的像素大小不同，因此需要平均亮度"], 0, "即時算繪沒有時間像電影一樣追蹤數百條光線。"],
+["BVH 為什麼能加速光線追蹤？", ["用層層包圍盒快速排除不可能碰到的物體", "把所有三角形合併成一個大型的平面圖形", "把光線數量減少到和螢幕的像素一樣多", "把場景轉成材質，用貼圖取代所有的運算"], 0, "檢查次數大約從物體數量降到它的對數。"],
+["路徑追蹤和只有光線追蹤反射的遊戲，主要差別是？", ["光線會多次反彈，統一計算大部分的光照", "只追蹤一條光線，所以執行速度會快很多", "不需要材質資料，只要有模型就可以算繪", "只能在離線電影使用，遊戲中完全不存在"], 0, "因此成本高得多，通常要搭配升頻、降噪與補幀。"],
+["哪些物體特別容易讓光線追蹤變慢？", ["使用透明貼圖的大量樹葉", "每幀都在變形的角色", "完全靜止的地板", "需要多次反彈的玻璃與鏡面"], [0, 1, 3], "靜止的物體只要建立一次加速結構。", "m"],
+["1920×1080 每個像素追蹤 2 條光線，每幀約追蹤幾百萬條？請四捨五入到小數第一位。", [], ["4.1"], "1920 × 1080 × 2 ≈ 415 萬條，也就是約 4.1 百萬。", "f"]],
+ai: [
+["BF16 相較於 FP16，訓練時較穩定的原因是？", ["指數位元較多，數值範圍和 FP32 差不多", "總位元數較多，因此小數位數也比較精確", "使用整數運算，完全不會產生捨入的誤差", "只保存正數，省下符號位元來提高精確度"], 0, "兩者都是 16 位元，BF16 用較少的小數位元換取更大的範圍。"],
+["混合專家模型總參數 100B，每次只啟用 10B。以下何者正確？", ["運算量接近 10B，記憶體仍需放下約 100B", "運算量與記憶體都接近 10B 的一般模型", "運算量接近 100B，記憶體只需要約 10B", "運算量與記憶體都接近 100B 的一般模型"], 0, "每個 token 可能用到不同專家，因此全部都要能快速讀取。"],
+["廣告標示 NPU 有 50 TOPS，執行語言模型卻不快。最可能的限制是？", ["記憶體頻寬不足，資料來不及送進運算單元", "TOPS 計算的是影片畫面，和模型完全無關", "NPU 只能執行訓練，不能用來執行推論", "作業系統會把 NPU 的時脈限制在 1 GHz"], 0, "逐字產生時每個 token 都要讀取全部權重，頻寬往往先用完。"],
+["從 FP16 量化到 4 位元，通常會帶來哪些改變？", ["權重占用的記憶體減少", "受頻寬限制時產生速度提高", "輸出品質可能略為下降", "模型的參數數量減少"], [0, 1, 2], "參數的數量不變，只是每個參數用較少位元保存。", "m"],
+["每秒產生 40 個 token，首字時間 0.5 秒。產生 200 個 token 總共約幾秒？", [], ["5.5"], "0.5 + 200 ÷ 40 = 5.5。", "f"]],
+perf: [
+["兩款顯示卡平均都是 100 FPS，但甲的 1% Low 是 80，乙是 35。玩起來如何？", ["甲比較順，乙會出現明顯的瞬間卡頓", "兩者相同，因為平均幀數已經包含全部資訊", "乙比較順，因為最低幀數越低代表負擔越輕", "無法比較，因為 1% Low 只用來比較 CPU"], 0, "平均值會掩蓋少數特別慢的幀。"],
+["使用者從 1080p 換到 4K，幀數大幅下降，換更快的 CPU 卻沒有改善。原因是？", ["瓶頸在顯示卡，CPU 本來就在等它完成", "瓶頸在 CPU，還要換到更多核心才會有效", "瓶頸在螢幕，4K 螢幕無法顯示高幀數", "瓶頸在硬碟，4K 畫面需要連續讀取檔案"], 0, "改善不是瓶頸的零件，整體幾乎不會變快。"],
+["吞吐量提高但延遲也變長，最典型的做法是？", ["把多個要求湊成一批再一起處理", "把快取移除，讓每次都讀取新資料", "把時脈提高，讓每個工作更快完成", "把工作數減少，讓機器有空閒時間"], 0, "批次提高硬體使用率，但先到的要求要等其他人。"],
+["公平的效能測試應該做到哪些？", ["重複多次並列出變異", "記錄驅動程式與設定", "先預熱再開始量測", "只公布最快的那一次"], [0, 1, 2], "只公布最好的結果會誤導，也無法重現。", "m"],
+["60 FPS 時，每一幀約有幾毫秒？請四捨五入到小數第一位。", [], ["16.7"], "1000 ÷ 60 ≈ 16.7。", "f"]],
+buy: [
+["RTX 5060 Ti 有 8 GB 與 16 GB 版本。玩高材質品質的新遊戲時，差別最可能出現在哪裡？", ["8 GB 裝不下材質時會突然卡頓，16 GB 則正常", "16 GB 的核心數量是兩倍，因此平均幀數也是兩倍", "8 GB 的記憶體較快，所以在任何設定下都更流暢", "16 GB 只影響影片剪輯，遊戲中完全看不出差別"], 0, "同型號不同容量，容量足夠時效能接近，不足時差距非常大。"],
+["筆電與桌上型都標示 RTX 5090，下列說法何者正確？", ["筆電版的核心、記憶體與功耗都較低，不能直接相比", "兩者使用相同晶片，差別只在筆電的螢幕解析度", "筆電版的效能較高，因為所有零件都焊在主機板上", "兩者效能相同，只是筆電版沒有光線追蹤核心"], 0, "桌上型 32 GB，筆電版 24 GB。買筆電要看該機型的實測。"],
+["啟用 Resizable BAR 之後，改變的是什麼？", ["CPU 可以一次存取全部顯示記憶體", "顯示卡可以借用主記憶體當作容量", "PCIe 通道從 8 條自動擴充到 16 條", "顯示卡的功耗上限會提高百分之十"], 0, "以前每次只能看到 256 MB 的視窗。"],
+["使用 12V-2x6 接頭時，哪些做法正確？", ["插到底並確認沒有縫隙", "避免緊貼接頭急彎", "使用電源或顯示卡原廠附的線材", "為了散熱故意留一點沒有插到底"], [0, 1, 2], "接觸不良會讓少數針腳承受過大電流而發熱。", "m"],
+["記憶體匯流排 192 位元，每腳位 28 Gb/s，頻寬是多少 GB/s？", [], ["672"], "192 × 28 ÷ 8 = 672。", "f"]],
+pc: [
+["新買的 DDR5-6000 記憶體，系統卻顯示 4800。應該怎麼做？", ["到 UEFI 開啟 XMP 或 EXPO 設定", "把記憶體退貨，因為規格標示不實", "重新安裝作業系統，讓它重新偵測", "換成更高瓦數的電源，提供足夠電力"], 0, "標示的高速是超頻設定，預設會用標準速度啟動。"],
+["電源標示 80 PLUS 金牌，代表什麼？", ["電力轉換效率達到標準，浪費的熱比較少", "可以輸出的瓦數比標示多出百分之八十", "所有零件都使用金屬，因此保固時間較長", "通過靜音認證，滿載時風扇也不會轉動"], 0, "用料與保護功能仍要看專業評測。"],
+["新的 DDR5 電腦第一次開機，黑畫面兩分鐘。應該先？", ["等待記憶體訓練完成，並看除錯燈停在哪一項", "立刻拔除電源，並把 CPU 拆下來檢查針腳", "把顯示卡換到另一個插槽，再重新安裝驅動", "清除硬碟的資料，讓主機板重新辨識開機碟"], 0, "第一次開機或更換記憶體後，訓練可能花數分鐘。"],
+["CPU 與主機板能不能搭配，要確認哪些？", ["腳位相同", "BIOS 版本支援這顆 CPU", "供電足以應付 CPU 功耗", "兩者是同一個月份製造"], [0, 1, 2], "只看腳位可能遇到需要先更新 BIOS 的情況。", "m"],
+["DDR5-6000 CL30 的實際延遲是幾奈秒？（CL × 2000 ÷ 速率）", [], ["10"], "30 × 2000 ÷ 6000 = 10。", "f"]],
+mob: [
+["感光元件標示 1/1.3 吋與 1/2.5 吋，哪一個面積較大？", ["1/1.3 吋，因為分母越小代表尺寸越大", "1/2.5 吋，因為分母越大代表像素越多", "兩者相同，分母只代表鏡頭的焦距長度", "無法判斷，必須先知道光圈與快門速度"], 0, "面積越大，同樣時間收到的光越多。"],
+["2 億像素的手機預設輸出 1200 萬像素，目的是？", ["把多個小像素合併，降低夜拍的雜訊", "縮小檔案，因為手機無法保存大型照片", "避免侵犯隱私，刻意降低照片的清晰度", "配合社群網站，它們只接受這種解析度"], 0, "16 個像素合併成 1 個，就是 1200 萬像素左右。"],
+["耳機支援 LDAC，手機連線後卻使用 AAC。最可能是？", ["手機不支援或沒有啟用 LDAC，因此改用共同編碼", "耳機的電量不足，會自動切換到比較耗電的編碼", "音樂檔案是 44.1 kHz，LDAC 只接受 96 kHz", "藍牙版本太新，新版本已經取消對 LDAC 的支援"], 0, "兩端都支援的編碼才能使用。"],
+["哪些會影響實際的充電速度？", ["充電器支援的協定與功率", "線材能承受的電流", "手機本身的最高功率", "充電器的外殼顏色"], [0, 1, 2], "速度由最弱的一環決定，電量高或溫度高時也會變慢。", "m"],
+["CD 的取樣率為 44.1 kHz、16 位元、雙聲道，未壓縮的位元率是多少 kbps？", [], ["1411.2", "1411"], "44.1 × 16 × 2 = 1411.2。", "f"]],
+net: [
+["申請 1000 Mbps 的網路，下載工具顯示約 115 MB/s。這表示？", ["正常，1000 Mbps 除以 8 再扣除協定負擔", "異常，應該顯示接近 1000 MB/s 才正確", "異常，代表電信業者只提供了十分之一", "正常，因為下載工具會隱藏一半的速度"], 0, "位元與位元組相差 8 倍。"],
+["只有在家人上傳影片時，遊戲延遲才從 20 ms 升到 300 ms。最對症的作法是？", ["在路由器啟用智慧佇列管理，限制佇列長度", "更換更高更新率的螢幕，縮短每幀的時間", "把遊戲改裝到 SSD，縮短載入地圖的時間", "把 Wi-Fi 密碼改掉，避免鄰居偷用網路"], 0, "這是緩衝膨脹，封包卡在過長的佇列中。"],
+["Wi-Fi 7 的 MLO 有什麼作用？", ["裝置可以同時或快速切換使用多個頻段", "多臺路由器可以共用一組行動電話號碼", "路由器可以把舊手機升級到 Wi-Fi 7", "訊號可以完全穿透牆壁，不會再衰減"], 0, "路由器與裝置都要支援才有效。"],
+["哪些情況改用網路線，會比更換 Wi-Fi 機器更有效？", ["桌上型電腦玩連線遊戲", "網狀路由器節點之間的回傳", "電視固定播放高位元率影片", "在客廳走動時使用手機"], [0, 1, 2], "固定位置的裝置接線最穩定，也能把無線頻寬留給行動裝置。", "m"],
+["檔案大小 3 GB，網路速度 200 Mbps，理想狀況下載需要幾秒？（1 GB = 1000 MB）", [], ["120"], "200 Mbps = 25 MB/s，3000 ÷ 25 = 120 秒。", "f"]],
+gset: [
+["顯示記憶體快滿，遊戲每隔幾秒就嚴重卡頓。應該先調哪一項？", ["材質品質，因為它最占用顯示記憶體", "動態模糊，因為它需要保存很多畫面", "視野角度，因為它決定同時顯示的人數", "泛光效果，因為它需要額外的光源貼圖"], 0, "材質降一級通常就能釋放大量空間。"],
+["轉動視角時，水面倒影在畫面邊緣消失。使用的是哪一種技術？", ["螢幕空間反射，只能反射畫面上有的內容", "光線追蹤反射，光線數量不足時就會消失", "環境貼圖，因為貼圖只包含天空的顏色", "動態解析度，因為邊緣使用較低解析度"], 0, "畫面外的物體沒有資料可用。"],
+["遊戲受 CPU 限制，降低解析度沒有效果。哪一項設定較可能有幫助？", ["降低可視距離與人群密度", "降低材質品質與各向異性過濾", "關閉泛光與底片顆粒的效果", "把升頻從品質改成效能模式"], 0, "可視距離影響物體數量與繪製呼叫，主要由 CPU 負擔。"],
+["哪些設定主要是風格選擇，關閉後畫面反而更清楚？", ["動態模糊", "色差", "底片顆粒", "各向異性過濾"], [0, 1, 2], "各向異性過濾讓斜面的材質更清楚，而且成本很低，應該開啟。", "m"],
+["可變速率著色以 2×2 為單位時，該區域的著色計算次數變成原本的百分之幾？", [], ["25"], "四個像素共用一次計算，因此是 25%。", "f"]],
+lai: [
+["模型有 80% 的層放在顯示卡、20% 留在 CPU，速度卻只有全部放進顯示卡的三分之一。原因是？", ["CPU 那部分受主記憶體頻寬限制，成為瓶頸", "顯示卡偵測到 CPU 參與，會自動降低時脈", "模型分成兩份之後，參數數量變成原來的兩倍", "CPU 只能使用 FP32，因此答案需要重新計算"], 0, "每個 token 都要依序經過所有層，慢的部分決定總時間。"],
+["GGUF 是什麼？", ["包含權重、分詞器與設定的模型檔案格式", "把模型壓縮成 4 位元的專用量化演算法", "由 NVIDIA 推出、只能在 CUDA 使用的模型", "讓模型查詢網路資料的外掛程式介面"], 0, "同一種格式可以保存不同的量化方式。"],
+["想讓模型回答公司每天更新的文件，優先考慮？", ["用檢索找出相關段落，再附在提示中", "每天重新訓練 LoRA，把文件記進權重", "把溫度調到最高，讓模型猜出新的內容", "把量化從 4 位元改成 8 位元提高記憶力"], 0, "LoRA 適合調整語氣與格式，頻繁變動的事實用檢索較可靠。"],
+["顯示記憶體差一點不夠，哪些做法可以讓模型放得下？", ["縮短上下文長度", "改用位元數較低的量化", "把 KV 快取也量化", "提高溫度"], [0, 1, 2], "溫度只影響選字，不影響記憶體用量。", "m"],
+["14B 的模型以 8 位元保存，光是權重約需要幾 GB？", [], ["14"], "140 億個參數，每個 1 位元組，約 14 GB。", "f"]]
+};
+</script>
+<script>/* data/vs2.js */
+/* 硬體與圖形的技術對比（opts 沒有對應規範時只寫名稱） */
+RM.vs.push(
+{ id: "gddr-hbm", g: "gpu", t: "GDDR、HBM 與統一記憶體", s: "GPU 的記憶體決定能放多大的模型，以及資料多快送到核心。", opts: [["GDDR7"], ["HBM"], ["統一記憶體（LPDDR）"]], dims: [
+ ["位置", "晶片焊在 GPU 周圍的電路板", "堆疊後和 GPU 封裝在一起", "CPU 與 GPU 共用同一組記憶體"],
+ ["提高頻寬的方法", "每腳位速率高、寬度中等", "+每腳位速率較低，但寬度極大", "寬度依晶片而定"],
+ ["單張頻寬", "約 0.5 到 1.8 TB/s", "+每個堆疊就能到 TB/s 等級", "!約 0.1 到 0.8 TB/s"],
+ ["容量", "消費級顯示卡約 8 到 32 GB", "+單一加速器可超過 100 GB", "+最多可用到系統的大部分記憶體"],
+ ["成本與更換", "+較低", "!高，需要先進封裝", "!隨整機購買，通常無法升級"],
+ ["常見產品", "遊戲顯示卡、工作站", "資料中心加速器", "筆電、手機、迷你工作站"]],
+ pick: [["玩遊戲與學 CUDA", 0, "價格合理，頻寬也足夠"], ["訓練或服務大型模型", 1, "頻寬與容量都是瓶頸，成本由多人分攤"], ["個人想執行超出顯示卡容量的模型", 2, "放得下比較重要，但出字速度受頻寬限制"]],
+ src: [["JEDEC：HBM4 標準", "https://www.jedec.org/news/pressreleases/jedec%C2%AE-and-industry-leaders-collaborate-release-jesd270-4-hbm4-standard-advancing"], ["NVIDIA：GeForce 比較", "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"]] },
+{ id: "gfx-api", g: "gpu", t: "Vulkan、DirectX 12、Metal 與 WebGPU", s: "四種現代圖形介面。先看要在哪些平臺推出，再看願意自己管理多少細節。", opts: [["Vulkan"], ["DirectX 12"], ["Metal"], ["WebGPU", "web"]], dims: [
+ ["平臺", "+Windows、Linux、Android；Apple 平臺要透過轉換層", "!Windows 與 Xbox", "!只限 Apple 平臺", "+瀏覽器，也有原生函式庫"],
+ ["著色語言", "GLSL 或 HLSL，編譯成 SPIR-V", "HLSL", "Metal Shading Language", "WGSL"],
+ ["需要自己管理的事", "!最多：記憶體、同步、描述子", "!多：記憶體、同步、描述子", "中等，部分可自動處理", "+較少，由瀏覽器檢查並同步"],
+ ["光線追蹤", "+有標準擴充功能", "+DXR", "+有", "!沒有標準功能"],
+ ["除錯工具", "+驗證層、RenderDoc、各廠商工具", "+PIX、RenderDoc", "+Xcode 內建", "瀏覽器錯誤訊息，工具較少"],
+ ["入門難度", "!高", "!高", "中等", "+較低，適合第一個現代介面"]],
+ pick: [["跨 Windows、Linux 與 Android", 0, "同一套介面涵蓋最多原生平臺"], ["只做 Windows 或 Xbox 遊戲", 1, "工具、文件與新功能都最完整"], ["Mac、iPhone 或 Vision Pro", 2, "Apple 平臺的原生介面，效能與工具最好"], ["網頁或想先學觀念", 3, "不用安裝，觀念之後能帶到其他三種"]],
+ src: [["Khronos：Vulkan 指南", "https://docs.vulkan.org/guide/latest/index.html"], ["Microsoft：Direct3D 12 指南", "https://learn.microsoft.com/en-us/windows/win32/direct3d12/directx-12-programming-guide"], ["Apple：MetalFX", "https://developer.apple.com/documentation/metalfx"], ["WebGPU 實作狀況", "https://github.com/gpuweb/gpuweb/wiki/Implementation-Status"]] },
+{ id: "sync", g: "gpu", t: "G-SYNC、FreeSync 與垂直同步", s: "都在解決畫面撕裂。前兩種讓螢幕配合顯示卡，垂直同步則讓顯示卡等待螢幕。", opts: [["G-SYNC（專用模組或晶片）"], ["G-SYNC Compatible"], ["FreeSync"], ["只開垂直同步"]], dims: [
+ ["作法", "螢幕使用 NVIDIA 的控制方案", "NVIDIA 驗證過的可變更新率螢幕", "AMD 的認證，以 Adaptive-Sync 為基礎", "等到螢幕更新時才換畫面"],
+ ["顯示卡", "NVIDIA 功能最完整", "NVIDIA，多數也能配合 AMD 與 Intel", "+AMD，多數也能配合 NVIDIA 與 Intel", "+任何顯示卡"],
+ ["螢幕價格", "!通常較高", "+選擇多", "+選擇最多", "+不需要特殊螢幕"],
+ ["幀數低於螢幕範圍時", "+處理較完整", "依螢幕支援的低幀率補償而定", "+Premium 以上的認證必須支援低幀率補償", "!幀數可能突然掉到一半，造成卡頓"],
+ ["操作延遲", "+低", "+低", "+低", "!較高"]],
+ pick: [["一般玩家買新螢幕", 1, "價格合理，也能和不同廠牌的顯示卡搭配"], ["使用 AMD 顯示卡", 2, "選擇最多，注意支援的更新率範圍"], ["重視動態清晰度與完整驗證", 0, "可考慮支援 G-SYNC Pulsar 等功能的機種"], ["舊螢幕、玩單機遊戲", 3, "免費，幀數穩定高於更新率時效果不錯"]],
+ src: [["NVIDIA：G-SYNC 螢幕", "https://www.nvidia.com/en-us/geforce/products/g-sync-monitors/"], ["AMD：FreeSync", "https://www.amd.com/en/products/graphics/technologies/freesync.html"]] },
+{ id: "panels", g: "gpu", t: "IPS、VA、OLED 與 Mini LED", s: "螢幕面板的差別在黑色有多黑、亮度多高，以及會不會烙印。", opts: [["IPS LCD"], ["VA LCD"], ["OLED"], ["Mini LED LCD"]], dims: [
+ ["黑色與對比", "!對比較低，暗處偏灰", "對比比 IPS 高", "+每個像素可以完全熄滅", "+分區調光，黑色接近 OLED"],
+ ["亮度", "中等", "中等", "小範圍很亮，全白畫面較暗", "+大範圍也能很亮"],
+ ["反應速度", "中等", "!暗部轉換常有拖影", "+最快", "依底層面板而定"],
+ ["可視角度", "+好", "!側看會偏色", "+很好", "依底層面板而定"],
+ ["烙印風險", "+幾乎沒有", "+幾乎沒有", "!長時間固定畫面有風險", "+幾乎沒有"],
+ ["常見缺點", "漏光", "曲面機種較多，選擇受限", "文字邊緣可能有彩邊", "!亮物周圍出現光暈"]],
+ pick: [["寫程式與文書", 0, "文字清楚，固定的工具列也不會烙印"], ["預算有限、看電影", 1, "同價位的對比較好"], ["遊戲與影音為主", 2, "對比與反應速度最好，要養成隱藏固定畫面的習慣"], ["明亮房間、HDR 內容", 3, "大範圍亮度高，也沒有烙印問題"]],
+ src: [["VESA：DisplayHDR", "https://displayhdr.org/"]] }
+);
+</script>
+<script>/* data/setup.js */
+/* CUDA 安裝與排錯。st：[標題, 說明, 指令或空字串]；fix：[狀況, 原因, 作法] */
+RM.cudaSetup = {
+day: "2026-12-26",
+need: [
+["只用 PyTorch 或 CuPy", "驅動程式", "不必安裝 CUDA Toolkit，套件會帶自己的執行檔"],
+["用 Python 寫核心函式", "驅動程式", "Numba-CUDA 與 Triton 都能用 pip 安裝"],
+["用 C++ 寫 CUDA", "驅動程式、CUDA Toolkit、C++ 編譯器", "需要 nvcc 才能編譯"],
+["只執行別人做好的容器", "驅動程式、Docker、NVIDIA Container Toolkit", "Toolkit 已經在映像檔裡"],
+["沒有 NVIDIA 顯示卡", "不能在本機執行", "可以使用雲端筆記本，AMD 顯示卡改用 ROCm"]],
+os: [
+["win", "Windows", "想用 Visual Studio 開發，或主要做 Windows 程式。", [
+ ["確認顯示卡與驅動程式", "看得到型號與驅動版本就能繼續。CUDA 13 需要 580 以上的驅動程式，以及 Turing（GTX 16、RTX 20）或更新的顯示卡。", "nvidia-smi"],
+ ["安裝 Visual Studio", "CUDA 13.5 支援 Visual Studio 2019、2022 與 2026。安裝時勾選「使用 C++ 的桌面開發」，並且要在安裝 CUDA 之前完成。", ""],
+ ["安裝 CUDA Toolkit", "從 NVIDIA 下載頁選擇 Windows。新版安裝程式不含驅動程式，兩者要分開安裝。", ""],
+ ["開啟新的終端機確認", "舊的終端機讀不到新的 PATH。", "nvcc --version\necho %CUDA_PATH%"]]],
+["wsl", "WSL 2", "使用 Windows 電腦，但想要 Linux 的開發環境。", [
+ ["在 Windows 安裝驅動程式", "只裝 Windows 版。WSL 會自動使用它，不要在 Linux 裡面再安裝一次驅動程式。", ""],
+ ["安裝並更新 WSL", "在 PowerShell 執行。建議使用 Windows 11。", "wsl.exe --install\nwsl.exe --update\nwsl.exe --list --verbose"],
+ ["在 Linux 中確認", "找不到指令時，改用完整路徑。", "nvidia-smi\n/usr/lib/wsl/lib/nvidia-smi"],
+ ["安裝 CUDA Toolkit", "先到下載頁選擇 Linux 與你的發行版，照指示加入 NVIDIA 的套件庫，再安裝。只需要 cuda-toolkit。", "sudo apt install cuda-toolkit"]]],
+["linux", "Linux", "伺服器，或主要使用 Linux 的電腦。以 Ubuntu 為例。", [
+ ["確認顯示卡", "", "lspci | grep -i nvidia"],
+ ["安裝驅動程式並重新開機", "使用發行版提供的套件，核心更新時會自動重建模組。不要和 .run 安裝檔混用。", "sudo ubuntu-drivers install\nsudo reboot"],
+ ["安裝 CUDA Toolkit", "先到下載頁選擇發行版，加入 NVIDIA 的套件庫。CUDA 13.4 起，這個套件不會安裝驅動程式。", "sudo apt install build-essential cuda-toolkit"],
+ ["設定路徑", "把這一行加到 ~/.bashrc，版本號改成你安裝的版本。", "export PATH=/usr/local/cuda-13.5/bin${PATH:+:${PATH}}"],
+ ["確認", "", "nvidia-smi\nnvcc --version"]]]],
+py: [
+["PyTorch（Linux）", "PyTorch 2.16 預設使用 CUDA 13.2。", "python -m venv .venv\nsource .venv/bin/activate\npip install torch"],
+["PyTorch（Windows）", "直接 pip install torch 會裝到只有 CPU 的版本，要指定來源。", "py -m venv .venv\n.venv\\Scripts\\activate\npip install torch --index-url https://download.pytorch.org/whl/cu132"],
+["CuPy", "ctk 選項會一起安裝需要的 CUDA 函式庫。", "pip install \"cupy-cuda13x[ctk]\""],
+["Numba-CUDA", "", "pip install \"numba-cuda[cu13]\""]],
+check: ["第一個測試程式", `// hello.cu
+#include <cstdio>
+__global__ void hello() {
+  printf("block %d thread %d\\n", blockIdx.x, threadIdx.x);
+}
+int main() {
+  hello<<<2, 4>>>();
+  cudaError_t e = cudaDeviceSynchronize();
+  if (e != cudaSuccess) { fprintf(stderr, "%s\\n", cudaGetErrorString(e)); return 1; }
+}`, "nvcc hello.cu -o hello\n./hello", "應該印出 8 行，順序每次可能不同。Windows 的執行檔是 hello.exe。", "python -c \"import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())\""],
+docker: ["安裝 NVIDIA Container Toolkit 後，設定 Docker 並重新啟動，再用容器執行 nvidia-smi。", "sudo nvidia-ctk runtime configure --runtime=docker\nsudo systemctl restart docker\ndocker run --rm --gpus all ubuntu nvidia-smi"],
+fix: [
+["nvidia-smi：找不到指令", "沒有安裝驅動程式。WSL 中可能只是路徑沒有設定。", "安裝驅動程式並重新開機。WSL 改用 /usr/lib/wsl/lib/nvidia-smi。"],
+["nvidia-smi 無法和驅動程式溝通", "Linux 核心更新後，模組沒有重建，或安全開機拒絕載入未簽署的模組。", "重新安裝驅動套件並重新開機。使用安全開機時，要登錄模組的簽署金鑰。"],
+["nvidia-smi 與 nvcc 的版本不同", "這是正常的。前者是驅動程式最高支援的版本，後者是工具包的版本。", "只要驅動程式支援的版本不低於工具包即可。"],
+["nvcc：No such file or directory", "工具包的 bin 不在 PATH。", "加入 /usr/local/cuda-版本/bin，再開啟新的終端機。"],
+["torch.cuda.is_available() 是 False", "裝到 CPU 版、驅動程式太舊，或用錯虛擬環境。", "先印出 torch.version.cuda。結果是 None 就代表 CPU 版，要指定來源重新安裝。"],
+["no kernel image is available", "執行檔或套件沒有包含這張顯示卡的架構。", "太舊的顯示卡改用較舊的套件版本；自己的程式則用 -gencode 加入對應的 sm_ 目標。"],
+["CUDA driver version is insufficient", "驅動程式比程式需要的版本舊。", "更新驅動程式。WSL 要更新的是 Windows 端。"],
+["unsupported Microsoft Visual Studio version", "編譯器太新或太舊，不在這版 CUDA 的支援清單。", "安裝支援的版本，或更新 CUDA。不建議強制略過檢查。"],
+["CUDA out of memory", "顯示記憶體不足，或其他程式還沒釋放。", "用 nvidia-smi 找出占用的行程，再減少批次大小、上下文長度或精度。"],
+["結果偶爾錯誤或突然中止", "核心函式越界存取，或執行緒之間沒有同步。", "用 compute-sanitizer ./程式 執行，並檢查每個 CUDA 呼叫的回傳值。"],
+["在 WSL 裝了 Linux 驅動程式之後壞掉", "Linux 驅動程式蓋掉了 WSL 提供的檔案。", "移除 nvidia-driver 與 cuda-drivers 套件，執行 wsl --shutdown 後再開啟。"],
+["Docker 找不到 GPU", "沒有安裝或設定 NVIDIA Container Toolkit。", "執行 nvidia-ctk runtime configure 並重新啟動 Docker，啟動容器時加上 --gpus all。"]],
+src: [["NVIDIA：Windows 安裝指南", "https://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/index.html"], ["NVIDIA：CUDA on WSL", "https://docs.nvidia.com/cuda/wsl-user-guide/index.html"], ["NVIDIA：Linux 安裝指南", "https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html"], ["CUDA Toolkit 下載", "https://developer.nvidia.com/cuda-downloads"], ["PyTorch 2.16 發行說明", "https://github.com/pytorch/pytorch/releases/tag/v2.16.0"], ["CuPy 安裝", "https://docs.cupy.dev/en/latest/install.html"], ["Numba-CUDA 安裝", "https://nvidia.github.io/numba-cuda/user/installation.html"], ["NVIDIA Container Toolkit", "https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html"]]
+};
+</script>
 <script>/* data/version.js */
 /* 版本紀錄：最新的放最上面，頁尾與匯出檔會自動使用第一筆。
    第一碼：通過規則或資料格式改變；第二碼：新增功能或內容；第三碼：修正錯誤 */
 RM.versions = [
+{ v: "3.13.0", day: "2026-12-26", t: "更多名詞、CUDA 安裝、計算工具與名詞測驗", items: ["專有名詞新增 6 個分類、91 個名詞：顯示卡世代與選購、遊戲畫質設定、本機 AI、組裝電腦、手機相機與音訊、網路與無線", "新增「安裝 CUDA」頁：Windows、WSL 與 Linux 的步驟、Python 套件、測試程式與 12 種常見錯誤", "新增計算工具：模型需要多少顯示記憶體、升頻的實際解析度、記憶體頻寬", "新增名詞測驗：20 個分類、100 題，答錯的題目會進入錯題本", "CPU 與 GPU 的 10 個節點各增加 3 題較難的題目", "新增技能路線：嵌入式 C 與 RTOS、除錯與逆向工程、Linux 驅動程式與 eBPF、用 Python 寫 GPU 程式、著色器與 WebGPU", "新增作品：開機程式、SIMD 影像處理、光線追蹤器、在自己的電腦執行語言模型", "新增職涯路線：數位 IC 設計與驗證工程師、圖形程式工程師", "新增技術對比：GDDR 與 HBM；Vulkan、DirectX 12、Metal 與 WebGPU；G-SYNC 與 FreeSync；四種螢幕面板", "新增 13 個學習資源"] },
 { v: "3.12.0", day: "2026-12-26", t: "CPU 底層、GPU 與 CUDA，以及專有名詞", items: ["新增領域「CPU 底層開發」：指令集、組合語言、用 Verilog 設計 RISC-V 處理器、微架構、開機程式與 JIT", "新增領域「GPU 開發與 CUDA」：GPU 架構、CUDA C++、記憶體與串流、效能調校、即時算繪與神經渲染", "兩個領域共 10 個節點、80 題，並新增 2 條職涯路線、2 個作品、2 條知識鏈與 13 個學習資源", "新增專有名詞頁：180 個名詞分成硬體、軟體與軟硬體合作，可搜尋與篩選；DLSS、FSR、XeSS 附支援的顯示卡表格", "新增技能路線：組合語言、Verilog、CUDA、Vulkan", "新增開發規範：底層與韌體、CUDA；新增架構：裸機韌體、CUDA 函式庫", "新增技術對比：DLSS、FSR、XeSS 與 MetalFX；CUDA、HIP、SYCL 與 WebGPU；CPU、GPU、NPU 與 FPGA；三大指令集", "CLAUDE.md 產生器新增 CUDA 與韌體的常用組合"] },
 { v: "3.11.0", day: "2026-12-26", t: "平臺與框架規範、技術對比與 CLAUDE.md 產生器", items: ["開發規範從 11 份增加到 32 份，並分成主題、平臺、框架與工具", "新增主題：SEO、無障礙、網頁效能", "新增平臺：Firebase、Supabase、Vercel、Cloudflare、Google Cloud、Search Console、Play Console、App Store Connect", "新增框架與工具：Vue、Vuex 與 Pinia、Vite、React、Next.js、Nuxt、TypeScript、Flutter、GetX 等狀態管理、React Native，並標示版本與維護狀態", "每份規範再增加 3 組正確與錯誤的寫法，全部規範共 265 組", "正確與錯誤的寫法改用綠色與紅色區分，並標出不同的行；必須與應該、適合與不適合也有顏色和文字標示", "新增技術對比：14 組常見選擇，例如 React 與 Vue、Firebase 與 Supabase、GetX 與 Riverpod，每個選項有自己的顏色與字母", "產品比較的每個產品也有自己的顏色與字母", "新增 CLAUDE.md 產生器：選擇技術後產生專案規則，可複製、下載，或連同各份 SKILL.md 一起下載"] },
 { v: "3.10.0", day: "2026-12-26", t: "更完整的開發規範與網站導覽", items: ["開發規範增加到 11 份，新增 Git 與團隊協作、AI 應用、遊戲", "每份規範新增常用的開發架構，共 58 種，說明適合與不適合的情況，並附可複製的檔案樹", "每份規範新增不應該的檔案樹與改法，以及共 60 組錯誤與正確寫法的對照", "下載的 SKILL.md 也包含架構選擇與不應該的例子", "新增網站導覽：逐步介紹主要功能，第一次來會詢問是否觀看", "新增全站目錄：依想做的事找到頁面，並列出每個頁面的用途"] },
@@ -16112,10 +16651,10 @@ window.addEventListener("focus", async () => {
 window.addEventListener("beforeunload", e => { if (S.mode === "supa" && Object.keys(AUTH.pend).length) { supaFlush(); e.preventDefault(); } });
 
 /* ---------------- 進度規則 ---------------- */
-/* 測驗來源：知識節點，或框架（id 前綴 fw:，成績存在 x.fw-<id>） */
-const isFw = id => id.startsWith("fw:");
-const QS = id => isFw(id) ? { q: RM.fwq[id.slice(3)], src: FW[id.slice(3)].t + "・框架" } : { q: byId[id].q, src: D[byId[id].d].zh + "・" + lvName(byId[id].lv) };
-const docKey = id => isFw(id) ? "x.fw-" + id.slice(3) : "n." + id;
+/* 測驗來源：知識節點、框架（id 前綴 fw:，成績存在 x.fw-<id>）或名詞分類（tm:，x.tm-<分類>） */
+const isTm = id => id.startsWith("tm:"), isFw = id => id.startsWith("fw:") || isTm(id);
+const QS = id => isTm(id) ? { q: RM.termq[id.slice(3)], src: TMC[id.slice(3)][2] + "・名詞" } : isFw(id) ? { q: RM.fwq[id.slice(3)], src: FW[id.slice(3)].t + "・框架" } : { q: byId[id].q, src: D[byId[id].d].zh + "・" + lvName(byId[id].lv) };
+const docKey = id => isTm(id) ? "x.tm-" + id.slice(3) : isFw(id) ? "x.fw-" + id.slice(3) : "n." + id;
 const P = id => S.docs[docKey(id)] || {};
 const PJ = id => S.docs["p." + id] || {};
 function projAccepted(p) { const s = PJ(p.id); return p.accept.every((_, i) => s.acc && s.acc[i]) && okUrl(s.ev); }
@@ -16299,8 +16838,8 @@ setInterval(() => { if (S.timer) renderTimer(); }, 1000);
 /* ---------------- 頂部、側欄 ---------------- */
 const NAV = [
   ["路線", "M4 5h6v5H4zM14 14h6v5h-6zM7 10v6.5h7", [["map", "知識樹"], ["careers", "職涯路線"], ["route", "我的路線"], ["graph", "知識圖譜"], ["paths", "學習路徑"], ["skills", "技能路線"], ["checks", "檢查表"], ["stds", "開發規範"], ["claudemd", "CLAUDE.md 產生器"]]],
-  ["圖鑑", "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", [["langs", "程式語言"], ["fws", "框架與工具"], ["pats", "設計模式"], ["repos", "GitHub 熱門"], ["oses", "作業系統"], ["hws", "硬體"], ["terms", "專有名詞"], ["arch", "系統架構"], ["cmp", "產品比較"], ["vs", "技術對比"], ["stack", "技術棧總覽"], ["mind", "技術棧心智圖"], ["bps", "架構與檔案樹"], ["agskills", "Agent Skills"]]],
-  ["練習", "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16", [["quiz", "測驗"], ["fwquiz", "框架測驗"], ["wrong", "錯題本"], ["assess", "能力評估"], ["cards", "知識卡"], ["dsa", "競程"], ["security", "資安"], ["projects", "專案"]]],
+  ["圖鑑", "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", [["langs", "程式語言"], ["fws", "框架與工具"], ["pats", "設計模式"], ["repos", "GitHub 熱門"], ["oses", "作業系統"], ["hws", "硬體"], ["terms", "專有名詞"], ["calc", "計算工具"], ["cudasetup", "安裝 CUDA"], ["arch", "系統架構"], ["cmp", "產品比較"], ["vs", "技術對比"], ["stack", "技術棧總覽"], ["mind", "技術棧心智圖"], ["bps", "架構與檔案樹"], ["agskills", "Agent Skills"]]],
+  ["練習", "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16", [["quiz", "測驗"], ["fwquiz", "框架測驗"], ["tmquiz", "名詞測驗"], ["wrong", "錯題本"], ["assess", "能力評估"], ["cards", "知識卡"], ["dsa", "競程"], ["security", "資安"], ["projects", "專案"]]],
   ["進度", "M4 20V11h4v9M10 20V4h4v16M16 20v-6h4v6", [["plan", "本週計畫"], ["progress", "我的進度"], ["analytics", "學習分析"], ["certs", "證照"], ["proof", "學習證明"]]],
   ["資源", "M5 4h14v16H5zM9 8h6M9 12h6", [["learn", "學習資源"], ["guide", "網站導覽"], ["changelog", "更新紀錄"], ["spec", "規格"]]]
 ];
@@ -16318,7 +16857,7 @@ function renderTop() {
   $("#domains").innerHTML = CORE.map(li).join("");
   $("#tracks").innerHTML = TRACKS.map(li).join("");
   const base = S.view.split("-")[0];
-  const tab = { d: "map", sec: "security", p: "projects", cert: "certs", lang: "langs", fw: "fws", fwq: "fwquiz", pat: "pats", gh: "repos", os: "oses", hw: "hws", term: "terms", career: "careers", bp: "bps", skill: "skills", check: "checks", std: "stds", agskill: "agskills" }[base] || base;
+  const tab = { d: "map", sec: "security", p: "projects", cert: "certs", lang: "langs", fw: "fws", fwq: "fwquiz", pat: "pats", gh: "repos", os: "oses", hw: "hws", term: "terms", tmq: "tmquiz", career: "careers", bp: "bps", skill: "skills", check: "checks", std: "stds", agskill: "agskills" }[base] || base;
   const g = NAV.find(x => x[2].some(y => y[0] === tab));
   $("#groups").innerHTML = NAV.map(x => `<a href="#${x[2][0][0]}" ${x === g ? 'aria-current="true"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x[1]}"/></svg>${x[0]}</a>`).join("");
   const key = g ? g[0] : "";
@@ -16326,7 +16865,7 @@ function renderTop() {
   let label = "";
   $$("#tabs a").forEach(a => { if (a.getAttribute("href") === "#" + tab) { a.setAttribute("aria-current", "page"); label = a.textContent; const t = $("#tabs"), l = a.offsetLeft - t.offsetLeft; if (l < t.scrollLeft || l + a.offsetWidth > t.scrollLeft + t.clientWidth) t.scrollLeft = l - 16; } else a.removeAttribute("aria-current"); });
   document.body.dataset.view = S.view.startsWith("d-") ? "domain" : S.view === "map" ? "map" : "page";
-  const id = S.view.slice(base.length + 1), sub = base === "term" && TM[id] ? TM[id].t : base === "vs" && VS[id] ? VS[id].t + "對比" : base === "d" && D[id] ? D[id].zh : base === "lang" && LG[id] ? LG[id].t : base === "pat" && PT[id] ? PT[id].t : base === "career" && CAR[id] ? CAR[id].t : base === "bp" && BP[id] ? BP[id].t : base === "skill" && SK[id] ? SK[id].t : base === "check" && CK[id] ? CK[id].t + "檢查表" : base === "std" && SD[id] ? stdT(SD[id]) : base === "arch" && ABY[id] ? ABY[id].t + "架構" : base === "cmp" && cmpIds(id).length ? cmpIds(id).map(x => ABY[x].t).join("、") + "比較" : S.view === "map" ? "" : label;
+  const id = S.view.slice(base.length + 1), sub = base === "term" && TM[id] ? TM[id].t : base === "tmq" && TMC[id] ? TMC[id][2] + " 測驗" : base === "vs" && VS[id] ? VS[id].t + "對比" : base === "d" && D[id] ? D[id].zh : base === "lang" && LG[id] ? LG[id].t : base === "pat" && PT[id] ? PT[id].t : base === "career" && CAR[id] ? CAR[id].t : base === "bp" && BP[id] ? BP[id].t : base === "skill" && SK[id] ? SK[id].t : base === "check" && CK[id] ? CK[id].t + "檢查表" : base === "std" && SD[id] ? stdT(SD[id]) : base === "arch" && ABY[id] ? ABY[id].t + "架構" : base === "cmp" && cmpIds(id).length ? cmpIds(id).map(x => ABY[x].t).join("、") + "比較" : S.view === "map" ? "" : label;
   document.title = (sub ? sub + "｜" : "") + "軟體工程師學習地圖";
 }
 
@@ -17636,7 +18175,7 @@ function bindProgress() {
     const docs = data && typeof data.docs === "object" && data.docs ? data.docs : null;
     if (!docs) { out.innerHTML = `<p class="note">找不到 docs 欄位，請使用本站匯出的備份。</p>`; return; }
     const ok = Object.entries(docs).filter(([k, v]) => (k === "meta" || /^(n|p|x|qa|log|note|plan|fc|a|sk|ck)\.[A-Za-z0-9._-]{1,60}$/.test(k)) && v && typeof v === "object" && !Array.isArray(v) && JSON.stringify(v).length < 200000);
-    const valid = ok.filter(([k]) => { if (k === "meta") return true; const id = k.slice(k.indexOf(".") + 1); return k.startsWith("n.") || k.startsWith("note.") ? !!byId[id] : k.startsWith("p.") ? RM.projects.some(p => p.id === id) : k.startsWith("fc.") ? !!D[id] : k.startsWith("x.") ? (/^(lang|fw|pat)-/.test(id) && !!(LG[id.slice(5)] || FW[id.slice(3)] || PT[id.slice(4)])) || !!CBY[id] : k.startsWith("a.") ? !!ABY[id] : k.startsWith("sk.") ? !!SK[id] : k.startsWith("ck.") ? !!CK[id] : /^\d{4}-\d{2}-\d{2}$/.test(id); });
+    const valid = ok.filter(([k]) => { if (k === "meta") return true; const id = k.slice(k.indexOf(".") + 1); return k.startsWith("n.") || k.startsWith("note.") ? !!byId[id] : k.startsWith("p.") ? RM.projects.some(p => p.id === id) : k.startsWith("fc.") ? !!D[id] : k.startsWith("x.") ? (/^(lang|fw|pat)-/.test(id) && !!(LG[id.slice(5)] || FW[id.slice(3)] || PT[id.slice(4)])) || (/^tm-/.test(id) && !!TMC[id.slice(3)]) || !!CBY[id] : k.startsWith("a.") ? !!ABY[id] : k.startsWith("sk.") ? !!SK[id] : k.startsWith("ck.") ? !!CK[id] : /^\d{4}-\d{2}-\d{2}$/.test(id); });
     const overwrite = valid.filter(([k]) => k in S.docs).length;
     if (!valid.length) { out.innerHTML = `<p class="note">備份中沒有可匯入的資料。</p>`; return; }
     pending = valid;
@@ -17722,6 +18261,7 @@ function viewQuiz() {
       <div class="field"><label for="dd">領域</label><select id="dd" class="sel">${DOMS.map(d => `<option value="${d.id}">${d.n}. ${esc(d.zh)}</option>`).join("")}</select></div>
       <button class="btn pri" type="button" id="dqd">開始領域診斷</button></div>
     <div class="card"><h3>框架測驗（${FQ.length} 個框架、${TOTAL_FQ} 題）</h3><p>React、Next.js、FastAPI、LangGraph、Kubernetes 等熱門框架，每個 5 題難題。</p><a class="btn" href="#fwquiz" style="text-decoration:none;display:inline-flex;align-items:center">選擇框架</a></div>
+    <div class="card"><h3>名詞測驗（${RM.termCats.length} 類、${TQ_ALL} 題）</h3><p>顯示卡、CUDA、DLSS、組裝電腦與本機 AI 的名詞，每類 5 題。</p><a class="btn" href="#tmquiz" style="text-decoration:none;display:inline-flex;align-items:center">選擇分類</a></div>
     <div class="card"><h3>依職涯方向評估</h3><p>選定方向後，從最重要的領域抽基礎題與難題，並保留每次成績。</p><a class="btn" href="#assess" style="text-decoration:none;display:inline-flex;align-items:center">前往能力評估</a></div>
   </div>
   ${META().dq ? `<div class="sec" id="dq-last"><p class="muted">上次快速診斷：${esc(META().dq.day)}</p>${diagAdvice(META().dq)}</div>` : ""}
@@ -17806,11 +18346,11 @@ function bindFwQuiz(id) {
 const WR = { d: "" };
 function wrongList() {
   const one = id => QS(id).q.map((_, qi) => qi).filter(qi => okMap(id)[qi] === 0).map(qi => ({ nid: id, qi, c: (P(id).wrong || {})[qi] || 1 }));
-  return [...NODES.map(n => n.id), ...FQ.map(f => "fw:" + f.id)].flatMap(one);
+  return [...NODES.map(n => n.id), ...FQ.map(f => "fw:" + f.id), ...RM.termCats.map(c => "tm:" + c[0])].flatMap(one);
 }
-const wrongDom = x => isFw(x.nid) ? "fw" : byId[x.nid].d;
+const wrongDom = x => isTm(x.nid) ? "tm" : isFw(x.nid) ? "fw" : byId[x.nid].d;
 function viewWrong() {
-  const all = wrongList(), ds = [...new Set(all.map(wrongDom))], dn = d => d === "fw" ? "框架測驗" : D[d].zh;
+  const all = wrongList(), ds = [...new Set(all.map(wrongDom))], dn = d => d === "tm" ? "名詞測驗" : d === "fw" ? "框架測驗" : D[d].zh;
   if (WR.d && !ds.includes(WR.d)) WR.d = "";
   const list = all.filter(x => !WR.d || wrongDom(x) === WR.d), by = {};
   list.forEach(x => (by[x.nid] = by[x.nid] || []).push(x));
@@ -17818,8 +18358,8 @@ function viewWrong() {
   <p class="lead">${all.length ? `還有 ${all.length} 題沒有訂正。` : "目前沒有待訂正的題目。"}這裡收錄最近一次答錯的題目，在正式測驗答對後才會移出。</p>
   ${all.length ? `<div class="tool"><div class="field"><label for="wr-d">範圍</label><select id="wr-d" class="sel"><option value="">全部（${all.length} 題）</option>${ds.map(d => `<option value="${d}" ${WR.d === d ? "selected" : ""}>${esc(dn(d))}（${all.filter(x => wrongDom(x) === d).length} 題）</option>`).join("")}</select></div>
     <button class="btn pri" type="button" id="wr-go">重練 ${Math.min(10, list.length)} 題（有解析）</button></div>
-  <p class="muted">重練會優先出錯最多次的題目。因為會看到解析，相關的節點與框架要等 ${COOL_MIN} 分鐘才能正式測驗。</p>
-  <div id="wr-area">${Object.entries(by).map(([id, xs]) => `<div class="sec"><h3><a href="#${isFw(id) ? "fwq-" + id.slice(3) : "n-" + id}">${esc(isFw(id) ? FW[id.slice(3)].t : byId[id].t)}</a></h3><p class="muted" style="margin:2px 0">${esc(QS(id).src)}</p><ul>${xs.map(x => `<li>${esc(QS(id).q[x.qi][0])} <span class="muted">（錯 ${x.c} 次）</span></li>`).join("")}</ul></div>`).join("")}</div>`
+  <p class="muted">重練會優先出錯最多次的題目。因為會看到解析，相關的節點、框架與名詞測驗要等 ${COOL_MIN} 分鐘才能正式測驗。</p>
+  <div id="wr-area">${Object.entries(by).map(([id, xs]) => `<div class="sec"><h3><a href="#${isTm(id) ? "tmq-" + id.slice(3) : isFw(id) ? "fwq-" + id.slice(3) : "n-" + id}">${esc(isTm(id) ? TMC[id.slice(3)][2] : isFw(id) ? FW[id.slice(3)].t : byId[id].t)}</a></h3><p class="muted" style="margin:2px 0">${esc(QS(id).src)}</p><ul>${xs.map(x => `<li>${esc(QS(id).q[x.qi][0])} <span class="muted">（錯 ${x.c} 次）</span></li>`).join("")}</ul></div>`).join("")}</div>`
     : `<p><a class="btn" href="#quiz" style="text-decoration:none;display:inline-flex;align-items:center">前往測驗</a></p>`}`;
 }
 function bindWrong() {
@@ -17850,6 +18390,8 @@ function viewSpec() {
     ["最佳實務檢查表", "#checks", `${RM.checks.length} 份、共 ${RM.checks.reduce((n, x) => n + ckN(x), 0)} 項，可勾選並保存`],
     ["開發規範", "#stds", `${RM.stds.length} 份、共 ${RM.stds.reduce((n, x) => n + x.rules.length, 0)} 條規則、${RM.stds.reduce((n, x) => n + x.sty.length, 0)} 種架構與 ${RM.stds.reduce((n, x) => n + x.anti.length, 0)} 個反例，可下載成 SKILL.md`],
     ["專有名詞", "#terms", `${RM.terms.length} 個硬體、軟體與圖形名詞，可搜尋、篩選並查看相關名詞`],
+    ["計算工具與 CUDA 安裝", "#calc", "估算顯示記憶體、升頻解析度與頻寬；安裝步驟在「安裝 CUDA」頁"],
+    ["名詞測驗", "#tmquiz", `${RM.termCats.length} 個分類、${TQ_ALL} 題，答錯會進入錯題本`],
     ["技術對比", "#vs", `${RM.vs.length} 組常見選擇，用顏色與文字標示優勢和注意事項`],
     ["CLAUDE.md 產生器", "#claudemd", "選擇技術組合，產生可複製或下載的專案規則"],
     ["網站導覽", "#guide", "逐步介紹主要功能，並列出所有頁面的用途"],
@@ -18342,7 +18884,7 @@ function viewVs(id) {
   <div class="sec"><h3>怎麼選</h3><div class="vpick">${v.pick.map(p => `<div class="vp c${p[1]}"><span class="cs">${esc(p[0])}</span><b class="xt">${colK(p[1])} ${esc(v.opts[p[1]][0])}</b><span class="cs">${esc(p[2])}</span></div>`).join("")}</div></div>
   <div class="sec"><h3 id="v-h">逐項比較</h3>${vsLegend}<div class="cwrap" tabindex="0" role="region" aria-labelledby="v-h"><table class="cmpt" style="--n:${n}"><thead><tr><th scope="col">面向</th>${v.opts.map((o, i) => `<th scope="col" class="c${i}">${colK(i)} ${esc(o[0])}</th>`).join("")}</tr></thead><tbody>${v.dims.map(d => `<tr><th scope="row">${esc(d[0])}</th>${v.opts.map((o, i) => `<td class="c${i}" data-l="${KEY[i]}　${esc(o[0])}">${vsCell(d[i + 1])}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>
   ${v.code ? `<div class="sec"><h3>同一個功能的寫法：${esc(v.code[0])}</h3><p class="muted">簡化的片段，省略匯入與錯誤處理。</p><div class="two pair">${v.opts.map((o, i) => `<div class="vcode c${i}"><b>${colK(i)} ${esc(o[0])}</b><pre class="code">${esc(v.code[i + 2])}</pre></div>`).join("")}</div></div>` : ""}
-  <div class="sec"><h3>延伸</h3><p>對應規範：${sd.map(i => `<a href="#std-${i}">${esc(SD[i].t)}</a>`).join("、")}</p><p>來源：${v.src.map(srcA).join("、")}</p></div>
+  <div class="sec"><h3>延伸</h3>${sd.length ? `<p>對應規範：${sd.map(i => `<a href="#std-${i}">${esc(SD[i].t)}</a>`).join("、")}</p>` : ""}${RM.termVs[v.id] ? `<p>相關名詞：${RM.termVs[v.id].map(tmA).join("、")}</p>` : ""}<p>來源：${v.src.map(srcA).join("、")}</p></div>
   <div class="note">優勢與注意是本站依官方文件與常見做法整理的判斷，會隨版本改變。查核於 ${esc(RM.stdDay)}。</div>
   ${pager(RM.vs, RM.vs.indexOf(v), "vs-")}</article>`;
 }
@@ -18363,7 +18905,7 @@ function termList() {
 }
 function viewTerms() {
   const n = k => RM.terms.filter(t => !k || tmK(t) === k).length;
-  return `<h2>專有名詞</h2><p class="lead">${RM.terms.length} 個電腦規格、GPU、CUDA 與遊戲畫質常見的名詞，分成硬體、軟體，以及兩者合作的技術。</p>
+  return `<h2>專有名詞</h2><p class="lead">${RM.terms.length} 個電腦規格、GPU、CUDA、遊戲畫質、手機與網路常見的名詞，分成硬體、軟體，以及兩者合作的技術。讀完可以做<a href="#tmquiz">名詞測驗</a>，也有<a href="#calc">計算工具</a>。</p>
   <div class="tool"><div class="field grow"><label for="tm-q">關鍵字</label><input id="tm-q" class="sel" type="search" value="${esc(TMF.q)}" placeholder="例如：DLSS、快取、VRAM"></div><div class="seg" role="group" aria-label="類型">${[["", "全部"], ...Object.entries(RM.termKinds).map(([k, v]) => [k, v[0]])].map(([k, t]) => `<button type="button" data-tk="${k}" aria-pressed="${TMF.k === k}">${esc(t)} ${n(k)}</button>`).join("")}</div></div>
   <div id="tm-list">${termList()}</div>
   <div class="sec"><h3>看懂規格</h3><p class="muted tcs">把常見的規格句子拆開來看。</p><table class="tbl combo bpc"><thead><tr><th>項目</th><th>規格上寫的</th><th>裡面的名詞</th></tr></thead><tbody>${RM.termRead.map(r => `<tr><td data-l="項目"><b>${esc(r[0])}</b></td><td data-l="規格">${esc(r[1])}</td><td data-l="名詞">${r[2].map(tmA).join("、")}</td></tr>`).join("")}</tbody></table></div>
@@ -18382,8 +18924,97 @@ function viewTerm(id) {
   <dl class="tdl"><dt>怎麼運作</dt><dd>${esc(t.how)}</dd><dt>在哪裡會看到</dt><dd>${esc(t.eg)}</dd><dt>別搞混</dt><dd>${esc(t.note)}</dd></dl>
   ${tab ? `<div class="sec"><h3>${esc(tab[0])}</h3><table class="tbl combo bpc tmt"><thead><tr>${tab[1].map(x => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${tab[2].map(r => `<tr>${r.map((x, i) => cell(x, i, tab[1])).join("")}</tr>`).join("")}</tbody></table>${tab[3] ? `<p class="muted">來源：${srcA(RM.termSrc[tab[3]])}，查核於 ${esc(RM.termDay)}。</p>` : ""}</div>` : ""}
   <div class="sec"><h3>相關名詞</h3><ul class="tlist">${rel.map(i => `<li><a href="#term-${i}"><b>${esc(TM[i].t)}</b><span class="tss">${esc(TM[i].s)}</span></a></li>`).join("")}</ul></div>
-  <div class="sec"><h3>繼續學</h3><p>對應知識節點：${RM.termNodes[t.c].map(nlink).join("、")}</p>${vs.length ? `<p>技術對比：${vs.map(v => `<a href="#vs-${v.id}">${esc(v.t)}</a>`).join("、")}</p>` : ""}${src ? `<p>延伸閱讀：${srcA(src)}</p>` : ""}</div>
+  <div class="sec"><h3>繼續學</h3><p>對應知識節點：${RM.termNodes[t.c].map(nlink).join("、")}</p><p>測驗：<a href="#tmq-${t.c}">${esc(c[2])}</a></p>${vs.length ? `<p>技術對比：${vs.map(v => `<a href="#vs-${v.id}">${esc(v.t)}</a>`).join("、")}</p>` : ""}${src ? `<p>延伸閱讀：${srcA(src)}</p>` : ""}</div>
   ${pager(RM.terms, RM.terms.indexOf(t), "term-")}</article>`;
+}
+
+/* ---------------- 名詞測驗 ---------------- */
+const TQ_ALL = RM.termCats.reduce((n, c) => n + RM.termq[c[0]].length, 0);
+function viewTermQuiz(id) {
+  const c = TMC[id];
+  if (!c) return `<h2>名詞測驗</h2><p class="lead">${RM.termCats.length} 個分類、共 ${TQ_ALL} 題，確認自己真的分得清楚這些名詞。答錯的題目會進入 <a href="#wrong">錯題本</a>。</p>
+  ${hbar("已通過", RM.termCats.filter(x => quizOK("tm:" + x[0])).length / RM.termCats.length, `${RM.termCats.filter(x => quizOK("tm:" + x[0])).length}/${RM.termCats.length}`)}
+  ${Object.entries(RM.termKinds).map(([k, v]) => `<div class="sec"><h3>${esc(v[0])}</h3><div class="agrid" style="margin-top:10px">${RM.termCats.filter(x => x[1] === k).map(x => { const q = "tm:" + x[0]; return `<a class="acard" href="#tmq-${x[0]}"><b class="xt">${esc(x[2])}</b><span class="cs">${RM.termq[x[0]].length} 題，答對過 ${okCount(q)} 題</span>${quizOK(q) ? `<span class="pill s-completed">已通過</span>` : P(q).qt ? `<span class="pill s-learning">練習中</span>` : ""}</a>`; }).join("")}</div></div>`).join("")}`;
+  const k = "tm:" + id, t = RM.termq[id].length, cd = coolLeft(k);
+  return `<p><a href="#tmquiz">← 所有名詞測驗</a></p><h2>${esc(c[2])} 測驗</h2><p class="lead">${esc(c[3])}</p>
+  <p>${quizOK(k) ? `<span class="pill s-completed">已通過</span> ` : ""}先複習：${RM.terms.filter(x => x.c === id).map(x => tmA(x.id)).join("、")}</p>
+  <div class="sec" id="tqbox">${hbar("題庫答對過", okCount(k) / t, okCount(k) + "/" + t, true)}
+    <p>正式測驗共 ${t} 題，含複選與填答，全部答對才通過。交卷後不公布正解。${cd ? `<br><b>${esc(new Date(P(k).cd).toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" }))} 後可以再考。</b>` : ""}</p>
+    <div class="row"><button class="btn pri" type="button" id="tq-go" ${cd ? "disabled" : ""}>開始正式測驗</button><button class="btn" type="button" id="tq-pr">練習模式（有解析，不計入通過）</button></div></div>`;
+}
+function bindTermQuiz(id) {
+  if (!TMC[id]) return;
+  const k = "tm:" + id, box = $("#tqbox");
+  const run = (pre, items, btn, msg) => {
+    const key = pre + "-tm-" + id + "-" + Date.now();
+    QDONE[key] = (res, f) => {
+      f.insertAdjacentHTML("beforeend", `<div class="note" role="status">${msg(res.filter(r => r.ok).length, res.length)}</div>`);
+      const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = "回到測驗說明"; b.onclick = () => { render(); scrollTo(0, 0); }; f.append(b);
+    };
+    box.innerHTML = quizForm(key, items, pre === "nq" ? "正式測驗" : "練習模式", btn); box.scrollIntoView();
+  };
+  $("#tq-go").onclick = () => { if (!coolLeft(k)) run("nq", examItems(k), "交卷", (n, t) => n === t ? `<b>通過了！</b>` : `<b>還沒通過，錯了 ${t - n} 題。</b>複習名詞或用練習模式看解析，${COOL_MIN} 分鐘後可以再考。`); };
+  $("#tq-pr").onclick = () => run("pq", examItems(k).map(x => ({ nid: x.nid, qi: x.qi })), "看解析", (n, t) => `答對 ${n}/${t}。因為看過解析，${COOL_MIN} 分鐘後才能參加正式測驗。`);
+}
+
+/* ---------------- 計算工具 ---------------- */
+const CAQ = [["FP16", 16], ["Q8_0", 8.5], ["Q6_K", 6.6], ["Q5_K_M", 5.7], ["Q4_K_M", 4.85]];
+const CAM = [["8B", 8, 32], ["14B", 14, 40], ["32B", 32, 64], ["70B", 70, 80]];
+const CARE = [["1920×1080", 1920, 1080], ["2560×1440", 2560, 1440], ["3440×1440", 3440, 1440], ["3840×2160", 3840, 2160]];
+const CAU = [["原生或 DLAA", 1], ["品質", 2 / 3], ["平衡", .58], ["效能", .5], ["超高效能", 1 / 3]];
+const CAB = [["DDR5-6000 雙通道", 128, 6], ["RTX 5070", 192, 28], ["RTX 5080", 256, 30], ["RTX 5090", 512, 28], ["HBM4 單一堆疊", 2048, 8], ["PCIe 5.0 x16（單向）", 16, 32]];
+const CAL = { p: 8, q: 4.85, l: 32, kv: 8, hd: 128, ctx: 8192, v: 12, bw: 672, r: 3, u: 1, f: 60, g: 1, w: 256, s: 28 };
+const n1 = x => !isFinite(x) ? "－" : x >= 100 ? String(Math.round(x)) : String(+x.toFixed(1));
+/* KV 快取以 FP16 計：2（K 與 V）× 層數 × KV 頭數 × 每頭維度 × 長度 × 2 位元組 */
+const calLLM = c => { const w = c.p * c.q / 8, kv = 2 * c.l * c.kv * c.hd * c.ctx * 2 / 1e9, o = Math.max(.6, w * .06); return { w, kv, o, t: w + kv + o }; };
+const calUp = c => { const r = CARE[c.r], u = CAU[c.u][1], w = Math.round(r[1] * u), h = Math.round(r[2] * u); return { w, h, px: w * h / (r[1] * r[2]) * 100, ms: 1000 / c.f, show: c.f * c.g }; };
+const calOut = {
+  llm() { const x = calLLM(CAL), ok = x.t <= CAL.v; return `<p class="calr"><b>${n1(x.t)} GB</b> <span class="tag ${ok ? "good" : "bad"}">${ok ? "✓ 放得下" : "✕ 放不下"}</span></p><p>權重 ${n1(x.w)} GB、KV 快取 ${n1(x.kv)} GB、其他約 ${n1(x.o)} GB。</p><p>${ok ? `剩下約 ${n1(CAL.v - x.t)} GB。全部放進顯示卡時，記憶體頻寬允許的上限約每秒 ${n1(CAL.bw / x.w)} 個 token，實際會更低。` : `還差約 ${n1(x.t - CAL.v)} GB。可以換較小的量化或模型、縮短上下文，或把一部分放在主記憶體（會慢很多）。`}</p>`; },
+  up() { const x = calUp(CAL); return `<p class="calr"><b>${x.w}×${x.h}</b></p><p>實際計算的像素是輸出的 ${n1(x.px)}%。</p><p>算繪 ${CAL.f} FPS，每幀 ${n1(x.ms)} 毫秒。${CAL.g > 1 ? `開啟 ${CAL.g} 倍補幀後，最多顯示 ${CAL.f * CAL.g} FPS，但操作延遲仍接近 ${CAL.f} FPS，不會變成 ${CAL.f * CAL.g} FPS 的手感。` : "沒有開啟補幀。"}</p>`; },
+  bw() { const b = CAL.w * CAL.s / 8; return `<p class="calr"><b>${n1(b)} GB/s</b></p><p>${CAL.w} 位元 × ${CAL.s} Gb/s ÷ 8。</p><p>讀完 12 GB 的資料約需 ${n1(12 / b * 1000)} 毫秒。這是理論上限，實際通常可以達到八到九成。</p>`; }
+};
+const calN = (k, t, min, max, step = 1) => `<div class="field"><label for="ca-${k}">${t}</label><input id="ca-${k}" class="sel" type="number" inputmode="decimal" data-cal="${k}" min="${min}" max="${max}" step="${step}" value="${CAL[k]}"></div>`;
+const calS = (k, t, o) => `<div class="field"><label for="ca-${k}">${t}</label><select id="ca-${k}" class="sel" data-cal="${k}">${o.map(([n, v]) => `<option value="${v}" ${+CAL[k] === +v ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></div>`;
+const calP = (g, o) => `<div class="row calp" role="group" aria-label="常用設定">${o.map((x, i) => `<button class="btn" type="button" data-calp="${g}:${i}">${esc(x[0])}</button>`).join("")}</div>`;
+function viewCalc() {
+  return `<h2>計算工具</h2><p class="lead">估算模型需要多少顯示記憶體、升頻後的實際解析度，以及記憶體頻寬。改動數字就會立刻更新。</p>
+  <div class="sec" id="cal-llm"><h3>模型放得進顯示卡嗎</h3>${calP("m", CAM)}<div class="calg">${calN("p", "參數量（十億）", .1, 2000, "any")}${calS("q", "量化", CAQ)}${calN("ctx", "上下文長度（token）", 1, 2000000)}${calN("v", "顯示記憶體（GB）", 1, 1000, "any")}${calN("bw", "記憶體頻寬（GB/s）", 1, 50000, "any")}</div>
+  <details><summary>模型結構</summary><p class="muted">在模型的 config.json 可以找到。上面的按鈕會填入常見的層數，其他模型請自己修改。</p><div class="calg">${calN("l", "層數", 1, 1000)}${calN("kv", "KV 頭數", 1, 1000)}${calN("hd", "每頭維度", 1, 4096)}</div></details>
+  <div class="calo" id="co-llm" role="status">${calOut.llm()}</div><p class="muted">不適用於使用滑動視窗或壓縮 KV 快取的模型，那些會更省。混合專家模型的速度上限會比這裡估的高。相關名詞：${["param", "qname", "kvcache", "ctxlen", "offload"].map(tmA).join("、")}</p></div>
+  <div class="sec" id="cal-up"><h3>升頻實際算繪多少</h3><div class="calg">${calS("r", "輸出解析度", CARE.map((x, i) => [x[0], i]))}${calS("u", "升頻模式", CAU.map((x, i) => [x[0], i]))}${calN("f", "升頻後、補幀前的 FPS", 1, 1000)}${calS("g", "補幀", [["關閉", 1], ["2 倍", 2], ["3 倍", 3], ["4 倍", 4]])}</div>
+  <div class="calo" id="co-up" role="status">${calOut.up()}</div><p class="muted">使用 DLSS 與 FSR 常見的比例。遊戲可能自訂比例，XeSS 的模式名稱也不完全相同。相關名詞：${["dlsssr", "fsr", "fg", "dynres"].map(tmA).join("、")}</p></div>
+  <div class="sec" id="cal-bw"><h3>記憶體頻寬</h3>${calP("b", CAB)}<div class="calg">${calN("w", "總寬度（位元）", 1, 16384)}${calN("s", "每腳位速率（Gb/s）", .1, 200, "any")}</div>
+  <div class="calo" id="co-bw" role="status">${calOut.bw()}</div><p class="muted">DDR5-6000 的每腳位速率是 6 Gb/s。相關名詞：${["bandwidth", "buswidth", "gddr", "hbm", "dual"].map(tmA).join("、")}</p></div>`;
+}
+function bindCalc() {
+  const G = { r: "up", u: "up", f: "up", g: "up", w: "bw", s: "bw" };
+  const up = g => { $("#co-" + g).innerHTML = calOut[g](); };
+  $$("[data-cal]").forEach(e => e.oninput = () => {
+    const k = e.dataset.cal, x = parseFloat(e.value), bad = !isFinite(x) || (e.min && x < +e.min) || (e.max && x > +e.max);
+    e.setAttribute("aria-invalid", String(bad));
+    if (bad) { $("#co-" + (G[k] || "llm")).innerHTML = `<p>請輸入 ${e.min} 到 ${e.max} 之間的數字。</p>`; return; }
+    CAL[k] = x; up(G[k] || "llm");
+  });
+  $$("[data-calp]").forEach(b => b.onclick = () => {
+    const [g, i] = b.dataset.calp.split(":"), set = g === "m" ? { p: CAM[i][1], l: CAM[i][2], kv: 8, hd: 128 } : { w: CAB[i][1], s: CAB[i][2] };
+    Object.entries(set).forEach(([k, v]) => { CAL[k] = v; const e = $("#ca-" + k); e.value = v; e.setAttribute("aria-invalid", "false"); });
+    up(g === "m" ? "llm" : "bw");
+  });
+}
+
+/* ---------------- CUDA 安裝與排錯 ---------------- */
+function viewSetup() {
+  const x = RM.cudaSetup, step = s => `<li><b>${esc(s[0])}</b>${s[1] ? `<br>${esc(s[1])}` : ""}${s[2] ? codeBlock(s[2]) : ""}</li>`;
+  return `<article class="entry"><h2>安裝 CUDA</h2><p class="lead">先確認自己需要裝什麼，再依作業系統操作。多數人只用 Python，其實不需要安裝 CUDA Toolkit。</p>
+  <nav class="cats stick" aria-label="這一頁的段落">${[["cs-need", "需要什麼"], ...x.os.map(o => ["cs-" + o[0], o[1]]), ["cs-py", "Python"], ["cs-ok", "測試"], ["cs-dk", "Docker"], ["cs-fix", "常見錯誤"]].map(n => `<a href="#cudasetup" data-jump="${n[0]}">${esc(n[1])}</a>`).join("")}</nav>
+  <div class="sec" id="cs-need"><h3>先看自己需要什麼</h3><table class="tbl combo bpc"><thead><tr><th>用途</th><th>要安裝</th><th>說明</th></tr></thead><tbody>${x.need.map(r => `<tr><td data-l="用途"><b>${esc(r[0])}</b></td><td data-l="要安裝">${esc(r[1])}</td><td data-l="說明">${esc(r[2])}</td></tr>`).join("")}</tbody></table></div>
+  ${x.os.map(o => `<div class="sec" id="cs-${o[0]}"><h3>${esc(o[1])}</h3><p>${esc(o[2])}</p><ol class="csol">${o[3].map(step).join("")}</ol></div>`).join("")}
+  <div class="sec" id="cs-py"><h3>只用 Python</h3><p>先安裝驅動程式，再建立虛擬環境。</p><ul class="csol">${x.py.map(step).join("")}</ul></div>
+  <div class="sec" id="cs-ok"><h3>${esc(x.check[0])}</h3>${codeBlock(x.check[1])}${codeBlock(x.check[2])}<p>${esc(x.check[3])}</p><p>檢查 PyTorch，最後一項應該是 True：</p>${codeBlock(x.check[4])}</div>
+  <div class="sec" id="cs-dk"><h3>在 Docker 中使用</h3><p>${esc(x.docker[0])}</p>${codeBlock(x.docker[1])}</div>
+  <div class="sec" id="cs-fix"><h3>常見錯誤</h3><table class="tbl combo bpc"><thead><tr><th>看到什麼</th><th>原因</th><th>怎麼處理</th></tr></thead><tbody>${x.fix.map(r => `<tr><td data-l="狀況"><b>${esc(r[0])}</b></td><td data-l="原因">${esc(r[1])}</td><td data-l="處理">${esc(r[2])}</td></tr>`).join("")}</tbody></table></div>
+  <div class="sec"><h3>接著學</h3><p>${["gpu-1", "gpu-2"].map(nlink).join("、")}、<a href="#skill-cuda">CUDA 技能路線</a>、<a href="#skill-python-gpu">用 Python 寫 GPU 程式</a></p><p>相關名詞：${["cudaw", "cudatk", "nvcc", "cc", "driver"].map(tmA).join("、")}</p><p>來源：${x.src.map(srcA).join("、")}</p></div>
+  <div class="note">依 CUDA 13.5 與 PyTorch 2.16 的官方文件整理，查核於 ${esc(x.day)}。指令沒有在實體顯示卡上逐一執行，版本不同時以官方文件為準。</div></article>`;
 }
 
 /* ---------------- CLAUDE.md 產生器 ---------------- */
@@ -18647,6 +19278,7 @@ const IDX = [
   ...RM.careers.map(c => ({ l: c.t, sub: "職涯路線", h: "#career-" + c.id, k: (c.t + " " + c.en + " " + c.day + " " + c.stages.map(s => s[0]).join(" ")).toLowerCase(), w: (c.t + c.en).toLowerCase() })),
   ...RM.skills.map(x => ({ l: x.t, sub: "技能路線", h: "#skill-" + x.id, k: (x.t + " " + x.id + " " + x.s + " " + x.st.map(s => s.t + " " + s.c.join(" ")).join(" ")).toLowerCase(), w: (x.t + " " + x.id).toLowerCase() })),
   ...RM.checks.map(x => ({ l: x.t + "檢查表", sub: "檢查表", h: "#check-" + x.id, k: (x.t + " 檢查表 最佳實務 " + x.s + " " + x.gs.flatMap(g => g[1].map(i => i[0])).join(" ")).toLowerCase(), w: x.t.toLowerCase() })),
+  ...RM.cudaSetup.fix.map(r => ({ l: r[0], sub: "CUDA 常見錯誤", h: "#cudasetup", k: (r.join(" ") + " cuda 安裝 錯誤").toLowerCase(), w: r[0].toLowerCase() })),
   ...RM.terms.map(t => ({ l: t.t, sub: "專有名詞・" + TMC[t.c][2], h: "#term-" + t.id, k: (t.t + " " + t.en + " " + t.s + " 名詞").toLowerCase(), w: (t.t + " " + t.en).toLowerCase() })),
   ...RM.vs.map(v => ({ l: v.t, sub: "技術對比", h: "#vs-" + v.id, k: (v.t + " " + v.s + " " + v.opts.map(o => o[0]).join(" vs ") + " 對比 比較 差異").toLowerCase(), w: (v.t + " " + v.opts.map(o => o[0]).join(" ")).toLowerCase() })),
   ...RM.stds.map(x => ({ l: stdT(x), sub: "開發規範", h: "#std-" + x.id, k: (x.t + " " + x.en + " 開發規範 業界規範 標準 反例 " + x.s + " " + x.rules.map(r => r[1]).join(" ") + " " + x.sty.map(s => s[0] + " " + s[1]).join(" ") + " " + x.anti.map(a => a[0]).join(" ") + " " + (x.nt || []).map(n => n[0]).join(" ")).toLowerCase(), w: (x.t + " " + x.en).toLowerCase() })),
@@ -18727,6 +19359,9 @@ function render() {
   else if (v === "stds" || v.startsWith("std-")) el.innerHTML = viewStd(v.slice(4));
   else if (v === "agskills" || v.startsWith("agskill-")) el.innerHTML = viewAgs();
   else if (v === "cmp" || v.startsWith("cmp-")) { el.innerHTML = viewCmp(v.slice(4)); bindCmp(v.slice(4)); }
+  else if (v === "calc") { el.innerHTML = viewCalc(); bindCalc(); }
+  else if (v === "cudasetup") el.innerHTML = viewSetup();
+  else if (v === "tmquiz" || v.startsWith("tmq-")) { el.innerHTML = viewTermQuiz(v.slice(4)); bindTermQuiz(v.slice(4)); }
   else if (v === "terms") { el.innerHTML = viewTerms(); bindTerms(); }
   else if (v.startsWith("term-")) el.innerHTML = viewTerm(v.slice(5));
   else if (v === "vs" || v.startsWith("vs-")) el.innerHTML = viewVs(v.slice(3));
@@ -18811,7 +19446,7 @@ function routeTo() {
   const isStack = h === "stack" || /^stack-[\w-]+$/.test(h);
   if (isStack && (S.view === "stack" || S.view.startsWith("stack-")) && RM.stackHTML && $("#stack-doc")) { S.view = S.lastHash = h; render(); stJump(); return; }
   const isArch = h === "arch" || /^arch-[\w-]+$/.test(h) || h === "learn" || /^learn-\w+$/.test(h) || h === "account";
-  const valid = isStack || isArch || ["map", "paths", "dsa", "security", "projects", "progress", "quiz", "fwquiz", "wrong", "spec", "changelog", "plan", "route", "cards", "certs", "proof", "langs", "fws", "pats", "repos", "oses", "hws", "careers", "graph", "assess", "analytics", "mind", "bps", "skills", "checks", "stds", "agskills", "cmp", "vs", "claudemd", "terms", "guide"].includes(h) || (h.startsWith("term-") && !!TM[h.slice(5)]) || /^mind-[\w.-]+$/.test(h) || /^((?:lang|fws|fwq|fw|pat|repos|gh|oses|os|hws|hw|career|graph|bp|skill|check|std|agskill|cmp|vs|claudemd)-[\w-]+|d-(\w+)|dsa-[\w-]+|sec-[\w-]+|p-[\w-]+|cert-[\w-]+)$/.test(h);
+  const valid = isStack || isArch || ["map", "paths", "dsa", "security", "projects", "progress", "quiz", "fwquiz", "wrong", "spec", "changelog", "plan", "route", "cards", "certs", "proof", "langs", "fws", "pats", "repos", "oses", "hws", "careers", "graph", "assess", "analytics", "mind", "bps", "skills", "checks", "stds", "agskills", "cmp", "vs", "claudemd", "terms", "calc", "cudasetup", "tmquiz", "guide"].includes(h) || (h.startsWith("term-") && !!TM[h.slice(5)]) || (h.startsWith("tmq-") && !!TMC[h.slice(4)]) || /^mind-[\w.-]+$/.test(h) || /^((?:lang|fws|fwq|fw|pat|repos|gh|oses|os|hws|hw|career|graph|bp|skill|check|std|agskill|cmp|vs|claudemd)-[\w-]+|d-(\w+)|dsa-[\w-]+|sec-[\w-]+|p-[\w-]+|cert-[\w-]+)$/.test(h);
   if (h === "fws") CF.fwc = ""; else if (h.startsWith("fws-")) CF.fwc = RM.fwCats[h.slice(4)] ? h.slice(4) : "";
   else if (h.startsWith("fw-")) Object.assign(CF, { fwc: "", fwl: "", fwt: "", fwq: "" });
   if (h === "graph") GR.d = "";
