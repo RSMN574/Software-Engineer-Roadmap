@@ -92,10 +92,13 @@ body[data-view=map] .hero{display:grid}
   <button class="theme" id="theme" type="button" aria-label="切換深淺色">深淺色</button>
 </div></header>
 <nav class="tabs" id="tabs" aria-label="次要導覽"></nav>
+<div class="tourbar" id="tourbar" hidden><div><span><b>第一次來？</b>花一分鐘認識主要功能。</span><span class="row"><button class="btn pri" type="button" data-tour="0">開始導覽</button><button class="btn" type="button" data-tour="no">不用了</button></span></div></div>
+<div class="tour" id="tour" hidden><div id="t-box"></div><div id="t-card" role="dialog" aria-modal="true" aria-labelledby="t-t" aria-describedby="t-d"><span class="muted" id="t-n"></span><h2 id="t-t"></h2><p id="t-d"></p><div class="row"><button class="btn" type="button" data-tour="end">結束導覽</button><span class="row"><button class="btn" type="button" data-tour="prev" id="t-prev">上一步</button><button class="btn pri" type="button" data-tour="next" id="t-next">下一步</button></span></div></div></div>
 <section class="hero">
   <div>
     <h1>軟體工程師學習地圖</h1>
-    <p>24 個核心領域、11 個專精領域與 7 條職涯路線。每個節點的題目都答對過，才算通過。</p>
+    <p>24 個核心領域、11 個專精領域與 31 條職涯路線。每個節點的題目都答對過，才算通過。</p>
+    <p class="row"><button class="btn" type="button" data-tour="0">看網站導覽</button><a class="btn" href="#guide">全站目錄</a></p>
   </div>
   <div class="kpis" aria-live="polite">
     <div class="kpi"><b class="num red" id="k-pct">0%</b><span>整體進度</span></div>
@@ -243,7 +246,7 @@ body.mfull{overflow:hidden}
   </aside>
   <main id="view" tabindex="-1"></main>
 </div>
-<footer class="foot"><span id="sync">載入中…</span><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a><a href="#spec">規格</a><a href="#changelog" id="ver">版本</a></footer>
+<footer class="foot"><span id="sync">載入中…</span><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a><a href="#guide">網站導覽</a><a href="#spec">規格</a><a href="#changelog" id="ver">版本</a></footer>
 
 <style>
 /* 共用元件 */
@@ -363,6 +366,14 @@ a.theme{display:inline-flex;align-items:center;text-decoration:none}
 .abox{border:2px solid var(--ink);padding:5px 9px;font-size:14px;background:var(--bg)}
 .aarrow{text-align:center;color:var(--red);font-weight:700;line-height:1.2}
 .adoc{overflow-wrap:anywhere;min-width:0}
+.styd{border:2px solid var(--ink);margin-top:10px;padding:0 14px;scroll-margin-top:130px}.styd summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px}.styd[open]{padding-bottom:14px}.styd .row{align-items:center}
+.no{color:var(--red)}.btree .ftree{border-color:var(--red);border-style:dashed}
+.anti{border-top:1px solid var(--soft2);padding:14px 0}.anti h4{margin:0;font-size:17px}.anti p{margin:4px 0 8px;max-width:76ch}.anti .two>div{min-width:0}.anti pre{margin:6px 0 0;height:calc(100% - 34px)}
+@media(max-width:760px){.anti pre{height:auto}}
+#view kbd{border:1px solid var(--grey);padding:0 6px;font-family:var(--mono);font-size:13px}
+.tourbar{max-width:1480px;margin:12px auto 0;padding:0 clamp(16px,3vw,32px)}.tourbar>div{border:2px solid var(--ink);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}.tourbar[hidden],.tour[hidden]{display:none}
+.tour{position:fixed;inset:0;z-index:60}.tour #t-box{position:absolute;box-shadow:0 0 0 9999px rgba(0,0,0,.6);outline:3px solid var(--red)}
+.tour #t-card{position:absolute;width:min(380px,calc(100vw - 24px));background:var(--bg);border:3px solid var(--ink);padding:16px}.tour h2{font-size:22px;margin:2px 0 6px}.tour p{margin:0 0 14px}.tour .row{justify-content:space-between}
 .srct{display:inline-block;font-size:12px;line-height:1.5;padding:0 5px;border:1px solid var(--grey);white-space:nowrap;text-decoration:none;color:inherit}a.srct:hover,a.srct:focus-visible{border-color:var(--red)}.srct.inf{border-style:dashed;color:var(--grey)}
 .dimt{margin:0}.dimt>div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:4px 14px;border-top:1px solid var(--soft2);padding:10px 0}.dimt dt{font-weight:700}.dimt dd{margin:0;max-width:76ch;overflow-wrap:anywhere}.dimt ul{margin:0;padding-left:18px}.dimt li+li{margin-top:6px}
 .acat{margin-top:20px;scroll-margin-top:130px}.acat h4{margin:0 0 6px;font-size:17px}.anav h4{font-size:12px;color:var(--grey);margin:10px 0 2px;font-weight:700}
@@ -11821,10 +11832,278 @@ RM.arch.forEach(a => { a.facts = a.facts.map(f => typeof f[1] === "number" ? [f[
   RM.arch.sort((x, y) => k(x) - k(y));
 }
 </script>
+<script>/* data/stds2.js */
+/* 開發規範補充。先加入 3 份新規範，再補上每份規範的：
+   sty 常用架構 [名稱, 英文, 適合, 不適合, 重點, 檔案樹（文字）或 RM.bps 的 id, [來源, 網址]]
+   btree 不應該的檔案樹，bfix 問題與改法 [問題, 改法]
+   anti 不應該的例子 [標題, 錯誤寫法, 正確寫法, 原因] */
+RM.stds.push(
+{ id: "git", slug: "git-collaboration-standards", t: "Git 與團隊協作", en: "Git and collaboration", s: "分支、提交、審查、版本號與文件的共同做法，讓多人修改同一個專案時不互相干擾。", when: "建立分支、提交程式、開 PR、發布版本或撰寫專案文件時",
+ arch: [["主分支", "隨時可以部署，只接受通過檢查的合併", "直接推送未審查的程式"], ["工作分支", "一次只做一件事，從最新的主分支建立", "存在好幾週才合併"], ["PR", "說明目的、做法、測試結果與影響", "混合重構、新功能與格式調整"], ["版本", "用標籤固定發布的提交，附上變更紀錄", "修改已經發布的版本"]],
+ dep: "工作分支 → PR 與自動檢查 → 主分支 → 版本標籤 → 部署。每一步都能追溯到上一步。",
+ tree: ".github/\n  CODEOWNERS  # 哪些檔案由誰審查\n  pull_request_template.md  # 目的、測試與風險\n  workflows/\n    ci.yml\ndocs/\n  adr/  # 重要的技術決定\n    0001-use-postgresql.md\n.editorconfig  # 縮排與換行\n.gitignore  # 排除機密、建置產物與相依套件\n.env.example  # 只有變數名稱，沒有真正的值\nCHANGELOG.md  # 寫給使用者看的變更\nCONTRIBUTING.md  # 如何安裝、測試與提交\nREADME.md  # 這是什麼、怎麼啟動",
+ rules: [
+  ["M", "主分支受到保護：需要 PR、必要檢查通過，並禁止強制推送", "一次錯誤的推送可能影響所有人", "查看分支保護設定，並嘗試直接推送，預期被拒絕", 0],
+  ["M", "每個提交是獨立且完整的一個變更，訊息說明做了什麼與原因", "之後才能單獨還原或找出是哪個提交造成錯誤", "抽查最近 20 個提交，確認單獨還原時不會帶走其他功能", 1],
+  ["M", "建置產物、相依套件與真正的環境設定不進版本控制", "它們會讓儲存庫變大，也可能洩漏機密", "檢查 git ls-files，確認沒有 node_modules、dist 與 .env", 2],
+  ["M", "公開套件或 API 使用語意化版本；破壞相容性時增加主版本", "使用者靠版本號判斷能不能安全升級", "比較前後版本的公開介面，再對照版本號", 3],
+  ["M", "已經發布的版本不再修改，有問題就發布新版本", "同一個版本號出現兩種內容時，無法確認使用者拿到哪一個", "確認標籤與套件版本不允許覆寫", 3],
+  ["S", "工作分支盡量在一到兩天內合併；做不完的功能用功能開關隱藏", "分支存在越久，衝突與整合風險越高", "列出超過一週沒有合併的分支", 4],
+  ["S", "提交訊息採用 Conventional Commits，例如 feat、fix 與 BREAKING CHANGE", "可以自動產生變更紀錄並判斷版本號", "在 CI 檢查 PR 標題或提交格式", 5],
+  ["S", "變更紀錄寫給人看，依新增、修改、修正與移除分類", "直接貼上提交清單，使用者很難找到重點", "請沒有參與開發的人閱讀，確認看得懂影響", 6],
+  ["S", "重要目錄用 CODEOWNERS 指定審查者", "讓熟悉該區域的人看過高風險修改", "修改該目錄並開 PR，確認自動要求正確的人審查", 7]],
+ gate: [["必要檢查", "測試、lint 或建置失敗"], ["機密掃描", "提交中出現金鑰"], ["PR 說明", "缺少目的或測試方式"], ["審查", "沒有負責該區域的人核准"]],
+ src: [["GitHub：分支保護", "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"], ["GitHub flow", "https://docs.github.com/en/get-started/using-github/github-flow"], ["Git：gitignore", "https://git-scm.com/docs/gitignore"], ["語意化版本 2.0.0", "https://semver.org/"], ["Trunk-Based Development", "https://trunkbaseddevelopment.com/"], ["Conventional Commits 1.0.0", "https://www.conventionalcommits.org/en/v1.0.0/"], ["Keep a Changelog", "https://keepachangelog.com/en/1.1.0/"], ["GitHub：CODEOWNERS", "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners"]],
+ nodes: ["git-1", "git-2", "git-3"], checks: ["review"], bps: ["monorepo"], ag: ["addy", "superpowers", "matt"] },
+{ id: "ai", slug: "ai-app-standards", t: "AI 應用", en: "LLM applications", s: "把大型語言模型放進產品時，怎麼控制輸入輸出、工具權限、品質與費用。", when: "加入聊天、摘要、RAG、工具呼叫或 Agent 等模型功能時",
+ arch: [["介面", "逐字顯示、停止、重試與回饋；標示內容由 AI 產生", "把模型金鑰放在前端"], ["流程", "組合提示、檢索、模型與工具，並設定次數與費用上限", "讓模型決定要不要檢查權限"], ["模型存取", "集中處理供應商、逾時、重試、快取與用量紀錄", "讓每個功能各自呼叫 SDK"], ["工具", "範圍小、參數有驗證的函式，以使用者的權限執行", "提供任意 SQL 或 Shell"], ["評測", "固定題庫與評分方式，每次修改都執行", "只靠幾次手動試用"]],
+ dep: "介面 → 流程 → 模型存取與工具。權限與驗證由一般程式負責，不寫在提示裡。",
+ tree: "src/\n  ai/\n    client.ts  # 唯一呼叫模型的地方：逾時、重試、用量\n    prompts/  # 提示也要版本控制與審查\n      summarize.v2.md\n    schemas/  # 輸出的結構驗證\n    tools/  # 每個工具一個檔案，內含權限檢查\n    retrieval/  # 切段、搜尋與重新排序\n    flows/  # 每個用途一個流程\n  http/\nevals/\n  datasets/  # 題目與期望結果\n  graders/  # 評分方式\n  run.ts",
+ rules: [
+  ["M", "模型的輸出一律視為不可信輸入，使用前先驗證結構與內容", "輸出可能格式錯誤、捏造，或受到惡意內容影響", "輸入惡意文件，確認輸出不會直接進入 SQL、Shell 或 HTML", 0],
+  ["M", "權限由伺服器程式檢查，工具以目前使用者的身分執行", "提示中的規則可以被繞過", "要求模型讀取別人的資料，確認工具拒絕", 0],
+  ["M", "同一個 Agent 不要同時擁有私人資料、不可信內容與對外傳送的能力", "三者同時存在時，惡意內容可以誘導模型把資料送出去", "列出每個工具屬於哪一類，三類都有時拆開或加入人工確認", 1],
+  ["M", "刪除、付款、寄信等不可復原的動作，執行前由人確認", "模型可能誤解要求", "觸發每個高風險工具，確認會先顯示內容並等待同意", 0],
+  ["M", "每個請求都有逾時、輸出長度、工具次數與費用上限", "迴圈或長輸出可能造成高額費用", "讓工具一直回傳錯誤，確認流程會在上限停止", 2],
+  ["M", "修改提示、模型或檢索方式前後，都用同一組題庫評測", "改善一種情況時，常會讓另一種情況變差", "在 PR 附上修改前後的分數", 3],
+  ["S", "從一次模型呼叫開始，確認不夠用才加入流程或 Agent", "步驟越多，延遲、費用與錯誤越多", "在 ADR 記錄簡單做法的評測結果", 2],
+  ["S", "需要程式讀取的輸出使用結構化輸出，不用正規表示式擷取", "減少格式錯誤與脆弱的解析", "檢查程式中解析模型文字的地方", 4],
+  ["S", "知識庫很小時先直接放進提示；放不下再做 RAG，並保留來源讓使用者查證", "檢索會增加維護成本，也可能找錯內容", "抽查回答中的來源是否真的支持內容", 5]],
+ gate: [["評測", "主要題庫分數低於目前版本"], ["輸出驗證", "不符合結構的比例超過門檻"], ["越權測試", "工具取得其他使用者的資料"], ["機密掃描", "前端或提示中出現金鑰"]],
+ src: [["OWASP：LLM 應用十大風險", "https://genai.owasp.org/llm-top-10/"], ["Simon Willison：The lethal trifecta", "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"], ["Anthropic：Building effective agents", "https://www.anthropic.com/engineering/building-effective-agents"], ["Claude 文件：成功標準與評測", "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"], ["Claude 文件：Structured outputs", "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"], ["Anthropic：Contextual Retrieval", "https://www.anthropic.com/news/contextual-retrieval"]],
+ nodes: ["ai-2", "ai-3", "ai-4"], checks: ["api-sec"], bps: ["fastapi-domain"], ag: ["agentscan", "vercel", "supabase"] },
+{ id: "game", slug: "game-dev-standards", t: "遊戲", en: "Game development", s: "以 Unity 為主，說明玩法、畫面、資料與連線怎麼分開，並維持穩定的幀率。", when: "建立 Unity 或其他引擎的遊戲專案、加入玩法系統、連線或最佳化時",
+ arch: [["啟動與流程", "載入設定、切換場景與管理遊戲狀態", "放進玩法規則"], ["玩法", "角色、戰鬥與規則，盡量用一般 C# 類別", "直接更新畫面文字"], ["呈現", "動畫、音效、特效與 UI，依玩法狀態更新", "決定傷害或獎勵"], ["資料", "數值與設定，由企劃調整", "在執行時當成存檔修改"], ["服務", "存檔、網路、廣告、內購與分析", "散落在各個物件裡呼叫"]],
+ dep: "呈現可以讀取玩法，玩法不知道呈現的存在；玩法改變時以事件通知。",
+ tree: "Assets/\n  _Project/  # 自己的內容，和外部套件分開\n    Bootstrap/  # 第一個場景與初始化\n    Core/  # 共用工具與事件\n    Features/\n      Combat/\n        Runtime/\n          Combat.asmdef  # 限制可以引用誰\n        Data/  # ScriptableObject 數值\n        Prefabs/\n        Tests/\n    UI/\n    Art/\n    Audio/\n  Plugins/  # 第三方套件\nPackages/\nProjectSettings/\n.gitattributes  # 大型檔案使用 Git LFS\n.gitignore  # 排除 Library、Temp 與 Builds",
+ rules: [
+  ["M", ".meta 檔和素材一起提交；Library、Temp 與建置結果不提交", ".meta 保存匯入設定與參考，遺失後別人的物件會失去連結", "在另一台電腦重新下載專案並開啟，確認沒有遺失的參考", 0],
+  ["M", "物理與玩法使用固定時間步長，畫面依幀率插值", "幀率不同時，移動距離與碰撞結果才會一致", "分別限制 30 與 120 FPS，比較跳躍高度與移動距離", 1],
+  ["M", "多人遊戲由伺服器決定命中、獎勵與貨幣", "用戶端可以被修改", "送出不可能的移動與傷害，確認伺服器拒絕", 2],
+  ["M", "內購收據由伺服器驗證，同一筆交易只發放一次", "收據可能被偽造或重送", "重送同一張收據，確認沒有重複發放", 3],
+  ["M", "在目標裝置的發行版上量測幀率、記憶體與溫度", "編輯器的效能和手機差很多", "用 Profiler 連接最低規格的裝置，連續玩 20 分鐘", 4],
+  ["S", "每幀執行的程式不配置記憶體，常用物件使用物件池", "垃圾回收會造成畫面停頓", "在 Profiler 查看每幀的 GC Alloc", 4],
+  ["S", "用組件定義（asmdef）劃分模組", "限制依賴方向，並減少重新編譯的範圍", "嘗試從玩法引用 UI，預期無法編譯", 5],
+  ["S", "數值放在 ScriptableObject 或表格，不寫死在程式裡", "企劃能自行調整，不必等工程師", "改變一項武器數值，確認不需要修改程式", 6]],
+ gate: [["編譯與測試", "任何平台編譯失敗或測試失敗"], ["遺失參考檢查", "場景或 Prefab 有遺失的指令碼"], ["效能測試", "平均幀時間超過預算"], ["套件大小", "超過商店或團隊設定的上限"]],
+ src: [["Unity：整理專案的建議", "https://unity.com/how-to/organizing-your-project"], ["Fix Your Timestep!", "https://gafferongames.com/post/fix_your_timestep/"], ["Valve：Source Multiplayer Networking", "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking"], ["Google Play：防範詐欺與濫用", "https://developer.android.com/google/play/billing/security"], ["Unity：受控記憶體最佳化", "https://docs.unity3d.com/6000.0/Documentation/Manual/performance-garbage-collection-best-practices.html"], ["Unity：Assembly definitions", "https://docs.unity3d.com/6000.0/Documentation/Manual/assembly-definition-files.html"], ["Unity：用 ScriptableObject 設計架構", "https://unity.com/how-to/architect-game-code-scriptable-objects"]],
+ nodes: ["game-1", "game-2", "game-3"], checks: ["launch"], bps: ["unity-game", "firebase-backend"], ag: ["preflight"] }
+);
+RM.stdX = {
+web: {
+ sty: [
+  ["依功能分資料夾", "Feature-based", "登入後使用的後台與中型 SPA", "需要 SEO 的公開網站", "同一個功能的畫面、狀態與 API 放在一起，只透過 index.ts 對外。", "react-feature"],
+  ["Feature-Sliced Design", "FSD", "多人維護、功能很多的大型前端", "頁面不到十個的專案", "分成 app、pages、widgets、features、entities、shared，只能引用更下層。", "fsd", ["FSD 官方文件", "https://feature-sliced.design/docs/get-started/overview"]],
+  ["伺服器渲染全端", "SSR / RSC", "電商、SaaS 等需要 SEO 又有登入的網站", "完全不需要 SEO 的內部工具", "預設在伺服器取得資料並輸出 HTML，只有需要互動的部分送出 JavaScript。", "next-fullstack", ["web.dev：網頁渲染方式", "https://web.dev/articles/rendering-on-the-web"]],
+  ["靜態網站加互動島嶼", "SSG / Islands", "部落格、文件與行銷頁", "大量個人化的內容", "建置時產生 HTML，互動元件各自載入。", "astro-content", ["Astro：Islands", "https://docs.astro.build/en/concepts/islands/"]],
+  ["原子設計元件庫", "Atomic Design", "多個產品共用的設計系統", "只有一個小網站", "由小到大組成元件；商業邏輯留在使用它的產品裡。", "design-system/\n  tokens/  # 顏色、間距與字級\n    color.json\n  src/\n    atoms/  # 按鈕、輸入框、圖示\n      Button/\n        Button.tsx\n        Button.stories.tsx  # 每種狀態的展示\n        Button.test.tsx\n    molecules/  # 搜尋框、表單欄位\n    organisms/  # 頁首、資料表\n    index.ts  # 對外公開的元件\n  .storybook/\n  package.json"],
+  ["微前端", "Micro frontends", "多個團隊需要各自發布同一個網站", "一個團隊就能維護時", "外殼負責導覽與登入，各團隊的頁面獨立建置與部署。代價是重複的套件與更多流程。", "shell/  # 導覽、登入與載入各個前端\n  src/\n    remotes.ts  # 各前端的網址與版本\n    ErrorBoundary.tsx  # 其中一個失敗時仍可使用其他頁\nmf-catalog/  # 商品團隊，獨立部署\n  src/\n  package.json\nmf-checkout/  # 結帳團隊，獨立部署\n  src/\n  package.json\nshared/\n  design-system/  # 共用元件，有版本號\n  contracts/  # 事件與路由的約定", ["Martin Fowler 網站：Micro Frontends", "https://martinfowler.com/articles/micro-frontends.html"]]],
+ btree: "src/\n  components/  # 200 個檔案放在一起，看不出屬於哪個功能\n    Button.tsx\n    OrderTable.tsx  # 商業元件混在共用元件中\n    OrderTable2.tsx  # 不敢修改舊版，所以複製一份\n  hooks/  # 所有功能的 Hook\n  utils/\n    helpers.ts  # 2,000 行，什麼都有\n  pages/\n    Order.tsx  # 直接 fetch、計算折扣又處理樣式\n  store.ts  # 整個網站的狀態都在這裡",
+ bfix: [["依技術分類，修改一個功能要打開五個資料夾", "依功能分類，共用的元件才放到 components"], ["utils 變成雜物間", "依用途命名，例如 date.ts、money.ts"], ["頁面同時負責請求、計算與畫面", "請求放進功能的 api，計算放進純函式"]],
+ anti: [
+  ["用 useEffect 計算可以直接得到的值", "const [total, setTotal] = useState(0);\nuseEffect(() => {\n  setTotal(items.reduce((s, i) => s + i.price, 0));\n}, [items]);", "const total = items.reduce((s, i) => s + i.price, 0);", "多一次渲染，而且兩份狀態可能不同步。"],
+  ["直接輸出使用者提供的 HTML", "<div dangerouslySetInnerHTML={{ __html: comment }} />", "<p>{comment}</p>\n// 必須支援 HTML 時，先用白名單清理\n<div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(comment) }} />", "留言中的程式碼會在其他使用者的瀏覽器執行。"],
+  ["用 div 當按鈕", "<div class=\"btn\" onclick=\"save()\">儲存</div>", "<button type=\"button\" onclick=\"save()\">儲存</button>", "div 無法用鍵盤操作，螢幕報讀器也不知道它是按鈕。"],
+  ["把權杖放進 localStorage", "localStorage.setItem(\"token\", res.token);", "// 由伺服器設定，JavaScript 讀不到\nSet-Cookie: session=...; HttpOnly; Secure; SameSite=Lax; Path=/", "任何注入的腳本都能讀取 localStorage。"],
+  ["請求失敗時沒有任何畫面", "const { data } = useOrders();\nreturn <List items={data} />;", "const { data, isPending, isError, refetch } = useOrders();\nif (isPending) return <Skeleton />;\nif (isError) return <ErrorState onRetry={refetch} />;\nif (!data.length) return <Empty />;\nreturn <List items={data} />;", "網路失敗時會當掉或一片空白。"],
+  ["圖片沒有指定尺寸", "<img src=\"/hero.jpg\">", "<img src=\"/hero.jpg\" width=\"1200\" height=\"600\" alt=\"夏季新品\">", "圖片載入後會把內容往下推，造成 CLS 變差。"]] },
+api: {
+ sty: [
+  ["REST 資源導向", "Resource-oriented", "公開 API、網站與 App 的一般後端", "一個畫面要組合很多資源時", "網址代表資源，HTTP 方法代表動作，並善用狀態碼與快取。", "api/\n  openapi.yaml\nsrc/\n  http/\n    routes/\n      orders.ts  # GET /orders、POST /orders\n      orders.id.ts  # GET、PATCH /orders/{id}\n    middleware/\n      auth.ts\n      rateLimit.ts\n      idempotency.ts\n    errors.ts  # 轉成 application/problem+json\n  services/\n    orderService.ts\ntests/\n  contract/", ["Google AIP-121：資源導向設計", "https://google.aip.dev/121"]],
+  ["GraphQL", "GraphQL", "多種畫面需要不同欄位組合", "簡單 CRUD 或以檔案傳輸為主", "用戶端指定欄位。必須限制查詢深度與成本，並用 DataLoader 避免 N+1。", "src/\n  graphql/\n    schema/\n      order.graphql\n      user.graphql\n    resolvers/  # 只轉換資料，規則放在 services\n      order.ts\n    loaders/  # 合併同一輪的查詢\n      userById.ts\n    limits.ts  # 查詢深度與成本上限\n  services/\ntests/\n  graphql/", ["GraphQL：最佳實務", "https://graphql.org/learn/best-practices/"]],
+  ["gRPC", "gRPC / Protobuf", "內部服務之間大量而固定的呼叫", "直接給瀏覽器使用的公開 API", "以 .proto 定義契約並產生多種語言的程式，支援串流。", "proto/\n  orders/v1/\n    orders.proto  # 欄位編號發布後不能重複使用\n  buf.yaml  # 格式與破壞性變更檢查\ngen/  # 由工具產生，不手動修改\nservices/\n  orders/\n    server.go\n    server_test.go", ["gRPC：核心概念", "https://grpc.io/docs/what-is-grpc/core-concepts/"]],
+  ["前端專用後端", "BFF", "網站與 App 需要的資料差異很大", "只有一種用戶端", "每種介面有自己的後端，負責組合與裁剪資料，不放商業規則。", "apps/\n  bff-web/  # 給網站使用\n    src/routes/home.ts  # 平行呼叫三個服務再組合\n  bff-mobile/  # 欄位較少，節省流量\n    src/routes/home.ts\nservices/\n  orders/\n  catalog/\npackages/\n  clients/  # 由 OpenAPI 產生的用戶端", ["Microsoft：Backends for Frontends", "https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends"]],
+  ["事件與 Webhook", "Event-driven API", "通知外部系統，或長時間才會完成的工作", "呼叫端需要立刻得到結果", "事件有唯一編號與簽章；接收方要能處理重複與順序顛倒。", "api/\n  asyncapi.yaml  # 事件的契約\nsrc/\n  webhooks/\n    sign.ts  # 以時間戳記與內文計算簽章\n    deliver.ts  # 逾時、退避重試與停用\n    events/\n      orderPaid.v1.ts\n  outbox/  # 和資料庫交易一起寫入\ntests/\n  webhooks/\n    duplicate.test.ts\n    badSignature.test.ts", ["AsyncAPI 文件", "https://www.asyncapi.com/docs/concepts/asyncapi-document"]]],
+ btree: "src/\n  routes.ts  # 3,000 行，包含全部端點\n  api_new/  # 沒有人知道和舊版差在哪裡\n  api_v2_final/\n  sql.ts  # 路由直接呼叫，跳過權限檢查\ndocs/\n  API說明.docx  # 半年沒更新，和程式不一致",
+ bfix: [["文件和程式分開維護", "以 OpenAPI 為契約，並在 CI 比對實作"], ["用資料夾名稱猜版本", "版本寫進網址或標頭，並公布停用日期"], ["路由直接存取資料庫", "路由呼叫服務，由服務檢查權限"]],
+ anti: [
+  ["用動詞命名，並以 GET 修改資料", "GET /deleteOrder?id=42", "DELETE /orders/42", "爬蟲、預先載入或重試都可能誤刪資料。"],
+  ["錯誤仍然回傳 200", "HTTP/1.1 200 OK\n{ \"success\": false, \"msg\": \"error\" }", "HTTP/1.1 404 Not Found\nContent-Type: application/problem+json\n{ \"type\": \"https://example.com/errors/order-not-found\",\n  \"title\": \"找不到訂單\", \"status\": 404, \"traceId\": \"a1b2\" }", "監控、快取與用戶端都會把它當成成功。"],
+  ["只檢查登入，沒有檢查資料屬於誰", "const order = await db.order.find(req.params.id);\nreturn order;", "const order = await db.order.findFirst({\n  where: { id: req.params.id, userId: req.user.id },\n});\nif (!order) throw new NotFound();\nreturn toOrderDto(order);", "改掉網址中的編號，就能看到別人的訂單。"],
+  ["直接接受整個請求內容", "await db.user.update({ where: { id }, data: req.body });", "const data = z.object({ name: z.string().max(50) }).strict().parse(req.body);\nawait db.user.update({ where: { id }, data });", "使用者可以自行加入 role: \"admin\"。"],
+  ["付款重試時重複扣款", "app.post(\"/payments\", async req => charge(req.body));", "app.post(\"/payments\", async req => {\n  const key = req.header(\"Idempotency-Key\");\n  if (!key) throw new BadRequest(\"缺少 Idempotency-Key\");\n  // 以唯一限制搶占；已完成時回傳上次的結果\n  return runOnce(req.user.id, key, () => charge(req.body));\n});", "網路逾時後用戶端會重送相同請求。"],
+  ["清單沒有上限", "SELECT * FROM orders WHERE user_id = $1;", "SELECT id, status, total, created_at\nFROM orders\nWHERE user_id = $1 AND (created_at, id) < ($2, $3)\nORDER BY created_at DESC, id DESC\nLIMIT 50;", "資料變多後，一個請求就可能拖慢整個服務。"]] },
+backend: {
+ sty: [
+  ["三層式", "Layered", "中小型 API 與學習專案", "規則很複雜，或只有幾支端點", "控制器、服務與資料存取依序呼叫，容易理解。", "express-layered", ["Microsoft：架構風格", "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/"]],
+  ["六角架構", "Hexagonal / Clean", "規則複雜、需要長期維護與更換外部系統", "簡單 CRUD", "領域在中間，外部技術透過介面連接。", "hexagonal", ["Alistair Cockburn：Hexagonal architecture", "https://alistair.cockburn.us/hexagonal-architecture"]],
+  ["垂直切片", "Vertical slice", "用途多且彼此差異大的系統", "團隊還不熟悉重構", "一個用途的輸入、規則與查詢放在一起，不強迫每個用途使用相同層數。", "src/\n  features/\n    orders/\n      place-order/  # 一個用途一個資料夾\n        endpoint.ts\n        command.ts  # 輸入與驗證\n        handler.ts  # 規則與交易\n        handler.test.ts\n      list-orders/\n        endpoint.ts\n        query.ts  # 查詢可以直接寫 SQL\n      order.ts  # 這個領域共用的規則\n  shared/\n    db.ts\n    errors.ts\n  main.ts", ["Jimmy Bogard：Vertical Slice Architecture", "https://jimmybogard.com/vertical-slice-architecture/"]],
+  ["模組化單體", "Modular monolith", "成長中的產品與一到三個團隊", "很小的專案", "一次部署，但模組之間只能透過公開介面或事件溝通。", "modular-monolith"],
+  ["微服務", "Microservices", "多個團隊要各自發布，負載差異很大", "一個團隊的專案", "每個服務擁有自己的資料，需要處理網路失敗與最終一致。", "microservices"],
+  ["事件驅動與 CQRS", "Event-driven / CQRS", "讀寫負載差異大，或一個動作要通知很多系統", "一般 CRUD；會明顯增加複雜度", "寫入端發布事件，再更新專門用來查詢的資料。畫面要能接受短暫延遲。", "src/\n  orders/\n    write/  # 規則與交易\n      placeOrder.ts\n      outbox.ts  # 和訂單在同一個交易寫入\n    events/\n      orderPlaced.v1.ts  # 事件有版本\n    read/  # 專門給查詢的資料\n      projections/\n        orderSummary.ts  # 可重複執行\n      queries/\n        listOrders.ts\n  workers/\n    relayOutbox.ts\n    dead-letter.ts\n  main.ts", ["Martin Fowler：CQRS", "https://martinfowler.com/bliki/CQRS.html"]]],
+ btree: "src/\n  controllers/\n    OrderController.ts  # 驗證、計價、SQL、寄信全部在這裡\n  models/\n    Order.ts  # 只有欄位，沒有任何規則\n  services/\n    OrderService.ts\n    OrderServiceImpl.ts  # 只有一種實作，介面沒有作用\n  common/\n    CommonUtil.ts  # 每個模組都依賴它\n  config.prod.json  # 正式環境密碼在版本控制中",
+ bfix: [["控制器包含全部邏輯", "控制器只轉換格式，流程放進應用層"], ["為了形式建立只有一種實作的介面", "只在外部系統或需要替換時建立介面"], ["設定檔包含密碼", "設定來自環境，機密放在機密管理服務"]],
+ anti: [
+  ["外部呼叫沒有逾時", "const res = await fetch(paymentUrl, { method: \"POST\", body });", "const res = await fetch(paymentUrl, {\n  method: \"POST\", body,\n  signal: AbortSignal.timeout(3000),\n});", "對方變慢時，自己的連線會逐漸被占滿。"],
+  ["在交易裡呼叫外部服務", "await db.transaction(async tx => {\n  await tx.insert(order);\n  await sendEmail(order); // 可能要等 10 秒\n});", "await db.transaction(async tx => {\n  await tx.insert(order);\n  await tx.insert(outbox({ type: \"order.placed\", orderId: order.id }));\n});\n// 由背景工作讀取 outbox 再寄信", "資料庫鎖會一直持有，而且交易取消時信件已經寄出。"],
+  ["把錯誤吞掉", "try { await charge(order); } catch (e) { console.log(e); }\nreturn { ok: true };", "try {\n  await charge(order);\n} catch (err) {\n  logger.error({ err, orderId: order.id }, \"付款失敗\");\n  throw new PaymentFailed(order.id, { cause: err });\n}", "付款失敗卻回傳成功，事後也很難找到原因。"],
+  ["領域規則依賴框架", "class Order {\n  cancel(req, res) {\n    if (this.shipped) return res.status(409).end();\n  }\n}", "class Order {\n  cancel() {\n    if (this.shipped) throw new OrderAlreadyShipped(this.id);\n    this.status = \"cancelled\";\n  }\n}", "規則無法從排程或佇列使用，測試也必須模擬 HTTP。"],
+  ["失敗後立刻無限重試", "while (true) {\n  try { return await call(); } catch {}\n}", "for (let i = 0; i < 4; i++) {\n  try { return await call(); }\n  catch (e) {\n    if (!isRetryable(e) || i === 3) throw e;\n    await sleep(Math.random() * 200 * 2 ** i);\n  }\n}", "大量重試會讓正在恢復的服務再次倒下。"],
+  ["過早拆成微服務", "user-service、order-service、cart-service …\n12 個服務，由 3 個人維護，並共用同一個資料庫", "一個應用程式，內部分成 users、orders、cart 模組\n每個模組只讀寫自己的資料表", "共用資料庫的微服務仍需要一起修改，同時還多了網路與部署成本。"]] },
+db: {
+ sty: [
+  ["正規化交易資料庫", "Normalized OLTP", "訂單、會員等大多數應用程式", "大量彙總分析", "一個事實只存一次，並用外鍵與限制保證正確。這是預設選擇。", "db/\n  migrations/\n    20261226_1000_create_orders.sql\n  schema/\n    users.sql\n    orders.sql  # 訂單主檔\n    order_items.sql  # 保存下單當時的價格\n    products.sql\n  queries/\n    orders.sql  # 由工具產生型別\n  seeds/"],
+  ["每個服務一個資料庫", "Database per service", "已經拆成微服務的系統", "單體應用程式", "其他服務不能直接查詢，要透過 API 或事件取得資料。", "services/\n  orders/\n    db/\n      migrations/  # 只有 orders 可以修改\n    src/\n    events/\n      orderPlaced.v1.json\n  inventory/\n    db/\n      migrations/\n    src/\n      replicas/  # 由事件更新的唯讀副本", ["microservices.io：Database per service", "https://microservices.io/patterns/data/database-per-service.html"]],
+  ["多租戶", "Multi-tenant", "同時服務很多公司的 SaaS", "只有一個客戶的系統", "可以共用資料表、分開 schema 或分開資料庫；隔離越強，成本通常越高。", "db/\n  migrations/\n    001_tenants.sql\n    002_projects.sql  # 每張表都有 tenant_id\n    003_rls.sql  # 資料列層級安全性\n  policies/\n    projects.sql\nsrc/\n  db/\n    withTenant.ts  # 每個交易設定目前租戶\ntests/\n  tenancy/\n    crossTenant.test.ts  # 預期讀到零筆", ["Microsoft：多租戶資料庫模式", "https://learn.microsoft.com/en-us/azure/azure-sql/database/saas-tenancy-app-design-patterns"]],
+  ["事件溯源", "Event sourcing", "需要完整歷史的帳務與稽核", "只需要目前狀態的一般功能", "保存每一次變更，再計算目前狀態。事件格式要長期相容。", "src/\n  accounts/\n    events/  # 發布後不修改既有格式\n      deposited.v1.ts\n      withdrawn.v1.ts\n    account.ts  # 由事件重建狀態\n    store.ts  # 只能新增，並檢查版本號\n    snapshots.ts  # 避免每次從頭計算\n    projections/\n      balance.ts  # 給畫面查詢\ndb/\n  migrations/\n    001_events.sql", ["Martin Fowler：Event Sourcing", "https://martinfowler.com/eaaDev/EventSourcing.html"]],
+  ["星狀結構", "Star schema", "報表與資料倉儲", "線上交易", "中間是事實表，周圍是日期、商品與客戶等維度表。", "warehouse/\n  models/\n    staging/  # 清理來源資料，一對一\n      stg_orders.sql\n    marts/\n      dim_customer.sql\n      dim_date.sql\n      dim_product.sql\n      fct_order_items.sql  # 一列代表一個訂單品項\n  tests/  # 唯一、非空值與關聯檢查\n  docs/\n    metrics.md  # 每個指標的定義", ["Kimball Group：Star schema", "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/star-schema-olap-cube/"]]],
+ btree: "db/\n  schema_new.sql  # 和正式環境不同，沒有人確定差在哪裡\n  schema_final2.sql\n  fix.sql  # 直接在正式環境執行過，沒有紀錄\n  backup_0312.sql  # 含有真實客戶資料\nsrc/\n  pages/\n    report.ts  # 在畫面程式裡拼接 SQL",
+ bfix: [["手動修改正式資料庫", "所有變更都寫成有順序的遷移，並由流程執行"], ["把正式資料放進版本控制", "開發用假資料，備份放在加密的儲存空間"], ["SQL 散落在畫面程式", "集中到資料存取層，並使用參數"]],
+ anti: [
+  ["拼接 SQL", "db.query(\"SELECT * FROM users WHERE email = '\" + email + \"'\");", "db.query(\"SELECT id, name FROM users WHERE email = $1\", [email]);", "輸入 ' OR '1'='1 就能讀到所有使用者。"],
+  ["用浮點數保存金額", "price double precision", "price_cents bigint NOT NULL CHECK (price_cents >= 0),\ncurrency char(3) NOT NULL", "0.1 加 0.2 在浮點數中不等於 0.3，對帳會出現誤差。"],
+  ["在迴圈裡查詢", "for (const o of orders) {\n  o.items = await db.items.where({ orderId: o.id });\n}", "const items = await db.query(\n  \"SELECT * FROM order_items WHERE order_id = ANY($1)\",\n  [orders.map(o => o.id)]);", "100 筆訂單會多出 100 次查詢。"],
+  ["先讀取再寫回庫存", "const p = await getProduct(id);\nif (p.stock > 0) await setStock(id, p.stock - 1);", "UPDATE products SET stock = stock - 1\nWHERE id = $1 AND stock > 0\nRETURNING stock;\n-- 沒有回傳資料代表已售完", "兩個請求同時讀到 1，就會賣出兩件。"],
+  ["一次改名欄位", "ALTER TABLE users RENAME COLUMN name TO full_name;", "-- 第 1 次部署：新增 full_name，程式同時寫入兩欄\nALTER TABLE users ADD COLUMN full_name text;\n-- 接著分批回填、切換讀取，最後才移除 name", "部署期間仍在執行的舊程式會立刻出錯。"],
+  ["用逗號字串保存多個值", "tags text  -- 'red,blue,sale'", "CREATE TABLE product_tags (\n  product_id bigint REFERENCES products(id),\n  tag_id bigint REFERENCES tags(id),\n  PRIMARY KEY (product_id, tag_id)\n);", "無法有效查詢、建立外鍵，也難以避免重複。"]] },
+app: {
+ sty: [
+  ["MVVM", "Model–View–ViewModel", "大多數 Android 與 iOS App", "只有一兩頁的原型", "畫面觀察 ViewModel 的狀態，ViewModel 透過 Repository 取得資料。", "android-mvvm", ["Android：架構指南", "https://developer.android.com/topic/architecture"]],
+  ["MVI", "Model–View–Intent", "結帳與編輯器等狀態很多的畫面", "只有列表與詳情", "使用者動作經由 Reducer 產生新的狀態，過程容易重現。", "android-mvi"],
+  ["多模組", "Multi-module", "多人團隊、建置時間變長", "剛開始的專案", "依功能與核心能力分模組，功能之間不直接依賴。", "android-modules", ["Android：模組化模式", "https://developer.android.com/topic/modularization/patterns"]],
+  ["Flutter 分層", "Flutter layered", "新的 Flutter App", "短期原型", "UI 層與資料層分開，複雜規則才加入領域層。", "flutter-mvvm", ["Flutter：架構指南", "https://docs.flutter.dev/app-architecture/guide"]],
+  ["SwiftUI 加 Observation", "SwiftUI MVVM", "新的 iOS App", "維護中的大型 UIKit 專案", "由 @Observable 物件保存畫面狀態，SwiftUI 只負責顯示。", "ios-mvvm"],
+  ["離線優先", "Offline-first", "筆記、外勤與網路不穩的情境", "資料必須即時正確的交易", "畫面只讀本機資料庫，同步在背景進行，並事先決定衝突規則。", "lib/\n  features/\n    notes/\n      ui/\n      state/\n  data/\n    local/\n      database.dart  # 畫面唯一的資料來源\n      outbox.dart  # 等待上傳的變更\n    remote/\n      notes_api.dart\n    sync/\n      sync_engine.dart  # 上傳、下載與重試\n      conflict.dart  # 兩邊都修改時的規則\n    repositories/\n      notes_repository.dart\ntest/\n  sync/\n    offline_edit_test.dart"]],
+ btree: "lib/\n  main.dart  # 4,000 行，包含全部頁面\n  screens/\n    order_screen.dart  # 在 build 裡直接呼叫 API\n  api.dart  # 含有寫死的金鑰\n  globals.dart  # 到處都能修改的全域變數\n  utils.dart\nandroid/\n  release.keystore  # 簽章檔在版本控制中",
+ bfix: [["畫面直接呼叫 API", "畫面讀取狀態，由狀態管理呼叫 Repository"], ["全域變數保存登入狀態", "由單一的 Session 服務管理並通知變更"], ["簽章檔與金鑰進入版本控制", "放在 CI 的機密儲存區；已外洩的金鑰立即更換"]],
+ anti: [
+  ["在 build 裡發送請求", "Widget build(BuildContext context) {\n  return FutureBuilder(\n    future: api.getOrders(), // 每次重建都重新請求\n    builder: ...);\n}", "late final Future<List<Order>> _orders;\n\n@override\nvoid initState() {\n  super.initState();\n  _orders = widget.repository.getOrders();\n}", "鍵盤彈出或旋轉都會重建畫面，造成重複請求。"],
+  ["ViewModel 持有畫面", "class OrderViewModel(val activity: Activity) : ViewModel()", "class OrderViewModel(\n  private val repo: OrderRepository\n) : ViewModel() {\n  val state: StateFlow<OrderUiState> = ...\n}", "旋轉後舊畫面無法釋放，會造成記憶體洩漏。"],
+  ["用很多布林值表示狀態", "var isLoading = false\nvar isError = false\nvar items = emptyList<Order>()", "sealed interface OrderUiState {\n  data object Loading : OrderUiState\n  data class Error(val message: String) : OrderUiState\n  data class Ready(val items: List<Order>) : OrderUiState\n}", "可能出現同時載入中又錯誤的矛盾狀態。"],
+  ["權杖存進一般偏好設定", "UserDefaults.standard.set(token, forKey: \"token\")", "// 使用 Keychain，並限制只在解鎖時可讀\nkSecAttrAccessible: kSecAttrAccessibleWhenUnlockedThisDeviceOnly", "UserDefaults 沒有加密保護，也可能進入備份。"],
+  ["一開啟就要求所有權限", "override fun onCreate(...) {\n  requestPermissions(arrayOf(CAMERA, LOCATION, CONTACTS), 1)\n}", "scanButton.setOnClickListener {\n  // 使用者要掃描時才要求，並說明用途\n  cameraPermission.launch(Manifest.permission.CAMERA)\n}", "使用者不知道用途，容易全部拒絕。"]] },
+security: {
+ sty: [
+  ["縱深防禦", "Defense in depth", "所有對外服務", "沒有不適用的情況，但要依風險調整", "入口、應用、資料與監控各自有防護，其中一層失效時仍有下一層。", "infra/\n  waf/  # 入口規則與速率限制\n  network/  # 資料庫不對外開放\nsrc/\n  middleware/\n    authenticate.ts\n    csrf.ts\n    securityHeaders.ts\n  policies/  # 每個動作的授權\n  validation/\ndb/\n  policies/  # 資料列層級安全性\nmonitoring/\n  alerts/\n    suspicious-login.yaml"],
+  ["零信任", "Zero trust", "遠端工作與多個內部服務", "只有一台主機的小專案，可先做好登入與更新", "不因為在內部網路就信任，每次請求都驗證身分、裝置與權限。", "identity/\n  providers/  # 單一登入與多因素驗證\n  service-accounts/  # 每個服務有自己的身分\npolicies/\n  access.yaml  # 誰能在什麼條件使用什麼\ngateway/\n  mtls.yaml  # 服務之間互相驗證\naudit/\n  access-log.yaml", ["NIST SP 800-207", "https://csrc.nist.gov/pubs/sp/800/207/final"]],
+  ["角色授權", "RBAC", "後台與權限種類固定的系統", "權限要看部門、地點或資料關係", "使用者有角色，角色有權限。程式檢查權限，不直接檢查角色名稱。", "src/\n  auth/\n    roles.ts  # 角色對應哪些權限\n    can.ts  # can(user, \"order.refund\", order)\n  orders/\n    refund.ts  # 執行前呼叫 can\ntests/\n  authz/\n    matrix.test.ts  # 每個角色與動作的允許、拒絕表", ["OWASP：授權", "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"]],
+  ["屬性或關係授權", "ABAC / ReBAC", "文件分享、組織階層等細緻權限", "只有管理員與一般使用者", "依使用者、資料與關係決定，政策集中管理並單獨測試。", "authz/\n  model.fga  # 擁有者、編輯者、檢視者與資料夾關係\n  policies/\n    document.rego\n  tests/\n    document_test.yaml  # 誰可以、誰不可以\nsrc/\n  authz/\n    client.ts  # 唯一的查詢入口\n    writeRelations.ts  # 分享時更新關係"],
+  ["安全開發流程", "Secure SDLC", "需要持續發布的產品", "一次性的練習", "把威脅建模、掃描與修補放進每天的流程，而不是上線前才檢查。", "docs/\n  threat-models/\n    checkout.md\n  incident-response.md\n.github/\n  dependabot.yml\n  workflows/\n    codeql.yml  # 靜態分析\n    secrets.yml  # 機密掃描\n    sbom.yml  # 列出使用的套件\nSECURITY.md"]],
+ btree: ".env  # 正式環境金鑰已經提交\nsrc/\n  admin/\n    index.ts  # 只靠網址沒公開來保護\n  auth/\n    myCrypto.ts  # 自己設計的加密\n    md5.ts  # 用 MD5 保存密碼\n  uploads/  # 上傳的檔案放在可以執行的目錄\nlogs/\n  request.log  # 記錄了完整的密碼與信用卡",
+ bfix: [["金鑰已經提交", "先輪替金鑰，再加入忽略清單與掃描；只刪檔案不夠"], ["自己設計加密", "使用成熟的函式庫與標準演算法"], ["日誌含有密碼", "在寫入前遮蔽敏感欄位，並限制誰能讀取"]],
+ anti: [
+  ["用快速雜湊保存密碼", "const hash = md5(password);", "const hash = await argon2.hash(password, { type: argon2.argon2id });\nconst ok = await argon2.verify(hash, input);", "一般顯示卡每秒就能嘗試大量 MD5。"],
+  ["只在前端隱藏按鈕", "{user.isAdmin && <button onClick={remove}>刪除</button>}\n// 伺服器沒有檢查", "app.delete(\"/users/:id\", requirePermission(\"user.delete\"), handler);", "攻擊者可以略過畫面，直接呼叫 API。"],
+  ["伺服器抓取任意網址", "const res = await fetch(req.body.imageUrl);", "const url = new URL(req.body.imageUrl);\nif (url.protocol !== \"https:\" || !ALLOWED_HOSTS.has(url.hostname))\n  throw new BadRequest();\nconst res = await fetch(url, { redirect: \"error\" });", "攻擊者可以讀取內部服務或雲端的中繼資料。"],
+  ["把輸入放進 Shell", "exec(`convert ${filename} out.png`);", "execFile(\"convert\", [safePath, \"out.png\"]);", "檔名可以包含分號與其他指令。"],
+  ["登入錯誤透露帳號是否存在", "if (!user) return \"查無此帳號\";\nif (!ok) return \"密碼錯誤\";", "// 帳號不存在時也計算一次雜湊，讓時間接近\nreturn \"帳號或密碼錯誤\";", "攻擊者能用它收集有效的帳號。"],
+  ["檢查失敗時放行", "try { allowed = await checkPolicy(u); }\ncatch { allowed = true; }", "let allowed = false;\ntry { allowed = await checkPolicy(u); }\ncatch (err) { logger.error({ err }, \"授權服務失敗\"); }\nif (!allowed) throw new Forbidden();", "只要讓授權服務故障，就能取得所有權限。"]] },
+testing: {
+ sty: [
+  ["測試金字塔", "Test pyramid", "規則多的後端與函式庫", "邏輯很少、以整合為主的程式", "大量單元測試、適量整合測試、少量端對端測試。", "src/\n  pricing/\n    discount.ts\n    discount.test.ts  # 很多，毫秒內完成\ntests/\n  integration/  # 適量，使用真實資料庫\n    orderRepository.test.ts\n  e2e/  # 很少，只測主要流程\n    checkout.spec.ts", ["Martin Fowler 網站：Practical Test Pyramid", "https://martinfowler.com/articles/practical-test-pyramid.html"]],
+  ["測試獎盃", "Testing trophy", "以元件與 API 組合為主的前端", "演算法很多的核心程式", "靜態檢查打底，重點放在從使用者角度操作的整合測試。", "src/\n  features/\n    checkout/\n      CheckoutForm.tsx\n      CheckoutForm.test.tsx  # 輸入、送出並檢查畫面\n      price.ts\n      price.test.ts\ntests/\n  mocks/\n    handlers.ts  # 在網路層模擬 API\n  e2e/\ntsconfig.json  # strict\neslint.config.js", ["Kent C. Dodds：Testing Trophy", "https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications"]],
+  ["契約測試", "Contract testing", "多個服務或團隊透過 API 合作", "前後端由同一個人維護", "使用者寫下需要的回應，提供者在每次修改時驗證。", "consumer-web/\n  tests/\n    contracts/\n      orders.pact.test.ts  # 我需要哪些欄位\nprovider-orders/\n  tests/\n    contracts/\n      verify.test.ts  # 驗證所有使用者的契約\ncontracts/\n  web-orders.json  # 由測試產生"],
+  ["行為驅動", "BDD", "規則需要和非工程師一起確認", "只有工程師會讀的技術細節", "以「假設、當、那麼」描述情境，並作為可執行的規格。", "features/\n  refund.feature  # 假設、當、那麼\n  steps/\n    refund.steps.ts\n  support/\n    world.ts\nsrc/\n  refunds/"],
+  ["測試替身與資料工廠", "Test doubles and factories", "所有專案", "模擬自己擁有的每個類別", "只替換時間、網路與第三方；測試資料由工廠產生，每個測試只寫出重要欄位。", "tests/\n  factories/\n    order.ts  # anOrder({ status: \"paid\" })\n  fakes/\n    fakePaymentGateway.ts\n    fakeClock.ts\n  setup.ts\n  integration/\n    containers.ts  # 啟動真實 PostgreSQL"]],
+ btree: "tests/\n  test1.ts\n  test_new.ts  # 名稱看不出測什麼\n  all.e2e.ts  # 一個檔案跑 40 分鐘\n  skip/  # 失敗的測試搬到這裡就不管\n  data/\n    prod_dump.sql  # 使用真實客戶資料",
+ bfix: [["名稱沒有意義", "用行為命名，例如「已出貨的訂單不能取消」"], ["失敗的測試被永久略過", "指定負責人與期限，過期就修好或刪除"], ["使用正式資料", "用工廠產生假資料"]],
+ anti: [
+  ["測試內部做法", "expect(service.calculate).toHaveBeenCalledTimes(1);", "expect(await checkout(cart)).toMatchObject({ total: 900 });", "重構後行為沒變，測試卻會失敗。"],
+  ["用固定時間等待", "await page.click(\"#pay\");\nawait page.waitForTimeout(5000);", "await page.getByRole(\"button\", { name: \"付款\" }).click();\nawait expect(page.getByText(\"付款成功\")).toBeVisible();", "太短會不穩定，太長會浪費時間。"],
+  ["測試依賴執行順序", "let userId;\ntest(\"建立\", async () => { userId = await create(); });\ntest(\"刪除\", async () => { await remove(userId); });", "test(\"刪除使用者\", async () => {\n  const user = await aUser();\n  await remove(user.id);\n  expect(await find(user.id)).toBeNull();\n});", "單獨執行或平行執行時會失敗。"],
+  ["沒有真正驗證結果", "test(\"計算運費\", () => {\n  expect(shipping(cart)).toBeDefined();\n});", "test(\"滿 1,000 元免運\", () => {\n  expect(shipping({ subtotal: 999 })).toBe(80);\n  expect(shipping({ subtotal: 1000 })).toBe(0);\n});", "覆蓋率會增加，但回傳錯誤的數字也能通過。"],
+  ["使用真正的目前時間", "expect(isExpired(coupon)).toBe(false); // 明年就會失敗", "const now = new Date(\"2026-12-26T00:00:00Z\");\nexpect(isExpired(coupon, now)).toBe(false);", "到某一天或某個時區才失敗，很難重現。"]] },
+ops: {
+ sty: [
+  ["持續交付流水線", "CI/CD pipeline", "幾乎所有專案", "沒有不適用的情況，小專案可以更簡單", "建置一次，同一份產物依序通過測試環境與正式環境。", ".github/\n  workflows/\n    ci.yml  # lint、測試、掃描\n    release.yml  # 建置一次並標上提交編號\n    deploy.yml  # 測試環境通過後才到正式環境\nDockerfile\nscripts/\n  smoke-test.sh\n  rollback.sh"],
+  ["GitOps", "GitOps", "使用 Kubernetes 並有多個環境", "只有一個小網站", "儲存庫描述想要的狀態，由叢集中的程式自動同步並修正差異。", "apps/\n  web/\n    base/\n      deployment.yaml\n      service.yaml\n    overlays/\n      staging/\n        kustomization.yaml\n      production/\n        kustomization.yaml  # 只有映像版本與數量不同\nclusters/\n  production/\n    apps.yaml  # 同步哪些應用程式\npolicies/", ["OpenGitOps", "https://opengitops.dev/"]],
+  ["藍綠部署", "Blue-green", "需要快速切換與退回", "無法負擔兩份環境，或資料庫變更不相容", "新舊環境同時存在，測試通過後切換流量。", "infra/\n  envs/\n    production/\n      blue.tf\n      green.tf\n      router.tf  # 目前流量指向誰\nscripts/\n  switch.sh\n  verify.sh  # 切換前後都執行\ndocs/\n  runbooks/\n    switch-back.md", ["Martin Fowler：Blue Green Deployment", "https://martinfowler.com/bliki/BlueGreenDeployment.html"]],
+  ["金絲雀發布", "Canary", "使用者多、有完整監控的服務", "流量太少，看不出差異", "先給少量流量，比較錯誤率與延遲後再擴大。", "deploy/\n  rollout.yaml  # 1%、10%、50%、100%\n  analysis/\n    error-rate.yaml  # 超過門檻自動停止\n    latency.yaml\nmonitoring/\n  dashboards/\n    canary.json", ["Google SRE：Canarying Releases", "https://sre.google/workbook/canarying-releases/"]],
+  ["基礎設施即程式碼", "Infrastructure as Code", "有雲端資源的專案", "只使用一個代管平台的小專案", "用程式描述雲端資源，變更先看計畫再套用，狀態檔集中保存並鎖定。", "infra/\n  modules/\n    network/\n    database/\n    service/\n  envs/\n    staging/\n      main.tf\n      backend.tf  # 遠端狀態與鎖定\n    production/\n      main.tf\n      backend.tf\n  policies/  # 禁止公開的儲存空間"]],
+ btree: "server/\n  deploy.sh  # 只有一個人知道怎麼執行\n  deploy_new.sh\n  id_rsa  # 正式主機的私鑰\n  docker-compose.prod.yml  # 映像使用 latest\nterraform.tfstate  # 狀態檔含有密碼\nREADME.md  # 「有問題請找小明」",
+ bfix: [["部署靠個人記憶", "寫成流水線，任何有權限的人都能執行"], ["使用 latest 標籤", "使用提交編號或摘要，才能確認與退回"], ["狀態檔與私鑰進入版本控制", "狀態放在加密的遠端儲存；私鑰立即更換"]],
+ anti: [
+  ["映像以 root 執行並包含所有檔案", "FROM node:latest\nCOPY . .\nRUN npm install\nCMD npm start", "FROM node:26-slim AS build\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build && npm prune --omit=dev\n\nFROM node:26-slim\nWORKDIR /app\nCOPY --from=build /app/node_modules ./node_modules\nCOPY --from=build /app/dist ./dist\nUSER node\nCMD [\"node\", \"dist/main.js\"]", "版本會改變、映像過大，而且程式被入侵時權限過高。"],
+  ["Actions 使用會移動的標籤", "permissions: write-all\nsteps:\n  - uses: some/action@v1", "permissions:\n  contents: read\nsteps:\n  - uses: some/action@<完整的提交 SHA> # v1.4.2", "標籤被改指向惡意版本時，會取得儲存庫的寫入權限。"],
+  ["健康檢查會連帶重啟所有實例", "livenessProbe:\n  httpGet: { path: /health/db, port: 8080 }", "livenessProbe:   # 只檢查程式本身\n  httpGet: { path: /livez, port: 8080 }\nreadinessProbe:  # 依賴失效時暫停接收流量\n  httpGet: { path: /readyz, port: 8080 }", "資料庫短暫變慢時，全部容器會一起重啟。"],
+  ["告警沒有行動", "alert: HighCPU\nexpr: cpu > 80", "alert: CheckoutErrorsHigh\nexpr: checkout_error_ratio > 0.02\nfor: 5m\nannotations:\n  runbook: docs/runbooks/checkout-errors.md", "CPU 高不一定影響使用者，太多這類通知會讓人忽略真正的事故。"],
+  ["直接登入正式主機修改", "ssh prod\nvim /app/config.json\nsystemctl restart app", "git switch -c fix-timeout\n# 修改設定、開 PR、通過檢查後由流水線部署", "下一次部署會覆蓋修改，也沒有人知道改了什麼。"]] },
+git: {
+ sty: [
+  ["GitHub Flow", "GitHub flow", "網站與持續部署的小型團隊", "同時維護多個舊版本", "從主分支開工作分支，經 PR 合併後就部署。", "main  # 隨時可以部署\n  feat/order-export  # 一到兩天內合併\n  fix/login-timeout\n  docs/setup-guide", ["GitHub flow", "https://docs.github.com/en/get-started/using-github/github-flow"]],
+  ["主幹開發", "Trunk-based", "測試完整、每天多次整合的團隊", "缺少自動測試", "所有人每天整合到主分支，未完成的功能用開關隱藏。", "main  # 每天至少整合一次\n  short/checkout-step1  # 存在數小時到一天\n  short/checkout-step2\nrelease/2026.12  # 需要時才從 main 切出，之後刪除", ["Trunk-Based Development", "https://trunkbaseddevelopment.com/"]],
+  ["Git Flow", "Git flow", "有固定發布日、要支援多個版本的軟體", "持續部署的網站", "以 develop 整合，release 準備發布，hotfix 修正正式版本。流程較多。", "main  # 已發布的版本，每次合併加上標籤\n  hotfix/1.2.1  # 修正後合併回 main 與 develop\ndevelop  # 下一個版本\n  feature/report\n  release/1.3  # 只修錯誤，不加功能", ["Vincent Driessen：Git branching model", "https://nvie.com/posts/a-successful-git-branching-model/"]],
+  ["單一儲存庫", "Monorepo", "多個專案共用程式碼並一起修改", "專案彼此無關或權限必須分開", "共用套件與應用程式放在一起，只建置受影響的部分。", "monorepo"],
+  ["多個儲存庫", "Polyrepo", "團隊與發布週期各自獨立", "常常要同時修改多個專案", "每個專案有自己的權限與流程，共用程式以有版本的套件發布。", "org/\n  web/  # 各自的 CI、版本與權限\n  api/\n  mobile/\n  ui-kit/  # 以套件發布，使用語意化版本\n  .github/  # 共用的 PR 範本與流程"]],
+ btree: "project/\n  node_modules/  # 相依套件也提交了\n  dist/\n  .env  # 真正的密碼\n  backup/\n    index_old.js  # 用複製檔案代替版本控制\n    index_0312.js\n  設計稿_最終版_真的最終.psd  # 500 MB\n  README.md  # 空白",
+ bfix: [["用複製檔案保存舊版", "刪除備份檔，需要時從 Git 歷史找回"], ["相依套件與建置產物進入版本控制", "加入 .gitignore，提交鎖定檔即可"], ["大型檔案直接提交", "使用 Git LFS 或物件儲存"]],
+ anti: [
+  ["提交訊息沒有資訊", "git commit -m \"update\"\ngit commit -m \"fix bug\"\ngit commit -m \"123\"", "git commit -m \"fix(checkout): 避免重複送出時建立兩筆訂單\"", "半年後無法得知改了什麼，也不能自動產生變更紀錄。"],
+  ["一個 PR 做很多事", "標題：更新\n+3,240 −1,870，共 86 個檔案\n包含新功能、重新命名、升級框架與排版", "PR 1：重新命名，不改變行為\nPR 2：升級框架\nPR 3：新增匯出功能（+180 −12）", "審查者很難找到真正的風險，也無法只退回其中一項。"],
+  ["在共用分支改寫歷史", "git rebase main\ngit push --force origin develop", "git merge main\n# 只有自己的分支才改寫，並使用較安全的選項\ngit push --force-with-lease origin feat/my-work", "其他人的提交可能消失。"],
+  ["只刪除檔案來處理外洩的金鑰", "git rm .env\ngit commit -m \"remove env\"", "# 1. 立刻到服務商輪替金鑰\n# 2. 查看是否有異常使用\ngit rm --cached .env\necho \".env\" >> .gitignore", "金鑰仍留在歷史中，推送後就應視為已公開。"],
+  ["變更紀錄直接貼提交", "- merge branch 'dev'\n- fix typo\n- wip", "## [1.4.0] - 2026-12-26\n### 新增\n- 訂單可以匯出成 CSV\n### 修正\n- 重複點擊付款時不再建立兩筆訂單", "使用者看不出哪些變更會影響自己。"]] },
+ai: {
+ sty: [
+  ["單次呼叫", "Single call", "摘要、分類、翻譯與擷取", "需要多次查詢外部資料", "一個提示加上結構驗證。先從這裡開始。", "src/\n  ai/\n    client.ts\n    prompts/classify.v1.md\n    schemas/category.ts\n    classify.ts  # 組提示、呼叫、驗證、重試一次\nevals/\n  classify/\n    cases.jsonl\n    run.ts"],
+  ["提示鏈與分流", "Workflow", "步驟固定的工作，例如草擬後再檢查", "步驟無法事先決定", "由程式決定順序，每一步都可以檢查結果。", "src/\n  ai/\n    flows/\n      supportReply/\n        1-route.ts  # 判斷問題類型\n        2-draft.ts\n        3-check.ts  # 不合格就重寫一次\n        index.ts  # 由程式控制順序\n    prompts/\nevals/\n  supportReply/", ["Anthropic：Building effective agents", "https://www.anthropic.com/engineering/building-effective-agents"]],
+  ["檢索增強生成", "RAG", "回答大量文件中的問題", "知識很少，可以直接放進提示", "先搜尋相關段落，再要求模型依內容回答並附來源。", "src/\n  ingest/\n    parse.ts\n    chunk.ts  # 保留標題與來源位置\n    embed.ts\n  retrieval/\n    hybrid.ts  # 關鍵字加向量搜尋\n    rerank.ts\n    permissions.ts  # 搜尋時就過濾權限\n  answer/\n    prompt.md\n    cite.ts  # 確認引用真的存在\nevals/\n  retrieval/  # 有沒有找到正確段落\n  answers/  # 回答是否符合來源", ["Anthropic：Contextual Retrieval", "https://www.anthropic.com/news/contextual-retrieval"]],
+  ["工具型 Agent", "Tool-using agent", "步驟會隨結果改變的工作", "可以用固定流程完成", "模型決定下一個工具，程式負責權限、次數上限與人工確認。", "src/\n  agent/\n    loop.ts  # 次數、時間與費用上限\n    tools/\n      searchOrders.ts  # 只能查目前使用者\n      refundOrder.ts  # 需要人工確認\n    approvals.ts\n    trace.ts  # 記錄每一步\n  ai/\n    client.ts\nevals/\n  tasks/  # 檢查最後結果，不限制步驟"],
+  ["MCP 伺服器", "Model Context Protocol", "讓不同 AI 工具使用同一組功能", "只有自己的應用程式使用", "以標準協定提供工具、資源與提示，每個工具仍要自行驗證權限。", "src/\n  server.ts  # 註冊與傳輸方式\n  tools/\n    searchDocs.ts\n    createTicket.ts\n  resources/\n    handbook.ts\n  auth/\n    verifyToken.ts\n  schemas/\ntests/\n  tools/\nREADME.md  # 提供哪些工具、需要什麼權限", ["MCP：架構說明", "https://modelcontextprotocol.io/docs/learn/architecture"]]],
+ btree: "src/\n  App.tsx  # 前端直接呼叫模型，含有金鑰\n  prompt.txt\n  prompt2.txt  # 不知道哪一份正在使用\n  agent.py  # 工具：run_shell、run_sql\n  vector_db/  # 所有客戶的文件放在一起\n# 沒有評測，也沒有用量紀錄",
+ bfix: [["前端直接呼叫模型", "由伺服器呼叫，並檢查登入、額度與內容"], ["提供任意 SQL 或 Shell", "改成範圍小、參數固定的工具"], ["修改提示後只試一次", "建立題庫，比較修改前後的分數"]],
+ anti: [
+  ["把權限寫在提示裡", "system: \"你不能透露其他客戶的資料。\"\ntools: [queryAllCustomers]", "async function getMyOrders(_args, ctx) {\n  return db.orders.where({ customerId: ctx.user.id });\n}", "提示可以被繞過，程式檢查才是真正的限制。"],
+  ["直接相信模型輸出的 JSON", "const data = JSON.parse(text);\nawait refund(data.orderId, data.amount);", "const data = RefundSchema.parse(output);\nconst order = await getOwnedOrder(ctx.user, data.orderId);\nif (data.amount > order.refundable) throw new Invalid();\nawait requestApproval(order, data.amount);", "模型可能寫錯金額或捏造訂單編號。"],
+  ["迴圈沒有上限", "while (!done) {\n  done = await agentStep();\n}", "for (let i = 0; i < 12 && !done; i++) {\n  if (usage.cost > limit) break;\n  done = await agentStep({ signal: AbortSignal.timeout(60_000) });\n}\nif (!done) return handOffToHuman();", "工具持續失敗時，會不停產生費用。"],
+  ["把模型輸出當成 HTML", "el.innerHTML = answer;", "el.replaceChildren(renderSafeMarkdown(answer)); // 停用原始 HTML 並限制連結", "文件中的惡意內容可能透過回答執行腳本。"],
+  ["檢索後才檢查權限", "const docs = await search(query);\nreturn ask(query, docs); // 可能包含別人的文件", "const docs = await search(query, {\n  filter: { tenantId: ctx.tenantId, readers: ctx.user.groups },\n});\nreturn ask(query, docs);", "資料一旦進入提示，就可能出現在回答裡。"]] },
+game: {
+ sty: [
+  ["功能資料夾加組件定義", "Feature folders + asmdef", "大多數 Unity 專案", "幾天就結束的作品", "每個功能有自己的程式、資料與測試，並限制引用方向。", "unity-game"],
+  ["ScriptableObject 資料與事件", "Data-driven", "企劃需要經常調整數值", "數值由伺服器即時決定", "數值與事件做成資產，系統之間不需要直接引用。", "Assets/_Project/\n  Data/\n    Weapons/\n      Sword.asset  # 傷害、冷卻時間\n    Events/\n      PlayerDied.asset\n  Features/\n    Combat/\n      WeaponData.cs  # 資料格式，執行時不修改\n      WeaponUser.cs\n    UI/\n      GameOverPanel.cs  # 監聽 PlayerDied", ["Unity：用 ScriptableObject 設計架構", "https://unity.com/how-to/architect-game-code-scriptable-objects"]],
+  ["狀態機", "State machine", "角色、敵人與遊戲流程", "只有兩種狀態時", "每個狀態負責自己的進入、更新與離開，避免一堆布林值。", "Assets/_Project/\n  Features/\n    Player/\n      Runtime/\n        PlayerController.cs\n        StateMachine.cs\n        States/\n          IdleState.cs\n          RunState.cs\n          JumpState.cs\n          AttackState.cs\n      Tests/\n        PlayerStateTests.cs"],
+  ["實體元件系統", "ECS / DOTS", "同時有數千個單位", "物件不多的遊戲", "資料與行為分開，系統一次處理大量相同資料。學習成本較高。", "Assets/_Project/\n  Features/\n    Swarm/\n      Components/  # 只有資料\n        Velocity.cs\n        Health.cs\n      Systems/  # 只有行為\n        MoveSystem.cs\n        DamageSystem.cs\n      Authoring/  # 把場景物件轉成實體\n        EnemyAuthoring.cs"],
+  ["伺服器權威連線", "Server-authoritative", "競技與有交易的多人遊戲", "單機遊戲", "用戶端送出操作並先預測，伺服器計算結果後修正。", "Shared/\n  Simulation/  # 雙方使用相同規則\n    Movement.cs\n  Messages/\n    PlayerInput.cs\n    Snapshot.cs\nClient/\n  Prediction.cs  # 先移動，再依伺服器修正\n  Interpolation.cs  # 平滑顯示其他玩家\nServer/\n  GameLoop.cs  # 固定頻率\n  Validation.cs  # 拒絕不可能的操作\n  Matchmaking/", ["Valve：Source Multiplayer Networking", "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking"]]],
+ btree: "Assets/\n  Scripts/\n    GameManager.cs  # 5,000 行，管理所有事情\n    Player.cs  # 移動、血量、UI、存檔都在這裡\n    New Script 1.cs\n  Resources/  # 全部素材都會進入安裝檔\n  Scenes/\n    SampleScene 3.unity\nLibrary/  # 暫存檔進入版本控制",
+ bfix: [["GameManager 負責所有事情", "依流程、戰鬥、存檔等職責拆開"], ["所有素材放進 Resources", "使用 Addressables 或直接引用"], ["提交 Library", "加入 .gitignore，只提交 Assets、Packages 與 ProjectSettings"]],
+ anti: [
+  ["移動沒有乘上時間", "void Update() {\n  transform.position += Vector3.right * 0.1f;\n}", "void Update() {\n  transform.position += Vector3.right * speed * Time.deltaTime;\n}\n// 使用物理時，改在 FixedUpdate 移動 Rigidbody", "120 FPS 的裝置會比 60 FPS 快一倍。"],
+  ["每幀尋找物件", "void Update() {\n  GameObject.Find(\"Player\").GetComponent<Player>().Hp -= 1;\n}", "[SerializeField] private Player player;\n\npublic void ApplyDamage(int amount) => player.TakeDamage(amount);", "搜尋場景很慢，改名後也會失效。"],
+  ["不停建立與刪除子彈", "Instantiate(bullet, muzzle.position, muzzle.rotation);\n// 命中後 Destroy(gameObject)", "var b = pool.Get(); // UnityEngine.Pool.ObjectPool\nb.Launch(muzzle.position, muzzle.rotation);\n// 命中後 pool.Release(b)", "頻繁配置與回收會造成畫面停頓。"],
+  ["由用戶端決定獎勵", "server.Send(new AddGold { amount = 9999 });", "// 用戶端只說明完成哪一場\nserver.Send(new ClaimReward { battleId = id });\n// 伺服器查戰績、計算獎勵並記錄已領取", "修改封包就能取得任意數量的貨幣。"],
+  ["玩法直接控制介面", "void TakeDamage(int d) {\n  hp -= d;\n  hpText.text = hp.ToString();\n}", "public event Action<int> HpChanged;\n\npublic void TakeDamage(int d) {\n  hp = Mathf.Max(0, hp - d);\n  HpChanged?.Invoke(hp);\n}", "沒有介面就不能測試，也無法讓敵人重用。"]] }
+};
+/* 補上架構來源，避免和原本的來源重複 */
+RM.stds.forEach(x => { const e = RM.stdX[x.id]; Object.assign(x, e); e.sty.forEach(s => { if (s[6] && !x.src.some(r => r[1] === s[6][1])) x.src.push(s[6]); }); });
+</script>
+<script>/* data/guide.js */
+/* 網站導覽。RM.guide：每個頁面的一句說明（鍵值和導覽列相同，新增頁面時要一起加）；
+   RM.guideGo：[想做的事, [[頁面, 顯示文字], …]]；RM.tour：[網址, 要框起來的元素, 標題, 說明] */
+RM.guide = {
+  map: "35 個領域的完整知識樹，點節點看教材、先修與測驗", careers: "各種職位要學什麼、依什麼順序學", route: "選一個目標，產生自己的學習順序", graph: "看節點之間的先修與關聯", paths: "依程度與方向整理的學習順序", skills: "單一語言、框架或工具的分階段路線", checks: "上線、審查與資安前的勾選清單", stds: "架構、檔案樹、必須遵守的規則與不應該的例子",
+  langs: "比較程式語言的用途與特色", fws: "框架與工具的介紹與選擇建議", pats: "常見設計模式與使用時機", repos: "值得閱讀的 GitHub 專案", oses: "各種作業系統的用途與差異", hws: "電腦、手機與開發板的硬體", arch: "知名產品、作業系統與硬體如何運作", cmp: "把 2 到 4 個類似產品放在一起比較", stack: "一份文件看完各領域的主流技術", mind: "可展開與搜尋的套件和工具地圖", bps: "各種專案架構與可複製的檔案樹", agskills: "GitHub 上給開發 Agent 使用的 skills",
+  quiz: "快速診斷程度，或練習各領域的題目", fwquiz: "每個框架 5 題，全對才通過", wrong: "集中重練答錯的題目", assess: "依方向抽題，評估目前能力", cards: "用卡片複習重要觀念", dsa: "演算法與競程題型", security: "合法環境中的資安練習", projects: "可以放進作品集的專案題目",
+  plan: "安排這週要學的節點", progress: "查看、匯出與匯入學習進度", analytics: "學習時數、正確率與弱點", certs: "證照和學習節點的對照", proof: "整理可以給別人看的學習成果",
+  learn: "依領域、語言與費用尋找教材", guide: "所有頁面的目錄與逐步導覽", changelog: "每個版本改了什麼", spec: "網站功能與通過規則"
+};
+RM.guideGo = [
+  ["完全新手，不知道從哪裡開始", [["quiz", "先做快速診斷"], ["route", "選擇目標"], ["plan", "排進本週計畫"]]],
+  ["想應徵某個職位", [["careers", "看職涯路線"], ["assess", "評估能力"], ["projects", "做作品"], ["proof", "整理學習證明"]]],
+  ["想學一個語言或框架", [["skills", "技能路線"], ["fws", "框架圖鑑"], ["fwquiz", "框架測驗"]]],
+  ["準備開始一個新專案", [["stds", "開發規範"], ["bps", "架構與檔案樹"], ["mind", "挑選套件"]]],
+  ["想知道知名產品怎麼做的", [["arch", "架構拆解"], ["cmp", "產品比較"]]],
+  ["準備上線或審查程式", [["checks", "檢查表"], ["stds", "開發規範"], ["security", "資安練習"]]],
+  ["複習學過的內容", [["wrong", "錯題本"], ["cards", "知識卡"], ["analytics", "找出弱點"]]]
+];
+RM.tour = [
+  ["map", "#groups", "五個主要分類", "路線、圖鑑、練習、進度與資源。電腦版在上方，手機版在畫面最下面。"],
+  ["map", "#tabs", "分類裡的頁面", "選了分類後，從這一列切換頁面。手機上可以左右滑動。"],
+  ["map", ".search", "搜尋整個網站", "輸入技術、產品或觀念的名稱。電腦上可以按 / 或 Ctrl＋K。"],
+  ["map", "#view .tool", "知識樹", "用領域、等級與狀態篩選節點。點選節點可以看教材、先修與測驗。"],
+  ["quiz", "#view h2", "測驗", "還不確定自己的程度時，先做快速診斷。節點題庫的每一題都答對過，才算完成。"],
+  ["stds", "#view .acard", "開發規範", "每份都有常用架構、檔案樹、必須遵守的規則和不應該的例子，也能下載給開發 Agent 使用。"],
+  ["cmp", "#view .sec", "產品比較", "選一個組合，就能比較類似產品的資料庫、連線與快取。"],
+  ["plan", "#view h2", "本週計畫", "把想學的節點排進這一週，完成後會記錄時數。"],
+  ["plan", "#acct", "保存進度", "進度預設只存在這個瀏覽器。到這裡登入或匯出，換裝置時才不會遺失。"],
+  ["guide", "#view h2", "全站目錄", "忘記功能在哪裡時，回到這一頁就能找到所有頁面，也能重看導覽。"]
+];
+</script>
 <script>/* data/version.js */
 /* 版本紀錄：最新的放最上面，頁尾與匯出檔會自動使用第一筆。
    第一碼：通過規則或資料格式改變；第二碼：新增功能或內容；第三碼：修正錯誤 */
 RM.versions = [
+{ v: "3.10.0", day: "2026-12-26", t: "更完整的開發規範與網站導覽", items: ["開發規範增加到 11 份，新增 Git 與團隊協作、AI 應用、遊戲", "每份規範新增常用的開發架構，共 58 種，說明適合與不適合的情況，並附可複製的檔案樹", "每份規範新增不應該的檔案樹與改法，以及共 60 組錯誤與正確寫法的對照", "下載的 SKILL.md 也包含架構選擇與不應該的例子", "新增網站導覽：逐步介紹主要功能，第一次來會詢問是否觀看", "新增全站目錄：依想做的事找到頁面，並列出每個頁面的用途"] },
 { v: "3.9.0", day: "2026-12-26", t: "產品架構拆解擴充與比較模式", items: ["產品架構拆解從 12 個增加到 45 個，依即時通訊、社群、影音、音樂、支付、電商、AI 助理、信箱與檔案、遊戲、票務等分類", "新增 ChatGPT、Gemini、Cloudflare、TikTok、X、Threads、Messenger、微信、Spotify、YouTube Music、KKBOX、網易雲音樂、Strava、Gmail、Google 相簿、Notion、PUBG、台鐵與高鐵", "新增 LINE Pay、街口支付、微信支付、支付寶、Apple Pay、Google Pay、PayPal、Stripe，以及 Amazon、京東、拼多多、momo、PChome、Shopify", "每個產品（包含原本的 12 個）都說明前端、後端、資料庫、連線、快取、訊息佇列、擴展與安全，並逐句標示公開資料或推論", "每個產品附教學用的資料模型", "新增產品比較：一次比較 2 到 4 個產品，附同類產品的關鍵差異與選擇建議，網址可以分享", "改寫原本 12 個產品的自我檢查選項，避免一眼看出答案"] },
 { v: "3.8.0", day: "2026-12-26", t: "開發規範與 Agent Skills", items: ["新增開發規範：網站前端、API、後端、資料庫、手機 App、安全、測試與維運共 8 份，每份列出架構分層、參考檔案樹、必須與應該遵守的規則、檢查方式與來源", "每份規範可下載或複製成 SKILL.md，放進專案後 Claude Code 等工具會照著做", "新增 Agent Skills 精選：從 GitHub 挑選 36 個開發用專案，標示維護者、授權、注意事項與安裝指令，並附安裝前的安全檢查", "開發規範與 Agent Skills 都可以搜尋"] },
 { v: "3.7.0", day: "2026-12-26", t: "更多職涯、技能路線與檢查表", items: ["職涯路線從 7 條增加到 31 條，新增前端、後端、Android、iOS、測試、網路、DevSecOps、資料庫、MLOps、推論、資料分析、遊戲、設計、產品與工程主管等方向，並依性質分組", "新增技能路線：語言、框架、資料庫、雲端、架構與 AI 開發共 60 條，每條分階段列出重點、練習與學會的標準", "新增檢查表：前端效能、後端效能、API 安全、Code Review、雲端與上線，可勾選並保存", "我的路線新增 18 個目標，前端、後端、資料科學、遊戲、區塊鏈與 DevRel 目標也補上對應職涯的節點；技能路線與檢查表可搜尋，也包含在備份檔裡"] },
@@ -12200,7 +12479,7 @@ const NAV = [
   ["圖鑑", "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", [["langs", "程式語言"], ["fws", "框架與工具"], ["pats", "設計模式"], ["repos", "GitHub 熱門"], ["oses", "作業系統"], ["hws", "硬體"], ["arch", "系統架構"], ["cmp", "產品比較"], ["stack", "技術棧總覽"], ["mind", "技術棧心智圖"], ["bps", "架構與檔案樹"], ["agskills", "Agent Skills"]]],
   ["練習", "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16", [["quiz", "測驗"], ["fwquiz", "框架測驗"], ["wrong", "錯題本"], ["assess", "能力評估"], ["cards", "知識卡"], ["dsa", "競程"], ["security", "資安"], ["projects", "專案"]]],
   ["進度", "M4 20V11h4v9M10 20V4h4v16M16 20v-6h4v6", [["plan", "本週計畫"], ["progress", "我的進度"], ["analytics", "學習分析"], ["certs", "證照"], ["proof", "學習證明"]]],
-  ["資源", "M5 4h14v16H5zM9 8h6M9 12h6", [["learn", "學習資源"], ["changelog", "更新紀錄"], ["spec", "規格"]]]
+  ["資源", "M5 4h14v16H5zM9 8h6M9 12h6", [["learn", "學習資源"], ["guide", "網站導覽"], ["changelog", "更新紀錄"], ["spec", "規格"]]]
 ];
 function renderTop() {
   const s = stats();
@@ -13746,7 +14025,8 @@ function viewSpec() {
     ["職涯路線與能力評估", "#careers", `${RM.careers.length} 條分階段路線、${RM.goals.length} 個路線目標、依方向抽題的能力評估`],
     ["技能路線", "#skills", `${RM.skills.length} 種語言、框架與工具，各分階段列出重點與練習`],
     ["最佳實務檢查表", "#checks", `${RM.checks.length} 份、共 ${RM.checks.reduce((n, x) => n + ckN(x), 0)} 項，可勾選並保存`],
-    ["開發規範", "#stds", `${RM.stds.length} 份、共 ${RM.stds.reduce((n, x) => n + x.rules.length, 0)} 條規則，附架構、檢查方式與可下載的 SKILL.md`],
+    ["開發規範", "#stds", `${RM.stds.length} 份、共 ${RM.stds.reduce((n, x) => n + x.rules.length, 0)} 條規則、${RM.stds.reduce((n, x) => n + x.sty.length, 0)} 種架構與 ${RM.stds.reduce((n, x) => n + x.anti.length, 0)} 個反例，可下載成 SKILL.md`],
+    ["網站導覽", "#guide", "逐步介紹主要功能，並列出所有頁面的用途"],
     ["Agent Skills 精選", "#agskills", `${RM.agskills.length} 個 GitHub 專案，標示維護者、授權與注意事項`],
     ["產品架構拆解與比較", "#cmp", `${Object.keys(ACAT).length} 個產品的前後端、資料庫、連線與快取，可比較同類產品`],
     ["知識圖譜與學習分析", "#graph", "先修鏈、領域依賴圖；每週投入、正確率、弱點與進步幅度"],
@@ -14152,11 +14432,11 @@ const stdT = x => x.t + (/[A-Za-z]$/.test(x.t) ? " " : "") + "規範";
 const LVS = { M: "必須", S: "應該" };
 /* 把一份規範轉成符合 agentskills.io 格式的 SKILL.md */
 function stdSkill(x) {
-  return `---\nname: ${x.slug}\ndescription: ${JSON.stringify(`${x.t}的架構規範與檢查項目。在${x.when}使用。`)}\n---\n\n# ${stdT(x)}\n\n${x.s}\n\n## 使用步驟\n\n1. 先確認專案現有的架構與慣例；與本規範衝突時，說明差異並詢問，不要直接改寫。\n2. 依「架構」決定程式放在哪一層。\n3. 逐項套用「規範」。「必須」不可省略；不採用「應該」時要寫出理由。\n4. 完成後執行「檢查」，回報每一項的結果與證據。沒有實際執行的項目標為「未驗證」。\n\n## 架構\n\n${x.arch.map(a => `- **${a[0]}**：${a[1]}。不可以：${a[2]}。`).join("\n")}\n\n${x.dep}\n\n\`\`\`text\n${bpText(x)}\n\`\`\`\n\n## 規範\n\n${x.rules.map((r, i) => `${i + 1}. **${LVS[r[0]]}**：${r[1]}。原因：${r[2]}。`).join("\n")}\n\n## 檢查\n\n${x.rules.map((r, i) => `- [ ] 規範 ${i + 1}：${r[3]}`).join("\n")}\n\n合併前的自動檢查：\n\n${x.gate.map(g => `- ${g[0]}：${g[1]}時擋下`).join("\n")}\n\n## 來源\n\n${x.src.map(s => `- [${s[0]}](${s[1]})`).join("\n")}\n`;
+  return `---\nname: ${x.slug}\ndescription: ${JSON.stringify(`${x.t}的架構規範與檢查項目。在${x.when}使用。`)}\n---\n\n# ${stdT(x)}\n\n${x.s}\n\n## 使用步驟\n\n1. 先確認專案現有的架構與慣例；與本規範衝突時，說明差異並詢問，不要直接改寫。\n2. 依「架構」決定程式放在哪一層。\n3. 逐項套用「規範」。「必須」不可省略；不採用「應該」時要寫出理由。\n4. 完成後執行「檢查」，回報每一項的結果與證據。沒有實際執行的項目標為「未驗證」。\n\n## 架構\n\n${x.arch.map(a => `- **${a[0]}**：${a[1]}。不可以：${a[2]}。`).join("\n")}\n\n${x.dep}\n\n\`\`\`text\n${bpText(x)}\n\`\`\`\n\n## 選擇架構\n\n沿用專案現有的架構；新專案才依下列條件選擇，並說明理由。\n\n${x.sty.map(s => `- **${s[0]}**（${s[1]}）：${s[4]}適合：${s[2]}。不適合：${s[3]}。`).join("\n")}\n\n## 規範\n\n${x.rules.map((r, i) => `${i + 1}. **${LVS[r[0]]}**：${r[1]}。原因：${r[2]}。`).join("\n")}\n\n## 不應該的例子\n\n${x.anti.map(a => `### ${a[0]}\n\n${a[3]}\n\n不應該：\n\n\`\`\`\n${a[1]}\n\`\`\`\n\n應該：\n\n\`\`\`\n${a[2]}\n\`\`\``).join("\n\n")}\n\n檔案結構：\n\n${x.bfix.map(b => `- ${b[0]} → ${b[1]}`).join("\n")}\n\n## 檢查\n\n${x.rules.map((r, i) => `- [ ] 規範 ${i + 1}：${r[3]}`).join("\n")}\n\n合併前的自動檢查：\n\n${x.gate.map(g => `- ${g[0]}：${g[1]}時擋下`).join("\n")}\n\n## 來源\n\n${x.src.map(s => `- [${s[0]}](${s[1]})`).join("\n")}\n`;
 }
 function viewStds() {
-  return `<h2>開發規範</h2><p class="lead">${RM.stds.length} 份規範，涵蓋網站、API、後端、資料庫、App、安全、測試與維運。每份都說明架構怎麼分層、要遵守什麼，以及怎麼檢查有沒有做到。</p>
-  <div class="agrid" style="margin-top:18px">${RM.stds.map(x => `<a class="acard" href="#std-${x.id}"><b class="xt">${esc(x.t)}</b><span class="muted cs">${esc(x.en)}</span><span class="cs">${esc(x.s)}</span><span class="cs"><b>${x.rules.filter(r => r[0] === "M").length}</b> 項必須　<b>${x.rules.filter(r => r[0] === "S").length}</b> 項應該</span></a>`).join("")}</div>
+  return `<h2>開發規範</h2><p class="lead">${RM.stds.length} 份規範，涵蓋網站、API、後端、資料庫、App、安全、測試、維運、Git 協作、AI 應用與遊戲。每份都列出常用架構與檔案樹、要遵守什麼、不應該怎麼做，以及怎麼檢查。</p>
+  <div class="agrid" style="margin-top:18px">${RM.stds.map(x => `<a class="acard" href="#std-${x.id}"><b class="xt">${esc(x.t)}</b><span class="muted cs">${esc(x.en)}</span><span class="cs">${esc(x.s)}</span><span class="cs"><b>${x.rules.filter(r => r[0] === "M").length}</b> 項必須　<b>${x.rules.filter(r => r[0] === "S").length}</b> 項應該</span><span class="cs"><b>${x.sty.length}</b> 種架構　<b>${x.anti.length}</b> 個反例</span></a>`).join("")}</div>
   <div class="sec"><h3>怎麼使用</h3><ul><li><b>必須</b>：違反時不應合併或上線。<b>應該</b>：預設要做，不做時寫下理由。這個分法參考 ${srcA(["RFC 2119", "https://www.rfc-editor.org/rfc/rfc2119"])}。</li><li>每份規範都可以下載成 SKILL.md，放進自己的專案後，Claude Code 等開發 Agent 就會照著做並回報檢查結果。</li><li>想找別人寫好的，請看 <a href="#agskills">Agent Skills 精選</a>；上線或送審前的勾選清單在 <a href="#checks">檢查表</a>。</li></ul></div>
   <div class="note">內容由本站依公開標準與官方文件整理並改寫，來源列在每份規範下方。商店要求與標準版本查核於 ${esc(RM.agDay)}，送審前請再確認官方公告。</div>`;
 }
@@ -14165,10 +14445,13 @@ function viewStd(id) {
   return `<article class="entry"><p class="muted"><a href="#stds">開發規範</a></p><h2>${esc(x.t)}</h2><p class="muted">${esc(x.en)}</p><p class="lead">${esc(x.s)}</p>
   <div class="row"><button class="btn" type="button" data-stddl="${x.id}">下載 SKILL.md</button><button class="btn" type="button" data-stdcp="${x.id}">複製 SKILL.md</button></div>
   <p class="muted">放到專案的 <code>.claude/skills/${esc(x.slug)}/SKILL.md</code>，Claude Code 會在相關工作自動使用。</p>
-  <div class="sec"><h3>架構</h3><table class="tbl combo bpc"><thead><tr><th>層</th><th>負責</th><th>不可以</th></tr></thead><tbody>${x.arch.map(a => `<tr><td data-l="層"><b>${esc(a[0])}</b></td><td data-l="負責">${esc(a[1])}</td><td data-l="不可以">${esc(a[2])}</td></tr>`).join("")}</tbody></table><p><b>依賴方向：</b>${esc(x.dep)}</p></div>
-  <div class="sec"><div class="row" style="justify-content:space-between"><h3>參考檔案樹</h3><button class="btn" type="button" data-stdtree="${x.id}">複製檔案樹</button></div>${bpTree(x)}</div>
-  <div class="sec"><h3>規範與檢查方式</h3><table class="tbl combo bpc"><thead><tr><th>等級</th><th>規範</th><th>原因</th><th>怎麼檢查</th></tr></thead><tbody>${x.rules.map(r => `<tr><td data-l="等級" style="white-space:nowrap"><b ${r[0] === "M" ? 'style="color:var(--red)"' : ""}>${LVS[r[0]]}</b></td><td data-l="規範">${esc(r[1])}<br><span class="cs">${srcA(x.src[r[4]])}</span></td><td data-l="原因">${esc(r[2])}</td><td data-l="檢查">${esc(r[3])}</td></tr>`).join("")}</tbody></table></div>
-  <div class="sec"><h3>合併前的自動檢查</h3><table class="tbl combo bpc"><thead><tr><th>檢查</th><th>什麼情況要擋下</th></tr></thead><tbody>${x.gate.map(g => `<tr><td data-l="檢查"><b>${esc(g[0])}</b></td><td data-l="擋下">${esc(g[1])}</td></tr>`).join("")}</tbody></table></div>
+  ${stdNav(x)}
+  <div class="sec" id="st-arch"><h3>分層與責任</h3><table class="tbl combo bpc"><thead><tr><th>層</th><th>負責</th><th>不可以</th></tr></thead><tbody>${x.arch.map(a => `<tr><td data-l="層"><b>${esc(a[0])}</b></td><td data-l="負責">${esc(a[1])}</td><td data-l="不可以">${esc(a[2])}</td></tr>`).join("")}</tbody></table><p><b>依賴方向：</b>${esc(x.dep)}</p></div>
+  ${stdSty(x)}
+  <div class="sec" id="st-tree"><div class="row" style="justify-content:space-between"><h3>參考檔案樹</h3><button class="btn" type="button" data-stdtree="${x.id}">複製檔案樹</button></div>${bpTree(x)}${stdBadTree(x)}</div>
+  <div class="sec" id="st-rule"><h3>規範與檢查方式</h3><table class="tbl combo bpc"><thead><tr><th>等級</th><th>規範</th><th>原因</th><th>怎麼檢查</th></tr></thead><tbody>${x.rules.map(r => `<tr><td data-l="等級" style="white-space:nowrap"><b ${r[0] === "M" ? 'style="color:var(--red)"' : ""}>${LVS[r[0]]}</b></td><td data-l="規範">${esc(r[1])}<br><span class="cs">${srcA(x.src[r[4]])}</span></td><td data-l="原因">${esc(r[2])}</td><td data-l="檢查">${esc(r[3])}</td></tr>`).join("")}</tbody></table></div>
+  ${stdBad(x)}
+  <div class="sec" id="st-gate"><h3>合併前的自動檢查</h3><table class="tbl combo bpc"><thead><tr><th>檢查</th><th>什麼情況要擋下</th></tr></thead><tbody>${x.gate.map(g => `<tr><td data-l="檢查"><b>${esc(g[0])}</b></td><td data-l="擋下">${esc(g[1])}</td></tr>`).join("")}</tbody></table></div>
   <div class="sec"><h3>延伸</h3><p>現成的 Agent Skills：${x.ag.map(agA).join("、")}</p>${x.checks.length ? `<p>檢查表：${x.checks.map(c => `<a href="#check-${c}">${esc(CK[c].t)}</a>`).join("、")}</p>` : ""}${x.bps.length ? `<p>完整的專案架構：${x.bps.map(bpA).join("、")}</p>` : ""}<p>對應知識節點：${x.nodes.map(nlink).join("、")}</p><p>來源：${x.src.map(srcA).join("、")}</p></div>
   ${pager(RM.stds, RM.stds.indexOf(x), "std-")}</article>`;
 }
@@ -14187,6 +14470,86 @@ document.addEventListener("click", e => {
   else if ((b = q("agcp"))) copyText(AGS[b.dataset.agcp].cmd, "已複製安裝指令");
   else if ((b = q("stddl"))) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([stdSkill(SD[b.dataset.stddl])], { type: "text/markdown" })); a.download = "SKILL.md"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
 });
+
+/* ---------------- 開發規範：架構、反例 ---------------- */
+const styB = s => s[5].includes("\n") ? { tree: s[5] } : BP[s[5]];
+const styTree = b => bpTree(b).replace(' id="ftree"', "");
+const stdSty = x => `<div class="sec" id="st-sty"><h3>常用的開發架構</h3><p class="muted">沒有一種架構適合所有專案。先看適合與不適合，再展開檔案樹。</p>
+  <table class="tbl combo bpc"><thead><tr><th>架構</th><th>適合</th><th>不適合</th></tr></thead><tbody>${x.sty.map((s, i) => `<tr><td data-l="架構"><a href="#std-${x.id}" data-jump="sty-${i}"><b>${esc(s[0])}</b></a><br><span class="muted cs">${esc(s[1])}</span></td><td data-l="適合">${esc(s[2])}</td><td data-l="不適合">${esc(s[3])}</td></tr>`).join("")}</tbody></table>
+  ${x.sty.map((s, i) => `<details class="styd" id="sty-${i}"><summary><b>${esc(s[0])}</b><span class="muted cs">看檔案樹</span></summary><p>${esc(s[4])}</p>${styTree(styB(s))}<div class="row"><button class="btn" type="button" data-stdsty="${x.id}:${i}">複製檔案樹</button>${BP[s[5]] ? `<a class="btn" href="#bp-${s[5]}">完整說明</a>` : ""}${s[6] ? srcA(s[6]) : ""}</div></details>`).join("")}</div>`;
+const stdBad = x => `<div class="sec" id="st-bad"><h3>不應該的例子</h3><p class="muted">程式是簡化的片段，用來說明差異，不能直接複製執行。</p>
+  ${x.anti.map(a => `<section class="anti"><h4>${esc(a[0])}</h4><p>${esc(a[3])}</p><div class="two"><div><b class="no">✕ 不應該</b><pre class="code">${esc(a[1])}</pre></div><div><b>✓ 應該</b><pre class="code">${esc(a[2])}</pre></div></div></section>`).join("")}</div>`;
+const stdBadTree = x => `<h4 class="no" style="margin:18px 0 0">✕ 不應該的檔案樹</h4><div class="btree">${styTree({ tree: x.btree })}</div>
+  <table class="tbl combo bpc"><thead><tr><th>問題</th><th>改法</th></tr></thead><tbody>${x.bfix.map(b => `<tr><td data-l="問題">${esc(b[0])}</td><td data-l="改法">${esc(b[1])}</td></tr>`).join("")}</tbody></table>`;
+const stdNav = x => `<nav class="cats stick" aria-label="這份規範的段落">${[["st-arch", "分層"], ["st-sty", "常用架構"], ["st-tree", "檔案樹"], ["st-rule", "規範"], ["st-bad", "不應該的例子"], ["st-gate", "自動檢查"]].map(n => `<a href="#std-${x.id}" data-jump="${n[0]}">${n[1]}</a>`).join("")}</nav>`;
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-stdsty]"), j = e.target.closest('[data-jump^="sty-"]');
+  if (b) { const [id, i] = b.dataset.stdsty.split(":"); copyText(bpText(styB(SD[id].sty[i])), "已複製檔案樹"); }
+  if (j) { const d = document.getElementById(j.dataset.jump); if (d) { d.open = true; d.scrollIntoView(); } }
+});
+
+/* ---------------- 網站導覽 ---------------- */
+const TK = "rm-tour-v1", TR = { i: -1, back: "" };
+const tourSeen = () => { try { return !!localStorage.getItem(TK); } catch { return true; } };
+const tourMark = () => { try { localStorage.setItem(TK, "1"); } catch { } $("#tourbar").hidden = true; };
+function viewGuide() {
+  const name = Object.fromEntries(NAV.flatMap(g => g[2]));
+  return `<h2>網站導覽</h2><p class="lead">第一次來可以先看逐步導覽，大約一分鐘。之後想找功能時，從下面的目錄直接前往。</p>
+  <div class="row"><button class="btn pri" type="button" data-tour="0">開始逐步導覽</button></div>
+  <div class="sec"><h3>我想…</h3><table class="tbl combo bpc"><thead><tr><th>情況</th><th>建議順序</th></tr></thead><tbody>${RM.guideGo.map(r => `<tr><td data-l="情況"><b>${esc(r[0])}</b></td><td data-l="順序">${r[1].map((p, i) => `<span style="white-space:nowrap">${i + 1}. <a href="#${p[0]}">${esc(p[1])}</a></span>`).join("　")}</td></tr>`).join("")}</tbody></table></div>
+  ${NAV.map(g => `<div class="sec"><h3>${esc(g[0])}</h3><dl class="dimt">${g[2].map(p => `<div><dt><a href="#${p[0]}">${esc(name[p[0]])}</a></dt><dd>${esc(RM.guide[p[0]] || "")}</dd></div>`).join("")}</dl></div>`).join("")}
+  <div class="sec"><h3>操作方式</h3><ul><li>電腦按 <kbd>/</kbd> 或 <kbd>Ctrl</kbd>＋<kbd>K</kbd> 可以直接搜尋，按 <kbd>Esc</kbd> 關閉視窗。</li><li>右上角可以切換深淺色。</li><li>返回上一頁時，會回到原本的捲動位置。</li><li>進度存在瀏覽器裡，清除資料前請先到<a href="#progress">我的進度</a>匯出，或在<a href="#account">登入／保存</a>登入。</li></ul></div>`;
+}
+function tourEnd(goBack) {
+  if (TR.i < 0) return;
+  TR.i = -1; clearTimeout(TR.t); $("#tour").hidden = true; tourMark();
+  if (goBack && location.hash.slice(1) !== TR.back) location.replace("#" + TR.back);
+  $("#view").focus({ preventScroll: true });
+}
+function tourPlace() {
+  if (TR.i < 0) return;
+  const t = $(RM.tour[TR.i][1]), r = t && t.getBoundingClientRect(), box = $("#t-box"), card = $("#t-card"), H = innerHeight;
+  if (!r || !r.width) { box.style.cssText = "left:50%;top:0;width:0;height:0"; card.style.cssText = "bottom:80px"; return; }
+  const x = Math.max(4, r.left - 6), y = Math.max(4, r.top - 6), b = Math.min(H - 4, r.bottom + 6);
+  box.style.cssText = `left:${x}px;top:${y}px;width:${Math.min(innerWidth - 4, r.right + 6) - x}px;height:${Math.max(0, b - y)}px`;
+  const h = card.offsetHeight, foot = innerWidth <= 900 ? 72 : 16;
+  /* 優先放在目標下方，放不下就放上方 */
+  card.style.top = (b + 12 + h <= H - foot ? b + 12 : y - 12 - h >= 8 ? y - 12 - h : H - foot - h) + "px";
+  card.style.left = Math.max(12, Math.min(x, innerWidth - card.offsetWidth - 12)) + "px";
+}
+function tourGo(i) {
+  const n = RM.tour.length;
+  if (i < 0) return;
+  if (i >= n) { tourEnd(false); toast("導覽結束，隨時可以從「資源」的網站導覽重看"); return; }
+  if (TR.i < 0) TR.back = location.hash.slice(1) || "map";
+  if (S.drawer) hideDrawer();
+  TR.i = i; const s = RM.tour[i];
+  if ((location.hash.slice(1) || "map") !== s[0]) location.replace("#" + s[0]);
+  clearTimeout(TR.t);
+  TR.t = setTimeout(() => {
+    if (TR.i !== i) return;
+    const t = $(s[1]); if (t && !t.closest(".top,.groups")) { scrollTo(0, 0); const r = t.getBoundingClientRect(); if (r.top > innerHeight * .5) scrollBy(0, r.top - innerHeight * .25); } else scrollTo(0, 0);
+    $("#t-n").textContent = `${i + 1}／${n}`; $("#t-t").textContent = s[2]; $("#t-d").textContent = s[3];
+    $("#t-prev").disabled = !i; $("#t-next").textContent = i === n - 1 ? "完成" : "下一步";
+    $("#tour").hidden = false; tourPlace(); $("#t-next").focus({ preventScroll: true });
+  }, 120);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-tour]"); if (!b) return; const k = b.dataset.tour;
+  if (k === "next") tourGo(TR.i + 1); else if (k === "prev") tourGo(TR.i - 1); else if (k === "end") tourEnd(true); else if (k === "no") tourMark(); else tourGo(+k);
+});
+document.addEventListener("keydown", e => {
+  if (TR.i < 0) return;
+  if (e.key === "Escape") { e.preventDefault(); tourEnd(true); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); tourGo(TR.i + 1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); tourGo(TR.i - 1); }
+  else if (e.key === "Tab") { const l = $$("#t-card button:not(:disabled)"), k = l.indexOf(document.activeElement); e.preventDefault(); l[(k + (e.shiftKey ? -1 : 1) + l.length) % l.length].focus(); }
+});
+addEventListener("scroll", () => { if (TR.i >= 0) tourPlace(); }, { passive: true });
+addEventListener("resize", tourPlace);
+/* 導覽途中離開目前頁面時結束，不把使用者拉回來 */
+addEventListener("hashchange", () => { if (TR.i >= 0 && (location.hash.slice(1) || "map") !== RM.tour[TR.i][0]) tourEnd(false); });
+$("#tourbar").hidden = tourSeen();
 
 /* ---------------- 知識圖譜 ---------------- */
 const GR = { n: "", d: "" };
@@ -14313,7 +14676,8 @@ const IDX = [
   ...RM.careers.map(c => ({ l: c.t, sub: "職涯路線", h: "#career-" + c.id, k: (c.t + " " + c.en + " " + c.day + " " + c.stages.map(s => s[0]).join(" ")).toLowerCase(), w: (c.t + c.en).toLowerCase() })),
   ...RM.skills.map(x => ({ l: x.t, sub: "技能路線", h: "#skill-" + x.id, k: (x.t + " " + x.id + " " + x.s + " " + x.st.map(s => s.t + " " + s.c.join(" ")).join(" ")).toLowerCase(), w: (x.t + " " + x.id).toLowerCase() })),
   ...RM.checks.map(x => ({ l: x.t + "檢查表", sub: "檢查表", h: "#check-" + x.id, k: (x.t + " 檢查表 最佳實務 " + x.s + " " + x.gs.flatMap(g => g[1].map(i => i[0])).join(" ")).toLowerCase(), w: x.t.toLowerCase() })),
-  ...RM.stds.map(x => ({ l: stdT(x), sub: "開發規範", h: "#std-" + x.id, k: (x.t + " " + x.en + " 開發規範 業界規範 標準 " + x.s + " " + x.rules.map(r => r[1]).join(" ")).toLowerCase(), w: (x.t + " " + x.en).toLowerCase() })),
+  ...RM.stds.map(x => ({ l: stdT(x), sub: "開發規範", h: "#std-" + x.id, k: (x.t + " " + x.en + " 開發規範 業界規範 標準 反例 " + x.s + " " + x.rules.map(r => r[1]).join(" ") + " " + x.sty.map(s => s[0] + " " + s[1]).join(" ") + " " + x.anti.map(a => a[0]).join(" ")).toLowerCase(), w: (x.t + " " + x.en).toLowerCase() })),
+  ...NAV.flatMap(g => g[2]).map(p => ({ l: p[1], sub: "頁面", h: "#" + p[0], k: (p[1] + " " + RM.guide[p[0]] + " 導覽 目錄").toLowerCase(), w: p[1].toLowerCase() })),
   ...RM.agskills.map(x => ({ l: x.r, sub: "Agent Skills", h: "#agskill-" + x.id, k: (x.r + " " + x.by + " " + x.d + " " + x.sk.join(" ") + " agent skills").toLowerCase(), w: x.r.toLowerCase() })),
   ...RM.bps.map(b => ({ l: b.t, sub: "架構與檔案樹", h: "#bp-" + b.id, k: (b.t + " " + b.en + " " + b.s + " 檔案樹 架構").toLowerCase(), w: (b.t + " " + b.en).toLowerCase() })),
   ...RM.goals.map(g => ({ l: g.t, sub: "路線目標", h: "#route", k: (g.t + " " + g.s).toLowerCase(), w: g.t.toLowerCase() })),
@@ -14390,6 +14754,7 @@ function render() {
   else if (v === "stds" || v.startsWith("std-")) el.innerHTML = viewStd(v.slice(4));
   else if (v === "agskills" || v.startsWith("agskill-")) el.innerHTML = viewAgs();
   else if (v === "cmp" || v.startsWith("cmp-")) { el.innerHTML = viewCmp(v.slice(4)); bindCmp(v.slice(4)); }
+  else if (v === "guide") el.innerHTML = viewGuide();
   else if (v === "graph" || v.startsWith("graph-")) { el.innerHTML = viewGraph(v.slice(6)); bindGraph(); }
   else if (v === "assess") { el.innerHTML = viewAssess(); bindAssess(); }
   else if (v === "analytics") el.innerHTML = viewAnalytics();
@@ -14469,7 +14834,7 @@ function routeTo() {
   const isStack = h === "stack" || /^stack-[\w-]+$/.test(h);
   if (isStack && (S.view === "stack" || S.view.startsWith("stack-")) && RM.stackHTML && $("#stack-doc")) { S.view = S.lastHash = h; render(); stJump(); return; }
   const isArch = h === "arch" || /^arch-[\w-]+$/.test(h) || h === "learn" || /^learn-\w+$/.test(h) || h === "account";
-  const valid = isStack || isArch || ["map", "paths", "dsa", "security", "projects", "progress", "quiz", "fwquiz", "wrong", "spec", "changelog", "plan", "route", "cards", "certs", "proof", "langs", "fws", "pats", "repos", "oses", "hws", "careers", "graph", "assess", "analytics", "mind", "bps", "skills", "checks", "stds", "agskills", "cmp"].includes(h) || /^mind-[\w.-]+$/.test(h) || /^((?:lang|fws|fwq|fw|pat|repos|gh|oses|os|hws|hw|career|graph|bp|skill|check|std|agskill|cmp)-[\w-]+|d-(\w+)|dsa-[\w-]+|sec-[\w-]+|p-[\w-]+|cert-[\w-]+)$/.test(h);
+  const valid = isStack || isArch || ["map", "paths", "dsa", "security", "projects", "progress", "quiz", "fwquiz", "wrong", "spec", "changelog", "plan", "route", "cards", "certs", "proof", "langs", "fws", "pats", "repos", "oses", "hws", "careers", "graph", "assess", "analytics", "mind", "bps", "skills", "checks", "stds", "agskills", "cmp", "guide"].includes(h) || /^mind-[\w.-]+$/.test(h) || /^((?:lang|fws|fwq|fw|pat|repos|gh|oses|os|hws|hw|career|graph|bp|skill|check|std|agskill|cmp)-[\w-]+|d-(\w+)|dsa-[\w-]+|sec-[\w-]+|p-[\w-]+|cert-[\w-]+)$/.test(h);
   if (h === "fws") CF.fwc = ""; else if (h.startsWith("fws-")) CF.fwc = RM.fwCats[h.slice(4)] ? h.slice(4) : "";
   else if (h.startsWith("fw-")) Object.assign(CF, { fwc: "", fwl: "", fwt: "", fwq: "" });
   if (h === "graph") GR.d = "";

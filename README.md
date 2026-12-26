@@ -6,7 +6,7 @@
 
 ## 內容
 
-- **路線**：35 個領域、175 個節點的知識樹，31 條分階段的職涯路線、60 條技能路線、6 份最佳實務檢查表、8 份開發規範（架構、76 條規則與檢查方式，可下載成 SKILL.md）、個人路線、知識圖譜
+- **路線**：35 個領域、175 個節點的知識樹，31 條分階段的職涯路線、60 條技能路線、6 份最佳實務檢查表、11 份開發規範（58 種常用架構與檔案樹、102 條規則與檢查方式、60 組不應該的例子，可下載成 SKILL.md）、個人路線、知識圖譜
 - **圖鑑**：26 種程式語言、111 個框架與工具、69 個設計模式、113 個 GitHub 熱門專案、34 個作業系統、33 種硬體、系統架構與技術棧總覽
 - **產品架構拆解與比較**：45 個產品（通訊、社群、影音、音樂、支付、電商、AI、遊戲、票務等）的前後端、資料庫、連線、快取、佇列、擴展與安全，逐句標示公開資料或推論，並可比較 2 到 4 個同類產品
 - **技術棧心智圖**：技術棧總覽的全部章節，加上 898 個各語言、框架、App、AI、第三方 SDK 與中國大陸生態的常用套件與工具，標示地區並附 553 個完整介紹，可展開、搜尋、縮放、全螢幕與用鍵盤操作
@@ -14,6 +14,7 @@
 - **Agent Skills 精選**：36 個 GitHub 上的開發用 skills 專案與工具，標示維護者、授權、注意事項與安裝指令；只放連結與自己的說明，不轉載內容
 - **練習**：1,745 題節點測驗、58 個框架共 290 題的框架測驗、錯題本、能力評估、知識卡、競程、資安、40 個專案
 - **進度**：每週計畫、學習紀錄、學習分析、證照對照、學習證明
+- **網站導覽**：逐步介紹主要功能，並有依目的與分類整理的全站目錄
 - **資源**：309 個學習地點，可依領域、語言與費用篩選
 
 每個節點都有先修、學習目標、關鍵概念、實作、程式練習、測驗、專案、評分標準、資源與預估時數。
@@ -27,12 +28,13 @@
 
 ## 修改內容
 
-所有資料與程式都在 `index.html`。每個 `<script>` 區塊開頭的註解標示它的用途，例如 `data/langs.js`（語言）、`data/frameworks.js`（框架）、`data/patterns.js`（設計模式）、`data/nodes7.js`（第 24 到 35 領域）、`data/extend.js`（既有節點的補充）、`data/catalog2.js`（GitHub 專案、作業系統、硬體）、`data/mindmap.js`（心智圖）、`data/blueprints.js`（架構與檔案樹）、`data/careers2.js`（更多職涯路線）、`data/skills.js`（技能路線）、`data/checks.js`（檢查表）、`data/stds.js`（開發規範）、`data/agskills.js`（Agent Skills）、`data/arch-app.js`／`data/arch-app2.js`／`data/arch-dim.js`（產品架構拆解）、`data/arch-cmp.js`（產品分類與比較）與 `app.js`（畫面與邏輯）。
+所有資料與程式都在 `index.html`。每個 `<script>` 區塊開頭的註解標示它的用途，例如 `data/langs.js`（語言）、`data/frameworks.js`（框架）、`data/patterns.js`（設計模式）、`data/nodes7.js`（第 24 到 35 領域）、`data/extend.js`（既有節點的補充）、`data/catalog2.js`（GitHub 專案、作業系統、硬體）、`data/mindmap.js`（心智圖）、`data/blueprints.js`（架構與檔案樹）、`data/careers2.js`（更多職涯路線）、`data/skills.js`（技能路線）、`data/checks.js`（檢查表）、`data/stds.js`／`data/stds2.js`（開發規範與反例）、`data/guide.js`（網站導覽）、`data/agskills.js`（Agent Skills）、`data/arch-app.js`／`data/arch-app2.js`／`data/arch-dim.js`（產品架構拆解）、`data/arch-cmp.js`（產品分類與比較）與 `app.js`（畫面與邏輯）。
 
 - 題目、子題、技能路線的階段與檢查表的項目只能加在陣列最後面：學習紀錄是用順序編號儲存的，插入或刪除會讓舊紀錄對錯位置。
 - 產品架構的 `dim` 每句以「來源順序|」開頭，`0|` 代表推論；新來源只能加在 `src` 最後面，否則出處會對錯。
 - 商店要求、標準版本與 Agent Skills 專案會變動，重新查核後一併修改 `RM.agDay`。
 - GitHub 星數是快照，更新時一併修改 `RM.repoDay`。
+- 導覽列新增頁面時，在 `data/guide.js` 的 `RM.guide` 加上一句說明。
 - 每次更新在 `data/version.js` 的最上面加一筆版本，頁尾與「更新紀錄」會自動更新。
 
 ## 部署
