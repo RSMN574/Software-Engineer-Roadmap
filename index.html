@@ -363,6 +363,12 @@ a.theme{display:inline-flex;align-items:center;text-decoration:none}
 .abox{border:2px solid var(--ink);padding:5px 9px;font-size:14px;background:var(--bg)}
 .aarrow{text-align:center;color:var(--red);font-weight:700;line-height:1.2}
 .adoc{overflow-wrap:anywhere;min-width:0}
+.srct{display:inline-block;font-size:12px;line-height:1.5;padding:0 5px;border:1px solid var(--grey);white-space:nowrap;text-decoration:none;color:inherit}a.srct:hover,a.srct:focus-visible{border-color:var(--red)}.srct.inf{border-style:dashed;color:var(--grey)}
+.dimt{margin:0}.dimt>div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:4px 14px;border-top:1px solid var(--soft2);padding:10px 0}.dimt dt{font-weight:700}.dimt dd{margin:0;max-width:76ch;overflow-wrap:anywhere}.dimt ul{margin:0;padding-left:18px}.dimt li+li{margin-top:6px}
+.acat{margin-top:20px;scroll-margin-top:130px}.acat h4{margin:0 0 6px;font-size:17px}.anav h4{font-size:12px;color:var(--grey);margin:10px 0 2px;font-weight:700}
+.cset{border:0;border-top:1px solid var(--soft2);margin:0;padding:6px 0;display:flex;flex-wrap:wrap;gap:0 16px}.cset legend{font-weight:700;padding:0}.cset label{display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.cwrap{overflow-x:auto}.cmpt{border-collapse:collapse;width:100%;min-width:calc(110px + var(--n)*210px);table-layout:fixed}.cmpt th,.cmpt td{border:1px solid var(--soft2);padding:10px;text-align:left;vertical-align:top;font-size:14px;overflow-wrap:anywhere}.cmpt thead th{border-bottom:3px solid var(--ink);font-size:16px}.cmpt thead .muted{font-size:12px;font-weight:400}.cmpt th:first-child{width:110px;position:sticky;left:0;background:var(--bg);z-index:1}.cmpt ul{margin:0;padding-left:16px}.cmpt li+li{margin-top:8px}
+@media(max-width:760px){.dimt>div{grid-template-columns:minmax(0,1fr)}.cmpt{min-width:0}.cmpt,.cmpt tbody,.cmpt tr,.cmpt td{display:block}.cmpt thead{display:none}.cmpt th:first-child{display:block;width:auto;position:static;border:0;border-top:3px solid var(--ink);padding:14px 0 4px;font-size:18px}.cmpt td{border:0;border-left:4px solid var(--soft2);padding:4px 0 4px 10px;margin:8px 0;font-size:15px}.cmpt td::before{content:attr(data-l);display:block;font-weight:700}}
 .adl dt{font-weight:700;margin-top:10px}.adl dd{margin:2px 0 0}
 .aflow li{margin:6px 0}
 label.opt{display:flex;gap:10px;align-items:flex-start;padding:5px 0;min-height:40px}
@@ -5723,9 +5729,9 @@ RM.arch.push(
   nodes: ["sd-3", "sd-4", "dsa-2", "net-1"], stack: ["ch-36"],
   src: [["How Google Search Works", "https://developers.google.com/search/docs/fundamentals/how-search-works"], ["The Anatomy of a Large-Scale Hypertextual Web Search Engine", "http://infolab.stanford.edu/~backrub/google.html"], ["Web Search for a Planet（Google 叢集架構）", "https://research.google/pubs/web-search-for-a-planet-the-google-cluster-architecture/"], ["The Google File System", "https://research.google/pubs/the-google-file-system/"], ["Bigtable", "https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/"], ["Colossus 介紹", "https://cloud.google.com/blog/products/storage-data-transfer/a-peek-behind-colossus-googles-file-system"]],
   q: [
-    ["Google 搜尋的三個階段是？", ["爬取、索引、提供結果", "下載、壓縮、刪除", "登入、付款、出貨", "編譯、連結、執行"], 0, "Google 官方說明的三個階段。"],
-    ["倒排索引記錄的是什麼？", ["每個詞出現在哪些文件與位置", "每個使用者的密碼", "網頁的背景顏色", "伺服器的溫度"], 0, "查詢時直接由詞找到文件。"],
-    ["為什麼查詢要同時送到很多索引分片？", ["索引太大，切分後平行查詢才能快速完成", "為了備份使用者資料", "因為每個分片語言不同", "為了增加廣告數量"], 0, "分片平行處理再合併結果。"]
+    ["Google 搜尋的三個階段是？", ["爬取、索引、提供結果", "索引、爬取、廣告競價", "爬取、翻譯、產生摘要", "查詢、投票、更新網頁"], 0, "Google 官方說明的三個階段。"],
+    ["倒排索引記錄的是什麼？", ["每個詞出現在哪些文件與位置", "每份文件依照順序保存的全文", "每位使用者過去搜尋過的字詞", "每個網站對外連結的完整清單"], 0, "查詢時直接由詞找到文件。"],
+    ["為什麼查詢要同時送到很多索引分片？", ["索引太大，分片平行查詢才夠快", "每個分片負責不同語言的使用者", "多送幾份可以保證結果完全相同", "讓各分片互相投票選出最佳排序"], 0, "分片平行處理再合併結果。"]
   ] },
 
 { id: "facebook", g: "app", t: "Facebook", en: "Facebook / Meta", conf: "public",
@@ -5769,9 +5775,9 @@ RM.arch.push(
   nodes: ["sd-3", "db-4", "be-3", "ai-2"], stack: ["ch-13", "ch-15"],
   src: [["TAO: The power of the graph", "https://engineering.fb.com/2013/06/25/core-infra/tao-the-power-of-the-graph"], ["TAO 論文", "https://files.usenix.org/s3fs-public/cdn/atc13-bronson.pdf"], ["Scaling Memcache at Facebook", "https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf"], ["Haystack 論文", "https://static.usenix.org/event/osdi10/tech/full_papers/Beaver.pdf"], ["News Feed ranking", "https://engineering.fb.com/2021/01/26/core-infra/news-feed-ranking"]],
   q: [
-    ["TAO 的資料模型由哪兩種元素組成？", ["物件與關聯", "表格與索引", "檔案與資料夾", "函式與類別"], 0, "人、貼文是物件；好友、按讚是關聯。"],
-    ["Facebook 動態消息的順序主要由什麼決定？", ["機器學習模型預測的內容價值", "純粹依發文時間", "依字數多寡", "隨機"], 0, "排名系統預測使用者對每則內容的反應。"],
-    ["為什麼 Facebook 大量依賴快取？", ["社交圖讀取量遠大於寫入量", "因為資料庫不能寫入", "因為快取比較便宜所以不用資料庫", "為了增加延遲"], 0, "讀多寫少的負載適合快取。"]
+    ["TAO 的資料模型由哪兩種元素組成？", ["物件與關聯", "資料表與檢視", "主題與分區", "文件與集合"], 0, "人、貼文是物件；好友、按讚是關聯。"],
+    ["Facebook 動態消息的順序主要由什麼決定？", ["模型預測每則內容對你的價值", "所有好友貼文的發布時間先後", "貼文得到的留言總數由多到少", "發文者帳號建立的時間由早到晚"], 0, "排名系統預測使用者對每則內容的反應。"],
+    ["為什麼 Facebook 大量依賴快取？", ["社交圖的讀取量遠大於寫入量", "資料庫一次只能處理一筆寫入", "快取能永久保存，不需要資料庫", "快取可以讓每次寫入立即全球一致"], 0, "讀多寫少的負載適合快取。"]
   ] },
 
 { id: "taobao", g: "app", t: "淘寶（雙 11）", en: "Taobao / Alibaba Double 11", conf: "public",
@@ -5816,9 +5822,9 @@ RM.arch.push(
   nodes: ["sd-3", "sd-4", "be-3", "db-4"], stack: ["ch-20", "ch-37"],
   src: [["雙 11 高可用架構演進（阿里雲）", "https://developer.aliyun.com/article/159566"], ["Tair 支撐雙 11", "https://developer.aliyun.com/article/499300"], ["RocketMQ 與 2020 雙 11", "https://www.alibabacloud.com/blog/how-does-alibaba-rocketmq-endure-zero-failures-during-the-2020-double-11-peak_598229"], ["雙 11 容量規劃", "https://www.alibabacloud.com/blog/capacity-planning-for-alibabas-double-11-shopping-festival_594164"], ["Apache RocketMQ", "https://rocketmq.apache.org/"]],
   q: [
-    ["「單元化」的核心做法是？", ["依使用者切分流量與資料，每個單元能獨立完成交易", "把所有服務合併成一個程式", "只用一台超大型主機", "每天重開所有機器"], 0, "單元故障可以把流量切到其他單元。"],
-    ["下單後寄通知、更新物流為什麼用訊息佇列？", ["非同步處理可以削峰，避免拖慢下單", "因為訊息佇列比資料庫便宜", "為了讓訂單消失", "因為 HTTP 不能傳資料"], 0, "下單只做必要步驟，其餘非同步完成。"],
-    ["百萬人搶同一件商品的主要技術難題是？", ["單一熱點資料（庫存）的併發扣減", "圖片太大", "字型不夠", "網址太長"], 0, "熱點資料列會成為瓶頸並可能超賣。"]
+    ["「單元化」的核心做法是？", ["依使用者切分，單元內完成交易", "依商品分類切分，訂單跨區合併", "把所有服務合併，放進同一機房", "讓每位使用者自行選擇連線機房"], 0, "單元故障可以把流量切到其他單元。"],
+    ["下單後寄通知、更新物流為什麼用訊息佇列？", ["非同步處理可以削峰，不拖慢下單", "佇列可以保證每個通知只會送一次", "佇列可以讓所有步驟同時全部完成", "佇列會自動修正訂單中錯誤的金額"], 0, "下單只做必要步驟，其餘非同步完成。"],
+    ["百萬人搶同一件商品的主要技術難題是？", ["同一筆庫存被大量併發扣減", "商品圖片無法在各地同時下載", "訂單編號長度不足以保存訂單", "使用者購物車裡的商品數太多"], 0, "熱點資料列會成為瓶頸並可能超賣。"]
   ] },
 
 { id: "shopee", g: "app", t: "蝦皮購物", en: "Shopee", conf: "partial",
@@ -5861,9 +5867,9 @@ RM.arch.push(
   nodes: ["db-4", "be-3", "sd-2", "data-3"], stack: ["ch-14", "ch-15"],
   src: [["How Shopee Chose the Right Database", "https://www.pingcap.com/case-study/choosing-right-database-for-your-applications"], ["TiDB 助力蝦皮業務升級", "https://tidb.net/blog/a4f4a0a0"], ["蝦皮的 ClickHouse 分散式追蹤", "https://clickhouse.com/blog/seeing-the-big-picture-shopees-journey-to-distributed-tracing-with-clickhouse"], ["QCon 2019：蝦皮雲平台標準化", "https://qcon.infoq.cn/2019/shanghai/presentation/1916"]],
   q: [
-    ["蝦皮公開資料中，關聯式資料庫的預設選擇是？", ["MySQL", "Oracle", "Excel", "MongoDB"], 0, "官方文章表示預設使用 MySQL，大資料量場景用 TiDB。"],
-    ["閃購防止超賣的常見做法是？", ["在快取中原子扣減庫存，成功才建立訂單", "先建立所有訂單再刪除多餘的", "不限制購買數量", "讓使用者自己確認庫存"], 0, "原子操作確保同一份庫存不會被重複扣減。"],
-    ["閱讀網路上的「公司架構解析」時應注意什麼？", ["分辨哪些是官方公開、哪些是第三方推測", "全部當作事實", "只看圖不看文字", "越新的文章一定越正確"], 0, "很多解析文章混雜推測內容。"]
+    ["蝦皮公開資料中，關聯式資料庫的預設選擇是？", ["MySQL", "Oracle", "MongoDB", "Cassandra"], 0, "官方文章表示預設使用 MySQL，大資料量場景用 TiDB。"],
+    ["閃購防止超賣的常見做法是？", ["在快取中原子扣減，成功才建立訂單", "先讀出庫存，在程式減一後再寫回去", "先建立全部訂單，超過的部分再刪除", "每次扣減前都鎖住整張商品的資料表"], 0, "原子操作確保同一份庫存不會被重複扣減。"],
+    ["閱讀網路上的「公司架構解析」時應注意什麼？", ["分辨哪些是官方公開、哪些是推測", "圖畫得越詳細，內容的可信度越高", "只要多篇文章寫法相同，就是事實", "文章越新，越能代表公司實際做法"], 0, "很多解析文章混雜推測內容。"]
   ] },
 
 { id: "line", g: "app", t: "LINE", en: "LINE Messenger", conf: "public",
@@ -5906,9 +5912,9 @@ RM.arch.push(
   nodes: ["sd-3", "net-3", "sec-2", "be-3"], stack: ["ch-20", "ch-15"],
   src: [["LINE Storage：Redis 與 HBase", "https://engineering.linecorp.com/en/blog/line-storage-storing-billions-of-rows-in-sharded-redis-and-hbase"], ["LINE 訊息伺服器架構（UC Berkeley 演講）", "https://speakerdeck.com/line_developers/line-campus-talk-in-uc-berkeley-by-yuto-kawamura"], ["LINE Encryption Overview", "https://www.lycorp.co.jp/ja/privacy-security/line-encryption-whitepaper-ver2.2.pdf"], ["Letter Sealing", "https://engineering.linecorp.com/en/blog/new-generation-of-safe-messaging-letter-sealing"]],
   q: [
-    ["LEGY 在 LINE 架構中的角色是？", ["API 閘道與反向代理，維持用戶端連線", "照片編輯器", "貼圖商店", "付款系統"], 0, "LEGY 部署在多個資料中心，接收用戶端請求。"],
-    ["Letter Sealing 開啟時，伺服器能看到訊息內容嗎？", ["不能，伺服器只轉送密文", "可以，伺服器負責加密", "只有群組訊息看得到", "看得到但不儲存"], 0, "端對端加密的金鑰只在雙方裝置上。"],
-    ["訊息時間軸為什麼適合用 HBase 這類儲存？", ["資料快速成長且最常讀取最新的部分", "因為 HBase 只能存文字", "因為它不需要硬碟", "因為它支援 CSS"], 0, "時間序列且讀取集中在最新資料。"]
+    ["LEGY 在 LINE 架構中的角色是？", ["API 閘道，負責維持用戶端連線", "訊息資料庫，負責保存聊天紀錄", "推播服務，負責呼叫手機的平台", "金鑰伺服器，負責解密所有訊息"], 0, "LEGY 部署在多個資料中心，接收用戶端請求。"],
+    ["Letter Sealing 開啟時，伺服器能看到訊息內容嗎？", ["不能，伺服器只負責轉送密文", "可以，伺服器保有同一把金鑰", "可以，但只有群組訊息能讀取", "不能，因為訊息不經過伺服器"], 0, "端對端加密的金鑰只在雙方裝置上。"],
+    ["訊息時間軸為什麼適合用 HBase 這類儲存？", ["資料成長快，且多半讀取最新部分", "資料幾乎不變，而且需要複雜關聯", "每次讀取都要彙總所有使用者資料", "每則訊息都要和帳務一起進行交易"], 0, "時間序列且讀取集中在最新資料。"]
   ] },
 
 { id: "instagram", g: "app", t: "Instagram", en: "Instagram", conf: "public",
@@ -5949,9 +5955,9 @@ RM.arch.push(
   nodes: ["be-2", "be-3", "db-3", "sd-2"], stack: ["ch-12", "deep-django"],
   src: [["What Powers Instagram", "https://instagram-engineering.com/what-powers-instagram-hundreds-of-instances-dozens-of-technologies-adf2e22da2ad"], ["Instagration：多資料中心", "https://instagram-engineering.com/instagration-pt-2-scaling-our-infrastructure-to-multiple-data-centers-5745cbad7834"], ["Cinder JIT", "https://engineering.fb.com/2022/05/02/open-source/cinder-jits-instagram"], ["Cinder 原始碼", "https://github.com/facebookincubator/cinder"]],
   q: [
-    ["Instagram 的主要 Web 框架是？", ["Django", "Ruby on Rails", "Laravel", "ASP.NET"], 0, "Instagram 運行最大的 Django 部署之一。"],
-    ["照片檔案通常存在哪裡？", ["物件儲存，經由 CDN 傳送", "PostgreSQL 的文字欄位", "使用者的瀏覽器 Cookie", "DNS 記錄"], 0, "資料庫只存中繼資料與位置。"],
-    ["Cinder 是什麼？", ["Meta 為提升 Python 效能開發的 CPython 分支", "一款手機遊戲", "照片濾鏡", "資料庫"], 0, "Cinder 加入了 JIT 等最佳化。"]
+    ["Instagram 的主要 Web 框架是？", ["Django", "Laravel", "Spring Boot", "Ruby on Rails"], 0, "Instagram 運行最大的 Django 部署之一。"],
+    ["照片檔案通常存在哪裡？", ["物件儲存，並經由 CDN 傳送", "關聯式資料庫中的二進位欄位", "每一台網站伺服器的本機磁碟", "Memcache，並設定為永不過期"], 0, "資料庫只存中繼資料與位置。"],
+    ["Cinder 是什麼？", ["Meta 為提升效能的 CPython 分支", "Instagram 用來處理濾鏡的函式庫", "Meta 用來取代 Django 的網頁框架", "Instagram 用來分片資料庫的工具"], 0, "Cinder 加入了 JIT 等最佳化。"]
   ] },
 
 { id: "brawl-stars", g: "app", t: "荒野亂鬥", en: "Brawl Stars (Supercell)", conf: "partial",
@@ -5995,9 +6001,9 @@ RM.arch.push(
   nodes: ["game-4", "net-2", "cloud-3"], stack: ["ch-39"],
   src: [["AWS 案例：Supercell", "https://aws.amazon.com/solutions/case-studies/supercell"], ["Supercell Edge Services 案例", "https://aws.amazon.com/solutions/case-studies/supercell-edge-services-case-study"], ["Titan 遊戲引擎（Supercell）", "https://supercell.com/en/news/titan-game-engine"], ["Client-Server Game Architecture", "https://www.gabrielgambetta.com/client-server-game-architecture.html"]],
   q: [
-    ["Supercell 為什麼要把對戰伺服器部署到更靠近玩家的位置？", ["降低網路延遲，讓即時對戰更順暢", "為了節省電力", "因為法律規定", "為了讓遊戲檔案變小"], 0, "即時對戰對往返延遲非常敏感。"],
-    ["用戶端預測的目的是？", ["不等伺服器回應就先顯示操作結果，讓手感即時", "讓用戶端決定輸贏", "減少遊戲畫質", "跳過配對"], 0, "收到伺服器權威狀態後再修正差異。"],
-    ["本頁中哪些內容是推論？", ["對戰同步的實作細節", "Supercell 使用 AWS", "Supercell 有內部引擎 Titan", "荒野亂鬥是多人遊戲"], 0, "同步細節未公開，本頁以業界常見做法說明。"]
+    ["Supercell 為什麼要把對戰伺服器部署到更靠近玩家的位置？", ["縮短網路延遲，讓即時對戰更順暢", "減少伺服器數量，降低維護的成本", "讓各地玩家使用不同的角色平衡值", "讓玩家的裝置不必再安裝遊戲檔案"], 0, "即時對戰對往返延遲非常敏感。"],
+    ["用戶端預測的目的是？", ["不等伺服器回應就先顯示操作結果", "由用戶端決定最後的命中與傷害值", "讓伺服器預先算出玩家下一步操作", "在開始前先下載整場對戰的結果資料"], 0, "收到伺服器權威狀態後再修正差異。"],
+    ["本頁中哪些內容是推論？", ["對戰同步的實作細節", "Supercell 使用 AWS", "Titan 是內部遊戲引擎", "連線入口更靠近玩家"], 0, "同步細節未公開，本頁以業界常見做法說明。"]
   ] },
 
 { id: "aov", g: "app", t: "傳說對決", en: "Arena of Valor", conf: "partial",
@@ -6037,9 +6043,9 @@ RM.arch.push(
   nodes: ["game-4", "game-2", "net-2"], stack: ["ch-39"],
   src: [["基於王者榮耀的端到端優化研究（PDF）", "https://image.c114.com.cn/file/ys201902-02.pdf"], ["Netcode Architectures Part 1: Lockstep", "https://www.snapnet.dev/blog/netcode-architectures-part-1-lockstep/"], ["傳說對決官方網站（台灣）", "https://moba.garena.tw/"]],
   q: [
-    ["幀同步中，伺服器主要做什麼？", ["收集並廣播所有玩家的操作", "計算每個單位的血量並傳送", "渲染畫面再串流給玩家", "儲存所有玩家的照片"], 0, "遊戲邏輯由各用戶端以確定性方式計算。"],
-    ["為什麼幀同步要避免直接使用浮點數運算？", ["不同裝置的浮點誤差可能讓結果不一致而不同步", "因為浮點數不能表示 1", "浮點數會讓遊戲變慢 100 倍", "因為 UDP 不能傳浮點數"], 0, "確定性要求所有用戶端算出完全相同的結果。"],
-    ["幀同步的一個缺點是？", ["每個用戶端都有完整狀態，透視外掛較容易", "頻寬消耗極大", "無法做回放", "不能多人遊戲"], 0, "用戶端掌握全部資訊，需額外防作弊。"]
+    ["幀同步中，伺服器主要做什麼？", ["收集所有玩家的操作並廣播", "計算每個單位血量再傳給玩家", "把畫面轉成影片後串流給玩家", "決定玩家技能是否命中的結果"], 0, "遊戲邏輯由各用戶端以確定性方式計算。"],
+    ["為什麼幀同步要避免直接使用浮點數運算？", ["不同裝置的誤差可能造成不同步", "浮點數無法表示角色座標的負值", "浮點數封包太大，UDP 不能傳送", "手機處理器完全不支援浮點運算"], 0, "確定性要求所有用戶端算出完全相同的結果。"],
+    ["幀同步的一個缺點是？", ["每個用戶端都有完整狀態，易受外掛利用", "每個單位的狀態都要傳送，頻寬需求很大", "伺服器要計算所有物理效果，成本非常高", "無法保存操作紀錄，所以不能做對戰回放"], 0, "用戶端掌握全部資訊，需額外防作弊。"]
   ] },
 
 { id: "discord", g: "app", t: "Discord", en: "Discord", conf: "public",
@@ -6083,9 +6089,9 @@ RM.arch.push(
   nodes: ["sd-3", "be-4", "db-4", "net-2"], stack: ["ch-20", "ch-15"],
   src: [["How Discord Stores Trillions of Messages", "https://discord.com/blog/how-discord-stores-trillions-of-messages"], ["Using Rust to Scale Elixir for 11 Million Concurrent Users", "https://discord.com/blog/using-rust-to-scale-elixir-for-11-million-concurrent-users"], ["Maxjourney：單一伺服器百萬在線", "https://discord.com/blog/maxjourney-pushing-discords-limits-with-a-million-plus-online-users-in-a-single-server"], ["How Discord Indexes Trillions of Messages", "https://discord.com/blog/how-discord-indexes-trillions-of-messages"]],
   q: [
-    ["Discord 資料服務的「請求合併」是指？", ["同一筆資料同時被多人請求時只查一次資料庫", "把多則訊息合併成一則", "合併兩個伺服器", "把圖片壓縮"], 0, "減少熱點資料對資料庫的壓力。"],
-    ["Discord 用哪個語言處理即時事件扇出？", ["Elixir", "PHP", "COBOL", "Excel VBA"], 0, "每個 guild 由一個 Elixir 程序負責。"],
-    ["從 Cassandra 遷到 ScyllaDB 的原因之一？", ["Java 垃圾回收停頓與熱分割區造成延遲不穩定", "Cassandra 不能存文字", "ScyllaDB 是免費遊戲", "為了支援 CSS"], 0, "ScyllaDB 以 C++ 撰寫，沒有垃圾回收停頓。"]
+    ["Discord 資料服務的「請求合併」是指？", ["多人同時要同一筆資料時只查一次", "把多則連續訊息合併成一則來保存", "把多個資料庫的叢集合併成同一個", "把一位使用者的多次點擊只算一次"], 0, "減少熱點資料對資料庫的壓力。"],
+    ["Discord 用哪個語言處理即時事件扇出？", ["Elixir", "Python", "Kotlin", "PHP"], 0, "每個 guild 由一個 Elixir 程序負責。"],
+    ["從 Cassandra 遷到 ScyllaDB 的原因之一？", ["垃圾回收停頓與熱分區讓延遲不穩", "Cassandra 無法新增節點來擴充容量", "Cassandra 不支援依照頻道進行分區", "ScyllaDB 能提供跨分區的關聯式查詢"], 0, "ScyllaDB 以 C++ 撰寫，沒有垃圾回收停頓。"]
   ] },
 
 { id: "youtube", g: "app", t: "YouTube", en: "YouTube", conf: "public",
@@ -6130,9 +6136,9 @@ RM.arch.push(
   nodes: ["sd-3", "db-4", "net-1", "ai-2"], stack: ["ch-15", "ch-21"],
   src: [["YouTube 影片基礎設施（VCU）", "https://blog.youtube/inside-youtube/new-era-video-infrastructure"], ["Vitess 歷史", "https://vitess.io/docs/overview/history/"], ["Deep Neural Networks for YouTube Recommendations", "https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/"], ["Google Edge Network（含 Google Global Cache）", "https://peering.google.com/#/options/google-global-cache"]],
   q: [
-    ["為什麼影片要轉碼成多種版本？", ["讓不同裝置與網速都能用合適的畫質與流量觀看", "為了讓影片變長", "為了刪除聲音", "因為原始檔不能播放"], 0, "自適應串流需要多種畫質版本。"],
-    ["Vitess 的作用是？", ["在應用與 MySQL 之間處理分片路由與管理", "壓縮影片", "推薦影片", "管理字幕"], 0, "應用程式不必自己知道資料在哪個分片。"],
-    ["Google Global Cache 放在哪裡？", ["網路業者（ISP）的機房內", "使用者的手機裡", "海底電纜上", "YouTube 創作者家裡"], 0, "就近提供熱門內容，減少長距離傳輸。"]
+    ["為什麼影片要轉碼成多種版本？", ["配合不同裝置與網速選擇畫質", "讓每位觀眾取得不同的影片長度", "避免同一支影片被重複上傳多次", "讓搜尋系統能讀懂影片裡的內容"], 0, "自適應串流需要多種畫質版本。"],
+    ["Vitess 的作用是？", ["處理 MySQL 的分片路由與管理", "把上傳的影片轉成多種編碼格式", "在各地節點快取熱門的影片片段", "替每位使用者排序首頁推薦影片"], 0, "應用程式不必自己知道資料在哪個分片。"],
+    ["Google Global Cache 放在哪裡？", ["網路業者（ISP）的機房裡", "只在 Google 自己的資料中心", "使用者家中的無線分享器裡", "手機作業系統的共用儲存區"], 0, "就近提供熱門內容，減少長距離傳輸。"]
   ] },
 
 { id: "gdrive", g: "app", t: "Google Drive", en: "Google Drive & Docs", conf: "public",
@@ -6172,9 +6178,9 @@ RM.arch.push(
   nodes: ["sd-3", "be-3", "fe-3", "cloud-2"], stack: ["ch-18", "ch-21"],
   src: [["A peek behind Colossus", "https://cloud.google.com/blog/products/storage-data-transfer/a-peek-behind-colossus-googles-file-system"], ["Drive API：上傳檔案", "https://developers.google.com/drive/api/guides/manage-uploads"], ["Google 資料中心如何儲存資料", "https://datacenters.google/discovering-data-centers/how-does-storage-work-across-google-data-centers"], ["Yjs（CRDT）", "https://docs.yjs.dev/"]],
   q: [
-    ["操作轉換（OT）解決的問題是？", ["多人同時編輯時，並行操作要如何調整才能得到一致結果", "檔案壓縮", "密碼加密", "影片轉碼"], 0, "OT 轉換後到的操作，讓所有人的文件收斂一致。"],
-    ["大檔案上傳中斷後可以從斷點繼續，靠的是？", ["可續傳上傳協定", "重新整理頁面", "清除快取", "改用較短的檔名"], 0, "用戶端詢問伺服器已接收的位元組數再續傳。"],
-    ["Colossus 和 GFS 的關係？", ["Colossus 是 GFS 的下一代", "兩者完全無關", "GFS 是 Colossus 的下一代", "Colossus 是文書軟體"], 0, "Google 官方說明 Colossus 是 GFS 的後繼系統。"]
+    ["操作轉換（OT）解決的問題是？", ["並行的編輯要如何調整才能一致", "如何把很大的文件壓縮後再傳送", "如何讓沒有權限的人看不到文件", "如何讓多人輪流取得編輯的權利"], 0, "OT 轉換後到的操作，讓所有人的文件收斂一致。"],
+    ["大檔案上傳中斷後可以從斷點繼續，靠的是？", ["可續傳上傳：查詢已收到的位置", "重新上傳：伺服器再刪除重複檔案", "快照上傳：先把檔案轉成圖片格式", "平行上傳：同時送出多份完整檔案"], 0, "用戶端詢問伺服器已接收的位元組數再續傳。"],
+    ["Colossus 和 GFS 的關係？", ["Colossus 是 GFS 的後繼系統", "GFS 建立在 Colossus 的上層", "兩者分別保存照片與文件內容", "Colossus 是 GFS 的備份副本"], 0, "Google 官方說明 Colossus 是 GFS 的後繼系統。"]
   ] },
 
 { id: "claude", g: "app", t: "Claude", en: "Claude (Anthropic)", conf: "partial",
@@ -6219,9 +6225,9 @@ RM.arch.push(
   nodes: ["ai-4", "be-1", "sec-1"], stack: ["ch-31", "ch-32"],
   src: [["Using the Messages API", "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"], ["Context windows", "https://platform.claude.com/docs/en/build-with-claude/context-windows"], ["Tool use", "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"], ["Model Context Protocol", "https://modelcontextprotocol.io/"], ["Claude's Constitution", "https://www.anthropic.com/constitution"], ["Responsible Scaling Policy", "https://www.anthropic.com/responsible-scaling-policy"]],
   q: [
-    ["Messages API 為什麼每次都要送完整對話歷史？", ["API 預設無狀態，伺服器不保存對話", "因為模型每天重新訓練", "為了讓回答變長", "因為歷史會被刪除"], 0, "對話狀態由呼叫端管理。"],
-    ["Claude 回傳 tool_use 後，誰執行工具？", ["你的應用程式（用戶端工具），或 Anthropic 執行的伺服器工具", "模型自己在你的電腦上執行", "瀏覽器自動執行", "沒有人執行"], 0, "工具呼叫是結構化請求，執行由應用或伺服器工具負責。"],
-    ["「上下文視窗」指的是？", ["模型一次生成時能參考的全部文字", "模型的訓練資料總量", "螢幕上的視窗大小", "API 的速率限制"], 0, "上下文視窗是工作記憶，與訓練資料不同。"]
+    ["Messages API 為什麼每次都要送完整對話歷史？", ["API 沒有狀態，不保存對話", "模型每次回答後都會重新訓練", "送完整歷史可以減少使用的 token", "伺服器用它來確認使用者的身分"], 0, "對話狀態由呼叫端管理。"],
+    ["Claude 回傳 tool_use 後，誰執行工具？", ["你的應用程式，或 Anthropic 的伺服器工具", "模型自己連線到你的電腦後直接執行工具", "收到回應的瀏覽器會自動執行對應的工具", "提供工具的廠商會主動連線到模型來執行"], 0, "工具呼叫是結構化請求，執行由應用或伺服器工具負責。"],
+    ["「上下文視窗」指的是？", ["模型一次能參考的全部內容", "模型訓練時讀過的全部資料", "模型每分鐘能處理的請求數", "模型能永久記住的使用者資料"], 0, "上下文視窗是工作記憶，與訓練資料不同。"]
   ] }
 );
 
@@ -10755,10 +10761,1071 @@ RM.agSafe = [
 ];
 RM.agTree = "my-project/\n  .claude/\n    skills/  # Claude Code 的專案 skills；許多其他工具使用 .agents/skills/\n      api-standards/  # 資料夾名稱要和 name 相同\n        SKILL.md  # 必要：name、description 與步驟\n        references/  # 選用：需要時才讀的細節\n        scripts/  # 選用：可執行的檢查\n        assets/  # 選用：範本";
 </script>
+<script>/* data/arch-app2.js：更多產品架構。dim 每句開頭的數字是 src 的順序（從 1 算），0 代表本站推論；model 是教學用的資料模型；facts 是 [文字, src 順序] */
+{
+const P = a => RM.arch.push(Object.assign({ g: "app" }, a));
+P({ id: "chatgpt", t: "ChatGPT", en: "OpenAI ChatGPT", conf: "official",
+  s: "對話式 AI 助理。難處有兩個：GPU 推論又慢又貴，而且每位使用者的對話紀錄都要長期保存、隨時能讀回。",
+  layers: [["用戶端", ["Web", "iOS／Android", "桌面 App"]], ["入口", ["登入與額度", "內容安全檢查", "串流輸出"]], ["應用服務", ["對話", "記憶與檔案", "工具呼叫", "語音"]], ["推論", ["排程與批次", "模型伺服器（GPU）"]], ["資料", ["PostgreSQL", "Habitat（Cosmos DB）", "Valkey 快取"]]],
+  parts: [["對話服務", "把這次輸入、歷史訊息與系統提示組成模型看得懂的上下文，再送去推論。"], ["推論叢集", "在 GPU 上逐個產生 token；同時處理很多請求才划算，所以排程與批次很重要。"], ["PostgreSQL", "單一主庫負責寫入，約 50 個分布在多個區域的唯讀副本負責讀取。"], ["Habitat", "OpenAI 自己的儲存服務層，底層是 Azure Cosmos DB，前面放 Valkey 快取。"], ["語音收發器", "用 Go 與 Pion 寫成，把瀏覽器或 App 的 WebRTC 音訊接到後端模型。"]],
+  flow: { t: "送出一則訊息", steps: ["用戶端把訊息送到後端，服務先確認登入狀態、額度與安全規則。", "讀出這個對話的歷史訊息，組成上下文；太長時需要截斷或摘要。", "請求排進推論佇列，和其他請求一起進入 GPU 批次。", "模型每產生一小段文字就往回送，畫面邊收邊顯示。", "模型若要求使用工具，後端執行工具，把結果放回上下文後繼續產生。", "完整回覆寫入儲存層，並更新對話列表與快取。"] },
+  keys: [["讀多寫少時，單一主庫可以撐很久", "只要把讀取分給副本、把連線交給連線池，再把寫入量大的功能搬去可以分片的系統，就能延後分片主庫。"], ["快取擊穿", "熱門資料的快取同時失效時，大量請求會一起打到資料庫。OpenAI 用鎖（租約）讓只有一個請求去補資料，其他的等待。"], ["語音不能走一般請求", "人說話時停頓超過幾百毫秒就會覺得卡，所以語音用 WebRTC 傳輸，它能容忍掉包並持續雙向傳送。"]],
+  dim: {
+    fe: ["0|各平台共用同一組後端 API，文字以串流方式逐段顯示，畫面要能中途停止與重新產生。", "3|即時語音在瀏覽器與 App 端使用 WebRTC。"],
+    be: ["2|儲存服務層原本用 Python 撰寫，後來改用 Rust。", "3|語音收發服務用 Go 與 Pion 撰寫，跑在 Kubernetes 上。", "0|產品服務（對話、檔案、帳務）和 GPU 推論分開部署，兩邊的擴充速度與成本差很多。"],
+    db: ["1|PostgreSQL 採單一主庫加上約 50 個跨區唯讀副本，每秒處理數百萬次查詢。", "2|對話等大量資料放在 Habitat，底層是 Azure Cosmos DB，超過 500 PB、分布 40 個區域。"],
+    conn: ["1|PostgreSQL 前面用 PgBouncer 共用連線，建立連線的時間從約 50 ms 降到 5 ms。", "3|語音使用 WebRTC。", "0|文字回覆適合用 SSE 或串流 HTTP，因為主要是伺服器單向往下送。"],
+    cache: ["2|Valkey 作為旁路快取，資料變更時由 CDC 事件讓快取失效。", "1|快取沒命中時以鎖限制只有一個請求回資料庫補資料。"],
+    async: ["2|資料變更以 CDC 事件送出，用來更新快取。", "0|標題產生、記憶整理、檔案解析適合放到背景工作，不擋住回覆。"],
+    scale: ["2|改寫儲存層後，讀取延遲中位數從約 120 ms 降到約 10 ms。", "1|把可以分片的大量寫入移出 PostgreSQL，主庫保留給難以搬移的資料。"],
+    sec: ["1|限制連線數與查詢逾時，避免單一功能拖垮主庫。", "0|對話屬於敏感資料，需要傳輸與靜態加密，並依使用者與組織隔離。"] },
+  model: [["Conversation", "id、user_id、title、updated_at", "依 user_id 分區，列出「我的對話」只查一個分區"], ["Message", "id、conversation_id、parent_id、role、content、created_at", "用 parent_id 形成樹，重新產生回覆時就是多一個分支"], ["File", "id、owner_id、object_key、status", "檔案本體在物件儲存，資料庫只存位置與處理狀態"]],
+  facts: [["PostgreSQL 以單一主庫加約 50 個唯讀副本服務 8 億使用者", 1], ["Habitat 服務超過 10 億使用者，資料量超過 500 PB", 2], ["讀取延遲中位數從約 120 ms 降到約 10 ms", 2]],
+  labs: ["用 SSE 做一個會逐字顯示的聊天頁，並支援「停止產生」。", "設計 Conversation 與 Message 的資料表，讓使用者能編輯舊訊息並產生新分支。", "模擬 100 個請求同時遇到快取失效，比較有鎖與沒有鎖時打到資料庫的次數。"],
+  nodes: ["ai-4", "db-4", "be-4", "sd-3"], stack: ["ch-32", "ch-14", "ch-15"],
+  src: [["OpenAI：Scaling PostgreSQL（2026）", "https://openai.com/index/scaling-postgresql"], ["OpenAI：Scaling storage for one billion users, part two（2026）", "https://openai.com/index/scaling-storage-one-billion-users-part-two"], ["OpenAI：Delivering low-latency voice AI at scale", "https://openai.com/blog/delivering-low-latency-voice-ai-at-scale"], ["OpenAI：Scaling storage for one billion users, part one（2026）", "https://openai.com/index/scaling-storage-one-billion-users-part-one"]],
+  q: [["熱門資料的快取剛失效，1,000 個請求同時沒命中。哪個做法最能保護資料庫？", ["只讓拿到鎖的請求回資料庫，其餘等待快取補好", "把快取期限調成一樣長，讓所有資料一起更新重算", "讓每個請求都直接查唯讀副本，並各自寫回快取", "把連線池上限調高到 1,000，讓所有查詢同時執行"], 0, "重點是讓同一份資料只被重新計算一次。調高連線數或改查副本，仍然是 1,000 次重複查詢。"],
+    ["為什麼 PgBouncer 這類連線池能讓 PostgreSQL 撐更久？", ["它讓大量用戶端共用少量資料庫連線", "它會把常用的查詢結果存在記憶體裡", "它把寫入平均分散到多個主要資料庫", "它會自動替慢查詢建立適合的新索引"], 0, "PostgreSQL 每條連線都要佔用一個行程與記憶體。連線池不快取結果，也不分散寫入。"],
+    ["單一主庫的架構最先遇到哪一種瓶頸？", ["寫入量超過一台主庫能處理的上限", "唯讀查詢量超過所有副本的總能力", "跨區使用者讀到離自己最近的副本", "應用伺服器的數量多於副本的數量"], 0, "讀取可以靠增加副本解決，寫入只能進主庫，所以要把大量寫入搬到可以分片的系統。"]] });
+
+P({ id: "gemini", t: "Gemini", en: "Google Gemini", conf: "public",
+  s: "Google 的多模態 AI 助理與模型 API。特點是自家 TPU 訓練與推論、超長上下文，以及語音和影像的即時對話。",
+  layers: [["用戶端", ["Gemini App", "Web", "Workspace 側邊欄", "開發者 SDK"]], ["API", ["generateContent", "Interactions API", "Live API"]], ["脈絡管理", ["對話狀態", "上下文快取", "搜尋與工具"]], ["模型", ["稀疏 MoE Transformer", "Pathways 排程"]], ["硬體", ["TPU Pod", "資料中心網路"]]],
+  parts: [["Interactions API", "伺服器保存上一輪狀態，下一輪只要帶上前一次互動的 ID。"], ["Live API", "有狀態的長連線，持續送入語音並收到語音回覆。"], ["上下文快取", "重複的長前綴（例如同一份文件）不用每次重新計算。"], ["稀疏 MoE 模型", "每個 token 只啟用部分專家參數，總容量大但單次運算量較小。"], ["Pathways", "用一個控制端管理成千上萬顆 TPU 的分散式執行系統。"]],
+  flow: { t: "一次即時語音對話", steps: ["用戶端向後端取得短期權杖，避免把長期金鑰放在 App。", "開啟 Live API 的 WebSocket 連線並送出設定。", "麥克風音訊切成小段，以 16 kHz PCM 持續送出。", "模型判斷使用者說完或插話，開始或中斷回覆。", "模型以 24 kHz PCM 回傳語音，用戶端邊收邊播。", "需要查資料時，模型要求呼叫工具，用戶端或後端執行後回傳結果。"] },
+  keys: [["無狀態與有狀態 API", "無狀態 API 每次要送完整歷史，容易擴充與除錯；有狀態 API 省流量，但伺服器要保存並管理狀態的期限。"], ["MoE 為什麼划算", "把模型分成很多專家，每個 token 只走其中幾個，所以能力和單次計算成本可以分開成長。"], ["輸入與輸出的取樣率不同", "語音辨識 16 kHz 就夠用，播放要好聽則用 24 kHz，前端要分別處理。"]],
+  dim: {
+    fe: ["0|App、Web 與 Workspace 側邊欄共用後端能力，差別在可以使用的脈絡（信件、文件、螢幕）。", "1|Live API 的用戶端要自己處理 PCM 音訊的擷取與播放。"],
+    be: ["3|模型是稀疏混合專家（MoE）Transformer，原生支援文字、影像與聲音。", "4|Google 用 Pathways 訓練與服務 Gemini，由單一控制端協調大量 TPU。"],
+    db: ["0|App 的對話紀錄推測放在 Google 內部的 Spanner 或 Bigtable，官方沒有說明。", "2|Interactions API 由伺服器保存互動狀態，用 previous_interaction_id 接續。"],
+    conn: ["1|Live API 使用有狀態的 WebSocket（WSS），輸入 16 kHz、輸出 24 kHz 的 PCM。", "5|一般文字串流 streamGenerateContent 使用 SSE。"],
+    cache: ["6|Gemini 2.5 之後預設啟用隱含快取，重複的前綴會自動享有折扣。", "0|要提高命中率，把固定內容放前面、把每次不同的問題放最後。"],
+    async: ["0|長時間的研究或影片理解適合做成背景工作，完成後再通知，而不是讓連線一直開著。"],
+    scale: ["3|2.5 系列以多個 8,960 顆晶片的 TPUv5p Pod 訓練，分布在多個資料中心。", "0|推論端以地區分流，並用不同大小的模型分擔簡單與困難的問題。"],
+    sec: ["5|可以建立短期權杖給用戶端使用，長期金鑰只留在伺服器。", "0|模型能讀信件與文件時，要沿用原本的存取權限，不能讓模型看到使用者看不到的資料。"] },
+  model: [["Interaction", "id、previous_id、model、input、output、expires_at", "用 previous_id 串成鏈，過期後整條清除"], ["CachedPrefix", "hash、model、token_count、ttl", "以內容雜湊查找，模型不同就不能共用"], ["LiveSession", "id、user_id、state、last_audio_at", "狀態放在處理連線的機器上，斷線後用工作階段 ID 恢復"]],
+  facts: [["Gemini 2.5 是稀疏 MoE Transformer，以 TPUv5p 訓練", 3], ["Live API 輸入 16 kHz、輸出 24 kHz PCM", 1], ["Pathways 是 Google 訓練與服務 Gemini 的執行系統", 4]],
+  labs: ["用 Gemini API 做一個串流聊天，記錄第一個字出現的時間。", "把同一份長文件放在提示的開頭與結尾，比較快取命中的 token 數。", "畫出 Live API 斷線重連的狀態圖，標出音訊緩衝該怎麼處理。"],
+  nodes: ["ai-3", "ai-4", "api-2", "hpc-3"], stack: ["ch-32", "ch-13"],
+  src: [["Gemini Live API 文件", "https://ai.google.dev/gemini-api/docs/live-api?hl=en"], ["Gemini API：Interactions 與快取文件", "https://ai.google.dev/gemini-api/docs/caching?hl=en"], ["Gemini 2.5 技術報告（2025）", "https://storage.googleapis.com/deepmind-media/gemini/gemini_v2_5_report.pdf"], ["Google Cloud：Cloud Pathways GA（2026）", "https://cloud.google.com/blog/topics/ai-infrastructure/cloud-pathways-a-distributed-ml-runtime-is-ga?hl=en"], ["Gemini API 參考", "https://aistudio.google.com/api-reference"], ["Gemini API：上下文快取", "https://ai.google.dev/gemini-api/docs/generate-content/caching"]],
+  q: [["稀疏 MoE 模型如何同時做到容量大與單次成本低？", ["每個 token 只啟用一部分專家的參數", "把所有參數壓縮成更低精度後再相加", "讓多個小模型各自回答，再投票決定", "只在訓練時用大模型，推論改用快取"], 0, "MoE 用路由器替每個 token 選出少數專家。量化、投票與快取是別的技巧。"],
+    ["要提高提示快取命中率，內容該怎麼排？", ["固定的規則與文件放前面，問題放後面", "使用者的問題放前面，固定文件放後面", "把規則與問題逐句交錯，平均分散位置", "每次隨機調整段落順序，避免內容重複"], 0, "快取比對的是開頭相同的部分，一旦前面有任何不同，後面就全部要重算。"],
+    ["手機 App 直接連 Live API，哪種認證方式較安全？", ["後端簽發短期權杖，App 用它連線", "把長期金鑰混淆後打包在 App 裡", "把金鑰放在遠端設定，啟動時下載", "讓使用者在登入畫面自己輸入金鑰"], 0, "任何送到用戶端的長期金鑰都能被取出。短期權杖外洩時，影響的時間與範圍都很小。"]] });
+
+P({ id: "cloudflare", t: "Cloudflare", en: "Cloudflare", conf: "official",
+  s: "全球邊緣網路，提供 CDN、DDoS 防護、DNS 與無伺服器運算。使用者的請求會先到最近的節點，再決定要不要回到原站。",
+  layers: [["使用者", ["瀏覽器", "App", "攻擊流量"]], ["邊緣入口", ["Anycast IP", "BGP", "TLS 終止"]], ["安全", ["DDoS 清洗", "WAF", "機器人偵測"]], ["運算與快取", ["Pingora", "Tiered Cache", "Workers"]], ["資料", ["Quicksilver", "KV", "Durable Objects", "R2"]], ["原站", ["客戶伺服器"]]],
+  parts: [["Anycast", "全球節點公告同一組 IP，網路路由會把使用者帶到較近的節點。"], ["Pingora", "用 Rust 寫的代理框架，負責和原站的連線與快取。"], ["Quicksilver", "把客戶設定在幾秒內同步到全球每台機器的鍵值儲存。"], ["Workers", "以 V8 isolate 執行客戶程式，啟動比容器快很多。"], ["Durable Objects", "每個物件只有一個執行緒並帶有自己的 SQLite，適合需要強一致的協調工作。"]],
+  flow: { t: "讀取一張圖片", steps: ["瀏覽器查 DNS，得到 Anycast IP。", "BGP 把封包送到較近的 Cloudflare 節點，在那裡完成 TLS。", "先經過 DDoS 與 WAF 規則，擋掉惡意流量。", "查本地快取；沒有就問上層快取節點。", "上層也沒有，才由 Pingora 用重複使用的連線向原站要資料。", "內容存進兩層快取並回給使用者。"] },
+  keys: [["Anycast 對抗 DDoS", "攻擊流量會被分散到各地節點，沒有單一地點要承受全部流量。"], ["分層快取", "讓很多邊緣節點共用少數上層節點，原站只會收到上層節點的請求，命中率更高。"], ["isolate 與容器", "isolate 在同一個行程中隔離很多客戶，省下啟動作業系統的時間，但能用的系統功能也比較少。"]],
+  dim: {
+    fe: ["0|客戶用儀表板、API 或 Terraform 改設定；一般使用者感覺不到它的存在。"],
+    be: ["2|Pingora 是自製的 Rust 代理，每天處理超過 1 兆個請求，CPU 與記憶體約為舊系統的三分之一。", "4|Workers 在 V8 isolate 裡執行客戶程式，不需要為每個客戶啟動容器。"],
+    db: ["3|設定資料放在 Quicksilver，每台邊緣機器都有本地副本可讀。", "5|KV 的資料存在少數中心，再快取到各邊緣節點，屬於最終一致。", "6|Durable Objects 單執行緒、強一致，每個物件附帶 SQLite，最多 10 GB。"],
+    conn: ["1|用 Anycast 與 BGP 把使用者導到較近的節點。", "2|Pingora 讓所有執行緒共用連線池，減少對原站重新建立 TCP 與 TLS。"],
+    cache: ["7|Tiered Cache 把節點分成下層與上層，只有上層會向原站要資料。", "0|快取鍵預設依網址決定，加上語言或裝置會讓命中率下降，要小心設計。"],
+    async: ["3|客戶修改設定後，由 Quicksilver 在幾秒內推送到全球。", "0|存取紀錄與分析用非同步管線處理，不能拖慢請求。"],
+    scale: ["1|每個節點都能執行所有服務，某個節點故障時，路由會把流量移到其他節點。"],
+    sec: ["1|DDoS 防護、WAF 與快取都在同一個節點上完成，不用繞到別處。", "2|用 Rust 撰寫代理，可以減少 C 語言常見的記憶體安全問題。"] },
+  model: [["Zone", "id、domain、plan、owner_id", "設定的最上層；所有規則都掛在 zone 底下"], ["Rule", "zone_id、priority、expression、action", "要在每次請求讀取，所以需要全球本地副本"], ["CacheEntry", "cache_key、headers、body、expires_at", "依鍵做雜湊，分配到節點內某一台機器"]],
+  facts: [["Pingora 每天處理超過 1 兆個請求", 2], ["Pingora 的 CPU 與記憶體用量約為舊代理的三分之一", 2], ["單一 Durable Object 最多存 10 GB", 6]],
+  labs: ["用 Workers 寫一個會快取 API 回應 60 秒的小服務，觀察 cf-cache-status 標頭。", "比較 KV 與 Durable Objects 做計數器的結果，說明為什麼其中一個會漏算。", "用 traceroute 從兩個網路查同一個 Anycast IP，比較路徑。"],
+  nodes: ["net-4", "net-3", "cloud-4", "perf-4"], stack: ["ch-21", "ch-36"],
+  src: [["Cloudflare：CDN 參考架構", "https://developers.cloudflare.com/reference-architecture/architectures/cdn"], ["Cloudflare：How we built Pingora", "https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet"], ["Cloudflare：Introducing Quicksilver", "https://blog.cloudflare.com/introducing-quicksilver-configuration-distribution-at-internet-scale"], ["Cloudflare：How Workers works", "https://developers.cloudflare.com/workers/reference/how-workers-works"], ["Cloudflare：How KV works", "https://developers.cloudflare.com/kv/concepts/how-kv-works"], ["Cloudflare：What are Durable Objects", "https://developers.cloudflare.com/durable-objects/concepts/what-are-durable-objects"], ["Cloudflare：Tiered Cache", "https://developers.cloudflare.com/cache/how-to/tiered-cache"]],
+  q: [["多人同時編輯的房間需要正確的先後順序，該選哪個？", ["Durable Objects，每個房間對應一個物件", "KV，每次編輯都覆寫同一個鍵的內容", "快取，把房間狀態放進邊緣的快取回應", "R2，每次編輯後都上傳整份房間檔案"], 0, "Durable Object 只有一個執行緒，天然會排出先後。KV 是最終一致，同時寫入會互相蓋掉。"],
+    ["Anycast 為什麼有助於抵擋大規模 DDoS？", ["攻擊流量會分散到世界各地的節點", "攻擊者無法得知網站使用的 IP 位址", "所有流量會集中到最大的一個機房", "DNS 會替每位使用者換一組新的 IP"], 0, "IP 是公開的，但不同來源的封包會進到不同節點，每個節點只要承受一部分。"],
+    ["開啟 Tiered Cache 之後，原站會有什麼變化？", ["收到的回源請求變少，因為由上層統一取回", "收到的回源請求變多，因為每層都會來取一次", "完全不再收到請求，因為內容永久存在邊緣", "請求量不變，只是改由使用者直接連到原站"], 0, "很多下層節點共用同一份上層快取，所以同一個檔案只需向原站要一次。"]] });
+}
+/* 即時通訊與社群 */
+{
+const P = a => RM.arch.push(Object.assign({ g: "app" }, a));
+P({ id: "messenger", t: "Messenger", en: "Facebook Messenger", conf: "official",
+  s: "Meta 的即時通訊 App。它的演進很值得看：從「每次開啟都重新拉資料」改成「伺服器維護有序的更新佇列」，後來又把預設改成端對端加密。",
+  layers: [["用戶端", ["iOS（LightSpeed）", "Android", "Web"]], ["本機資料", ["SQLite", "加密金鑰"]], ["連線", ["MQTT 長連線", "推播通知"]], ["訊息服務", ["Iris 有序佇列", "收件匣", "Labyrinth 備份"]], ["儲存", ["MyRocks（MySQL）", "快閃儲存"]]],
+  parts: [["MQTT", "輕量的發布訂閱協定，標頭小、省電，適合手機長時間保持連線。"], ["Iris", "每位使用者有一條有序的更新佇列，裝置記住自己讀到哪裡。"], ["MyRocks", "把 RocksDB 當成 MySQL 的儲存引擎，壓縮率高、適合大量寫入。"], ["LightSpeed", "iOS 版重寫計畫，畫面直接讀本機 SQLite，由伺服器同步資料。"], ["Labyrinth", "讓端對端加密的歷史訊息能備份在伺服器，但伺服器讀不到內容。"]],
+  flow: { t: "傳送一則訊息", steps: ["App 先把訊息寫進本機 SQLite，畫面立刻顯示「傳送中」。", "以對方裝置的金鑰加密，再經由長連線送出。", "伺服器把加密後的訊息放進收件人的有序佇列並持久化。", "收件人在線上就直接推送差異；離線則送出推播通知。", "收件裝置解密、寫入本機資料庫，並回報讀到的佇列位置。", "寄件者收到已送達與已讀狀態。"] },
+  keys: [["快照加差異", "第一次載入取得完整快照，之後只取佇列中較新的更新。斷線重連時，從上次的位置繼續拿就好。"], ["本機資料庫為主", "畫面只讀本機資料，網路負責同步。開啟速度快，離線也能看。"], ["端對端加密的代價", "伺服器讀不到內容，所以搜尋、備份與多裝置同步都要重新設計。"]],
+  dim: {
+    fe: ["4|iOS 版重寫後，核心程式碼從約 170 萬行減到 36 萬行，畫面以本機 SQLite 為資料來源。"],
+    be: ["2|Iris 是有序的更新佇列，同時供應裝置端與儲存端使用。"],
+    db: ["3|訊息儲存從 HBase 遷移到 MyRocks（MySQL 加 RocksDB），並改用快閃儲存。", "4|裝置端使用 SQLite。"],
+    conn: ["1|2011 年推出時採用 MQTT 維持長連線，降低耗電與延遲。", "0|App 被系統關閉後，要靠 APNs 或 FCM 推播喚醒。"],
+    cache: ["2|近期更新放在記憶體中的佇列，較舊的訊息才從磁碟讀取。", "0|裝置端的 SQLite 本身就是最有效的快取。"],
+    async: ["2|佇列為每個消費者保留各自的讀取位置，互不影響。"],
+    scale: ["3|遷移時採雙寫與逐批搬移，使用者不需要停機。", "0|依使用者分片，因為幾乎所有查詢都是「我的對話」。"],
+    sec: ["5|2023 年底起，一對一訊息與通話預設端對端加密。", "6|Labyrinth 讓加密的訊息紀錄可以備份在伺服器；1.1 版改善了備份的可靠性。"] },
+  model: [["Thread", "id、type、last_activity_at", "成員另外存一張表，方便由使用者反查對話"], ["Message", "thread_id、message_id、sender_id、ciphertext、ts", "依 thread_id 分區、依時間排序，往上捲時做範圍讀取"], ["SyncCursor", "user_id、device_id、last_seq", "每台裝置各自前進，新裝置從快照開始"]],
+  facts: [["iOS 核心程式碼從約 170 萬行減到 36 萬行", 4], ["訊息儲存由 HBase 遷移到 MyRocks", 3], ["2023 年底開始預設端對端加密", 5]],
+  labs: ["用 SQLite 做一個離線也能開啟的聊天列表，再用 last_seq 同步差異。", "模擬斷線 5 分鐘後重連，比較全量重抓與差異同步的資料量。", "寫出「傳送中、已送出、已送達、已讀」的狀態轉換表。"],
+  nodes: ["net-2", "db-4", "mobile-2", "sec-2"], stack: ["ch-10", "ch-14", "ch-20"],
+  src: [["Meta：Building Facebook Messenger（2011）", "https://engineering.fb.com/2011/08/12/android/building-facebook-messenger"], ["Meta：Building mobile-first infrastructure for Messenger（2014）", "https://engineering.fb.com/2014/10/09/production-engineering/building-mobile-first-infrastructure-for-messenger"], ["Meta：Migrating Messenger storage（2018）", "https://engineering.fb.com/2018/06/26/core-infra/migrating-messenger-storage-to-optimize-performance"], ["Meta：Project LightSpeed（2020）", "https://engineering.fb.com/2020/03/02/data-infrastructure/messenger"], ["Meta：Building end-to-end security for Messenger（2023）", "https://engineering.fb.com/2023/12/06/security/building-end-to-end-security-for-messenger"], ["Meta：Labyrinth 1.1（2026）", "https://engineering.fb.com/2026/05/11/security/labyrinth-1-1-end-to-end-encrypted-e2ee-backups-more-reliable"]],
+  q: [["手機斷線 10 分鐘後重連，「快照加差異」的做法會怎麼同步？", ["從上次讀到的佇列位置，取得之後的更新", "重新下載完整收件匣，再覆蓋本機的資料", "請每位聯絡人的裝置把漏掉的訊息重傳", "只下載未讀數量，等使用者點開才同步"], 0, "裝置記住讀取位置，伺服器只送較新的更新。重抓整個收件匣正是這個設計要避免的事。"],
+    ["畫面只讀本機 SQLite，最主要的好處是什麼？", ["開啟時不必等網路，離線也能看到內容", "伺服器不需要再保存任何使用者的訊息", "不同裝置之間不會再有資料不同的問題", "訊息內容會自動變成端對端加密的狀態"], 0, "本機優先解決的是速度與離線問題，多裝置同步與加密要另外處理。"],
+    ["改成端對端加密後，哪個功能最需要重新設計？", ["由伺服器搜尋全部訊息內容的功能", "顯示對方是否正在線上的狀態功能", "把訊息依照時間先後排序顯示功能", "計算每個對話未讀訊息數量的功能"], 0, "伺服器只看到密文，無法建立內容索引，搜尋要移到裝置端。在線狀態、時間與數量不需要讀內容。"]] });
+
+P({ id: "wechat", t: "微信（WeChat）", en: "WeChat／Weixin", conf: "public",
+  s: "騰訊的超級 App，結合聊天、朋友圈、小程式與支付。後端以 C++ 為主，用自製的序號產生器和 Paxos 儲存來保證訊息不漏、不亂。",
+  layers: [["用戶端", ["iOS／Android", "桌面版", "小程式"]], ["接入層", ["長連線", "短連線"]], ["邏輯層", ["訊息", "朋友圈", "群組", "小程式服務"]], ["序號與儲存", ["seqsvr", "PaxosStore"]], ["本機", ["WCDB（SQLite）"]]],
+  parts: [["接入層", "長連線負責推送與聊天，短連線負責一次性的請求。"], ["Svrkit", "自製的 C++ RPC 框架，上千種服務之間用它互相呼叫。"], ["seqsvr", "為每位使用者產生遞增的 64 位元序號，用來同步訊息。"], ["PaxosStore", "用 Paxos 在多個機房間保持一致的儲存系統，微信支付也有使用。"], ["WCDB", "建立在 SQLite 上的行動資料庫，支援加密與多執行緒讀取，已經開源。"]],
+  flow: { t: "群組訊息送達每個人", steps: ["寄件者經由長連線把訊息送到接入層，再轉給邏輯層。", "邏輯層檢查是否為好友、是否被封鎖，並做垃圾訊息判斷。", "替每位收件人向 seqsvr 取得新序號。", "把訊息寫進每位收件人的收件箱（寫入擴散）。", "通知在線的收件人有新序號。", "用戶端帶著手上的最大序號來拉取，取得之後的全部訊息。"] },
+  keys: [["用序號同步", "用戶端只要記住最大序號，就能知道漏了什麼。比用時間可靠，因為各台機器的時鐘不會完全一致。"], ["寫入擴散", "每人一份收件箱，讀取時很簡單。群組人數有上限，所以寫入量可以控制。"], ["過載保護", "服務很多層時，一個使用者請求只要有一次被拒絕就白做了。DAGOR 依使用者與業務的優先度，在入口一致地拒絕。"]],
+  dim: {
+    fe: ["6|手機端用 WCDB 存取訊息，它以 SQLite 為基礎並支援加密。", "0|小程式在雙執行緒容器中執行：畫面與邏輯分開，避免第三方程式直接操作畫面。"],
+    be: ["1|後端分成接入、邏輯、儲存三層，用 C++ 與自製的 Svrkit RPC。", "5|微服務超過 3,000 個，靠 DAGOR 做一致的過載控制。"],
+    db: ["2|PaxosStore 在多機房間用 Paxos 保持一致，支援鍵值、佇列等多種資料結構。"],
+    conn: ["1|長連線傳聊天與通知，短連線處理一般請求。", "0|手機網路切換時要快速重連並補拉訊息，所以推送可以遺失，拉取才是準則。"],
+    cache: ["0|近期訊息放在記憶體型儲存，較舊的內容由手機自己保存。", "3|seqsvr 把目前序號放在記憶體，只在每前進一大段時才寫入磁碟。"],
+    async: ["0|朋友圈的可見名單與通知適合用佇列慢慢處理，發文者不用等待。"],
+    scale: ["3|序號每次預留 10,000 個，磁碟寫入從每秒 10^7 次降到 10^3 次。", "2|多機房同時服務，單一機房故障時不會遺失已確認的寫入。"],
+    sec: ["1|FastReject 讓過載的服務提早回絕，避免請求卡在佇列直到逾時。", "0|微信並未宣稱訊息採用端對端加密，伺服器有能力處理內容。"] },
+  model: [["Inbox", "user_id、seq、msg_id、from、body", "主鍵是（user_id, seq），拉取就是一次範圍查詢"], ["SeqAllocator", "user_section、max_seq", "很多使用者共用一個上限值，減少寫入次數"], ["Timeline", "owner_id、post_id、created_at", "朋友圈只給好友看，可以用寫入擴散"]],
+  facts: [["seqsvr 每次預留 10,000 個序號，寫入從每秒 10^7 次降到 10^3 次", 3], ["DAGOR 論文提到後端有超過 3,000 個微服務", 5], ["PaxosStore 的部分程式已開源", 4]],
+  labs: ["實作一個序號產生器：每次預留 1,000 個號碼，並在重新啟動後保證不重複。", "比較群組訊息的寫入擴散與讀取擴散，算出 500 人群組各需要多少次寫入。", "模擬一條三層的呼叫鏈，每層隨機拒絕 20%，計算整體成功率。"],
+  nodes: ["be-4", "sd-3", "rel-1", "db-4"], stack: ["ch-12", "ch-15", "ch-37"],
+  src: [["騰訊雲開發者社群：微信後台架構", "https://cloud.tencent.com/developer/article/2232218"], ["PaxosStore 論文（VLDB 2017）", "http://www.vldb.org/pvldb/vol10/p1730-lin.pdf"], ["微信序列號產生器 seqsvr", "https://cloud.tencent.com/developer/article/1352896"], ["PaxosStore 原始碼", "https://github.com/Tencent/paxosstore"], ["DAGOR：Overload Control for Scaling WeChat Microservices（SoCC 2018）", "https://portal.acm.org/doi/10.1145/3267809.3267823"], ["WCDB 原始碼", "https://github.com/Tencent/wcdb"]],
+  q: [["為什麼用每人遞增的序號來同步，而不是用訊息時間？", ["不同機器的時鐘有誤差，序號才能保證不漏", "時間佔用的空間比 64 位元序號還大許多", "時間欄位在資料庫中沒有辦法建立索引", "序號能讓伺服器不必再保存訊息的內容"], 0, "時鐘不同步時，較晚寫入的訊息可能帶有較早的時間，用戶端就會跳過它。"],
+    ["seqsvr 重新啟動後，為什麼序號會跳過一段？", ["直接從已預留的上限繼續，確保不重複", "重啟時會把所有使用者的序號一起歸零", "要等每台手機回報手上的最大序號才行", "會把沒用完的號碼送給其他使用者使用"], 0, "記憶體裡的目前值遺失了，只知道上限。從上限開始會浪費一些號碼，但保證遞增且不重複。"],
+    ["群組上限為 500 人時，為什麼寫入擴散仍然可行？", ["每則訊息的寫入次數有明確的上限", "每則訊息只需要寫入一次就能完成", "收件人讀取時要合併所有群組資料", "離線的成員不需要保存任何的資料"], 0, "最多寫 500 份，換來讀取時只查自己的收件箱。若是千萬粉絲的帳號，同樣的方法就不可行。"]] });
+
+P({ id: "tiktok", t: "TikTok", en: "TikTok", conf: "public",
+  s: "短影音平台，首頁幾乎全由推薦決定。關鍵在於：看影片的行為要很快影響下一支影片，而下一支影片必須在滑動前就已經下載好。",
+  layers: [["用戶端", ["影片播放器", "預先載入", "Lynx 頁面"]], ["分發", ["多家 CDN", "自適應碼率"]], ["推薦", ["召回", "預測", "排序", "規則"]], ["即時資料", ["Kafka 類佇列", "Flink", "Monolith 線上訓練"]], ["儲存", ["ByteGraph", "Abase", "物件儲存"]]],
+  parts: [["推薦系統", "從大量影片中選出候選，預測你會看完、按讚的機率後排序。"], ["Monolith", "字節跳動的推薦訓練系統，用無碰撞的嵌入表，並且持續用新資料更新模型。"], ["ByteGraph", "分散式圖資料庫，存放關注、按讚等關係。"], ["Abase", "相容 Redis 協定的大型鍵值儲存。"], ["Lynx", "跨平台介面框架，用在 TikTok Shop、直播等頁面。"]],
+  flow: { t: "滑到下一支影片", steps: ["App 手上已有推薦服務給的一小批影片清單。", "播放目前影片時，先下載後面幾支影片的開頭。", "手指一滑，立刻從本機緩衝開始播放。", "觀看時間、重播、滑走等事件批次送回伺服器。", "串流系統把事件變成特徵與訓練樣本，更新模型與使用者狀態。", "清單快用完時，App 帶著最新狀態再要下一批。"] },
+  keys: [["線上學習", "使用者興趣變化快，模型若一天才更新一次就會落後。持續訓練讓剛發生的行為很快有作用。"], ["預先載入", "滑動要立刻播放，所以要先下載。抓太多浪費流量，抓太少會卡，要依網速與滑動速度調整。"], ["多樣性規則", "只照分數排序會一直出現同類影片，所以排序後還要限制相似內容與作者。"]],
+  dim: {
+    fe: ["5|TikTok Shop、Creator Studio 與直播等頁面使用自家的跨平台框架 Lynx。", "5|播放器用 TLadder 等自適應碼率方法，在畫質與卡頓間取捨。"],
+    be: ["4|字節跳動的後端大量使用 Go 微服務，RPC 框架 Kitex 已經開源。", "7|推薦流程包含選出候選、預測、排序、相似度檢查與規則。"],
+    db: ["2|字節跳動用 ByteGraph 處理圖資料（論文未逐一說明 TikTok 的使用範圍）。", "3|Abase 是相容 Redis 協定的鍵值儲存，用在推薦、搜尋等線上服務。"],
+    conn: ["0|清單與互動用 HTTP 請求；直播聊天室與私訊才需要長連線。", "6|影片由多家 CDN 傳送，可以在同一家或不同家之間切換。"],
+    cache: ["0|影片依熱度放在 CDN 的不同層；用戶端還會快取接下來幾支的開頭。"],
+    async: ["1|Monolith 以串流方式把使用者行為變成訓練資料，持續更新線上模型。", "8|字節跳動用 Flink SQL 處理推薦特徵。"],
+    scale: ["3|Abase 部署超過 5 萬台伺服器，總量約每秒 100 億次查詢（字節跳動整體）。"],
+    sec: ["9|美國使用者流量在 2022 年移到 Oracle Cloud。", "0|上傳內容要先經過自動審核，再視風險轉給人工。"] },
+  model: [["Video", "id、author_id、duration、renditions、status", "審核狀態決定能不能進入推薦候選"], ["Interaction", "user_id、video_id、watch_ms、action、ts", "只新增不修改的事件流，寫入佇列後再彙整"], ["Follow", "from_id、to_id、ts", "圖的邊；兩個方向各存一份，查粉絲與查關注都快"]],
+  facts: [["Abase 部署超過 5 萬台伺服器，總量約每秒 100 億次查詢（字節跳動整體）", 3], ["美國流量於 2022 年移到 Oracle Cloud", 9], ["推薦訊號包含互動、影片資訊、裝置與帳號設定", 10]],
+  labs: ["做一個垂直滑動的播放器，預先載入下一支影片，並量測滑動到播放的時間。", "設計觀看事件的格式，要能算出完播率與重播次數。", "寫一個排序後處理：同一作者在 10 支影片中最多出現 2 次。"],
+  nodes: ["ai-2", "data-3", "mobile-3", "sd-4"], stack: ["ch-15", "ch-20", "ch-41"],
+  src: [["Monolith 論文（arXiv 2209.07663）", "https://arxiv.org/abs/2209.07663"], ["ByteGraph 論文（VLDB 2022）", "https://www.vldb.org/pvldb/vol15/p3306-li.pdf"], ["火山引擎開發者社群：Abase", "https://developer.volcengine.com/articles/7316457082889175077"], ["CloudWeGo Kitex", "https://github.com/cloudwego/kitex"], ["TikTok for Developers：影音與 Lynx 技術分享", "https://developers.tiktok.com/blog/developers-stanford-digital-innovation"], ["TikTok 多 CDN 研究（ACM 2026）", "https://dl.acm.org/doi/abs/10.1145/3808661"], ["TikTok 透明度中心：推薦系統", "https://www.tiktok.com/safety/en/transparency/recommendation-system"], ["火山引擎開發者社群：Flink SQL 推薦特徵", "https://developer.volcengine.com/articles/7125350561934737445"], ["TikTok Newsroom：美國資料治理（2022）", "https://newsroom.tiktok.com/en-us/delivering-on-our-us-data-governance"], ["TikTok Newsroom：How TikTok recommends videos", "https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you"]],
+  q: [["短影音推薦特別需要線上學習，主要原因是什麼？", ["新影片和使用者的興趣變化得很快", "影片檔案太大，無法在離線時處理", "離線訓練的模型不能部署到伺服器", "線上學習可以完全省去排序的步驟"], 0, "資料的時效決定推薦效果。離線模型照樣可以部署，只是反應較慢。"],
+    ["使用者滑得很快又用行動網路，預先載入該怎麼調整？", ["只抓後面幾支影片開頭的一小段", "把後面十支影片都完整下載下來", "關閉預先載入，滑到才開始下載", "全部改抓最高畫質，避免重新下載"], 0, "滑得快代表多數影片看不完，抓開頭就能立刻播放，也不會浪費太多流量。"],
+    ["排序模型已經給每支影片打分，為什麼還需要後面的規則？", ["避免連續出現過於相似的影片或作者", "模型只能處理文字，無法給影片打分", "規則可以取代候選階段，減少計算量", "分數高低和使用者的興趣完全沒關係"], 0, "模型逐支評分，看不到整個清單的重複程度，所以要在組成清單時補上多樣性與安全規則。"]] });
+
+P({ id: "x", t: "X（Twitter）", en: "X, formerly Twitter", conf: "official",
+  s: "以公開短文為主的社群平台。最經典的系統設計題就來自這裡：一個人發文，要怎麼讓幾千萬個追蹤者馬上看到？",
+  layers: [["用戶端", ["Web", "iOS／Android"]], ["API 與組裝", ["Home Mixer", "搜尋", "通知"]], ["推薦", ["Thunder／圖關係候選", "Phoenix 排序"]], ["快取", ["Haplo 時間軸快取"]], ["儲存", ["Manhattan", "分片 MySQL", "物件儲存"]]],
+  parts: [["扇出服務", "發文時把貼文 ID 放進追蹤者的時間軸快取。"], ["Haplo", "以 Redis 改造的時間軸快取，只存貼文 ID 等少量資料。"], ["Manhattan", "自製的多租戶分散式鍵值資料庫，存放貼文等資料。"], ["Home Mixer", "「為你推薦」的組裝服務，集合候選、特徵、排序與過濾。"], ["Phoenix", "2026 年公開的排序元件，以 Transformer 預測互動機率。"]],
+  flow: { t: "打開「為你推薦」", steps: ["App 向 Home Mixer 要求首頁內容。", "取得使用者最近的互動、追蹤名單等資料。", "從追蹤對象與全站各取一批候選貼文。", "補上貼文內容、作者與媒體資訊，去掉重複、過舊或封鎖的貼文。", "排序模型預測按讚、回覆、停留等機率，加權成一個分數。", "加入作者多樣性與廣告後回傳。"] },
+  keys: [["寫入時扇出", "發文時就寫進每位追蹤者的時間軸，讀取很快，但名人發文會造成大量寫入。"], ["讀取時合併", "名人的貼文不扇出，等追蹤者開啟時才合併。兩種混用是這類系統常見的解法。"], ["兩階段推薦", "先用便宜的方法從幾億篇縮到約一千多篇，再用昂貴的模型仔細排序。"]],
+  dim: {
+    fe: ["0|時間軸使用游標分頁：帶上最後一篇的位置往下拿，新貼文插入時不會重複。"],
+    be: ["4|2023 年公開的 Home Mixer 以 Scala 撰寫。", "5|2026 年公開的版本中，Home Mixer 改用 Rust，排序模型以 JAX 撰寫。"],
+    db: ["1|Manhattan 是即時、多租戶的分散式鍵值資料庫。", "2|Manhattan 後來採用 RocksDB 作為儲存引擎。", "3|2017 年的文章提到，社交關係圖存放在分片的 MySQL。"],
+    conn: ["0|首頁用一般 HTTP 請求，搭配背景更新提示；通知交給系統推播。"],
+    cache: ["3|時間軸快取 Haplo 每秒處理 4,000 萬到 1 億個命令。", "0|只快取貼文 ID，內容另外查，貼文刪除或改數字時不用更新千萬份時間軸。"],
+    async: ["3|發文後的扇出由背景服務處理，發文者不用等全部寫完。"],
+    scale: ["4|2023 年的版本每次從數億篇中挑出約 1,500 篇候選再排序。"],
+    sec: ["0|封鎖、靜音與保護帳號要在組裝時再檢查一次，因為快取裡的資料可能是舊的。"] },
+  model: [["Post", "id、author_id、text、reply_to、created_at", "ID 含時間資訊，照 ID 排就等於照時間排"], ["TimelineCache", "user_id、[post_id…]", "每人保留最近數百筆 ID，過期或不活躍就移除"], ["Follow", "follower_id、followee_id", "兩個方向各建一份索引，扇出時查追蹤者"]],
+  facts: [["Haplo 每秒處理 4,000 萬到 1 億個命令（2017）", 3], ["每次請求從約 1,500 篇候選中排序（2023）", 4], ["2026 年公開的首頁推薦以 Rust 與 JAX 撰寫", 5]],
+  labs: ["用 Redis List 實作寫入時扇出，再加入名人改用讀取合併的規則。", "計算追蹤者 5,000 萬的帳號發文一次要寫入多少資料。", "把頁碼分頁改成游標分頁，並測試中途插入新貼文時的結果。"],
+  nodes: ["sd-3", "be-3", "db-4", "search-2"], stack: ["ch-15", "ch-20", "ch-37"],
+  src: [["X Engineering：Manhattan（2014）", "https://blog.x.com/engineering/en_us/a/2014/manhattan-our-real-time-multi-tenant-distributed-database-for-twitter-scale"], ["X Engineering：Adopting RocksDB within Manhattan（2021）", "https://blog.x.com/engineering/en_us/topics/infrastructure/2021/adopting-rocksdb-within-manhattan"], ["X Engineering：The infrastructure behind Twitter: scale（2017）", "https://blog.x.com/engineering/en_us/topics/infrastructure/2017/the-infrastructure-behind-twitter-scale"], ["X Engineering：Recommendation algorithm（2023）", "https://blog.x.com/engineering/en_us/topics/open-source/2023/twitter-recommendation-algorithm"], ["xai-org/x-algorithm（2026）", "https://github.com/xai-org/x-algorithm"], ["GraphJet 論文（VLDB 2016）", "http://www.vldb.org/pvldb/vol9/p1281-sharma.pdf"]],
+  q: [["擁有 5,000 萬追蹤者的帳號發文，哪種做法較合理？", ["不扇出，等追蹤者開啟首頁時再合併", "同步寫完所有追蹤者的快取才回應成功", "只寫給一半的追蹤者，其他人看不到", "把貼文全文複製到每位追蹤者的資料庫"], 0, "大帳號改成讀取時合併，可以避免一次數千萬筆寫入；一般帳號仍然用寫入扇出。"],
+    ["時間軸快取為什麼只存貼文 ID？", ["內容改動或刪除時，不必更新每份時間軸", "快取系統只能保存整數，無法保存文字", "存 ID 之後就不需要再另外查詢貼文內容", "這樣可以讓貼文自動依照興趣高低排序"], 0, "同一篇貼文會出現在很多人的時間軸，只存 ID 才能讓內容維持一份。代價是讀取時要多查一次內容。"],
+    ["用頁碼分頁看動態牆，中途有新貼文加入會發生什麼事？", ["下一頁會重複出現剛才看過的貼文", "所有新貼文都會被資料庫拒絕寫入", "下一頁會變成空白，必須重新登入", "資料庫會自動把頁碼換算成新位置"], 0, "新貼文把舊內容往後推，第二頁的開頭就是第一頁的結尾。游標分頁以最後一篇為基準，不受影響。"]] });
+
+P({ id: "threads", t: "Threads", en: "Threads by Meta", conf: "official",
+  s: "Meta 的文字社群 App，約 5 個月完成，上線 5 天就有 1 億人註冊。它示範了如何重用既有的平台，而不是從零開始。",
+  layers: [["用戶端", ["iOS（Swift）", "Android（Jetpack Compose）", "Web"]], ["後端", ["Instagram 的 Django 後端", "推薦與首頁"]], ["資料", ["TAO／MySQL", "ZippyDB"]], ["背景工作", ["Async（XFaaS）"]], ["聯邦", ["ActivityPub"]]],
+  parts: [["Instagram 後端", "重用帳號、社交關係與隱私邏輯，團隊只專心做新的產品體驗。"], ["ZippyDB", "Meta 的分散式鍵值儲存，用來放計數、首頁狀態與搜尋。"], ["Async（XFaaS）", "無伺服器的背景工作平台，把大量工作延後到有空的機器執行。"], ["Jetpack Compose", "Android 宣告式介面框架，Android 版大部分畫面用它完成。"], ["ActivityPub", "開放的社群協定，讓其他平台的使用者能追蹤 Threads 帳號。"]],
+  flow: { t: "上線時匯入追蹤名單", steps: ["使用者用 Instagram 帳號登入。", "選擇追蹤和 Instagram 相同的人。", "對還沒加入的人，先記下「等待中」的追蹤關係。", "名人加入時，可能一次要處理數百萬筆等待中的關係。", "這些工作交給 Async 平台分批處理，尖峰時延後執行。", "處理完成後，雙方的關係寫入圖儲存。"] },
+  keys: [["重用成熟平台", "帳號、隱私與反垃圾等能力很難快速重做。重用讓小團隊能在幾個月內上線。"], ["無伺服器平台吸收尖峰", "不急的工作先排隊，機器集中處理即時請求。"], ["聯邦", "資料會送到別人的伺服器，所以刪除與編輯要靠對方配合，不能像單一平台那樣保證。"]],
+  dim: {
+    fe: ["1|iOS 使用 Swift。", "2|Android 版以 Jetpack Compose 撰寫，占比超過 90%。"],
+    be: ["1|後端重用 Instagram 的 Python（Django）系統。"],
+    db: ["3|貼文等資料使用以 MySQL 為底的 TAO。", "3|ZippyDB 用來存放計數、首頁狀態與搜尋資料。"],
+    conn: ["0|首頁和 Instagram 一樣以 HTTP 請求為主，沒有必要一直維持雙向連線。", "4|對外用 ActivityPub 和其他社群伺服器交換貼文與追蹤。"],
+    cache: ["0|TAO 本身就是圖資料的快取層，熱門貼文大多在快取命中。"],
+    async: ["3|Async（XFaaS）每天處理數兆次呼叫，使用超過 10 萬台伺服器（Meta 整體）。"],
+    scale: ["3|上線後使用者暴增，團隊主動替 ZippyDB 重新分片，為 100 倍成長做準備，過程不停機。"],
+    sec: ["1|重用 Instagram 的隱私設定與封鎖名單。", "0|對外聯邦要驗證簽章，並限制單一伺服器的請求量。"] },
+  model: [["ThreadPost", "id、author_id、reply_to、text", "回覆也是貼文，用 reply_to 形成樹"], ["PendingFollow", "from_id、target_ig_id", "依目標分區，對方加入時一次取出"], ["Counter", "post_id、type、value", "寫入很頻繁，放在鍵值儲存並允許短暫不準"]],
+  facts: [["上線 5 天超過 1 億人註冊", 3], ["Async 平台每天處理數兆次呼叫、使用超過 10 萬台伺服器", 3], ["Android 版 Jetpack Compose 占比超過 90%", 2]],
+  labs: ["設計「等待中的追蹤」資料表，讓名人加入時能分批處理。", "寫一個背景工作：可以重試，且重複執行不會產生重複的關係。", "閱讀 ActivityPub 規格，畫出 A 站使用者追蹤 B 站帳號的流程。"],
+  nodes: ["be-4", "sd-4", "mobile-1", "api-4"], stack: ["ch-10", "ch-12", "deep-django"],
+  src: [["Meta：Threads, the inside story（2023）", "https://engineering.fb.com/2023/09/07/culture/threads-inside-story-metas-newest-social-app"], ["Android Developers：Threads 使用 Jetpack Compose", "https://android-developers.googleblog.com/2023/10/meta-built-threads-in-only-5-months-using-jetpack-compose.html"], ["Meta：How Meta built the infrastructure for Threads（2023）", "https://engineering.fb.com/2023/12/19/core-infra/how-meta-built-the-infrastructure-for-threads"], ["Meta：Threads has entered the fediverse（2024）", "https://engineering.fb.com/2024/03/21/networking-traffic/threads-has-entered-the-fediverse"]],
+  q: [["名人加入時要建立數百萬筆等待中的追蹤，哪種處理最好？", ["切成小批放進佇列，讓背景工作逐步完成", "在登入請求中一次寫完，再顯示首頁畫面", "先鎖住整張追蹤表，等全部寫入後再放開", "請每位追蹤者重新按一次追蹤，減輕負擔"], 0, "這件事不急，分批處理能避免登入逾時，也不會影響其他人的寫入。"],
+    ["背景工作可能重複執行，怎麼避免追蹤關係重複？", ["以（追蹤者, 目標）作為唯一鍵來寫入", "每次執行前先等待固定秒數再開始寫入", "為每次執行產生新的 ID 並新增一筆資料", "只允許整個系統同時執行一個背景工作"], 0, "唯一鍵讓第二次寫入變成沒有效果，這就是冪等。等待或單工無法處理重試。"],
+    ["貼文經 ActivityPub 送到其他伺服器後再刪除，會發生什麼事？", ["會送出刪除通知，但要靠對方伺服器執行", "所有副本會在同一瞬間從網路上完全消失", "其他伺服器只存連結，所以原本就看不到", "協定禁止刪除，貼文會永遠留在原本平台"], 0, "聯邦系統沒有中央控制權，只能發出刪除請求，無法保證每個伺服器都照做。"]] });
+}
+/* 音樂、運動與雲端生產力 */
+{
+const P = a => RM.arch.push(Object.assign({ g: "app" }, a));
+P({ id: "spotify", t: "Spotify", en: "Spotify", conf: "official",
+  s: "音樂串流服務。音檔小、會重複播放，所以離線與快取很有效；真正複雜的是推薦、播放紀錄與每天上萬個資料工作。",
+  layers: [["用戶端", ["桌面版（CEF）", "Web Player", "iOS／Android", "Connect 裝置"]], ["邊緣", ["CDN 音檔", "API 入口"]], ["後端服務", ["播放清單", "搜尋", "首頁推薦", "播放授權"]], ["事件與資料", ["Pub/Sub", "Dataflow／Scio", "BigQuery"]], ["儲存", ["Bigtable", "Cassandra", "PostgreSQL", "GCS"]]],
+  parts: [["播放器核心", "C++ 撰寫，負責下載、解密、緩衝與無縫接歌。"], ["Spotify Connect", "讓手機當遙控器，由喇叭或電腦自己向雲端取得音樂。"], ["事件傳送系統", "每種事件有自己的 Pub/Sub 主題，互不影響。"], ["首頁推薦", "先找候選，再排序卡片與歌單。"], ["Scio", "以 Scala 撰寫的資料管線框架，建立在 Apache Beam 上。"]],
+  flow: { t: "按下播放", steps: ["用戶端先檢查本機是否有下載或快取好的音檔。", "沒有的話，向後端取得播放授權與檔案位置。", "從 CDN 分段下載加密的音檔，先拿到開頭就開始播。", "播放時預先抓下一首，讓切歌沒有空隙。", "播放紀錄先寫在本機，再批次送出。", "資料管線用播放紀錄計算版稅與推薦。"] },
+  keys: [["音樂比影片好快取", "一首歌只有幾 MB，而且會重複聽，所以本機快取的效果特別好。"], ["事件要能分開失敗", "每種事件用獨立的主題與工作，一種事件出錯不會卡住其他的。"], ["播放紀錄就是帳", "版稅依播放次數計算，所以事件不能隨便遺失，也不能重複計算。"]],
+  dim: {
+    fe: ["7|桌面版以 CEF 為外殼，和 Web Player 共用 React 與 TypeScript 的介面。", "7|播放核心是 C++，介面透過 Platform API 使用它。"],
+    be: ["1|搬到 Google Cloud 時，約有 1,200 個服務與每天 20,000 個資料工作。", "7|用戶端取得資料時使用 GraphQL 與 Web API。"],
+    db: ["3|選擇 Google Cloud 時，採用 Bigtable 與 Datastore。", "4|2018 年的個資加密系統用 Cassandra 存放金鑰。", "5|2013 年的後端使用 Cassandra、PostgreSQL 與 memcached。"],
+    conn: ["5|2013 年的後端服務間有請求回覆、訊息佇列與發布訂閱三種模式。", "0|播放控制與 Connect 需要伺服器主動通知，適合用長連線；音檔則是一般 HTTPS 分段下載。"],
+    cache: ["6|歌曲會快取在裝置上，付費會員還能下載離線播放。", "4|金鑰服務在 Cassandra 前加 memcached，p99 從約 10 ms 降到 2–4 ms。"],
+    async: ["2|每種事件各用一個 Pub/Sub 主題，寫入 GCS 後去除重複再供下游使用。"],
+    scale: ["1|關閉自有機房，全部搬到 Google Cloud。", "8|音檔與圖片交給 CDN，並統一設定以加快播放。"],
+    sec: ["9|Web Player 使用瀏覽器的 EME 播放受保護的音檔。", "4|以每位使用者的金鑰加密個人資料，刪除金鑰就等於刪除資料。"] },
+  model: [["Track", "id、album_id、duration、files[{format, key}]", "幾乎不會改變，適合長時間快取"], ["PlaylistChange", "playlist_id、revision、op、user_id", "存操作而不是整份清單，方便多人共同編輯與合併"], ["PlayEvent", "event_id、user_id、track_id、ms_played", "event_id 用來去除重複，之後計算版稅"]],
+  facts: [["搬遷時約 1,200 個服務、每天 20,000 個資料工作", 1], ["memcached 讓金鑰讀取 p99 降到 2–4 ms", 4], ["桌面版與 Web Player 共用同一套介面", 7]],
+  labs: ["做一個播放清單 API，用版本號處理兩個人同時加歌。", "寫一個播放器，下一首在目前歌曲剩 20 秒時開始下載。", "送出重複的播放事件，確認統計結果不會多算。"],
+  nodes: ["data-3", "be-4", "fe-4", "cloud-3"], stack: ["ch-41", "ch-20", "ch-11"],
+  src: [["Google Cloud：Spotify 客戶案例", "https://cloud.google.com/customers/spotify"], ["Spotify Engineering：Event Delivery, Life in the Cloud（2019）", "https://engineering.atspotify.com/2019/11/spotifys-event-delivery-life-in-the-cloud"], ["Google Cloud：Spotify chooses Google Cloud", "https://cloud.google.com/blog/products/gcp/spotify-chooses-google-cloud-platform-to-power-data-infrastructure"], ["Spotify Engineering：Scalable User Privacy（2018）", "http://engineering.atspotify.com/2018/9/scalable-user-privacy"], ["Spotify Engineering：Backend infrastructure（2013）", "https://engineering.atspotify.com/2013/03/backend-infrastructure-at-spotify"], ["Spotify 支援：儲存空間", "https://support.spotify.com/us/article/storage-information"], ["Spotify Engineering：Building the Future of Our Desktop Apps（2021）", "https://engineering.atspotify.com/2021/04/building-the-future-of-our-desktop-apps"], ["Spotify Engineering：CDN（2020）", "https://engineering.atspotify.com/2020/02/how-spotify-aligned-cdn-services-for-a-lightning-fast-streaming-experience"], ["Spotify Engineering：Web Player（2019）", "https://engineering.atspotify.com/2019/03/building-spotifys-new-web-player"], ["Spotify Engineering：首頁推薦（2021）", "https://engineering.atspotify.com/2021/11/the-rise-and-lessons-learned-of-ml-models-to-personalize-content-on-home-part-i"]],
+  q: [["播放事件因為網路重試而送了兩次，統計要怎麼處理？", ["用事件自帶的唯一 ID 去除重複", "只接受每位使用者每分鐘一筆事件", "關閉重試，寧可遺失也不要重複", "把同一首歌的播放次數固定除以二"], 0, "唯一 ID 讓重試變安全。關閉重試會漏算版稅，限制頻率則會刪掉真實的播放。"],
+    ["用每位使用者的金鑰加密個資，主要解決什麼問題？", ["刪除金鑰後，各處的副本都無法讀取", "資料加密之後，查詢的速度會變快", "不必再備份資料，因為金鑰就是備份", "其他使用者可以共用金鑰來分享歌單"], 0, "資料散布在很多資料集與備份裡，逐一刪除很困難；刪掉金鑰就讓它們同時失效。"],
+    ["Spotify Connect 讓喇叭自己取得音樂，而不是由手機轉送，好處是什麼？", ["手機離開或沒電時，音樂仍會繼續播放", "喇叭不必連上網路，也能播放所有歌曲", "手機可以同時對很多喇叭送出音訊資料", "音樂的授權檢查可以完全由手機端完成"], 0, "手機只送控制指令，音訊由喇叭直接從雲端取得，所以喇叭必須能上網。"]] });
+
+P({ id: "ytmusic", t: "YouTube Music", en: "YouTube Music", conf: "partial",
+  s: "建立在 YouTube 之上的音樂服務。同一套帳號、影音庫與推薦技術，換成以歌曲、專輯和電台為主的體驗。",
+  layers: [["用戶端", ["iOS／Android", "Web（PWA）", "車用與喇叭"]], ["音樂服務", ["曲庫", "電台", "歌詞", "上傳歌曲"]], ["推薦", ["召回", "排序（Transformer）", "過濾"]], ["YouTube 平台", ["轉碼", "媒體伺服器", "帳號與訂閱"]], ["資料", ["Spanner", "Bigtable", "Procella"]]],
+  parts: [["曲庫對應", "把官方音源、MV 與使用者上傳的影片對應到同一首歌。"], ["推薦", "依序做召回、排序與過濾，再組成電台或歌單。"], ["YouTube 媒體系統", "轉碼與傳送和 YouTube 共用。"], ["Bigtable", "YouTube 用它保存大量使用者活動與分析資料。"], ["Procella", "YouTube 的 SQL 查詢引擎，提供報表與即時統計。"]],
+  flow: { t: "自動接續播放下一首", steps: ["App 送出目前歌曲與最近的動作（跳過、按讚、聽完）。", "召回階段從曲庫選出數百首候選。", "Transformer 讀取動作序列，理解這次「跳過」代表什麼。", "排序模型替每首候選打分。", "過濾重複、不喜歡或地區不能播放的歌曲。", "回傳佇列，App 預先下載下一首。"] },
+  keys: [["同一個動作有不同意思", "平常跳過慢歌的人，運動時跳過慢歌只代表當下不合適。模型要看整段序列與情境。"], ["同一首歌有很多版本", "MV、現場版與官方音源要對應到同一作品，才能在音訊與影片間切換。"], ["共用平台", "共用轉碼與傳送讓新產品快速上線，但也要配合平台的限制。"]],
+  dim: {
+    fe: ["0|Web 版是漸進式網頁應用程式；手機與車用裝置各有原生介面，共用同一組 API。"],
+    be: ["1|推薦分成召回、排序與過濾三階段。", "0|音樂的專輯、歌詞與授權服務和 YouTube 影片服務分開，媒體處理則共用。"],
+    db: ["2|YouTube 使用 Bigtable 保存活動資料，Spanner 作為上游的交易資料庫（YouTube 整體）。", "0|曲庫、授權地區與歌單推測放在 Spanner，因為需要交易與關聯查詢。"],
+    conn: ["0|音訊以 HTTPS 分段下載，並使用 QUIC；多裝置投放使用 Cast。"],
+    cache: ["0|熱門音檔放在 Google 的邊緣快取；付費會員可以下載到裝置。"],
+    async: ["2|YouTube 用資料管線把活動資料整理後供推薦與報表使用。"],
+    scale: ["3|Procella 每天處理數千億次查詢（YouTube 整體，2019）。"],
+    sec: ["0|播放前要檢查會員資格與地區授權，下載的檔案有期限且需要 DRM。"] },
+  model: [["Recording", "id、work_id、isrc、kind、video_id", "不同版本指向同一個 work_id"], ["TerritoryRight", "recording_id、country、start、end", "播放時依國家與日期檢查"], ["UserAction", "user_id、recording_id、action、context、ts", "依使用者與時間排序，方便模型讀取最近的序列"]],
+  facts: [["推薦排序加入 Transformer 以理解動作序列", 1], ["YouTube 以 Bigtable 保存大量活動資料", 2]],
+  labs: ["設計資料表，把同一首歌的錄音室版、現場版與 MV 連在一起。", "用最近 20 個動作寫一個簡單的分數規則，再加上「運動中」情境。", "檢查歌曲在某國某日能不能播放，寫出 5 個邊界測試。"],
+  nodes: ["ai-3", "data-4", "db-2"], stack: ["ch-41", "ch-14"],
+  src: [["Google Research：Transformers in music recommendation", "https://research.google/blog/transformers-in-music-recommendation"], ["Google Cloud：YouTube runs on Bigtable", "https://cloud.google.com/blog/products/databases/youtube-runs-on-bigtable"], ["Procella 論文（VLDB 2019）", "http://www.vldb.org/pvldb/vol12/p2022-chattopadhyay.pdf"]],
+  q: [["使用者在運動時跳過慢歌，推薦系統最好怎麼解讀？", ["結合情境判斷，不直接當成長期不喜歡", "永久把這首歌從使用者的推薦中移除", "忽略所有跳過動作，只計算按讚的數量", "把同歌手的所有歌曲分數都調降一半"], 0, "動作的意思取決於情境。一次跳過的訊號很弱，不應該直接變成永久規則。"],
+    ["MV 與官方音源對應到同一個作品 ID，能支援什麼功能？", ["播放中在音訊與影片之間切換版本", "讓每個國家自動取得相同播放授權", "讓歌曲的檔案大小縮減為原來一半", "讓使用者不必登入就可以下載歌曲"], 0, "有共同的作品 ID 才知道兩個檔案是同一首歌。授權仍然要逐一檢查。"],
+    ["地區授權的檢查應該放在哪裡？", ["推薦過濾與播放授權兩處都要檢查", "只在推薦時過濾，播放時不必再查", "只在使用者第一次註冊帳號時檢查", "只由 App 依照手機語言自行判斷"], 0, "推薦過濾是為了體驗，播放授權才是真正的防線，因為使用者可能從分享連結進來。"]] });
+
+P({ id: "kkbox", t: "KKBOX", en: "KKBOX", conf: "public",
+  s: "台灣起家的音樂串流服務。公開資料最完整的是它把音檔搬到 AWS 的過程：不再預先轉好所有格式，改成需要時才轉。",
+  layers: [["用戶端", ["iOS／Android", "桌面版", "Web"]], ["分發", ["CloudFront", "Cloud CDN"]], ["服務", ["會員", "曲庫", "一起聽", "Open API"]], ["轉檔", ["S3 原始檔", "Lambda 即時轉檔", "快取儲存桶"]], ["資料", ["Kafka", "BigQuery", "Aurora", "Personalize"]]],
+  parts: [["原始檔與基本檔", "原始檔放在會自動降級的 S3 儲存層，取回可能要數小時，所以另外保留一份 128 kbps 的基本檔，確保隨時能播。"], ["即時轉檔", "有人要其他格式時，用 Lambda 轉檔並加上 DRM。"], ["快取儲存桶", "轉好的檔案暫存一段時間，冷門格式過期後刪除。"], ["推薦", "用 Amazon Personalize 與自有資料產生推薦。"], ["Open API", "提供曲庫查詢給合作夥伴，使用 OAuth 2.0。"]],
+  flow: { t: "播放一首冷門的高音質歌曲", steps: ["App 向後端確認會員方案能不能聽這個音質。", "後端回傳有期限的 CDN 網址。", "CDN 沒有檔案，回頭查快取儲存桶。", "也沒有，就觸發 Lambda 從原始檔轉成需要的格式並加密。", "檔案一邊回傳，一邊存進快取儲存桶。", "之後同樣的請求直接由 CDN 回應。"] },
+  keys: [["計算換儲存", "大部分歌曲的大部分格式幾乎沒人聽。需要時才轉檔，可以省下大量儲存成本。"], ["長尾", "少數熱門歌占大多數播放，快取命中率高；冷門歌則願意多等一點時間。"], ["混合雲", "2019 年開始把部分系統放上雲端，自有機房與雲端並行，逐步搬移比較安全。"]],
+  dim: {
+    fe: ["0|手機、桌面與 Web 共用帳號與曲庫 API；手機端負責離線檔案與解密。"],
+    be: ["3|2018 年前後的分享提到，後端使用 Docker、Kubernetes 與 Nomad 等工具部署。", "2|推薦系統用到 EKS、ECS 與 EMR。"],
+    db: ["2|推薦系統的資料存放在 RDS、Aurora 與 S3。", "5|分析資料放在 BigQuery。"],
+    conn: ["1|音檔由 CloudFront 以 HTTPS 傳送。", "0|「一起聽」需要同步房間裡的播放位置，適合用長連線廣播狀態，而不是傳送音訊。"],
+    cache: ["1|轉好的檔案放在快取儲存桶與 CDN。", "0|熱門排行榜與歌單每人看到的都一樣，很適合用 CDN 快取。"],
+    async: ["3|紀錄以 fluentd 收集後送進 Kafka，再給 Hive、Presto 與 Spark 使用。"],
+    scale: ["1|S3 Intelligent-Tiering 自動分級，加上即時轉檔，讓儲存成本比原本自有機房減少 93%。", "4|2019 年採用混合雲。"],
+    sec: ["1|轉檔時加上 DRM 保護。", "6|Open API 使用 OAuth 2.0 授權。"] },
+  model: [["Track", "id、album_id、isrc、master_key", "只存原始檔位置，其他格式可以隨時重建"], ["RenditionCache", "track_id、codec、bitrate、expires_at", "依（歌曲, 格式）查找，過期就刪除"], ["Entitlement", "user_id、plan、quality、valid_until", "播放前檢查，變動少但必須正確"]],
+  facts: [["自動分級加上即時轉檔，儲存成本比自有機房減少 93%", 1], ["推薦使用 Amazon Personalize", 2]],
+  labs: ["用物件儲存加上函式，做一個「第一次請求才產生縮圖」的服務。", "估算 5,000 萬首歌、6 種格式全部保存需要多少空間，再和按需轉檔比較。", "處理兩人同時要求同一個未轉檔格式的情況，確保只轉一次。"],
+  nodes: ["cloud-2", "cloud-3", "data-2", "perf-4"], stack: ["ch-21", "ch-41", "ch-22"],
+  src: [["AWS：KKCompany 節省 93% 儲存成本（2025）", "https://aws.amazon.com/blogs/storage/kkcompany-saves-93-on-data-storage-by-migrating-music-streaming-services-to-aws"], ["AWS：KKBOX 與 Amazon Personalize", "https://aws.amazon.com/blogs/media/kkbox-enhances-music-recommendations-with-amazon-personalize"], ["iThome：KKBOX 資料架構分享", "https://www.ithome.com.tw/people/139653"], ["INSIDE：KKBOX 與 AWS 混合雲（2019）", "https://www.inside.com.tw/article/18260-aws-kkbox"], ["Google Cloud：KKBOX 客戶案例", "https://cloud.google.com/customers/kkbox"], ["KKBOX Open API 文件", "https://docs-en.kkbox.codes/"]],
+  q: [["哪種情況最適合改成「需要時才轉檔」？", ["大多數檔案格式很少有人要求播放", "每個檔案的每種格式都一直有人播放", "轉檔一次要花好幾個小時才能完成", "儲存空間免費，但運算費用非常昂貴"], 0, "按需轉檔用計算換儲存，在長尾分布下最划算。如果每種格式都很熱門，預先轉好比較省。"],
+    ["兩個人同時要求同一個還沒轉好的檔案，該怎麼做？", ["讓第一個請求轉檔，第二個等同一份結果", "兩個請求各自轉檔，最後完成的覆蓋前者", "直接回傳錯誤，請兩位使用者稍後再試", "先回傳原始檔，讓手機自己轉成目標格式"], 0, "合併相同的請求可以避免重複計算。直接回傳原始檔會破壞授權與音質限制。"],
+    ["「一起聽」功能在成員之間同步的應該是什麼？", ["歌曲 ID、播放位置與伺服器時間", "房主手機錄下來的即時聲音資料", "每位成員裝置上完整的音樂檔案", "成員各自最近一個月的播放紀錄"], 0, "每個人自己從 CDN 取得音檔，只要對齊播放位置，流量小，也不會有授權外流的問題。"]] });
+
+P({ id: "netease", t: "網易雲音樂", en: "NetEase Cloud Music", conf: "public",
+  s: "中國大陸的音樂社群平台，以評論與每日推薦聞名。公開資料集中在快取、訊息佇列與即時運算。",
+  layers: [["用戶端", ["iOS／Android", "桌面版", "React Native 頁面"]], ["服務", ["曲庫", "評論", "歌單", "直播"]], ["快取", ["兩級 Memcache"]], ["訊息與運算", ["RocketMQ", "Kafka", "Flink"]], ["儲存", ["DDB 分庫分表", "OceanBase"]]],
+  parts: [["兩級快取", "讀服務的主機上有本地 Memcache 放最熱門的歌曲，後面再接一套分散式 Memcache 作為中心快取。"], ["binlog 失效", "監聽資料庫變更紀錄，非同步刪除過期快取。"], ["RocketMQ", "業務訊息佇列，用在交易、通知與服務解耦。"], ["DDB", "網易自製的分庫分表中介軟體。"], ["OceanBase", "分散式關聯式資料庫，部分業務由 DDB 遷移過來。"]],
+  flow: { t: "熱門歌曲的評論頁", steps: ["App 要求某首歌的熱門評論。", "服務先查第一級快取，命中就回傳。", "沒命中則查第二級；兩級都沒有才查資料庫。", "快到期的熱門資料會提前在背景重新載入。", "有人發表評論時寫入資料庫，並送出訊息。", "binlog 監聽程式刪除相關快取，下一次讀取就會取得新資料。"] },
+  keys: [["提前更新", "熱門資料在到期前就先重算，使用者永遠不會遇到冷快取。"], ["由資料庫變更驅動失效", "應用程式可能忘記刪快取；從 binlog 觸發，任何寫入來源都會處理到。"], ["分庫分表的限制", "跨分片的交易與查詢很麻煩，這也是改用分散式資料庫的理由。"]],
+  dim: {
+    fe: ["5|部分頁面使用 React Native，方便快速更新。"],
+    be: ["0|以 Java 微服務為主，依曲庫、評論、歌單與會員等業務拆分。"],
+    db: ["4|原本用自製的 DDB 分庫分表，跨庫交易使用兩階段提交，後來將部分業務遷移到 OceanBase。"],
+    conn: ["0|一般功能用 HTTPS；直播彈幕與私訊使用長連線。"],
+    cache: ["1|曲庫使用本地與中心兩級 Memcache，並提前更新熱門資料，避免快取擊穿。", "1|用 binlog 非同步讓快取失效。"],
+    async: ["2|RocketMQ 有超過 1 萬個主題，尖峰每秒 150 萬則、每天千億級訊息。", "3|Kafka 與 Flink 執行超過 500 個即時工作，尖峰每秒超過 400 萬筆。"],
+    scale: ["2|訊息佇列部署在 3 個機房。"],
+    sec: ["0|評論發布前後要做內容審核；付費歌曲的播放網址要簽名並設定期限。"] },
+  model: [["Comment", "id、song_id、user_id、parent_id、likes", "依 song_id 分片，熱門歌曲要另外處理熱點"], ["Playlist", "id、owner_id、track_count、version", "曲目另存一張表，封面資訊放快取"], ["HotCommentCache", "song_id → [comment_id…]", "只存 ID，按讚數另外更新"]],
+  facts: [["RocketMQ 尖峰每秒 150 萬則訊息", 2], ["超過 500 個即時運算工作", 3], ["部分業務由 DDB 遷移到 OceanBase", 4]],
+  labs: ["實作兩級快取，讓第二級的期限比第一級長，觀察第一級失效時的資料庫負載。", "用 Debezium 監聽 MySQL，資料一改就刪除對應的 Redis 鍵。", "設計熱門評論的排序分數，兼顧按讚數與時間。"],
+  nodes: ["be-3", "db-4", "data-3", "perf-4"], stack: ["ch-15", "ch-20", "ch-14"],
+  src: [["網易雲音樂：快取架構", "https://segmentfault.com/a/1190000044519889"], ["網易雲音樂：RocketMQ 實踐", "https://juejin.cn/post/7176199417815367739"], ["InfoQ：網易雲音樂即時運算平台", "https://www.infoq.cn/article/JPrjR3fB7NhDNILZAsIj"], ["InfoQ：由 DDB 遷移到 OceanBase", "https://xie.infoq.cn/article/40fc9c2a50d22b1f91010f00f"], ["網易雲音樂：React Native 實踐", "https://blog.csdn.net/m0_47390782/article/details/109163938"]],
+  q: [["熱門資料「提前更新」比單純設定期限好在哪裡？", ["到期前就在背景重算，不會同時沒命中", "快取中的資料從此不會和資料庫不同", "不需要再替任何快取資料設定到期時間", "可以讓冷門資料也一直留在記憶體裡面"], 0, "它消除的是到期瞬間的回源尖峰。資料仍可能短暫過期，期限也還是要設定。"],
+    ["從 binlog 觸發快取失效，比在程式裡刪快取多了什麼好處？", ["不論誰改了資料庫，都能觸發刪除快取", "快取會在資料庫提交之前就先完成更新", "不需要訊息佇列，也不需要監聽程式", "可以保證讀取的人一定看到最新的資料"], 0, "後台工具或批次作業直接改資料庫時也會處理到。它是非同步的，所以仍有短暫的延遲。"],
+    ["評論依歌曲 ID 分片，最需要注意什麼問題？", ["熱門歌曲會讓單一分片的負載特別高", "同一首歌的評論會分散在每一個分片", "所有使用者的評論都無法依時間排序", "資料表會因為分片而不能再建立索引"], 0, "分片鍵相同就會落在同一處，讀取集中時會形成熱點，要靠快取或再細分來緩解。"]] });
+
+P({ id: "strava", t: "Strava", en: "Strava", conf: "official",
+  s: "跑步與騎車的紀錄社群。核心是處理 GPS 軌跡：把一條路線和數千萬個「路段」比對，並即時更新排行榜。",
+  layers: [["來源", ["手機錄製", "運動手錶", "檔案上傳"]], ["入口", ["Rails 主系統", "API"]], ["處理", ["軌跡解析", "路段比對", "成就計算"]], ["事件", ["Kafka"]], ["儲存", ["MySQL（RDS）", "Cassandra／ScyllaDB", "Redis", "S3"]]],
+  parts: [["活動處理", "解析 GPS 點、濾除雜訊，計算距離、爬升與配速。"], ["路段比對", "找出這次活動經過哪些路段以及花費的時間。"], ["排行榜", "依時間、性別、年齡與好友等條件排名。"], ["Rain", "把離線計算結果供線上讀取的鍵值服務。"], ["全球熱圖", "用 Spark 處理大量軌跡，產生地圖圖磚。"]],
+  flow: { t: "上傳一次騎車紀錄", steps: ["手機把軌跡先存在本機，結束後上傳檔案。", "伺服器先存下原始檔，立即回應處理中。", "背景工作解析軌跡，計算距離與爬升。", "和附近的路段比對，產生多筆路段成績。", "成績寫入 Kafka，排行榜服務依序更新。", "完成後通知追蹤者，並顯示個人紀錄與獎盃。"] },
+  keys: [["用事件更新排行榜", "舊系統直接改 Redis，容易因競爭而出錯。改成 Kafka 依路段分區，同一路段的更新就有固定順序。"], ["先收下再處理", "上傳要快速成功，分析慢慢來。原始檔保留著，演算法改善後還能重算。"], ["位置就是隱私", "起點通常是住家，所以要能隱藏起訖點，熱圖也要排除稀少的資料。"]],
+  dim: {
+    fe: ["0|手機在背景持續記錄 GPS，要兼顧耗電與精準度，且沒有網路時也不能遺失資料。"],
+    be: ["1|從 Rails 單體逐步拆成以 Scala、Ruby 與 Go 撰寫的服務。", "3|內部服務使用 Thrift 溝通。"],
+    db: ["2|排行榜由 Redis 改為 Cassandra。", "4|曾使用 RDS、MySQL、Redis、Memcached 與 Cassandra，後來將 NoSQL 移到 ScyllaDB。", "5|熱圖資料以 Parquet 存放在 S3。"],
+    conn: ["0|上傳與瀏覽都用 HTTPS；Beacon 之類的位置分享只需要定時上傳，不必維持雙向連線。"],
+    cache: ["3|Rain 將 Spark 計算好的資料經由 S3 載入 Redis，供線上快速讀取。", "6|俱樂部排行榜用 Redis 的排序集合。"],
+    async: ["2|路段成績寫入 Kafka，再由消費者依序更新排行榜。"],
+    scale: ["2|依路段分區，同一路段由同一個消費者處理，不需要加鎖。", "5|熱圖用 Spark 批次重算，與線上系統分開。"],
+    sec: ["0|隱私區域要在伺服器端裁掉，否則 API 仍可能洩漏住家位置。"] },
+  model: [["Activity", "id、athlete_id、type、started_at、raw_file_key", "依使用者查詢，原始軌跡另存 S3"], ["SegmentEffort", "segment_id、athlete_id、elapsed、activity_id", "依 segment_id 分區，才能排出前幾名"], ["StreamPoint", "activity_id、[time, lat, lng, alt]", "以陣列壓縮存放，不要一點一列"]],
+  facts: [["排行榜由 Redis 改為 Kafka 加 Cassandra", 2], ["NoSQL 遷移到 ScyllaDB", 4], ["熱圖使用 Spark 與 S3 Parquet", 5]],
+  labs: ["解析 GPX 檔，計算總距離與爬升，並濾掉速度不合理的點。", "用 Redis 排序集合做排行榜，再找出兩個更新同時發生時的錯誤。", "隱藏起訖點 200 公尺，確認 API 回傳的資料也看不到。"],
+  nodes: ["dsa-3", "be-4", "mobile-3", "privacy-1"], stack: ["ch-20", "ch-15", "ch-41"],
+  src: [["Strava Labs：Mesos 與服務化", "https://labs.strava.com/blog/mesos"], ["Strava Engineering：重建路段排行榜", "https://medium.com/strava-engineering/rebuilding-the-segment-leaderboards-infrastructure-part-3-design-of-the-new-system-39fdcf0d5eb4"], ["Strava Engineering：Rain", "https://medium.com/strava-engineering/rain-a-key-value-store-for-stravas-scale-7f580f5b4848"], ["ScyllaDB：Strava 案例", "https://resources.scylladb.com/scylladb-user-stories/how-strava-s-nosql-move-keeps-athletes-moving"], ["Strava Engineering：全球熱圖", "https://medium.com/strava-engineering/the-global-heatmap-now-6x-hotter-23fc01d301de"], ["Strava Engineering：俱樂部排行榜", "https://medium.com/strava-engineering/iterating-on-club-leaderboards-f67862cef178"]],
+  q: [["把 Kafka 事件依路段 ID 分區，帶來什麼保證？", ["同一路段的更新會依順序由一個消費者處理", "不同路段的成績也會依照時間完全排好順序", "每個事件無論如何都只會被處理剛好一次", "排行榜的更新不會受到消費者故障的影響"], 0, "Kafka 只保證分區內的順序。是否重複、故障時是否延遲，仍要由消費者處理。"],
+    ["為什麼要保留使用者上傳的原始 GPS 檔？", ["演算法改善後，可以重新計算舊活動", "原始檔的查詢速度比資料庫還要更快", "使用者的手機不會保存任何活動資料", "有了原始檔，就不需要再存統計結果"], 0, "原始資料可以重算出其他結果，反過來則不行。統計結果仍要另外存，才能快速顯示。"],
+    ["隱藏住家附近的路線，應該在哪裡處理？", ["伺服器回傳資料之前就先裁掉", "由 App 收到完整路線後再遮住", "在地圖圖磚上疊一塊灰色區域", "請觀看的人自行忽略那段路線"], 0, "只要完整座標送到對方的裝置，就能用工具取得，畫面遮蔽並不是保護。"]] });
+}
+/* 雲端生產力 */
+{
+const P = a => RM.arch.push(Object.assign({ g: "app" }, a));
+P({ id: "gmail", t: "Gmail", en: "Gmail", conf: "public",
+  s: "Google 的電子郵件服務。每位使用者有一個很大的信箱，要能全文搜尋、多裝置同步，還要擋掉垃圾信。",
+  layers: [["用戶端", ["Web", "iOS／Android", "IMAP 用戶端"]], ["入口", ["SMTP 收信", "Gmail API", "推播通知"]], ["處理", ["垃圾信與惡意軟體", "分類", "全文索引"]], ["信箱", ["標籤與討論串", "historyId 變更紀錄"]], ["儲存", ["Spanner", "Colossus（附件）"]]],
+  parts: [["SMTP 入口", "接收其他郵件伺服器的信，檢查 SPF、DKIM 與 DMARC。"], ["垃圾信過濾", "結合規則與機器學習模型。"], ["標籤", "Gmail 沒有真正的資料夾，一封信可以有很多標籤。"], ["historyId", "信箱每次變更都有遞增編號，用戶端依此做差異同步。"], ["附件儲存", "附件與信件本體分開，相同的附件只存一份。"]],
+  flow: { t: "收到一封新信", steps: ["寄件伺服器透過 DNS 的 MX 紀錄找到 Gmail，並以 SMTP 送信。", "檢查寄件網域的簽章與信譽。", "掃描惡意附件並判斷是否為垃圾信。", "寫入收件人的信箱，附件另外存放。", "更新全文索引，信箱的 historyId 往前。", "通知手機與已訂閱的應用程式，由它們拉取差異。"] },
+  keys: [["通知與資料分開", "推播只說「信箱有變更」，用戶端再用 historyId 取得內容。就算漏掉通知，下次同步也會補上。"], ["標籤取代資料夾", "封存只是移除收件匣標籤，信件本體不用搬動。"], ["附件去重", "同一個檔案寄給很多人時，只存一份內容與多個參照。"]],
+  dim: {
+    fe: ["0|Web 版是大型單頁應用程式，會在本機快取近期信件並支援離線。"],
+    be: ["1|對外提供 REST API，信箱變更以 historyId 表示。", "0|收信、過濾、索引與信箱服務分開，任一個變慢都不會讓信件遺失。"],
+    db: ["3|信箱資料放在 Spanner。", "4|早期架構使用 Bigtable 與 GFS，附件存放在 BlobStore。"],
+    conn: ["1|應用程式透過 Cloud Pub/Sub 接收信箱變更通知。", "0|伺服器之間用 SMTP；用戶端可使用 API 或 IMAP。"],
+    cache: ["4|約 90% 的附件讀取發生在 21 天內，適合把新附件放在較快的儲存層。"],
+    async: ["2|用戶端以 historyId 做部分同步；編號太舊時，要重新做完整同步。"],
+    scale: ["0|依使用者分片，因為幾乎所有操作都在一個信箱內完成。"],
+    sec: ["5|加入 TensorFlow 模型後，每天多擋下約 1 億封垃圾信（2019）。", "0|SPF、DKIM 與 DMARC 用來驗證寄件網域，但無法判斷內容是否為詐騙。"] },
+  model: [["Message", "user_id、message_id、thread_id、headers、body_ref", "依 user_id 分區，信件內容不可修改"], ["MessageLabel", "user_id、label_id、message_id、received_at", "以（使用者, 標籤, 時間）建立索引，直接列出收件匣"], ["History", "user_id、history_id、change", "只保留一段時間，太舊就要求完整同步"]],
+  facts: [["附件去重節省約 55% 空間（早期架構）", 4], ["約 90% 的附件讀取發生在 21 天內（早期架構）", 4], ["機器學習每天多擋下約 1 億封垃圾信", 5]],
+  labs: ["用 Gmail API 的 history.list 做差異同步，並處理編號過舊的錯誤。", "設計一封信有多個標籤的資料表，讓收件匣查詢只掃一個範圍。", "查出一個網域的 SPF、DKIM 與 DMARC 設定並解釋。"],
+  nodes: ["search-1", "db-3", "net-1", "sec-2"], stack: ["ch-14", "ch-20", "ch-42"],
+  src: [["Gmail API：推播通知", "https://developers.google.com/workspace/gmail/api/guides/push"], ["Gmail API：同步用戶端", "https://developers.google.com/workspace/gmail/api/guides/sync"], ["Google Cloud：Spanner columnar engine（提到 Gmail）", "https://cloud.google.com/blog/products/databases/spanner-modern-columnar-storage-engine"], ["Google：Storage Architecture and Challenges", "https://cloud.google.com/files/storage_architecture_and_challenges.pdf"], ["Google Workspace：TensorFlow 垃圾信過濾（2019）", "https://workspace.google.com/blog/product-announcements/ridding-gmail-of-100-million-more-spam-messages-with-tensorflow"]],
+  q: [["推播只通知「有變更」，用戶端再拉取，為什麼比較可靠？", ["漏掉通知時，下次同步仍能補齊變更", "通知內已有完整信件，不必再連伺服器", "拉取比推播快，使用者會更早看到新信", "伺服器不必再記錄信箱曾經做過的變更"], 0, "狀態以 historyId 為準，通知只是提醒。伺服器仍要保存變更紀錄。"],
+    ["在 Gmail 按下「封存」，資料實際上發生什麼變化？", ["移除收件匣標籤，信件本體沒有移動", "把信件複製到封存資料夾再刪除原件", "把信件壓縮後搬到較便宜的儲存空間", "把信件標成垃圾信，三十天後再刪除"], 0, "標籤模型讓分類變成只改關聯資料，不需要搬動信件。"],
+    ["一封信通過 SPF 與 DKIM 驗證，代表什麼？", ["寄件網域的授權與簽章是正確的", "信件的內容安全，可以放心點連結", "寄件人的真實身分已經過政府驗證", "信件從頭到尾都用端對端加密傳送"], 0, "詐騙者也能替自己的網域設定正確的 SPF 與 DKIM，所以仍要檢查內容與網域是否可疑。"]] });
+
+P({ id: "gphotos", t: "Google 相簿", en: "Google Photos", conf: "official",
+  s: "雲端相簿。服務超過 10 億使用者、4 兆個項目，重點在於可靠上傳、快速捲動，以及用內容搜尋照片。",
+  layers: [["用戶端", ["背景備份", "本機相簿", "Web"]], ["上傳", ["可續傳上傳", "去重"]], ["微服務", ["相簿與分享", "回憶", "搜尋"]], ["分析", ["人臉分組", "物件辨識", "Ask Photos（Gemini）"]], ["儲存", ["Spanner（中繼資料）", "物件儲存（原檔）"]]],
+  parts: [["備份用戶端", "在背景找出新照片，網路中斷後可以接續上傳。"], ["中繼資料", "時間、地點、相簿與分享關係放在 Spanner。"], ["原檔與縮圖", "原檔放在大型物件儲存，並產生多種尺寸的縮圖。"], ["影像分析", "辨識人物、物件與文字，建立可以搜尋的索引。"], ["Flume 管線", "處理大量照片的批次資料工作。"]],
+  flow: { t: "手機備份一張照片", steps: ["App 發現新照片並計算雜湊值。", "先問伺服器是否已經有這張照片。", "沒有就用可續傳方式上傳位元組，取得上傳權杖。", "用權杖建立媒體項目，寫入中繼資料。", "背景產生縮圖，並執行人物與物件辨識。", "其他裝置同步到新的中繼資料，捲動時再下載縮圖。"] },
+  keys: [["兩步驟上傳", "先傳檔案，再建立項目。第一步失敗不會留下看得到但打不開的照片。"], ["中繼資料與內容分開", "捲動相簿只需要中繼資料與縮圖，原檔到放大時才下載。"], ["搜尋靠預先計算", "搜尋「海邊」時不會重新看所有照片，而是查上傳後已建立好的索引。"]],
+  dim: {
+    fe: ["0|長列表只渲染看得到的部分，並依捲動速度決定要載入哪種尺寸的縮圖。"],
+    be: ["1|由數十個微服務組成。", "2|上傳 API 分成傳送位元組與建立媒體項目兩步。"],
+    db: ["1|中繼資料放在 Spanner，管理超過 4 兆個項目，可用性目標 99.999%。"],
+    conn: ["3|大檔案使用可續傳的 HTTP 上傳，中斷後從已收到的位置繼續。"],
+    cache: ["0|縮圖網址內容不變，適合放在 CDN 與裝置快取很久。"],
+    async: ["1|使用 Flume 資料管線處理大量項目。", "0|縮圖與辨識在上傳成功後進行，不讓使用者等待。"],
+    scale: ["1|Spanner 自動分片並跨區複製，不需要人工重新切分。"],
+    sec: ["4|人臉分組可以由使用者關閉。", "0|分享連結要使用難以猜測的權杖，並能隨時撤銷。"] },
+  model: [["MediaItem", "user_id、item_id、taken_at、hash、blob_key", "依（使用者, 拍攝時間）排序，時間軸就是範圍讀取"], ["AlbumItem", "album_id、item_id、position", "多對多關係，照片加入相簿時不複製檔案"], ["Label", "user_id、label、item_id、score", "以（使用者, 標籤）查找，支援內容搜尋"]],
+  facts: [["超過 10 億使用者、4 兆個項目", 1], ["中繼資料使用 Spanner，可用性 99.999%", 1]],
+  labs: ["實作兩步驟上傳：上傳完成但沒有建立項目的檔案，24 小時後清掉。", "用雜湊值避免重複上傳，並想想同一張照片被編輯後該怎麼處理。", "做一個 10,000 張照片的虛擬列表，量測捲動時的畫格時間。"],
+  nodes: ["cloud-2", "db-4", "ai-3", "mobile-3"], stack: ["ch-14", "ch-21", "ch-32"],
+  src: [["Google Cloud：Google Photos 與 Spanner", "https://cloud.google.com/blog/products/databases/google-photos-builds-user-experience-on-spanner"], ["Google Photos API：上傳媒體", "https://developers.google.com/photos/library/guides/upload-media"], ["Google Photos API：可續傳上傳", "https://developers.google.com/photos/library/guides/resumable-uploads"], ["Google 相簿說明：人臉分組", "https://support.google.com/photos/answer/6128838"], ["Google：Ask Photos（2024）", "https://blog.google/products-and-platforms/products/photos/ask-photos-google-io-2024"]],
+  q: [["為什麼把「上傳檔案」和「建立照片項目」分成兩步？", ["上傳失敗時，不會出現打不開的照片", "分兩步能讓檔案的傳輸總量減少一半", "建立項目後，檔案就不需要永久保存", "這樣可以讓照片不必再存中繼資料"], 0, "只有檔案完整收到後才建立紀錄，資料庫就不會指向不存在的檔案。"],
+    ["使用者搜尋「狗」，系統實際上在查什麼？", ["上傳後由模型預先產生的標籤索引", "把每張照片即時重新交給模型辨識", "照片檔名與拍攝裝置所寫入的描述", "其他使用者對相似照片所做的留言"], 0, "辨識成本高，所以在上傳後做一次並存成索引，搜尋時只要查表。"],
+    ["照片加入三本相簿，儲存空間會怎麼變化？", ["只多三筆關聯，原檔仍然只有一份", "原檔會被複製三份，各相簿放一份", "原檔會移到最後加入的那一本相簿", "每本相簿會各自保存一份縮小的檔案"], 0, "相簿和照片是多對多關係，用關聯表表示就好。"]] });
+
+P({ id: "notion", t: "Notion", en: "Notion", conf: "official",
+  s: "筆記、文件與資料庫合一的工作空間。所有內容都是「區塊」，帶來很大的彈性，也帶來巨大的資料列數。",
+  layers: [["用戶端", ["Web", "桌面版", "iOS／Android"]], ["本機", ["RecordCache（SQLite）", "離線 CRDT"]], ["即時", ["WebSocket MessageStore"]], ["API", ["交易與權限", "搜尋"]], ["儲存", ["Postgres 480 個邏輯分片", "S3"]], ["資料平台", ["Debezium", "Kafka", "Hudi"]]],
+  parts: [["區塊", "段落、標題、資料庫列都是區塊，用 ID 組成一棵樹。"], ["RecordCache", "用戶端的本機紀錄快取，Web 版使用 WASM SQLite。"], ["MessageStore", "用 WebSocket 通知用戶端哪些紀錄有新版本。"], ["分片 Postgres", "依工作區 ID 分到 480 個邏輯分片。"], ["資料湖", "Postgres 變更經 Debezium、Kafka、Hudi 進入 S3。"]],
+  flow: { t: "兩個人編輯同一頁", steps: ["甲輸入文字，用戶端把操作組成一個交易並先套用在本機畫面。", "交易送到 API，伺服器檢查權限與資料是否合理。", "寫入該工作區所在的 Postgres 分片。", "MessageStore 通知正在看這一頁的用戶端：某區塊有新版本。", "乙的用戶端呼叫 syncRecordValues 取得新內容。", "乙的畫面更新，同時寫進本機快取。"] },
+  keys: [["區塊模型", "任何內容都能互相轉換與搬動，因為改的是類型與父節點，不是整份文件。"], ["邏輯分片多於實體機器", "先切成 480 份，再把它們分配到 32 台或 96 台資料庫。擴充時只需搬移分片，不用重算資料位置。"], ["用工作區當分片鍵", "幾乎所有查詢都在同一工作區內，所以不必跨分片交易。"]],
+  dim: {
+    fe: ["4|Web 版用 WASM SQLite 加 OPFS 快取資料，切換頁面快了約 20%。", "3|用戶端先在本機套用操作，再送到伺服器。"],
+    be: ["3|用戶端以交易送出操作；伺服器驗證後一次寫入。"],
+    db: ["1|Postgres 依工作區 ID 分成 480 個邏輯分片。", "2|實體資料庫從 32 台增加到 96 台。"],
+    conn: ["3|用 WebSocket 接收紀錄更新通知，內容再用 syncRecordValues 取得。"],
+    cache: ["3|RecordCache 在桌面與手機使用 SQLite，瀏覽器原本用 IndexedDB。", "0|伺服器端也需要快取熱門區塊，因為開啟一頁會讀取大量小紀錄。"],
+    async: ["5|Postgres 變更由 Debezium 送進 Kafka，再用 Hudi 寫入 S3，供分析與 AI 使用。"],
+    scale: ["2|用邏輯複寫把分片搬到更多機器，使用者幾乎不會察覺。", "7|提供歐盟等區域，讓資料留在指定地區。"],
+    sec: ["0|權限沿著頁面樹繼承，搜尋與 AI 查詢都要再套用一次權限過濾。", "6|離線編輯使用 CRDT，重新連線後能合併兩邊的修改。"] },
+  model: [["Block", "id、type、properties、content[]、parent_id、workspace_id", "content 保存子區塊順序，parent_id 用來計算權限"], ["Permission", "block_id、subject、role", "沒有設定時就沿用父頁面"], ["Transaction", "id、ops[]、user_id", "同一交易的操作要全部成功或全部失敗"]],
+  facts: [["480 個邏輯分片", 1], ["實體資料庫由 32 台增加到 96 台", 2], ["WASM SQLite 讓頁面切換快約 20%", 4]],
+  labs: ["用一張 blocks 資料表做筆記，支援縮排、搬移與轉換類型。", "用遞迴查詢取得整頁區塊，再改成一次批次載入並比較速度。", "把 12 個邏輯分片分到 3 台資料庫，再練習擴充成 6 台。"],
+  nodes: ["db-4", "fe-4", "db-2", "data-3"], stack: ["ch-14", "deep-postgresql", "ch-41"],
+  src: [["Notion：Sharding Postgres", "https://www.notion.com/blog/sharding-postgres-at-notion"], ["Notion：The Great Re-shard", "https://www.notion.com/blog/the-great-re-shard"], ["Notion：The data model behind Notion", "https://www.notion.com/blog/data-model-behind-notion"], ["Notion：WASM SQLite", "https://www.notion.com/blog/how-we-sped-up-notion-in-the-browser-with-wasm-sqlite"], ["Notion：Data lake", "https://www.notion.com/blog/building-and-scaling-notions-data-lake"], ["Notion：Offline", "https://www.notion.com/blog/how-we-made-notion-available-offline"], ["Notion：Multi-region", "https://notion.com/blog/enabling-multi-region-data-systems-at-notion"], ["Notion：Vector search", "https://www.notion.com/blog/two-years-of-vector-search-at-notion"]],
+  q: [["先切成 480 個邏輯分片，再分配到較少的機器，有什麼好處？", ["擴充時搬移整個分片，不必重算資料位置", "每個分片都能各自使用不同的資料表結構", "不同分片之間可以直接執行跨分片的交易", "480 台機器同時運作，查詢速度會更平均"], 0, "資料對應到邏輯分片的規則不變，只改邏輯分片放在哪台機器。"],
+    ["為什麼選工作區 ID 當分片鍵，而不是區塊 ID？", ["同一頁的區塊會在同一分片，查詢較單純", "工作區 ID 的長度較短，可節省儲存空間", "區塊 ID 會重複，沒有辦法用來當分片鍵", "每個工作區大小相同，資料一定很平均"], 0, "一頁有很多區塊，若分散在各分片，一次開啟就要查很多台。代價是大型工作區可能造成不平均。"],
+    ["WebSocket 只通知「有新版本」而不送完整內容，原因是什麼？", ["用戶端可以依自己的權限與需要取得資料", "WebSocket 沒有辦法傳送超過一行的文字", "這樣伺服器就不必知道誰正在看這個頁面", "完整內容只能透過電子郵件才能安全傳送"], 0, "通知保持很小，讀取時再走同一套權限檢查，也能把多個更新合併成一次讀取。"]] });
+}
+/* 支付 */
+{
+const P = a => RM.arch.push(Object.assign({ g: "app" }, a));
+P({ id: "linepay", t: "LINE Pay（台灣）", en: "LINE Pay Taiwan", conf: "partial",
+  s: "台灣常用的行動支付。原本以綁定信用卡為主，2025 年 12 月推出自己的電子支付 LINE Pay Money。商家 API 有完整文件，內部架構則很少公開。",
+  layers: [["使用者", ["LINE App", "LINE Pay App", "商家網頁"]], ["商家端", ["Online API v3", "掃碼設備"]], ["支付核心", ["訂單", "授權與請款", "退款", "點數"]], ["資金來源", ["信用卡收單", "銀行帳戶", "電子支付餘額"]], ["資料", ["MySQL", "Redis", "HBase"]]],
+  parts: [["Request API", "商家建立付款，取得付款網址與交易編號。"], ["Confirm API", "使用者確認後，商家再呼叫一次才會真正授權。"], ["Capture／Void／Refund", "請款、取消授權與退款。"], ["簽章", "以 HMAC-SHA256 簽署內容，加上每次不同的 nonce。"], ["電子支付帳戶", "LINE Pay Money 可以儲值、轉帳與付款，受電子支付法規管理。"]],
+  flow: { t: "在網路商店付款", steps: ["商家後端呼叫 Request API，帶上訂單編號、金額與返回網址。", "使用者被帶到 LINE Pay，選擇付款方式並驗證身分。", "完成後，瀏覽器帶著交易編號回到商家的 confirmUrl。", "商家後端核對金額，呼叫 Confirm API 完成付款。", "若回應逾時，商家查詢付款狀態，而不是直接重新扣款。", "商家更新訂單並安排出貨。"] },
+  keys: [["兩段式付款", "使用者同意與商家確認分開。商家在最後一刻仍能檢查庫存，不行就不要確認。"], ["逾時不等於失敗", "網路斷線時可能已經扣款。遇到逾時要先查狀態，再決定下一步。"], ["餘額與卡片是兩種業務", "代收信用卡只是轉送交易；保管使用者餘額則需要電子支付執照與帳務系統。"]],
+  dim: {
+    fe: ["0|付款畫面內嵌在 LINE App 或由網頁跳轉；商家前端只負責導向，金額以後端為準。"],
+    be: ["5|工程師職缺列出 Java／Kotlin、Spring、微服務與 Kubernetes。"],
+    db: ["6|資料庫管理職缺列出 MySQL、Redis 與 HBase。", "0|餘額適合用關聯式資料庫記帳，以交易保證借貸相等。"],
+    conn: ["2|商家使用 HTTPS REST API；文件規定的讀取逾時很長，例如確認付款至少 40 秒、請款至少 60 秒。", "3|查詢付款狀態時，間隔至少 1 秒。"],
+    cache: ["0|商家設定與匯率可以快取；餘額和付款狀態不應以快取作為判斷依據。"],
+    async: ["0|點數、通知與對帳在付款成功後以佇列處理，不影響付款結果。"],
+    scale: ["7|LINE Pay Money 開通 23 小時內超過 56 萬人啟用，流量約為平時 3 倍，曾出現延遲並擴充機房。"],
+    sec: ["1|請求帶有 HMAC-SHA256 簽章與 UUID nonce，防止竄改與重送。", "0|商家後端要核對金額與訂單編號，不能只相信瀏覽器帶回來的參數。"] },
+  model: [["Payment", "transaction_id、merchant_id、order_id、amount、status", "（merchant_id, order_id）設唯一鍵，避免重複建立"], ["LedgerEntry", "id、account_id、payment_id、amount、direction", "只新增不修改，每筆交易借貸合計為零"], ["IdempotencyKey", "key、request_hash、response", "重送相同請求時，直接回傳第一次的結果"]],
+  facts: [["開通 23 小時內超過 56 萬人啟用", 7], ["台灣用戶約 1,360 萬、超過 66 萬個據點", 8], ["LINE Pay Money 於 2025 年 12 月 3 日推出", 4]],
+  labs: ["用沙盒串接 Request 與 Confirm，並模擬確認逾時後查詢狀態。", "實作 HMAC 簽章驗證，並拒絕使用過的 nonce。", "設計付款狀態機，列出每個狀態能轉到哪些狀態。"],
+  nodes: ["api-4", "db-2", "sec-2", "rel-1"], stack: ["ch-30", "ch-14", "ch-13"],
+  src: [["LINE Pay：Online API v3", "https://developers-pay.line.me/online-api-v3"], ["LINE Pay：Confirm API", "https://developers-pay.line.me/online-api-v3/confirm-payment"], ["LINE Pay：查詢付款狀態", "https://developers-pay.line.me/online-api-v3/check-payment-request-status"], ["LINE Pay Money 公告", "https://pay.line.me/portal/tw/customer/press/152598"], ["LINE Careers：LINE Pay 伺服器工程師", "https://careers.linecorp.com/ko/jobs/3099"], ["LINE Careers：LINE Pay 資料庫管理", "https://careers.linecorp.com/ko/jobs/2183"], ["中央社：LINE Pay Money 開通狀況（2025）", "https://www.cna.com.tw/news/afe/202512040171.aspx"], ["LY Corporation 新聞稿", "https://www.lycorp.co.jp/ja/news/release/020119"]],
+  q: [["呼叫 Confirm API 時逾時，商家後端應該先做什麼？", ["查詢這筆付款目前的狀態", "立刻用新的訂單編號再扣款", "把訂單標記為失敗並通知", "直接退款，避免使用者損失"], 0, "逾時代表結果未知。重新扣款可能會收兩次錢，直接標記失敗則可能漏掉已付款的訂單。"],
+    ["哪一種資料最不適合從快取讀取後就直接決定能否付款？", ["使用者電子支付帳戶的餘額", "商家的名稱、圖示與分類", "各國貨幣小數位數的設定", "付款頁面使用的翻譯文字"], 0, "餘額隨時會變，扣款要在資料庫交易中檢查並更新，否則會超支。"],
+    ["簽章之外還要檢查 nonce，目的是什麼？", ["防止攔截到的合法請求被再送一次", "讓請求的內容在傳輸途中無法讀取", "確認商家填寫的金額沒有計算錯誤", "加快伺服器計算簽章所需要的時間"], 0, "重送的請求簽章仍然正確，只有記錄用過的 nonce 才能分辨。內容保密則由 TLS 負責。"]] });
+
+P({ id: "wechatpay", t: "微信支付", en: "WeChat Pay", conf: "public",
+  s: "整合在微信裡的支付服務，以掃碼與紅包帶動普及。核心訂單系統用「條帶」把資料與運算切開，一個條帶出問題就換到另一個。",
+  layers: [["使用者", ["微信 App", "小程式", "付款碼"]], ["商家端", ["API v3", "支付通知"]], ["接入", ["Proxy 路由"]], ["訂單核心", ["條帶 A", "條帶 B", "條帶 N"]], ["儲存", ["MySQL 一主兩備", "PostgreSQL-XZ／TDSQL", "冷資料"]]],
+  parts: [["Proxy", "依訂單決定要到哪個條帶，並隱藏後端的變動。"], ["條帶", "一組無狀態邏輯加上一組資料庫，是擴充與隔離故障的單位。"], ["跳單", "某個條帶故障時，新訂單改到其他條帶建立。"], ["商戶系統", "使用 PostgreSQL 系的分散式資料庫，供商家查詢交易。"], ["支付通知", "付款成功後主動呼叫商家的網址，失敗會重試。"]],
+  flow: { t: "小程式內付款", steps: ["商家後端呼叫下單 API，取得預付單編號。", "後端簽好付款參數交給小程式，由微信顯示付款畫面。", "使用者輸入密碼或以生物辨識確認。", "Proxy 把訂單送到對應的條帶，完成扣款並寫入帳務。", "微信支付以加密通知呼叫商家網址。", "商家驗證簽章、解密、更新訂單並回應成功；沒收到通知時主動查詢。"] },
+  keys: [["條帶化", "把系統切成很多獨立小單位。擴充就是增加條帶，故障也只影響一部分訂單。"], ["通知不保證送達", "商家要同時做到兩件事：重複通知不會重複出貨，以及沒收到通知時主動查詢。"], ["冷熱分離", "近期訂單常被讀寫，舊訂單幾乎不變，分開保存能讓主要資料庫維持較小。"]],
+  dim: {
+    fe: ["0|商家頁面只拿到簽過名的參數，付款畫面由微信提供，商家接觸不到密碼。"],
+    be: ["1|由 Proxy 與多個條帶組成，邏輯層沒有狀態，方便增減。"],
+    db: ["1|每個條帶使用一主兩備的 MySQL，採半同步複寫。", "2|商戶系統使用 PostgreSQL-XZ／TDSQL for PostgreSQL，擴充時間從數天縮短到數秒。", "3|PaxosStore 也用在微信支付。"],
+    conn: ["4|商家使用 HTTPS REST API，JSON 格式。", "5|付款結果用 HTTPS 通知，商家須在 5 秒內回應。"],
+    cache: ["0|商家設定與費率可以快取；訂單狀態與餘額以資料庫為準。"],
+    async: ["5|通知失敗會依遞增的間隔重試，最多約 10 次。", "7|春節紅包使用訊息佇列（CMQ）處理入帳重試。"],
+    scale: ["1|增加條帶就能線性擴充，條帶故障時跳到其他條帶下單。", "2|大型商家會造成資料傾斜，需要特別分散。"],
+    sec: ["4|請求使用 SHA256-RSA 簽章；通知內容以 AES-256-GCM 加密。", "6|文件要求商家主動查詢訂單，不能只依賴通知。"] },
+  model: [["Order", "stripe_id、order_id、merchant_id、amount、status", "訂單編號中帶有條帶資訊，查詢時可直接路由"], ["MerchantTrade", "merchant_id、trade_time、order_id", "依商家與時間查詢，和依訂單編號查詢的需求不同，所以另存一份"], ["Notification", "order_id、attempt、next_at、status", "依下次重試時間取出並執行"]],
+  facts: [["核心訂單系統以條帶擴充，每個條帶為 MySQL 一主兩備", 1], ["商戶系統擴充時間從數天縮短到數秒", 2], ["通知須在 5 秒內回應，否則會重試", 5]],
+  labs: ["寫一個支付通知端點：驗證簽章、同一通知收到 5 次也只出貨一次。", "寫一個定時工作，查詢超過 5 分鐘仍未付款的訂單。", "把資料庫切成 4 個條帶，關掉其中一個並讓新訂單改走其他條帶。"],
+  nodes: ["sd-4", "db-4", "rel-2", "api-4"], stack: ["ch-14", "ch-20", "ch-30"],
+  src: [["騰訊雲：微信支付核心訂單系統（2020）", "https://developer.cloud.tencent.com/news/581278"], ["騰訊雲：微信支付商戶系統與 PostgreSQL", "https://developer.cloud.tencent.com/article/1004390?policyId=1004"], ["PaxosStore 論文（VLDB 2017）", "http://www.vldb.org/pvldb/vol10/p1730-lin.pdf"], ["微信支付：API v3", "https://pay.weixin.qq.com/doc/v3/merchant/4012081606"], ["微信支付：支付成功通知", "https://pay.weixin.qq.com/doc/v3/merchant/4070042569"], ["微信支付：開發指引", "https://pay.wechatpay.cn/doc/v3/merchant/4012075249"], ["騰訊雲 CMQ：紅包案例", "https://intl.cloud.tencent.com/document/product/406/4789"]],
+  q: [["商家同一筆付款收到 3 次成功通知，正確的處理是什麼？", ["檢查訂單是否已處理，是就直接回應成功", "每次都出貨，之後再請客服聯絡買家退回", "第二次起回應錯誤，讓平台停止再送通知", "只要金額相同，就把它當成另一筆新訂單"], 0, "重複通知是正常現象，處理要冪等。回應錯誤只會讓平台繼續重試。"],
+    ["某個條帶故障時，為什麼新訂單可以改到別的條帶？", ["新訂單還沒有舊資料，能在任何條帶建立", "每個條帶都有全部訂單的完整即時副本", "Proxy 會把故障條帶的資料搬到新的條帶", "故障條帶上的舊訂單會自動被取消並退款"], 0, "新訂單不依賴原條帶的資料。已存在的舊訂單，仍要等原條帶的備援接手。"],
+    ["有了支付通知，為什麼還要主動查詢訂單？", ["通知可能延遲或一直無法送到商家", "通知只包含金額，沒有訂單的編號", "主動查詢可以取代簽章的驗證步驟", "平台規定一定要查詢過才能夠退款"], 0, "商家的網路或伺服器可能剛好故障，查詢是補救方法，讓訂單最後一定有結果。"]] });
+
+P({ id: "alipay", t: "支付寶", en: "Alipay", conf: "public",
+  s: "螞蟻集團的支付平台。為了撐過雙 11，把整個系統切成可以獨立運作的「單元」，並用自研的 OceanBase 取代傳統商用資料庫。",
+  layers: [["使用者", ["App", "付款碼", "小程式"]], ["流量調度", ["依使用者 ID 路由"]], ["單元", ["RZone（使用者）", "GZone（全域）", "CZone（城市）"]], ["中介層", ["SOFAStack", "SOFAMesh", "分散式交易"]], ["資料", ["OceanBase", "Tair 快取"]]],
+  parts: [["RZone", "依使用者 ID 分片，每個單元包含完整的應用與資料。"], ["GZone", "全域只有一份的資料，例如設定。"], ["CZone", "每個城市一份、常被讀取但能接受些微延遲的資料。"], ["OceanBase", "以 Paxos 複製的分散式關聯式資料庫。"], ["分散式交易", "支援 TCC 等模式，讓跨服務的扣款與入帳最後一致。"]],
+  flow: { t: "甲付款給乙", steps: ["入口依甲的使用者 ID，把請求送到甲所在的單元。", "檢查風險與付款方式。", "分散式交易第一階段：凍結甲的金額，並在乙的帳戶預留入帳。", "兩邊都成功後，第二階段正式扣款與入帳；任一邊失敗就全部解凍。", "OceanBase 將寫入複製到多數副本後才算完成。", "發出通知、更新帳單，並提供給對帳系統。"] },
+  keys: [["單元化", "以使用者切分整個系統，一個單元就能完成大部分付款。增加容量等於增加單元。"], ["TCC", "先嘗試並保留資源，再確認或取消。每一步都要能重複執行。"], ["三地五中心", "資料副本分布在三個城市的五個機房，任一城市故障仍有多數副本可以運作。"]],
+  dim: {
+    fe: ["0|App 以小程式承載大量第三方服務；付款碼會定時更新，截圖很快就失效。"],
+    be: ["1|自 2013 年起採用單元化架構（LDC），分成 RZone、GZone 與 CZone。", "4|SOFAMesh 涵蓋核心支付流程，數十萬個容器。"],
+    db: ["2|OceanBase 在 2014 年承接約 10% 流量，2015 年承接全部交易，2017 年承接全部帳務。"],
+    conn: ["1|商用資料庫的連線數上限，是推動單元化的重要原因。", "4|服務之間由 Mesh 代理處理路由、加密與重試。"],
+    cache: ["1|使用 Tair 作為分散式快取。", "0|跨城市的讀取延遲高，所以常用而少變動的資料要在每個城市放一份。"],
+    async: ["3|分散式交易支援 TCC 等模式。", "0|帳單、積分與行銷由訊息佇列處理，付款尖峰時可以延後。"],
+    scale: ["1|採三地五中心部署，並能把大促流量彈性移到雲端單元。", "5|2019 年雙 11 尖峰，資料庫每秒處理 6,100 萬次操作。"],
+    sec: ["0|風控要在付款當下即時判斷，並依風險要求額外驗證。", "2|OceanBase 以 Paxos 確保多數副本寫入成功，避免單機故障遺失帳務。"] },
+  model: [["Account", "user_id、balance、frozen、version", "依 user_id 分片；可用餘額與凍結金額分開"], ["TccBranch", "tx_id、branch_id、status", "記錄每個分支的狀態，讓確認與取消可以安全重試"], ["AccountLog", "account_id、tx_id、amount、balance_after", "只新增，用來對帳與追查"]],
+  facts: [["2019 年雙 11 資料庫尖峰每秒 6,100 萬次操作", 2], ["2017 年雙 11 支付尖峰每秒 25.6 萬筆", 2], ["2013 年起採用單元化架構", 1]],
+  labs: ["用兩個資料庫實作轉帳的 TCC，並測試在每一步當機的結果。", "寫一個依使用者 ID 路由到 4 個單元的閘道。", "處理「取消比嘗試先到」的狀況，說明為什麼需要空回滾紀錄。"],
+  nodes: ["sd-4", "db-4", "rel-2", "be-4"], stack: ["ch-14", "ch-37", "ch-22"],
+  src: [["阿里雲開發者社群：支付寶單元化架構", "https://developer.aliyun.com/article/726697"], ["阿里雲開發者社群：OceanBase 發展", "https://developer.aliyun.com/article/726904"], ["SOFAStack：分散式交易", "https://help.aliyun.com/zh/document_detail/313940.html"], ["SOFAMesh 在螞蟻的實踐", "https://segmentfault.com/a/1190000021122132"], ["OceanBase：Alipay 案例", "https://en.oceanbase.com/customer/alipay"], ["阿里雲開發者社群：高可用架構", "https://developer.aliyun.com/article/904024"]],
+  q: [["單元化架構下，哪種資料最不適合放進依使用者切分的單元？", ["所有使用者共用的費率與系統設定", "某位使用者的帳戶餘額與凍結金額", "某位使用者最近一個月的付款紀錄", "某位使用者綁定的銀行卡與偏好"], 0, "全域資料不屬於任何使用者，要放在 GZone，或在各城市放可讀的副本。"],
+    ["TCC 的 Confirm 因逾時而重試，參與者必須做到什麼？", ["重複收到 Confirm 時只扣款一次", "每次收到 Confirm 都重新凍結一次", "拒絕第二次請求並取消整筆交易", "先刪除交易紀錄，再重新執行扣款"], 0, "協調者無法分辨是沒送到還是回應遺失，只能重試，所以每一步都要冪等。"],
+    ["五個副本分布在三個城市，以 Paxos 寫入時要等到什麼條件？", ["五個副本中至少有三個確認寫入", "全部五個副本都確認寫入才完成", "只要主要副本寫入本機就算完成", "每個城市的每個副本都各自確認"], 0, "多數派是五分之三，所以最多可以失去兩個副本而不影響正確性與可用性。"]] });
+
+P({ id: "googlepay", t: "Google Pay", en: "Google Pay／Google Wallet", conf: "official",
+  s: "Google 的付款服務，分成感應付款與線上付款兩部分。它最重要的設計是代碼化：商家永遠拿不到真正的卡號。",
+  layers: [["使用者", ["Google 錢包", "網站按鈕", "Android App"]], ["裝置", ["HCE", "限用金鑰", "螢幕解鎖"]], ["Google", ["付款 API", "加密的付款權杖"]], ["卡組織", ["代碼服務 TSP", "授權網路"]], ["銀行與商家", ["發卡銀行", "收單機構", "金流服務"]]],
+  parts: [["虛擬帳號（DPAN）", "專屬於這支裝置的替代卡號，與真正卡號不同。"], ["TSP", "由卡組織或銀行經營，負責產生代碼並換回真正卡號。"], ["HCE", "由手機主處理器模擬感應卡，不需要專用安全晶片。"], ["限用金鑰", "只能使用幾次的金鑰，用完再連網補充。"], ["PaymentMethodToken", "Google 簽章並加密的付款資料，只有收款方能解開。"]],
+  flow: { t: "在超商感應付款", steps: ["使用者解鎖手機並靠近讀卡機。", "Android 透過 NFC 收到指令，由 HCE 交給錢包 App。", "錢包以限用金鑰為這筆交易產生動態密碼。", "讀卡機收到虛擬帳號與動態密碼，送往收單機構。", "卡組織請 TSP 換回真正卡號，並驗證密碼。", "發卡銀行核准，讀卡機顯示完成。"] },
+  keys: [["代碼化", "商家資料外洩時，虛擬帳號離開原裝置就沒有用，也不必更換實體卡。"], ["動態密碼", "每次交易的密碼都不同，側錄後重送會被拒絕。"], ["軟體與硬體保護的差別", "HCE 讓更多手機可用，但金鑰放在一般記憶體中，所以用限次與期限來控制風險。"]],
+  dim: {
+    fe: ["4|網站以 JavaScript 函式庫顯示付款按鈕，Android 則使用原生 API。"],
+    be: ["3|API 回傳簽章並加密的 ECv2 權杖，由金流服務或商家解密。"],
+    db: ["1|裝置不儲存真正卡號，也不提供給商家。", "0|商家只需保存金流服務提供的客戶代碼、卡號末四碼與訂單。"],
+    conn: ["5|感應付款使用 NFC，由 HCE 將指令交給主處理器。", "0|線上付款以 HTTPS 進行，商家後端再向金流服務請款。"],
+    cache: ["2|限用金鑰暫存在裝置記憶體，所以短時間離線仍能感應付款。"],
+    async: ["0|卡片到期或補發時，由發卡銀行通知 TSP 更新對應，使用者的代碼可以繼續使用。"],
+    scale: ["0|實際授權走原有的卡組織網路，Google 不需要處理資金清算。"],
+    sec: ["2|限用金鑰只能使用有限的次數與時間。", "4|選擇 DIRECT 直接解密的商家需要符合 PCI DSS；一般使用 PAYMENT_GATEWAY 即可。"] },
+  model: [["DeviceToken", "token_ref、device_id、pan_suffix、status", "每支裝置一個，遺失時只停用這一個"], ["MerchantPayment", "order_id、gateway、gateway_token、amount、status", "商家只存金流服務的代碼，不存卡號"], ["LimitedUseKey", "token_ref、atc、remaining、expires_at", "交易計數遞增，用完就補充"]],
+  facts: [["裝置與商家都拿不到真正卡號", 1], ["HCE 自 Android 4.4 開始提供", 5], ["付款權杖採用 ECv2 簽章與加密格式", 3]],
+  labs: ["在測試環境放上 Google Pay 按鈕，取得測試權杖並交給金流沙盒。", "畫出虛擬帳號由誰產生、由誰換回真正卡號的流程。", "說明 PAN_ONLY 與 CRYPTOGRAM_3DS 的風險差別，以及何時需要 3D 驗證。"],
+  nodes: ["sec-2", "mobile-3", "api-1"], stack: ["ch-30", "ch-29"],
+  src: [["Google：Device tokens in Google Wallet", "https://blog.google/products/google-pay/device-tokens-google-wallet"], ["Google Pay Issuers：Security", "https://developers.google.com/pay/issuers/overview/security"], ["Google Pay：Payment data cryptography", "https://developers.google.com/pay/api/web/guides/resources/payment-data-cryptography"], ["Google Pay：Request objects", "https://developers.google.com/pay/api/web/reference/request-objects"], ["Android：Host-based card emulation", "https://developer.android.com/develop/connectivity/nfc/hce"], ["Google Pay：TSP integration", "https://developers.google.com/pay/issuers/tsp-integration/overview"]],
+  q: [["商家資料庫外洩了虛擬帳號，為什麼風險比真正卡號低？", ["缺少裝置產生的動態密碼，無法完成交易", "虛擬帳號經過加密，任何人都無法讀出來", "虛擬帳號只能用在金額很小的線上交易", "發卡銀行會每天替所有人更換虛擬帳號"], 0, "虛擬帳號必須搭配同一裝置產生的一次性密碼。它本身並不是加密後的卡號。"],
+    ["多數小型商家為什麼應選 PAYMENT_GATEWAY？", ["由金流服務解密，商家不必處理卡片資料", "可以免除所有交易手續費與退款的費用", "可以直接取得顧客的真實卡號方便保存", "能跳過發卡銀行的授權，讓付款更快速"], 0, "DIRECT 需要自行解密並承擔 PCI DSS 要求，對小團隊來說成本與風險都高。"],
+    ["手機短時間沒有網路仍能感應付款，是因為什麼？", ["裝置上預先存有次數有限的交易金鑰", "手機保存了完整卡號，可以直接交給店家", "店家會先付款，等手機連線後再扣款", "感應時由讀卡機分享網路給手機使用"], 0, "金鑰預先取得，讀卡機本身有連線可以送出授權。用完或過期後就必須連網補充。"]] });
+}
+{
+const P = a => RM.arch.push(Object.assign({ g: "app" }, a));
+P({ id: "applepay", t: "Apple Pay", en: "Apple Pay", conf: "official",
+  s: "Apple 的付款服務。和 Google Pay 目標相同，但把卡片代號與計算動態密碼的工作放進專用安全晶片。",
+  layers: [["使用者", ["iPhone／Watch", "Safari 與 App", "Face ID／Touch ID"]], ["裝置安全", ["Secure Enclave", "Secure Element", "NFC 控制器"]], ["Apple 伺服器", ["線上付款重新加密", "防重送值", "商家驗證"]], ["卡組織", ["代碼服務", "授權網路"]], ["銀行與商家", ["發卡銀行", "金流服務"]]],
+  parts: [["Secure Element", "通過認證的安全晶片，保存裝置帳號並計算付款密碼。"], ["Secure Enclave", "負責生物辨識與密碼驗證，再通知 Secure Element 可以付款。"], ["Device Account Number", "這支裝置專用的帳號，不是真正卡號。"], ["商家工作階段", "網頁付款前，商家伺服器要先向 Apple 證明身分。"], ["付款權杖", "以商家金鑰加密的付款資料。"]],
+  flow: { t: "在網站上使用 Apple Pay", steps: ["使用者點選付款按鈕，瀏覽器要求驗證商家。", "商家後端以憑證向 Apple 取得工作階段，交回瀏覽器。", "使用者以 Face ID 或 Touch ID 同意。", "Secure Element 產生付款資料，送到 Apple 伺服器。", "Apple 以商家的金鑰重新加密後送回；Apple 只保留匿名的交易資訊。", "商家後端把權杖交給金流服務授權。"] },
+  keys: [["硬體隔離", "作業系統就算被入侵，也讀不到安全晶片內的金鑰。"], ["同意才放行", "Secure Enclave 與 Secure Element 之間有配對金鑰，沒有使用者同意就無法產生付款密碼。"], ["商家驗證在後端", "憑證不能放在網頁，工作階段只能用一次並會在短時間內過期。"]],
+  dim: {
+    fe: ["3|網頁必須使用 HTTPS，並取得商家工作階段才能顯示付款畫面。", "0|App 使用 PassKit，網頁使用 Apple Pay JS 或標準的 Payment Request API。"],
+    be: ["4|商家驗證由後端以雙向 TLS 向 Apple 請求。"],
+    db: ["1|裝置帳號只保存在 Secure Element，不會存到 Apple 伺服器或備份到 iCloud。", "0|商家只需保存訂單與金流服務的交易編號。"],
+    conn: ["0|實體店使用 NFC；線上則是瀏覽器或 App、Apple 伺服器與商家後端之間的 HTTPS。"],
+    cache: ["5|商家工作階段只能使用一次，5 分鐘後過期，不應該快取。", "0|裝置帳號在晶片內，所以離線也能在店面付款。"],
+    async: ["0|授權在付款當下完成；請款、退款與對帳由金流服務後續處理。"],
+    scale: ["0|店面交易不經過 Apple 伺服器，因此 Apple 伺服器故障不影響感應付款。"],
+    sec: ["2|付款密碼由交易計數器與金鑰計算，每次都不同。", "3|線上付款由 Apple 加入防重送值，再以商家金鑰加密。"] },
+  model: [["MerchantSession", "session_id、domain、expires_at", "一次性，不寫入長期儲存"], ["Payment", "order_id、token_hash、amount、gateway_ref、status", "以 order_id 防止重複授權"], ["DeviceCard", "device_account_ref、network、status", "由卡組織管理，遺失裝置可以遠端停用"]],
+  facts: [["商家工作階段在 5 分鐘後過期，且只能使用一次", 5], ["裝置帳號不會儲存在 Apple 伺服器或 iCloud", 1]],
+  labs: ["閱讀 Apple 平台安全指南，畫出 Secure Enclave 與 Secure Element 的互動。", "寫一個取得商家工作階段的後端端點，並限制允許的驗證網址。", "列表比較 Apple Pay 與 Google Pay：金鑰位置、離線能力、誰看得到資料。"],
+  nodes: ["sec-2", "mobile-3", "net-3"], stack: ["ch-30", "ch-29"],
+  src: [["Apple 支援：Apple Pay 安全性與隱私", "https://support.apple.com/en-us/101554"], ["Apple 平台安全：付款授權", "https://support.apple.com/guide/security/payment-authorization-with-apple-pay-secc1f57e189/web"], ["Apple 平台安全：使用 Apple Pay 付款", "https://support.apple.com/guide/security/paying-with-cards-using-apple-pay-secfbd5c0e54/web"], ["Apple Developer：Providing merchant validation", "https://developer.apple.com/documentation/applepayontheweb/providing-merchant-validation"], ["Apple Developer：Requesting a payment session", "https://developer.apple.com/documentation/applepayontheweb/requesting-an-apple-pay-payment-session"]],
+  q: [["為什麼商家工作階段必須由後端取得？", ["需要商家憑證，不能暴露在瀏覽器中", "瀏覽器無法發出任何跨網域的網路請求", "工作階段的資料太大，瀏覽器放不下", "後端取得的工作階段可以永久重複使用"], 0, "憑證若放在前端，任何人都能冒充商家。工作階段本身只能使用一次。"],
+    ["Secure Element 和一般記憶體保存金鑰，差別在哪裡？", ["作業系統被入侵時，仍讀不到其中的金鑰", "金鑰會同步到使用者的其他每一部裝置", "計算速度較快，所以付款不需要等待授權", "商家可以在需要時向晶片索取真正的卡號"], 0, "晶片只對外提供計算結果，金鑰不會離開晶片。"],
+    ["每筆交易的動態密碼包含遞增的計數器，可以發現什麼問題？", ["有人把先前攔截到的交易資料再次送出", "使用者輸入的金額超過信用卡可用額度", "商家把同一個商品賣給兩位不同的顧客", "手機的系統時間與伺服器相差超過一天"], 0, "舊計數器值會被發卡方拒絕。額度與庫存由其他系統檢查。"]] });
+
+P({ id: "jkopay", t: "街口支付", en: "JKOPAY", conf: "partial",
+  s: "台灣的電子支付機構，以掃碼付款與商家回饋起家。除了商家 API，也公開過把交易資料庫即時同步到分析平台的做法。",
+  layers: [["使用者", ["街口 App", "TWQR 條碼"]], ["商家", ["Online Pay API", "掃碼設備"]], ["支付", ["訂單", "帳戶餘額", "轉帳"]], ["跨機構", ["財金公司共用平台"]], ["資料平台", ["Debezium", "Kafka", "OLAP 資料庫", "Airflow"]]],
+  parts: [["Entry API", "建立訂單並回傳付款網址。"], ["confirm_url", "使用者付款前，平台回頭詢問商家能不能成立訂單，例如庫存是否足夠。"], ["result_url", "付款完成後通知商家結果。"], ["CDC 管線", "擷取各資料庫的變更送進 Kafka，再寫入分析資料庫。"], ["TWQR", "財金公司建立的共通條碼，不同支付工具可以掃同一張碼。"]],
+  flow: { t: "掃描 TWQR 付款", steps: ["店家出示一張共通的 TWQR 條碼。", "使用者用街口 App 掃描，看到店家與金額。", "確認後，街口檢查餘額或連結的銀行帳戶並扣款。", "若店家屬於其他機構，交易送到財金公司的共用平台。", "共用平台轉給店家的收款機構並回覆結果。", "雙方機構之後依清算檔案結算。"] },
+  keys: [["付款前確認", "扣款前再問一次商家，可以避免收了錢卻沒有貨。"], ["共通條碼", "店家不需要為每家支付各貼一張碼，但交易多經過一個機構，逾時處理更重要。"], ["分析不碰交易庫", "報表查詢很重，用 CDC 複製出去，才不會拖慢付款。"]],
+  dim: {
+    fe: ["0|App 顯示付款碼或掃描店家條碼；付款碼要短時間更新並防止截圖冒用。"],
+    be: ["1|商家先呼叫 Entry API 建立訂單，付款前以同一個 platform_order_id 重複呼叫，會得到相同網址。"],
+    db: ["3|公開分享提到有多個交易資料庫，再集中到 OLAP 資料庫供分析。", "0|餘額應以關聯式資料庫的交易與分錄處理。"],
+    conn: ["1|商家以 HTTPS API 串接，平台再呼叫商家的 confirm_url 與 result_url。", "4|跨機構交易經過財金公司的電子支付跨機構共用平台。"],
+    cache: ["0|店家資訊與優惠可以快取；餘額要從主要資料庫讀取。"],
+    async: ["3|以 Debezium 與 Kafka Connect 擷取變更送進 Kafka，並用 Airflow 排程。"],
+    scale: ["1|confirm_url 逾時 10 秒會重試 3 次；result_url 以倍增的間隔重試，最多 12 次、約 2 小時。", "0|連鎖店促銷會讓流量集中，優惠名額要用原子操作扣除。"],
+    sec: ["1|請求標頭帶有 api-key 與內容摘要 digest，用來確認身分與內容沒有被改過。", "0|電子支付機構需要實名驗證，並依身分等級限制交易金額。"] },
+  model: [["PlatformOrder", "store_id、platform_order_id、amount、status", "（store_id, platform_order_id）唯一，重複建立得到同一筆"], ["Wallet", "user_id、balance、kyc_level", "每次變動都要對應一筆分錄"], ["InterbankTx", "tx_id、from_org、to_org、status、settled_at", "狀態可能未知，要能在對帳時補正"]],
+  facts: [["以 Kafka Connect 與 Debezium 將交易資料同步到分析平台", 3], ["2025 年底 TWQR 有 44 家銀行、10 家電子支付機構參與，約 67.8 萬家店", 5]],
+  labs: ["用 Debezium 把 PostgreSQL 的訂單表同步到 ClickHouse。", "實作付款前確認：庫存不足時拒絕，並測試兩人搶最後一件。", "寫一個對帳程式，找出我方成功但對方沒有紀錄的交易。"],
+  nodes: ["data-3", "api-4", "db-2"], stack: ["ch-30", "ch-41", "ch-20"],
+  src: [["街口支付：Entry API", "https://open-doc.jkos.com/online-pay/api/entry"], ["街口支付開發文件", "https://open-doc.jkos.com"], ["iThome：街口支付 CDC 資料架構", "https://www.ithome.com.tw/news/157362"], ["財金公司：電子支付跨機構共用平台", "https://www.fisc.com.tw/Download/108_03.pdf"], ["中央銀行：行動支付與 TWQR 統計", "https://www.cbc.gov.tw/dl-227259-82b744b426d84ace9267d408258780f9.html"], ["TWQR 官方網站", "https://www.twqr.com.tw/"]],
+  q: [["付款前由平台呼叫 confirm_url，主要避免什麼情況？", ["已經扣款，但商家沒有庫存可以出貨", "使用者忘記付款密碼而無法登入帳戶", "商家的網站因為流量太大而無法開啟", "付款完成之後，商家沒有收到通知結果"], 0, "這是扣款前的最後檢查。付款後的通知由 result_url 負責，兩者用途不同。"],
+    ["為什麼用 CDC 把資料送到分析平台，而不是直接查交易資料庫？", ["大型查詢會佔用資源，拖慢正在付款的人", "交易資料庫裡不會保存任何的歷史資料", "分析平台的資料永遠比交易資料庫更新", "交易資料庫不支援統計與分組這類查詢"], 0, "把工作負載分開是主要目的。CDC 的資料會稍微落後，不會比來源更新。"],
+    ["跨機構交易等待對方回覆時逾時，應該如何處理？", ["標記為未知狀態，再查詢或透過對帳確認", "直接視為成功，讓使用者可以先離開店面", "直接視為失敗，並把餘額立刻加回帳戶中", "自動再送出一筆新交易，直到成功為止"], 0, "對方可能已經入帳。先當失敗退款會造成損失，重新送出則可能付兩次。"]] });
+
+P({ id: "paypal", t: "PayPal", en: "PayPal", conf: "official",
+  s: "全球線上付款服務。開源了許多基礎設施，特別值得學的是如何管理大量資料庫連線，以及如何讓前端用 GraphQL 簡化呼叫。",
+  layers: [["使用者", ["結帳按鈕", "Web", "App"]], ["前端閘道", ["GraphQL", "Node.js"]], ["服務", ["數百個 Java REST 服務"]], ["資料存取", ["Hera 連線多工", "JunoDB"]], ["儲存與串流", ["Oracle", "MySQL", "Kafka"]]],
+  parts: [["GraphQL 層", "替結帳頁面整合多個 REST 服務，一次取回需要的欄位。"], ["Hera", "資料庫連線多工器，讓大量用戶端共用少數連線，也支援分片。"], ["JunoDB", "分散式鍵值儲存，用在快取、權杖與冪等紀錄。"], ["Kafka", "傳送使用者行為、風控與營運資料。"], ["風控", "付款當下評估風險，決定通過、拒絕或要求驗證。"]],
+  flow: { t: "用 PayPal 結帳", steps: ["商家頁面載入按鈕，並由商家後端建立訂單。", "使用者在 PayPal 視窗登入，看到可用的付款方式。", "GraphQL 層同時向帳戶、錢包與風控服務取資料。", "使用者同意後，商家後端請求請款。", "服務以冪等鍵檢查是否已處理，再寫入交易。", "事件送進 Kafka，供風控、通知與對帳使用。"] },
+  keys: [["連線也是稀少資源", "上千台應用伺服器各開幾十條連線，就會讓資料庫不堪負荷。多工器讓請求共用連線。"], ["前端專用的整合層", "結帳頁很怕慢。把多次來回合併成一次，對行動網路特別有效。"], ["兩階段寫入多數副本", "JunoDB 要求多數節點成功才算完成，節點故障時資料仍一致。"]],
+  dim: {
+    fe: ["5|結帳與多項產品使用 React 與 Node.js。", "5|前端透過 GraphQL 取得資料，不必逐一呼叫 REST 服務。"],
+    be: ["5|後端有數百個以 Java 撰寫的 REST 服務。"],
+    db: ["2|Hera 支援 Oracle、MySQL 與 PostgreSQL。", "3|JunoDB 以 Go 撰寫，儲存引擎使用 RocksDB。"],
+    conn: ["2|Hera 將大量用戶端連線多工到較少的資料庫連線，並能依分片路由。", "0|瀏覽器與商家使用 HTTPS，付款結果以 Webhook 通知商家。"],
+    cache: ["3|JunoDB 每天處理 3,500 億個請求，用在快取、冪等與計數等情境。"],
+    async: ["1|Kafka 有超過 1,500 個 broker、2 萬個主題；2022 年尖峰每天 1.3 兆則訊息。"],
+    scale: ["4|JunoDB 以一致性雜湊分配資料，增加節點時只需搬動一部分。", "1|Kafka 分成超過 85 個叢集，縮小故障影響。"],
+    sec: ["4|JunoDB 以多數寫入與兩階段提交維持一致，並支援加密。", "0|冪等紀錄要保存足夠久，才能涵蓋商家的重試時間。"] },
+  model: [["Order", "id、merchant_id、amount、intent、status", "由商家建立，使用者同意後才能請款"], ["IdempotencyRecord", "key、merchant_id、response、expires_at", "放在鍵值儲存並設定到期時間"], ["RiskDecision", "order_id、score、action、reasons", "保存理由，之後才能檢討誤擋"]],
+  facts: [["2022 年尖峰每天處理 1.3 兆則 Kafka 訊息", 1], ["JunoDB 每天處理 3,500 億個請求", 3], ["Kafka 有超過 85 個叢集、1,500 個 broker", 1]],
+  labs: ["讓 200 個用戶端同時連 PostgreSQL，比較直接連線與經過連線池的結果。", "用 GraphQL 整合三個 REST API，並處理其中一個逾時的狀況。", "用 PayPal 沙盒完成建立訂單、請款與 Webhook 驗證。"],
+  nodes: ["db-4", "api-2", "be-3", "data-3"], stack: ["ch-13", "ch-20", "ch-15"],
+  src: [["PayPal：Scaling Kafka", "https://developer.paypal.com/community/blog/scaling-kafka-to-support-paypals-data-growth"], ["PayPal Hera 原始碼", "https://github.com/paypal/hera"], ["InfoQ：PayPal 開源 JunoDB（2023）", "https://www.infoq.com/news/2023/06/paypal-junodb-kv-store"], ["JunoDB 架構文件", "https://github.com/paypal/junodb/blob/dev/docs/junodb_arch_overview.md"], ["PayPal Tech：Scaling GraphQL", "https://medium.com/paypal-tech/scaling-graphql-at-paypal-b5b5ac098810"]],
+  q: [["1,000 台應用伺服器各開 50 條資料庫連線，最合理的改善是什麼？", ["加上連線多工層，共用較少的連線", "把每台伺服器的連線數再提高一倍", "關閉資料庫連線數上限，不加限制", "讓每次查詢都重新建立並關閉連線"], 0, "多數連線在任一時刻都是閒置的。共用可以大幅減少資料庫負擔，頻繁建立連線則更慢。"],
+    ["JunoDB 採用一致性雜湊，增加節點時有什麼好處？", ["只有一部分資料需要搬到新的節點", "所有資料會自動複製到每一個節點", "資料會依照鍵的大小排序方便掃描", "每次讀取都不必再經過網路的傳輸"], 0, "若用節點數取餘數，增加節點會讓多數鍵改變位置，一致性雜湊避免了這件事。"],
+    ["GraphQL 整合層呼叫三個服務，其中「推薦優惠」逾時，該怎麼處理？", ["回傳其他欄位，優惠欄位留空並記錄", "讓整個結帳頁失敗，請使用者重新整理", "一直等待，直到優惠服務恢復正常為止", "使用上一位使用者的優惠資料作為替代"], 0, "次要資料不應該影響付款。使用別人的資料則會造成資料外洩。"]] });
+
+P({ id: "stripe", t: "Stripe", en: "Stripe", conf: "official",
+  s: "提供給開發者的金流平台。API 設計、冪等與帳務系統常被當成教材，後端資料庫則建立在分片的 MongoDB 之上。",
+  layers: [["開發者", ["API", "SDK", "Dashboard"]], ["邊緣", ["認證", "速率限制", "冪等"]], ["產品服務", ["付款", "訂閱", "撥款"]], ["帳務", ["Ledger"]], ["資料", ["DocDB（MongoDB）", "Data Movement Platform"]], ["外部", ["卡組織", "銀行"]]],
+  parts: [["冪等鍵", "用戶端替每個操作產生一個鍵，重試時伺服器回傳第一次的結果。"], ["DocDB", "以 MongoDB 為基礎的內部資料庫服務，有超過 2,000 個分片。"], ["Data Movement Platform", "在不停機的情況下，把資料搬到其他分片。"], ["Ledger", "不可修改的帳務紀錄，用來驗證每一筆錢的去向。"], ["Webhook", "付款狀態改變時通知開發者的伺服器。"]],
+  flow: { t: "建立一筆付款", steps: ["商家後端帶著冪等鍵呼叫 API 建立 PaymentIntent。", "前端用 Stripe 的元件收集卡號，卡號直接送到 Stripe。", "Stripe 評估風險並向卡組織要求授權，必要時觸發 3D 驗證。", "結果寫入資料庫，資金變動寫入 Ledger。", "以簽過名的 Webhook 通知商家。", "商家驗證簽章後出貨。"] },
+  keys: [["冪等 API", "網路錯誤時不知道是否成功，只要帶同一個鍵重試就安全。"], ["資金流的狀態模型", "把每筆錢看成在帳戶間移動，最後所有過渡帳戶都應該歸零，不歸零就是有問題。"], ["不停機搬資料", "先複製快照，再追上變更，比對正確後，短暫切換路由。"]],
+  dim: {
+    fe: ["0|以 Stripe 提供的元件收集卡號，商家網頁不接觸卡片資料，可以大幅減少 PCI 範圍。"],
+    be: ["5|後端大量使用 Ruby，並開發 Sorbet 型別檢查器。", "6|自製服務網格資料平面，在數千個服務間每秒轉送數百萬個請求。"],
+    db: ["1|DocDB 以 MongoDB 為基礎，應用程式經由自製的 Go 代理存取，由代理判斷資料在哪個分片。", "2|超過 2,000 個分片，每秒處理 500 萬次查詢。"],
+    conn: ["4|以 HTTPS REST API 與 Webhook 溝通。", "0|Webhook 可能重複或順序顛倒，商家要依事件 ID 去重，並重新讀取最新狀態。"],
+    cache: ["0|商家設定與匯率可以快取；付款狀態以資料庫為準。"],
+    async: ["3|Ledger 接收各系統的資金事件，再檢查是否完整與正確。"],
+    scale: ["1|以 Data Movement Platform 分割與合併分片，最後切換流量不到 2 秒，失敗的請求重試後就會成功。", "2|2023 年達到 99.999% 可用性。"],
+    sec: ["4|冪等鍵可以避免重試造成重複扣款。", "3|不可修改的帳務紀錄讓錯誤可以被追查，更正也是新增一筆。"] },
+  model: [["PaymentIntent", "id、amount、currency、status、customer", "用狀態機表達需要驗證、處理中與成功等階段"], ["IdempotencyKey", "account_id、key、params_hash、response", "同鍵但參數不同時應回傳錯誤"], ["LedgerEvent", "id、type、amount、from、to、ts", "只新增，依帳戶彙總應能對上餘額"]],
+  facts: [["資料庫每秒 500 萬次查詢、超過 2,000 個分片", 2], ["可用性達 99.999%", 1], ["服務網格在數千個服務間每秒轉送數百萬個請求", 6]],
+  labs: ["替自己的付款 API 加上冪等鍵，並測試同鍵不同金額的情況。", "用 Stripe CLI 重送同一個 Webhook，確認訂單只處理一次。", "建立三個帳戶的複式簿記，寫一個檢查程式找出不平衡的交易。"],
+  nodes: ["api-1", "api-4", "db-4", "db-2"], stack: ["ch-30", "ch-15", "ch-13"],
+  src: [["Stripe：DocDB 與零停機資料遷移", "https://stripe.com/blog/how-stripes-document-databases-supported-99.999-uptime-with-zero-downtime-data-migrations"], ["InfoQ：Stripe zero-downtime data movement（2025）", "https://infoq.com/news/2025/11/stripe-zero-downtime-date-move"], ["Stripe：Ledger", "https://stripe.com/blog/ledger-stripe-system-for-tracking-and-validating-money-movement"], ["Stripe API：冪等請求", "https://docs.stripe.com/api/idempotent_requests"], ["Stripe：Sorbet", "http://stripe.com/blog/sorbet-stripes-type-checker-for-ruby"], ["Stripe：服務網格資料平面", "https://stripe.dev/blog/building-a-data-plane-from-scratch-stripes-own-high-performance-distributed-proxy"]],
+  q: [["用戶端以相同冪等鍵、不同金額再次呼叫，伺服器最好怎麼做？", ["回傳錯誤，指出參數和第一次不同", "依新的金額再建立一筆獨立的付款", "忽略差異，直接改成新的付款金額", "刪除第一次付款，再執行新的請求"], 0, "同一個鍵代表同一個操作。參數不同多半是程式錯誤，靜默接受會掩蓋問題。"],
+    ["Webhook 先收到「已退款」，才收到「已付款」，怎麼處理最可靠？", ["收到後向 API 讀取該筆付款的最新狀態", "依照收到的先後順序，直接覆蓋訂單狀態", "丟掉退款通知，等待平台重新傳送一次", "把兩個通知都視為錯誤，請客服人工處理"], 0, "通知順序沒有保證。把通知當成提醒，再讀取權威狀態，就不受順序影響。"],
+    ["帳務紀錄寫錯金額時，正確的更正方式是什麼？", ["新增一筆沖銷紀錄，再記入正確金額", "直接修改原本那筆紀錄，並更新時間", "刪除錯誤的紀錄，再重新匯入當天資料", "只修正帳戶餘額，讓原本紀錄保持不變"], 0, "帳務只新增不修改，才能追查發生過什麼。只改餘額會讓明細與餘額對不起來。"]] });
+}
+/* 電商 */
+{
+const P = a => RM.arch.push(Object.assign({ g: "app" }, a));
+P({ id: "amazon", t: "Amazon 購物", en: "Amazon.com", conf: "official",
+  s: "全球最大的電商之一，也是微服務與雲端運算的起點。Prime Day 的公開數字，讓我們看得到大型活動時各種資料庫的負載。",
+  layers: [["用戶端", ["Web", "App", "Alexa"]], ["邊緣", ["CloudFront"]], ["服務", ["商品", "購物車", "訂單", "庫存與配送", "推薦"]], ["訊息", ["SQS", "Kinesis"]], ["資料", ["DynamoDB", "Aurora", "ElastiCache", "S3"]]],
+  parts: [["DynamoDB", "以鍵值存取為主的服務使用，例如購物車與庫存相關資料。"], ["Aurora", "需要關聯查詢與交易的服務使用。"], ["ElastiCache", "擋在資料庫前面，承受大量讀取。"], ["SQS", "服務之間以佇列解耦，配送流程大量使用。"], ["商品服務", "整理數量龐大的賣家報價與商品資料。"]],
+  flow: { t: "下單到出貨", steps: ["商品頁由多個服務的資料組成，靜態內容來自 CDN。", "加入購物車時寫入鍵值資料庫，以可用性優先。", "結帳時計算運費、稅金與預計送達日。", "建立訂單後立刻回應，付款與保留庫存以訊息繼續進行。", "配送系統選擇倉庫，產生揀貨與包裝工作。", "每一步更新都以事件通知，使用者看到最新進度。"] },
+  keys: [["依存取方式選資料庫", "只用主鍵讀寫的用鍵值資料庫，需要交易與關聯的用關聯式資料庫，不要全部放在同一種。"], ["每個服務擁有自己的資料", "其他服務只能透過 API 取得，這樣才能獨立更換資料庫。"], ["先接單再處理", "結帳尖峰遠高於倉庫處理速度，佇列把尖峰變成平穩的工作量。"]],
+  dim: {
+    fe: ["0|頁面由伺服器產生，並把各區塊分開載入；推薦區塊失敗時不影響購買。"],
+    be: ["0|由大量小型服務組成，各團隊負責自己服務的開發與維運。"],
+    db: ["3|將約 7,500 個 Oracle 資料庫、共 75 PB 遷移到 AWS 資料庫。", "4|鍵值存取用 DynamoDB，關聯式需求用 Aurora 等服務。"],
+    conn: ["0|瀏覽器與 App 以 HTTPS 呼叫；訂單進度用推播與輪詢，不需要雙向長連線。"],
+    cache: ["1|2026 年 Prime Day，ElastiCache 尖峰每分鐘 2.1 兆個請求。", "5|CloudFront 傳送圖片與靜態檔案。"],
+    async: ["2|2025 年 Prime Day，SQS 尖峰每秒 1.66 億則訊息，Kinesis 每秒 8.07 億筆紀錄。"],
+    scale: ["1|2026 年 Prime Day，DynamoDB 共處理 59 兆個請求，尖峰每秒 1.92 億次。"],
+    sec: ["0|付款與個資放在權限更嚴格的服務中，其他服務只取得代號。"] },
+  model: [["CartItem", "customer_id、sku、qty、updated_at", "以 customer_id 為分區鍵，讀取購物車只需一次查詢"], ["Offer", "asin、seller_id、price、stock、condition", "同一商品有很多賣家，價格要在結帳時重新確認"], ["OrderEvent", "order_id、seq、type、ts", "以事件保存進度，各服務各自訂閱"]],
+  facts: [["2026 年 Prime Day DynamoDB 尖峰每秒 1.92 億次請求", 1], ["75 PB、約 7,500 個 Oracle 資料庫完成遷移，成本降低 60%", 3], ["2025 年 Prime Day SQS 尖峰每秒 1.66 億則訊息", 2]],
+  labs: ["用 DynamoDB 設計購物車與訂單，先列出所有查詢再決定鍵。", "用佇列拆開「建立訂單」與「保留庫存」，並處理庫存不足時的補償。", "讓推薦服務故意延遲 5 秒，確認商品頁仍能在 1 秒內顯示。"],
+  nodes: ["sd-3", "db-4", "cloud-3", "be-4"], stack: ["ch-15", "ch-14", "ch-20"],
+  src: [["AWS：Prime Day 2026", "https://aws.amazon.com/blogs/aws/all-the-numbers-amazon-prime-day-2026-powered-by-aws"], ["AWS：Prime Day 2025", "https://aws.amazon.com/blogs/aws/aws-services-scale-to-new-heights-for-prime-day-2025-key-metrics-and-milestones"], ["AWS：Amazon 關閉最後一個 Oracle 資料庫", "https://aws.amazon.com/blogs/aws/migration-complete-amazons-consumer-business-just-turned-off-its-final-oracle-database"], ["AWS：Amazon 資料庫遷移案例", "https://aws.amazon.com/solutions/case-studies/amazon-database-migration"], ["AWS：Prime Day 2021", "https://aws.amazon.com/blogs/aws/prime-day-2021-two-chart-topping-days"]],
+  q: [["商品頁由 12 個服務的資料組成，其中「推薦」很慢，最好怎麼做？", ["設定逾時，先顯示其他內容", "等全部服務完成後才顯示頁面", "把 12 個服務改回同一個程式", "把推薦結果永久寫死在頁面裡"], 0, "次要功能要能獨立失敗，才不會拖累購買流程。"],
+    ["使用 DynamoDB 前，最應該先確定什麼？", ["應用程式會用哪些方式查詢資料", "資料表中每一欄位的最大字串長度", "未來五年公司會有多少位工程師", "資料是否能先依照第三正規化拆分"], 0, "分區鍵與索引都由查詢方式決定，之後要更改的成本很高。"],
+    ["建立訂單後才發現庫存不足，事件驅動的系統該怎麼收尾？", ["發出補償動作：取消訂單並退款通知", "回到過去修改建立訂單時的那筆紀錄", "讓訂單停在處理中，等待使用者詢問", "鎖住整個庫存表，直到補貨完成為止"], 0, "跨服務沒有單一交易可以回滾，要用新的動作抵銷先前的結果，也就是 Saga 模式。"]] });
+
+P({ id: "jd", t: "京東", en: "JD.com", conf: "public",
+  s: "以自營商品和自建物流聞名的中國大陸電商。公開資料包含大規模的 Vitess、容器化資料庫，以及物流訂單中心。",
+  layers: [["用戶端", ["App", "Web", "小程式"]], ["服務", ["商品", "交易", "庫存", "物流訂單中心"]], ["RPC 與訊息", ["JSF", "JMQ", "BinLake"]], ["快取", ["JIMDB"]], ["儲存", ["Vitess／MySQL", "HBase", "Elasticsearch", "ClickHouse"]]],
+  parts: [["JSF", "自製的 RPC 框架，負責服務發現與呼叫。"], ["JMQ", "自製訊息佇列。"], ["JIMDB", "相容 Redis 的分散式快取。"], ["Vitess", "把很多 MySQL 分片變成一個邏輯資料庫，跑在 Kubernetes 上。"], ["BinLake", "收集 MySQL 的變更紀錄並送進 JMQ。"]],
+  flow: { t: "物流訂單的查詢", steps: ["倉庫或司機更新包裹狀態，寫入主要資料庫。", "變更以訊息送進 JMQ。", "消費者更新 Redis、Elasticsearch 與 HBase。", "使用者查詢單一訂單時，先讀 Redis。", "客服用多個條件搜尋時，先由 Elasticsearch 找出編號，再從 HBase 取得內容。", "某一套快取故障時，切換到備用或臨時快取。"] },
+  keys: [["CQRS", "寫入與查詢使用不同的資料結構。寫入保持簡單，查詢依需求建立多份。"], ["搜尋找編號、鍵值取內容", "搜尋引擎只存需要篩選的欄位，完整內容放在便宜的儲存。"], ["熱資料子集", "大量歷史資料讓查詢變慢，把常用部分分出來就能大幅縮小範圍。"]],
+  dim: {
+    fe: ["0|App 混合原生與跨平台頁面；大促頁面由後台設定組成，不需要重新上架。"],
+    be: ["2|服務以自製的 JSF 框架互相呼叫。"],
+    db: ["1|以 Vitess 在 Kubernetes 上管理數千個 MySQL 容器。", "3|物流訂單內容存放在 HBase，Elasticsearch 負責條件搜尋。", "5|分析使用以 ClickHouse 為基礎的 JCHDB。"],
+    conn: ["1|Vitess 的代理層讓應用程式以一般 MySQL 協定連線，不必知道分片。", "0|物流位置更新以定時上傳為主。"],
+    cache: ["3|物流訂單中心使用主要、備用與臨時三套 Redis。", "2|JIMDB 相容 Redis，用在熱門資料。"],
+    async: ["1|BinLake 收集 binlog 並送進 JMQ，供其他系統訂閱。", "3|以 JMQ 主題同步讀取端的資料。"],
+    scale: ["3|訂單中心跨機房部署，讀寫分離。", "4|採購單系統把常用的 5,000 萬筆，從 6.5 億筆中分離出來。"],
+    sec: ["0|讀取端是最終一致，付款與扣庫存仍要讀寫主要資料庫。"] },
+  model: [["LogisticsOrder", "order_no、status、station、updated_at", "寫入端以 order_no 分片"], ["OrderIndex", "order_no、phone_hash、city、status、date", "放在 Elasticsearch，只存篩選需要的欄位"], ["StockLedger", "sku、warehouse、delta、ref_id", "每次異動新增一筆，用 ref_id 避免重複扣除"]],
+  facts: [["以 Vitess 在 Kubernetes 上執行數千個 MySQL 容器", 1], ["採購單熱資料由 6.5 億筆縮小到 5,000 萬筆", 4]],
+  labs: ["實作 CQRS：訂單寫入 PostgreSQL，再以訊息更新 Elasticsearch。", "讓讀取端延遲 5 秒，設計畫面讓使用者不會誤會更新失敗。", "用 Vitess 或 Citus 建立兩個分片，觀察跨分片查詢的計畫。"],
+  nodes: ["be-4", "db-4", "search-3", "devops-3"], stack: ["ch-14", "ch-15", "ch-22"],
+  src: [["CNCF：京東 Vitess 案例", "https://www.cncf.io/case-studies-cn/jd-com-vitess"], ["京東容器平台論文（CLOUD 2019）", "https://monadyn.github.io/Papers/CLOUD19.pdf"], ["京東雲：物流訂單中心架構", "https://developer.jdcloud.com/article/3290"], ["京東雲：採購單系統優化", "https://developer.jdcloud.com/article/4131"], ["京東雲：JCHDB 與 ClickHouse", "https://developer.jdcloud.com/article/1298"]],
+  q: [["CQRS 的讀取端落後幾秒，哪個操作不應該使用它？", ["扣除庫存前判斷剩餘數量是否足夠", "顯示使用者上個月的訂單歷史清單", "客服用電話號碼搜尋相關訂單資料", "產生昨天各城市配送件數統計報表"], 0, "扣庫存必須在主要資料庫中用條件更新完成，讀取端的舊資料會造成超賣。"],
+    ["Elasticsearch 只存篩選欄位、內容放 HBase，好處是什麼？", ["索引較小，內容改動不必一直重建索引", "搜尋結果一定和主要資料庫的內容同步", "可以不必再替訂單設定任何的唯一編號", "一次查詢就能從單一系統取得全部欄位"], 0, "代價是多一次讀取。它仍是非同步更新，並不保證即時一致。"],
+    ["應用程式透過 Vitess 連線，最大的方便是什麼？", ["像使用單一 MySQL，由代理決定分片", "所有跨分片查詢都和單機一樣的快速", "資料不需要備份，代理會自動復原資料", "可以不設計分片鍵，由應用程式猜位置"], 0, "代理隱藏了分片位置，但分片鍵仍要慎選，跨分片查詢也依然比較昂貴。"]] });
+
+P({ id: "pdd", t: "拼多多", en: "Pinduoduo", conf: "partial",
+  s: "以「拼團」和低價聞名的中國大陸電商。內部架構很少公開，可以確認的主要來自開放平台文件與財報，其餘以通用設計說明。",
+  layers: [["用戶端", ["App", "微信小程式"]], ["活動", ["拼團", "秒殺", "推薦"]], ["交易", ["訂單", "支付", "退款"]], ["開放平台", ["API 閘道", "WebSocket 訊息"]], ["基礎設施", ["租用資料中心", "雲端服務"]]],
+  parts: [["拼團", "在期限內湊滿人數才成立，不足就退款。"], ["推薦", "以推薦清單為主，搜尋為輔。"], ["開放平台 API", "供商家軟體查詢訂單與出貨。"], ["訊息推送", "以 WebSocket 長連線把訂單變更送給商家系統。"], ["多多雲", "讓服務商把處理訂單資料的程式放在平台的雲端環境。"]],
+  flow: { t: "發起一個兩人團（推論）", steps: ["使用者選擇拼團價並付款，建立一個「等待中」的團。", "系統設定期限，並產生分享連結。", "朋友點開連結加入，付款時以原子操作增加人數。", "人數足夠就成團，兩筆訂單同時進入出貨流程。", "期限到仍不足，延遲工作自動退款。", "訂單變更以訊息送到商家的系統。"] },
+  keys: [["有期限的狀態", "拼團、付款保留與優惠券都會到期。用延遲佇列加上定期補掃，才不會漏掉。"], ["最後一個名額", "兩個人同時加入時，只能有一人成功，要用條件更新或唯一限制。"], ["推送加上補查", "訊息推送可能漏失，商家仍要定期用 API 核對訂單。"]],
+  dim: {
+    fe: ["0|App 與微信小程式並行，靠聊天分享帶來流量。"],
+    be: ["3|財報提到使用自有技術平台，以及分散式的大數據運算。", "0|活動、交易與推薦適合分開部署，避免秒殺拖垮一般購物。"],
+    db: ["0|沒有公開資料庫選型。合理設計是依使用者與商家各存一份訂單，並以分片支撐寫入。"],
+    conn: ["1|商家以 WebSocket 接收訊息，SDK 自動處理心跳與重連。", "2|API 使用 HTTP，並以參數加上金鑰計算簽章。"],
+    cache: ["0|活動頁與商品資訊放快取，庫存以 Redis 預先扣除，再非同步寫回資料庫。"],
+    async: ["1|訊息處理失敗會重試，最多 14 次，保留 7 天。", "0|拼團到期用延遲佇列觸發退款。"],
+    scale: ["4|伺服器放在多個地區的租用資料中心，同時使用外部雲端服務。"],
+    sec: ["2|每次呼叫都要帶簽章與時間戳記。", "0|收件人資料應加密，商家系統只有在出貨時才能解密。"] },
+  model: [["GroupBuy", "id、sku、required、joined、expires_at、status", "加入時以 joined < required 為條件更新"], ["GroupMember", "group_id、user_id、order_id", "（group_id, user_id）唯一，避免同一人重複加入"], ["SellerMessage", "id、seller_id、type、attempts、next_at", "確認後才刪除，超過保留期改由 API 補查"]],
+  facts: [["訊息推送最多重試 14 次，未消費的訊息保留 7 天", 1], ["伺服器位於歐洲、美國與中國的租用資料中心", 4]],
+  labs: ["實作拼團：100 人同時搶最後一個名額，確認只有一人成功。", "用延遲佇列處理 24 小時後到期，並寫一個補掃工作。", "寫一個 WebSocket 用戶端，處理心跳、重連與重複訊息。"],
+  nodes: ["be-3", "api-2", "api-4", "rel-1"], stack: ["ch-20", "ch-15", "ch-13"],
+  src: [["拼多多開放平台：訊息推送指南", "https://open.pinduoduo.com/application/document/browse?idStr=D3B6DBF3A5CB57E5"], ["拼多多開放平台：API 呼叫指南", "https://open.pinduoduo.com/application/document/browse?idStr=8EC06C399636041E"], ["Pinduoduo 2018 年度報告（20-F）", "https://www.sec.gov/Archives/edgar/data/1737806/000110465919023251/a19-5195_120f.htm"], ["PDD Holdings 2025 年度報告（20-F）", "https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm"]],
+  q: [["兩個人同時加入只剩一個名額的團，哪種寫法正確？", ["更新時加上人數小於上限的條件", "先讀出人數，在程式判斷後再寫回", "讓兩人都成功，之後隨機取消一人", "用前端按鈕停用，避免重複的點擊"], 0, "條件更新讓檢查與寫入是同一個動作。先讀再寫中間會有空隙，前端限制則擋不住不同使用者。"],
+    ["拼團到期退款只靠延遲佇列，還缺少什麼？", ["定期掃描已到期但沒處理的團", "更長的到期時間，減少訊息數量", "把所有的團都改成同一時間到期", "由使用者自己按下退款按鈕處理"], 0, "訊息可能遺失或處理失敗，補掃可以找出漏網的資料，退款本身也要冪等。"],
+    ["商家系統已經有訊息推送，為什麼還要定期呼叫 API 核對？", ["訊息過了保留期或處理失敗時會漏單", "推送的訊息會比 API 晚一天才能收到", "推送只能告知退款，無法告知新訂單", "只有 API 才能驗證商家自己的身分"], 0, "推送追求即時，核對追求完整，兩者搭配才可靠。"]] });
+
+P({ id: "momo", t: "momo 購物網", en: "momo", conf: "public",
+  s: "台灣大型電商。2018 年雙 11 當機後開始改造架構：先把最重的折價券移出關聯式資料庫，再加上第二座資料中心與雲端資源。",
+  layers: [["用戶端", ["App", "Web", "推播"]], ["邊緣", ["CloudFront"]], ["活動", ["EC2 活動網站", "登記活動"]], ["核心服務", ["商品", "會員", "訂單", "折價券", "物流"]], ["資料", ["關聯式資料庫", "MongoDB Atlas", "資料湖倉"]], ["部署", ["兩座資料中心", "AWS"]]],
+  parts: [["折價券系統", "每月處理數億筆資料，是最先移到 MongoDB 的系統。"], ["推播", "使用 AWS SNS 與無伺服器服務。"], ["活動網站", "獨立放在雲端，活動前先開好大量主機。"], ["雙資料中心", "平時分擔流量，維修時可以全部導到另一座。"], ["資料湖倉", "以物件儲存保存分析資料。"]],
+  flow: { t: "推播一檔限時活動", steps: ["行銷人員選擇對象，名單從地端資料庫傳到雲端。", "活動開始前先開好活動網站的主機。", "SNS 把訊息送到大量裝置。", "使用者在短時間內湧入，由雲端活動網站承接。", "登記與領券寫入 MongoDB。", "結帳時回到核心系統檢查折價券、庫存與付款。"] },
+  keys: [["先移走最痛的部分", "不必一次改寫整個系統。找出使用最多資源的功能，單獨搬走，效果快、風險也小。"], ["推播會造成自己的尖峰", "訊息送得越快，流量越集中。發送之前就要先準備好容量，或分批發送。"], ["擴充關聯式資料庫的代價", "分庫分表能撐住流量，但跨庫查詢與維護變得很複雜。"]],
+  dim: {
+    fe: ["0|商品頁以快取與 CDN 為主；活動頁和主站分開，活動爆量時仍能一般購物。"],
+    be: ["1|核心系統橫跨商品、會員、訂單、促銷與物流等數十個系統。", "2|2020 年提到朝微服務與雲端原生調整。"],
+    db: ["1|2020 年導入 MongoDB 社群版，先移轉折價券與登記活動；2024 年改用 MongoDB Atlas。", "1|財務、訂單與會員等系統原本以關聯式資料庫確保一致性。"],
+    conn: ["2|推播使用 AWS SNS，通知由手機平台送達。", "0|網站使用 HTTPS，沒有必要維持長連線。"],
+    cache: ["2|2016 年起使用 CloudFront，降低頻寬費用與主機負載。"],
+    async: ["2|單則推播送給百萬行動用戶的時間，從超過 4 小時縮短到秒級。", "0|訂單成立後的物流與發票適合以佇列處理。"],
+    scale: ["3|2020 年啟用第二座資料中心，兩邊功能相同，可同時分流或互相備援。", "1|Atlas 約 30 分鐘就能完成擴充設定，活動後自動縮減。"],
+    sec: ["0|折價券要防止重複使用：以（券號, 會員）唯一並在結帳時原子更新。"] },
+  model: [["Coupon", "id、campaign_id、member_id、status、expires_at", "依會員查詢；過期資料以 TTL 清除"], ["CampaignEntry", "campaign_id、member_id、ts", "唯一索引避免重複登記"], ["Order", "id、member_id、amount、coupon_id、status", "留在關聯式資料庫，以交易保護"]],
+  facts: [["2018 年雙 11 當機成為架構轉型的起點", 1], ["折價券系統每月處理數億筆資料", 1], ["第二座資料中心的承載量為原本的 1.5 倍", 3]],
+  labs: ["用 MongoDB 設計折價券，加上 TTL 索引與唯一索引。", "模擬推播後 1 分鐘內湧入 10 萬人，比較分批發送的尖峰。", "寫一份擴充計畫：活動前 1 小時、開始時與結束後各要做什麼。"],
+  nodes: ["cloud-3", "db-4", "rel-2", "perf-4"], stack: ["ch-15", "ch-21", "ch-14"],
+  src: [["iThome：momo 與 MongoDB Atlas（2025，廠商合作內容）", "https://www.ithome.com.tw/pr/172722"], ["iThome：momo 雲端推播系統（2020）", "https://www.ithome.com.tw/news/138873"], ["iThome：momo 第二座資料中心（2020）", "https://www.ithome.com.tw/news/140831"], ["iThome：momo 雙 11 事件（2018）", "https://www.ithome.com.tw/news/127094"], ["iThome：momo 資料湖倉", "https://www.ithome.com.tw/pr/170052"]],
+  q: [["為什麼把折價券移到文件資料庫，訂單卻可以留在關聯式資料庫？", ["兩者的流量與一致性需求並不相同", "文件資料庫完全沒有辦法保存訂單", "折價券的資料不需要保存也能使用", "關聯式資料庫不能替訂單建立索引"], 0, "折價券讀寫量大、結構單純；訂單牽涉金額與多張表，交易保護更重要。"],
+    ["推播從 4 小時縮短到秒級後，最該同時準備什麼？", ["承接瞬間湧入的活動網站容量", "更大的手機推播圖示與標題字型", "把所有商品的價格重新計算一次", "關閉主站，讓使用者只看活動頁"], 0, "發送速度變快，等於把流量壓縮在更短的時間內，後面的系統會先撐不住。"],
+    ["兩座資料中心平時各承擔一半流量，容量應該怎麼規劃？", ["單一座在另一座故障時能承受必要流量", "每一座只要剛好能承受一半流量就足夠", "全部容量都放在比較新的那一座機房裡", "平時關閉其中一座，等故障後再行開機"], 0, "若兩邊都已接近滿載，其中一座故障時另一座也會跟著倒下。"]] });
+
+P({ id: "pchome", t: "PChome 24h 購物", en: "PChome 24h", conf: "public",
+  s: "以「24 小時到貨」聞名的台灣電商。近年把平台搬到 Google Cloud，並用大量機器事先模擬促銷人潮。",
+  layers: [["用戶端", ["App", "Web"]], ["防護與入口", ["Cloud Armor", "負載平衡"]], ["服務", ["GKE 微服務", "Compute Engine 庫存服務"]], ["資料", ["Firestore", "Cloud Storage", "BigQuery"]], ["倉儲", ["自建 WMS"]]],
+  parts: [["庫存服務", "常更新的資訊放在虛擬機器上執行。"], ["GKE 微服務", "需要隨人潮調整規模的系統放在 Kubernetes。"], ["Firestore 與 Cloud Storage", "保存網站資料與檔案。"], ["BigQuery", "分析銷售，並提供資料給供應商。"], ["WMS", "自建的倉儲管理系統，商品可以分散放在任何空位。"]],
+  flow: { t: "準備一次大促", steps: ["估計人潮，熱門商品可能達到平常的 15 到 20 倍。", "短時間開啟大量機器，模擬使用者湧入。", "找出瓶頸並調整服務數量與資料庫設定。", "活動開始前先擴充，再由自動擴充處理變化。", "Cloud Armor 擋掉異常流量。", "活動後縮減資源，並以監控資料檢討。"] },
+  keys: [["壓力測試要像真的", "只測單一 API 不夠。要模擬登入、瀏覽、加入購物車與結帳的比例。"], ["有狀態與無狀態分開", "無狀態服務增加數量就能擴充；庫存這類常更新的資料需要另外設計。"], ["亂放反而更快", "倉庫商品不固定位置，任何空位都能用，由系統記住位置並安排最短路徑。"]],
+  dim: {
+    fe: ["4|2020 年前後，行動裝置占流量約七成。", "0|商品頁大多可以快取，價格與庫存再另外取得。"],
+    be: ["1|GKE 執行微服務，Compute Engine 執行庫存等常更新的服務。", "3|訂單管理系統也逐步搬上雲端並拆分。"],
+    db: ["1|以 Firestore 與 Cloud Storage 保存網站資料。", "0|訂單與庫存的主要資料庫種類沒有公開，合理做法是使用支援交易的關聯式資料庫。"],
+    conn: ["0|以 HTTPS 為主；搶購時可以加上等候室，控制進入結帳的人數。"],
+    cache: ["0|商品圖片與描述放在 CDN；庫存只快取「有／無」並設定很短的期限。"],
+    async: ["0|訂單成立後，以訊息通知倉儲開始揀貨。"],
+    scale: ["1|15 分鐘內可以啟動 8,000 個運算實例，用來模擬大促流量。", "1|促銷時流量約為平常 10 倍，熱門商品可達 15 到 20 倍。"],
+    sec: ["2|使用 Cloud Armor 防護。", "0|搶購要限制每個帳號的頻率與數量，並偵測自動化程式。"] },
+  model: [["Stock", "sku、warehouse、available、reserved", "以條件更新扣除可用量並增加保留量"], ["BinLocation", "warehouse、bin、sku、qty", "同一商品可以在很多位置，揀貨時選路徑最短的組合"], ["PickTask", "order_id、bin、sku、qty、status", "由訂單拆出，完成後才產生出貨單"]],
+  facts: [["15 分鐘啟動 8,000 個運算實例做壓力測試", 1], ["熱門商品開賣時流量達平常 15 到 20 倍", 1]],
+  labs: ["用 k6 寫一個包含瀏覽、加購物車與結帳的壓力測試。", "實作庫存保留：15 分鐘沒付款就釋放。", "給定 20 個儲位與一張訂單，寫程式找出較短的揀貨順序。"],
+  nodes: ["cloud-2", "devops-3", "qa-3", "perf-4"], stack: ["ch-21", "ch-22", "ch-27"],
+  src: [["Google Cloud：PChome 客戶案例", "https://cloud.google.com/customers/pchome?hl=zh-tw"], ["TechOrange：PChome 與 Google Cloud（2023）", "https://techorange.com/2023/09/12/google-cloud-pchome"], ["iThome：PChome 訂單管理系統上雲", "https://www.ithome.com.tw/news/151576"], ["iThome：PChome 尖峰流量（2020）", "https://www.ithome.com.tw/news/138239"], ["經濟部：PChome 倉儲系統介紹", "https://service.moea.gov.tw/EE514/tw/niia/290-3978.html"]],
+  q: [["只對商品查詢 API 做壓力測試，最可能漏掉什麼？", ["結帳與庫存寫入時的鎖定競爭", "商品圖片在手機螢幕上的顏色", "伺服器程式碼是否符合命名規則", "商品描述中有沒有錯字與漏字"], 0, "搶購的瓶頸多半在寫入，而不是讀取，所以測試流程要包含完整的購買路徑。"],
+    ["使用者下單後 15 分鐘沒有付款，庫存該怎麼處理？", ["釋放保留量，讓其他人可以購買", "一直保留，直到該使用者付款為止", "下單時不扣庫存，等出貨時再扣除", "直接刪除商品，避免被重複的購買"], 0, "保留能避免超賣，期限能避免庫存被佔住。等出貨才扣則可能賣出過多。"],
+    ["不固定儲位的倉庫，最依賴哪一項條件才能運作？", ["系統準確記錄每個儲位的商品與數量", "每種商品在全倉庫只能放在一個位置", "員工熟記所有商品的擺放位置與順序", "每天把所有商品重新依照類別排列好"], 0, "位置由系統管理，紀錄一旦錯誤就等於找不到商品，所以每次移動都要掃描。"]] });
+
+P({ id: "shopify", t: "Shopify", en: "Shopify", conf: "official",
+  s: "讓商家自己開店的電商平台。一套系統服務數百萬家店，重點是不能讓一家店的搶購影響其他店。",
+  layers: [["買家與商家", ["商店網站", "Shop App", "後台"]], ["邊緣", ["Cloudflare", "Google CDN"]], ["路由", ["Sorting Hat"]], ["Pod", ["Rails 應用", "MySQL 分片", "Redis", "Memcached"]], ["資料", ["Kafka", "Flink"]]],
+  parts: [["Pod", "一組完整隔離的資料儲存，服務一群商店。"], ["Sorting Hat", "依網域查出商店在哪個 pod，再把請求送過去。"], ["模組化單體", "主系統仍是一個 Rails 應用，但以明確邊界切分。"], ["分片搬移", "把大型商店搬到其他分片，使用者不會察覺。"], ["Hydrogen", "以 React 建立自訂店面的框架，搭配 Storefront API。"]],
+  flow: { t: "買家打開商店", steps: ["請求先到 CDN，靜態內容直接回應。", "Sorting Hat 依網域找出所屬的 pod。", "Rails 先查 Memcached，沒有才查該 pod 的 MySQL。", "加入購物車與結帳都留在同一個 pod。", "付款成功後建立背景工作，處理通知與庫存同步。", "事件送入 Kafka，供報表與即時地圖使用。"] },
+  keys: [["故障隔離", "一家店爆量，最多影響同一個 pod。pod 之間不共用資料庫與 Redis。"], ["不一定要微服務", "模組化單體保留單一部署與簡單的交易，同時用規則限制模組間的依賴。"], ["提前演練", "黑色星期五前反覆做全規模測試，並練習關閉故障區域。"]],
+  dim: {
+    fe: ["4|自訂店面可以使用 Hydrogen 與 Oxygen，並透過 Storefront API 取得資料。"],
+    be: ["4|主要系統是以 Rails 撰寫的模組化單體。"],
+    db: ["2|MySQL 以 shop_id 分片，並能在不停機的情況下搬移商店。", "3|Shop App 則以 user_id 分片，使用 Vitess。"],
+    conn: ["1|由 Sorting Hat 依商店把請求送到正確的 pod。", "0|Webhook 通知外部應用，應用要自行處理重複與順序。"],
+    cache: ["1|每個 pod 有自己的 Redis 與 Memcached。", "6|使用 Cloudflare 與 Google 兩家 CDN。"],
+    async: ["7|以 Kafka 與 Flink 計算黑色星期五的即時銷售地圖。", "0|寄信、同步庫存等工作放到背景佇列。"],
+    scale: ["5|2025 年黑色星期五期間，邊緣尖峰每分鐘 4.89 億個請求，應用伺服器每分鐘 1.17 億個。", "6|2026 年尖峰每秒 1,310 萬個請求。"],
+    sec: ["1|pod 之間完全隔離，縮小故障與資料外洩的範圍。", "0|所有查詢都要帶上 shop_id，避免讀到別家店的資料。"] },
+  model: [["Shop", "id、domain、pod_id、plan", "全域路由表，讀取極多、更新極少，適合快取"], ["Order", "shop_id、id、customer_id、total、status", "主鍵以 shop_id 開頭，同一家店的資料放在一起"], ["InventoryLevel", "shop_id、variant_id、location_id、available", "結帳時以條件更新扣除"]],
+  facts: [["2025 年黑色星期五期間資料庫查詢達 14.8 兆次", 5], ["2026 年尖峰每秒 1,310 萬個請求", 6], ["2021 年以 Flink 重做即時銷售地圖", 7]],
+  labs: ["做一個多租戶 API：所有查詢自動加上 shop_id，並測試越權讀取。", "依網域路由到兩個資料庫，再把一家店搬到另一個資料庫。", "把一個單體專案切成三個模組，並用工具禁止循環依賴。"],
+  nodes: ["sd-4", "sd-1", "db-4", "rel-0"], stack: ["ch-12", "ch-17", "ch-37"],
+  src: [["Shopify：Pods architecture", "https://shopify.engineering/a-pods-architecture-to-allow-shopify-to-scale"], ["Shopify：MySQL shard balancing", "https://shopify.engineering/mysql-database-shard-balancing-terabyte-scale"], ["Shopify：Shop App 與 Vitess", "https://shopify.engineering/horizontally-scaling-the-rails-backend-of-shop-app-with-vitess"], ["Shopify：Ecommerce architecture", "http://www.shopify.com/enterprise/blog/ecommerce-architecture"], ["Shopify：BFCM 2025", "https://www.shopify.com/investors/press-releases/shopify-merchants-achieve-record-breaking-14-6-billion-in-black-friday-cyber-monday-sales"], ["Shopify：BFCM war room（2026）", "https://shopify.engineering/bfcm-war-room"], ["Shopify：即時地圖與 Flink", "http://shopify.engineering/bfcm-live-map-2021-apache-flink-redesign"]],
+  q: [["只把 MySQL 分片，但所有商店共用一組 Redis，會有什麼風險？", ["共用的 Redis 故障時，全部商店都受影響", "MySQL 分片之後，就無法再使用任何快取", "每家商店的商品編號會變成完全一樣的值", "Redis 會自動刪除流量較小商店的訂單"], 0, "隔離程度取決於最後一個共用元件，所以每個 pod 都有自己的 Redis 與 Memcached。"],
+    ["Shop App 為什麼用 user_id 分片，而不是 shop_id？", ["它的查詢以買家為主，會跨越很多商店", "買家的數量一定比商店少，比較好管理", "使用 shop_id 就沒有辦法保存訂單資料", "Vitess 只支援名稱為 user_id 的分片鍵"], 0, "分片鍵跟著主要查詢走。買家想看自己在所有商店的訂單，用 user_id 只要查一個分片。"],
+    ["小團隊考慮把單體拆成微服務，哪個理由最不充分？", ["認為服務數量越多，程式品質就會越好", "某個模組需要用完全不同的方式來擴充", "多個團隊經常因為同時部署而互相等待", "某個功能故障時，需要避免影響其他功能"], 0, "品質來自清楚的邊界，不是服務數量。模組化單體就能建立邊界，並省下網路與部署的成本。"]] });
+}
+/* 票務交通與遊戲 */
+{
+const P = a => RM.arch.push(Object.assign({ g: "app" }, a));
+P({ id: "tra", t: "台鐵訂票", en: "Taiwan Railway Booking", conf: "public",
+  s: "台鐵第四代票務系統於 2019 年上線。平日流量不高，連假開賣的瞬間卻要處理數十萬人搶票，而且座位可以分段賣給不同的人。",
+  layers: [["通路", ["網站", "台鐵 e 訂通", "窗口與售票機", "超商"]], ["入口", ["驗證碼", "流量控制"]], ["服務", ["訂票", "智慧配座", "票務管理", "共用服務"]], ["交換", ["資訊交換平台"]], ["資料庫", ["旅客服務", "營運管理", "歷史資料"]]],
+  parts: [["旅客綜合入口網", "查詢時刻、訂票、付款與退票。"], ["智慧配座", "把不同區間的空位拼接起來，讓更多旅客有座位。"], ["資訊交換平台", "讓各通路與內部系統以共同方式交換資料。"], ["三類資料庫", "旅客服務、營運管理與歷史資料分開，負載不會互相影響。"], ["QR 閘門", "以手機 QR Code 進出站。"]],
+  flow: { t: "連假開賣搶票", steps: ["旅客先登入並填好車次，等待開賣。", "開賣時請求大量湧入，先通過驗證碼與流量控制。", "訂票服務依區間尋找可用座位。", "找不到同一座位時，嘗試拼接不同座位。", "以交易鎖定座位的對應區段，產生訂票代碼。", "旅客在期限內付款，逾期則釋放座位。"] },
+  keys: [["座位是「區段」庫存", "台北到台中賣出後，同一個座位的台中到高雄還能再賣。所以庫存要記錄座位在每一段是否已被使用。"], ["先準備，不靠自動擴充", "尖峰在幾秒內出現，自動擴充來不及，所以要事先開好機器。"], ["查詢與訂票分開", "大多數人在查詢，只有少數真的能訂到。查詢可以用稍舊的資料，訂票必須用最新的資料。"]],
+  dim: {
+    fe: ["4|台鐵 e 訂通 App 自 2026 年 11 月 10 日起，可訂發車前 5 分鐘的車票。", "0|開賣時頁面應該盡量靜態化，避免重複重新整理增加負擔。"],
+    be: ["2|規劃文件把系統分成入口網、行動、窗口、共用服務與票務管理。", "1|第四代系統導入雲端技術與智慧配座。"],
+    db: ["2|旅客服務、營運管理與歷史資料使用不同資料庫，並分別規劃負載。", "2|規劃文件讓座位查對改用記憶體內的分散式鍵值資料，因為第三代的傳統資料庫（Oracle）撐不住開賣瞬間。"],
+    conn: ["3|2013 年元旦連假開賣，實際達到 25 萬個同時連線（容量目標 50 萬）。", "0|訂票使用一般 HTTPS；排隊時以固定間隔查詢號碼，比長連線更容易擴充。"],
+    cache: ["0|時刻表、票價與車站資料一天改不了幾次，適合放在 CDN 或記憶體。", "0|剩餘座位可以快取數秒，但訂票時必須重新檢查。"],
+    async: ["0|付款逾期釋放座位、候補與通知適合用背景工作處理。"],
+    scale: ["1|第四代系統每分鐘可處理 60 萬筆交易，約為舊系統 3 倍。", "3|2013 年已把 Web 與應用層虛擬化，資料庫仍放在實體主機，並在開賣前預先擴充。"],
+    sec: ["1|使用 reCAPTCHA 防止自動訂票程式。", "0|每個身分證字號要限制訂票數量，並記錄異常來源。"] },
+  model: [["SeatSegment", "train_date、train_no、seat、segment_mask", "用位元表示每一段是否售出，查詢區間只要做位元運算"], ["Booking", "code、id_hash、train_no、from、to、pay_before、status", "依期限建立索引，方便釋放未付款座位"], ["TrainSchedule", "date、train_no、stops[]", "讀取極多、更新極少，全部放在快取"]],
+  facts: [["第四代系統每分鐘可處理 60 萬筆交易", 1], ["規劃尖峰為每分鐘 72 萬次訂票請求", 2], ["2013 年春節開賣第一分鐘湧入 45.4 萬筆連線", 3]],
+  labs: ["用位元遮罩實作區段座位：訂 A 到 C 之後，C 到 E 仍然能賣。", "讓 1,000 人同時搶 100 個座位，檢查有沒有重複賣出。", "做一個等候室：依序發放權杖，每秒只放行固定人數。"],
+  nodes: ["db-2", "sd-3", "perf-4", "dsa-2"], stack: ["ch-14", "ch-15", "ch-37"],
+  src: [["iThome：台鐵第四代票務系統上線（2019）", "https://www.ithome.com.tw/news/129495"], ["台鐵：第四代票務系統整合再造計畫", "https://www.ey.gov.tw/File/643C99F54283EB03"], ["iThome：台鐵訂票系統虛擬化（2013）", "https://www.ithome.com.tw/tech/79166"], ["中央社：台鐵 App 訂票時限放寬（2026）", "https://www.cna.com.tw/news/ahel/202610210118.aspx"], ["台鐵：智慧配座與 QR 閘門說明", "http://tip.railway.gov.tw/tra-tip-web/tip/file/6ef6d4c7-c27e-4e12-ae52-5eb18955443b"]],
+  q: [["A 到 E 站的列車，座位 5 號已賣出 A 到 C。哪個請求還能買到 5 號？", ["C 到 E，因為區段沒有重疊", "B 到 D，因為起站不同於 A", "A 到 E，因為全程票優先", "B 到 C，因為距離比較短"], 0, "B 到 D 與 B 到 C 都和 A 到 C 重疊。只有從 C 站開始的旅程不衝突。"],
+    ["開賣瞬間流量在幾秒內暴增 50 倍，哪種準備最可靠？", ["開賣前先擴充好機器，並用等候室控制", "依 CPU 使用率自動擴充，數分鐘後完成", "延長資料庫逾時時間，讓請求慢慢完成", "關閉快取，確保每個人都查到最新的資料"], 0, "自動擴充要時間啟動，趕不上幾秒內的尖峰。延長逾時只會累積更多等待中的請求。"],
+    ["畫面顯示有票，按下訂票卻失敗，這代表系統一定有錯嗎？", ["不一定，查詢資料可以稍舊，訂票才檢查", "一定有錯，查詢結果必須永遠完全正確", "一定有錯，代表同一座位已經賣給兩人", "不一定，因為訂票時不會檢查剩餘座位"], 0, "讓所有查詢都即時正確的代價很高。只要訂票時嚴格檢查，就不會重複賣出。"]] });
+
+P({ id: "thsr", t: "台灣高鐵訂票", en: "Taiwan High Speed Rail Booking", conf: "public",
+  s: "2007 年起使用大型主機的訂位系統，近年分階段搬到私有雲與微服務。第一步只是把「查詢」分出來，效果就很明顯。",
+  layers: [["通路", ["T-EX 行動購票", "網路訂票", "窗口與售票機", "超商"]], ["查詢", ["離線查詢系統"]], ["新平台", ["OpenShift", "微服務", "Redis"]], ["核心", ["大型主機訂位"]], ["車站", ["AFCS 收費系統", "QR 閘門"]]],
+  parts: [["離線查詢", "時刻、票價與空位查詢由獨立系統回答，不進入主機。"], ["大型主機", "負責訂位交易，穩定但擴充昂貴。"], ["OpenShift 平台", "以容器執行新的服務，並建立自動化部署。"], ["AFCS", "車站的自動收費系統，包含售票機與閘門。"], ["T-EX 行動購票", "手機訂票與 QR Code 乘車。"]],
+  flow: { t: "用 T-EX 訂票", steps: ["輸入起訖站與時間，App 向查詢系統取得車次。", "查詢系統用同步過來的資料回答，不佔用主機。", "選好車次後，訂位請求才送到核心系統。", "核心系統檢查並保留座位，回傳訂位代號。", "付款後取得 QR Code 車票。", "進站時閘門驗證車票並記錄使用狀態。"] },
+  keys: [["絞殺者模式", "不一次換掉舊系統，而是逐步把功能接走，舊系統越來越小。"], ["讀寫分離", "查詢遠多於訂位。把查詢移走後，主機資源就能專心處理交易。"], ["業務不中斷", "訂票系統不能停一個月重寫，所以新舊並行與可以回退很重要。"]],
+  dim: {
+    fe: ["4|T-EX 支援語音訂票與手錶顯示 QR Code。"],
+    be: ["1|新系統採用 Red Hat OpenShift、微服務與 DevOps 流程。", "5|職缺列出 Java、Spring Boot、Apache Camel 與 JMS。"],
+    db: ["1|核心訂位資料原本在大型主機上。", "5|職缺列出 Redis 與 SQL 資料庫。"],
+    conn: ["0|各通路以 API 連到查詢與訂位服務；和大型主機之間以訊息佇列串接。"],
+    cache: ["1|離線查詢系統保存一份供查詢的資料，查詢時間減少九成。"],
+    async: ["5|職缺提到 JMS，代表系統之間使用訊息溝通。", "0|空位資料由訂位系統定期或以事件更新到查詢端。"],
+    scale: ["3|2025 年連假開賣前擴充到可容納 3.8 萬人同時訂票，為當年春節的約 1.7 倍。", "1|移出查詢後，從查詢到完成訂位的時間縮短 25%。"],
+    sec: ["2|2025 年永續報告書說明，新世代訂位系統仍在建置，將由大型主機移轉到開放式架構。", "0|新舊系統並行時要持續比對座位資料，避免重複賣出。"] },
+  model: [["TrainInventory", "date、train_no、car_type、segment、available", "依區段記錄剩餘數，自由座不需要座位"], ["Reservation", "pnr、train_no、from、to、pax、expires_at", "以訂位代號查詢，逾期未付款就釋放"], ["AvailabilityView", "date、from、to、train_no、level", "查詢專用的資料，允許稍微落後"]],
+  facts: [["離線查詢讓查詢時間減少九成、訂位所需時間減少 25%", 1], ["2025 年可容納 3.8 萬人同時訂票", 3], ["截至 2025 年永續報告書，新系統仍在建置中", 2]],
+  labs: ["把一個小系統的查詢功能移到新服務，用閘道逐步切換 10%、50%、100%。", "同時寫入新舊兩個資料庫，寫程式每小時比對差異。", "畫出高鐵購票的狀態圖，包含逾期、改票與退票。"],
+  nodes: ["sd-4", "se-3", "devops-3", "rel-2"], stack: ["ch-22", "ch-37", "ch-12"],
+  src: [["IBM：台灣高鐵與 OpenShift（2022）", "https://taiwan.newsroom.ibm.com/2022-06-20-IBM-OpenShift"], ["台灣高鐵：2025 年永續報告書", "https://www.thsrc.com.tw/Corp/47d838f6-dc86-4860-94d8-3e2d663ff82c/assets/3b738dfc-f06c-4b66-989e-61a278c569b1.pdf"], ["台灣高鐵：擴大系統容量公告（2025）", "https://www.thsrc.com.tw/ArticleContent/1afde5fe-f170-4604-a5ea-7224e4b847db"], ["台灣高鐵：T-EX 購票說明", "https://www.thsrc.com.tw/ArticleContent/4d262503-84bc-4963-a58e-4ca1a6453ad3"], ["Cake：高鐵應用系統工程師職缺", "https://www.cake.me/companies/thsrc-5cef67/jobs/a1965a?locale=zh-TW"], ["iThome：高鐵數位轉型訪談", "https://www.ithome.com.tw/people/143064"]],
+  q: [["高鐵先把「查詢」從大型主機分出來，為什麼是好的第一步？", ["查詢量大，且出錯時不會破壞訂位資料", "查詢是最複雜的交易，先做完就能結束", "查詢資料必須和訂位資料保持完全同步", "主機沒有查詢功能，所以一定要另外建立"], 0, "唯讀功能風險低、效益高，可以先驗證新平台，再處理困難的交易。"],
+    ["逐步汰換舊系統時，哪個能力最重要？", ["能把流量依比例切換，並快速切回舊系統", "新系統第一天就包含舊系統的所有功能", "停止舊系統的維護，讓團隊專心寫新系統", "讓新舊系統使用完全相同的程式語言撰寫"], 0, "可以回退才敢逐步切換。一次做完所有功能反而是這個模式要避免的大爆炸式改寫。"],
+    ["新舊系統同時能賣座位的期間，最需要防範什麼？", ["兩邊各自賣出同一個座位的相同區間", "兩邊的登入畫面顏色與按鈕位置不同", "新系統的回應時間比舊系統稍微短一些", "旅客在兩個系統中查到相同的時刻表"], 0, "座位庫存只能有一個權威來源。並行期間要由單一系統決定，再同步到另一邊。"]] });
+
+P({ id: "pubg", t: "PUBG: BATTLEGROUNDS", en: "PUBG", conf: "official",
+  s: "百人大逃殺射擊遊戲。大廳是一般的雲端服務，對戰則是由專用伺服器持續計算 100 名玩家的動作，兩者的設計完全不同。",
+  layers: [["用戶端", ["Unreal Engine 用戶端", "預測與插值"]], ["大廳", ["登入", "配對", "商店", "組隊"]], ["對戰", ["專用伺服器（UDP）", "多區域"]], ["平台", ["Amazon EKS", "Graviton"]], ["資料", ["DynamoDB", "S3", "其他 AWS 資料庫"]]],
+  parts: [["大廳服務", "超過 30 個 .NET 微服務，沒有狀態，集中在單一區域。"], ["對戰伺服器", "Unreal 專用伺服器，在記憶體中保存整場狀態。"], ["複寫", "伺服器決定要把哪些物件的更新送給哪位玩家。"], ["配對", "依地區、延遲與程度湊滿一場。"], ["容器平台", "大廳與對戰都搬到 EKS，由 Kubernetes 管理。"]],
+  flow: { t: "開始一場比賽", steps: ["玩家登入大廳，以 WebSocket 接收邀請與狀態。", "按下開始，配對服務依延遲選擇區域。", "人數足夠後，在該區域分配一台對戰伺服器。", "用戶端改以 UDP 連到對戰伺服器。", "伺服器固定頻率計算移動與命中，再把附近的更新送給每位玩家。", "比賽結束後結果寫回大廳的資料庫，伺服器回收。"] },
+  keys: [["伺服器權威", "用戶端只送出操作，由伺服器決定位置與傷害，才能減少作弊。"], ["依距離降低更新頻率", "遠處的敵人不需要每格更新，把運算與頻寬留給附近。"], ["對戰不能隨便搬移", "無狀態服務可以隨時重啟；進行中的對戰一重啟就全場中斷，所以縮減時要等比賽結束。"]],
+  dim: {
+    fe: ["1|以 Unreal Engine 開發。", "0|用戶端先預測自己的移動，再依伺服器結果修正；其他玩家以插值顯示。"],
+    be: ["1|大廳由超過 30 個 .NET 微服務組成；對戰使用 Unreal 專用伺服器。"],
+    db: ["2|使用 DynamoDB 與 S3。", "1|大廳使用 AWS 代管資料庫；對戰過程的狀態只存在記憶體。"],
+    conn: ["1|大廳使用 HTTP 與 WebSocket，對戰使用 UDP。"],
+    cache: ["0|道具、地圖與賽季設定等固定資料可以在啟動時載入記憶體。"],
+    async: ["0|戰績、任務與反作弊分析在賽後處理，不佔用對戰伺服器。"],
+    scale: ["1|大廳集中在 us-east-1，對戰伺服器分布多個區域。", "1|大廳於 2019 年、對戰於 2021 年移到 EKS，2023 年採用 Graviton。"],
+    sec: ["3|距離超過 70 公尺的角色跳過 1 格更新、超過 400 公尺跳過 2 格，伺服器更新率由 18.5 提高到 22.9。", "0|只傳送玩家看得到或聽得到的資訊，可以減少透視外掛的效果。"] },
+  model: [["Match", "id、region、mode、map、started_at、server_ref", "賽後才寫入，對戰中不碰資料庫"], ["PlayerMatchStat", "player_id、match_id、kills、damage、rank", "依 player_id 分區，查詢近期戰績"], ["Ticket", "ticket_id、party、region_latency、mmr、created_at", "等待越久，允許的程度差距越大"]],
+  facts: [["大廳有超過 30 個 .NET 微服務", 1], ["複寫優化讓伺服器更新率由 18.5 提高到 22.9", 3], ["對戰伺服器於 2021 年移到 EKS", 1]],
+  labs: ["寫一個 UDP 小伺服器，每秒 20 次廣播 10 個玩家的位置。", "加上距離規則：遠處玩家每 3 格才更新，計算節省的頻寬。", "用 Kubernetes 執行對戰伺服器，縮減時等待比賽結束再關閉。"],
+  nodes: ["game-4", "game-3", "net-2", "devops-3"], stack: ["ch-39", "ch-22", "ch-21"],
+  src: [["AWS re:Invent 2024 GAM311：PUBG 架構演進", "https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/events/approved/reinvent-2025/reinvent/2024/slides/gam/GAM311_The-evolution-story-of-game-architecture-PUBG-Battlegrounds-Krafton.pdf"], ["AWS：PUBG Enterprise Support 案例", "https://aws.amazon.com/solutions/case-studies/pubg-enterprise-support"], ["PUBG 開發團隊：伺服器更新頻率優化", "https://steamcommunity.com/games/578080/announcements/detail/1689300456332644145"], ["PUBG 開發團隊：更新率目標", "https://steamcommunity.com/games/578080/announcements/detail/2486445930579204546"]],
+  q: [["Kubernetes 要縮減節點，上面還有進行中的對戰，該怎麼做？", ["停止分配新比賽，等現有比賽結束再關閉", "立刻關閉，讓玩家自動轉到另一台伺服器", "把對戰狀態寫入資料庫，再從頭開始比賽", "永遠不縮減節點，以避免任何的對戰中斷"], 0, "對戰狀態在記憶體中，無法像無狀態服務一樣直接替換。排空後再關閉才安全。"],
+    ["遠處敵人降低更新頻率，為什麼多數玩家不會察覺？", ["在畫面上移動很小，並可以用插值補齊", "遠處的敵人沒有辦法對玩家造成任何傷害", "用戶端會自行決定遠處敵人的真實位置", "伺服器會等敵人靠近後才開始計算位置"], 0, "伺服器仍持續計算正確位置，只是傳送得比較少，用戶端再以平滑移動填補。"],
+    ["大廳可以集中在一個區域，對戰伺服器卻要分散，原因是什麼？", ["對戰對延遲非常敏感，大廳操作可以稍慢", "大廳的資料不需要備份，所以放哪裡都行", "對戰伺服器必須和資料庫放在同一個區域", "每個國家的法律都要求對戰伺服器在本地"], 0, "多 150 毫秒對商店頁面影響不大，對射擊卻非常明顯。集中大廳也讓資料一致性更簡單。"]] });
+}
+</script>
+<script>/* data/arch-dim.js */
+/* 原有 12 個產品的技術面向、資料模型與新增來源，格式同 arch-app2.js */
+Object.assign(RM.arch.find(a => a.id === "google-search"), {
+  dim: {
+    fe: ["0|結果頁由伺服器產生 HTML，先送出頁首與搜尋框，讓使用者更早看到畫面。", "0|輸入時的建議字詞是另一個很快的請求，並會取消過時的查詢。"],
+    be: ["1|分成爬取、索引與提供結果三階段。", "3|查詢會平行送到很多索引分片，再合併結果（2003 年論文）。"],
+    db: ["5|Bigtable 用來保存網頁與索引等大量結構化資料。", "8|Percolator 在 Bigtable 上加入跨列交易，用來逐步更新索引。"],
+    conn: ["9|Google 前端支援 QUIC，桌面搜尋延遲平均減少 8%，行動裝置減少 3.6%（2017）。"],
+    cache: ["3|早期架構會把每個索引分片與文件複製多份，以增加讀取能力。", "0|熱門查詢可以快取結果，但要考慮語言、地點與時效。"],
+    async: ["7|Caffeine 持續小批更新索引，不必等整批重建。", "8|文件變更會觸發後續處理，平均文件年齡減少約 50%。"],
+    scale: ["3|用很多便宜的機器加上軟體容錯，取代少數高階機器。", "6|底層檔案系統為 Colossus。"],
+    sec: ["0|排名要對抗作弊內容，所以訊號細節不會完全公開；索引允許短暫不一致。"]
+  },
+  model: [["Posting", "term、shard、[{doc_id、positions、score}]", "依文件切分片，每個分片都能獨立回答查詢"], ["Document", "doc_id、url、content、fetched_at、links", "網址反轉後當鍵，同網域的頁面會排在一起"], ["CrawlTask", "url、priority、next_fetch_at、etag", "依網域限制速度，避免壓垮對方網站"]]
+}).src.push(["Google：Caffeine 索引系統（2010）", "https://developers.google.com/search/blog/2010/06/our-new-search-index-caffeine"], ["Percolator 論文（OSDI 2010）", "https://static.usenix.org/event/osdi10/tech/full_papers/Peng.pdf"], ["QUIC 論文（SIGCOMM 2017）", "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/46403.pdf"]);
+Object.assign(RM.arch.find(a => a.id === "facebook"), {
+  dim: {
+    fe: ["0|Web 以 React 與 GraphQL 為主，這兩項技術都由 Facebook 開源；一次請求就能取回一個畫面需要的資料。"],
+    be: ["9|後端工作平台支援 Hack、Python、Haskell 與 Erlang 等語言。", "5|動態消息由排名系統預測每則內容的價值後排序。"],
+    db: ["1|MySQL 永久保存 TAO 的物件與關聯，分成數十萬個分片。", "7|MySQL 改用 Raft 複寫，提高可靠性並縮短故障切換時間。", "8|照片原本存放在 Haystack，後來整合到 Tectonic。"],
+    conn: ["6|2020 年時超過 75% 的網際網路流量使用 QUIC 與 HTTP/3。"],
+    cache: ["2|TAO 是理解圖結構的快取，每秒處理十億次讀取（2013）。", "3|Memcache 使用租約，避免快取失效時大量請求回到資料庫。"],
+    async: ["9|Async（XFaaS）每天執行數兆次函式呼叫，可延後到離峰時段。"],
+    scale: ["2|每個分片有主要區域，寫入送到主要區域，其他區域服務讀取。"],
+    sec: ["2|TAO 選擇可用性優先的最終一致，並讓寫入者能讀到自己的更新。", "0|每次讀取都要檢查隱私設定，不能只依賴快取的結果。"]
+  },
+  model: [["Object", "id、otype、data", "ID 內含分片編號，不必另外查詢位置"], ["Association", "id1、atype、id2、time、data", "依（id1, atype）分區並依時間排序，取得最新留言很快"], ["AssocCount", "id1、atype、count", "按讚數另外保存，不必每次重新計算"]]
+}).src.push(["Meta：QUIC 部署（2020）", "https://engineering.fb.com/2020/10/21/networking-traffic/how-facebook-is-bringing-quic-to-billions"], ["Meta：MySQL Raft（2023）", "https://engineering.fb.com/2023/05/16/data-infrastructure/mysql-raft-meta"], ["Tectonic 論文（FAST 2021）", "https://files.usenix.org/s3fs-public/cdn/fast21-pan.pdf"], ["Meta：Threads 基礎設施（Async／XFaaS）", "https://engineering.fb.com/2023/12/19/core-infra/how-meta-built-the-infrastructure-for-threads"]);
+Object.assign(RM.arch.find(a => a.id === "taobao"), {
+  dim: {
+    fe: ["8|App 以統一網路庫處理 API（MTOP）、推送（ACCS）、上傳與圖片載入。", "0|活動頁由後台設定組成，不需要更新 App。"],
+    be: ["1|單體拆成服務後，再以單元化架構依使用者切分流量。"],
+    db: ["1|資料依使用者拆分到不同單元，讓交易在單元內完成。", "0|商品熱門資料可以合併多筆扣減，降低單列鎖定競爭。"],
+    conn: ["7|ACCS 提供雙向長連線，2015 年雙 11 尖峰有 4,500 萬條同時連線。", "6|長連線升級為自研的 XQUIC（HTTP/3），網路不支援 UDP 時退回 HTTP/2。"],
+    cache: ["2|Tair 在雙 11 尖峰每秒處理約 5 億次請求。"],
+    async: ["3|2020 年雙 11，RocketMQ 訂單尖峰達每秒 58.3 萬筆。", "5|交易訊息確保訂單寫入與訊息發送一致。"],
+    scale: ["1|異地多活讓多個城市同時提供服務。", "4|活動前以全鏈路壓測找出容量不足的地方。"],
+    sec: ["0|庫存以單一來源扣除，跨單元的資料則接受短暫延遲。"]
+  },
+  model: [["Order", "order_id、buyer_id、seller_id、amount、status", "依買家分片；賣家查詢用另一份依賣家分片的副本"], ["InventoryBucket", "sku、bucket_no、available", "把一件熱門商品的庫存分成多桶，分散鎖定競爭"], ["Outbox", "event_id、order_id、type、sent", "和訂單在同一交易寫入，確保事件不會遺失"]]
+}).src.push(["大淘寶技術：HTTP/3 與 XQUIC（2023）", "https://developer.aliyun.com/article/1396398"], ["InfoQ：手機淘寶接入網關與 ACCS（2015）", "https://www.infoq.cn/article/taobao-mobile-terminal-access-gateway-infrastructure"], ["淘寶行動端網路庫演進（2023）", "https://cloud.tencent.com/developer/article/2346710"]);
+Object.assign(RM.arch.find(a => a.id === "shopee"), {
+  dim: {
+    fe: ["5|App 大量使用 React Native，並讓各團隊的模組可以獨立建置與發布。"],
+    be: ["4|自研容器平台統一部署流程與服務標準。", "6|活動遊戲的接入層與應用層都沒有狀態，可以直接增加機器。"],
+    db: ["1|MySQL 保存大部分資料，資料量大的場景使用 TiDB。", "1|部分團隊使用 HBase 與 Pika。"],
+    conn: ["0|購物以 HTTPS 為主；聊天、直播與物流通知適合使用長連線或系統推播。"],
+    cache: ["1|先寫 Redis 再非同步寫入資料庫，吸收促銷尖峰。", "6|搖金幣活動用 Codis，並把一個庫存分成多桶以避免熱點。"],
+    async: ["1|自製的 DEC 解析 MySQL binlog，再更新 Redis。", "7|Kafka 資料經 Flink 處理後寫入 Hudi，建立接近即時的報表。"],
+    scale: ["2|TiDB 叢集超過 20 組、400 個節點以上，資料量約 200 TB。"],
+    sec: ["8|即時與離線的風控、反作弊以 Flink 處理。", "0|分桶扣庫存時，某一桶可能先用完，要設計換桶或合併的規則。"]
+  },
+  model: [["StockBucket", "sku、bucket_no、remaining", "放在 Redis，以原子腳本扣減，活動後與資料庫核對"], ["Order", "order_id、user_id、shop_id、status", "資料成長快，適合放在能水平擴充的資料庫"], ["ChatMessage", "conversation_id、msg_id、sender、body", "依對話分區，近期訊息放快取"]]
+}).src.push(["Shopee 技術團隊：去中心化 React Native 架構（2022）", "https://www.modb.pro/db/474525"], ["Shopee 技術團隊：Shopee Shake 大促實踐（2021）", "https://xie.infoq.cn/article/8744bf9733d5d961327c77953"], ["Shopee：Flink 與 Hudi 即時數倉（2022）", "https://juejin.cn/post/7157926164936753188"], ["Shopee：Flink 流批一體（2022）", "https://cloud.tencent.com/developer/article/2305159"]);
+Object.assign(RM.arch.find(a => a.id === "line"), {
+  dim: {
+    fe: ["4|Letter Sealing 由用戶端加密訊息，金鑰保存在裝置上。", "0|手機以本機資料庫保存聊天紀錄，畫面先讀本機資料。"],
+    be: ["2|LEGY 負責用戶端連線，talk-server 處理訊息邏輯。", "10|自家開源的 Armeria 是支援 HTTP/2、gRPC 與 Thrift 的 Java 微服務框架。"],
+    db: ["5|使用者資料存放在 HBase 與 Redis，HBase 有多組數百台規模的叢集；加密後的訊息在伺服器保存約兩週。", "6|為了讓多個資料中心同時服務，正在導入 YugabyteDB。"],
+    conn: ["8|用戶端原本使用改良的 SPDY，後來換成標準的 HTTP/2 與 TLS，並能由伺服器主動推送。"],
+    cache: ["1|Redis 作為前端快取，也是部分資料的主要儲存。"],
+    async: ["7|HBase 的寫入紀錄會送進 Kafka，用來遷移、統計與偵測異常。"],
+    scale: ["9|跨年前依歷年流量推估需求，並把流量逐步集中到特定主機，測出實際上限。", "6|由主備架構逐步改成多資料中心同時運作。"],
+    sec: ["3|傳輸過程加密，並提供 Letter Sealing 端對端加密。", "5|HBase 缺少跨列交易，應用程式要自己處理不一致。"]
+  },
+  model: [["Message", "chat_id、message_id、sender、ciphertext、expires_at", "以對話加上時間排序，超過保留期就自動刪除"], ["Operation", "user_id、revision、type、param", "每位使用者的操作序列，裝置依版本號補齊"], ["ChatMember", "chat_id、user_id、joined_at", "群組成員變動時，加密金鑰也要更新"]]
+}).src.push(["LINE Messenger 的次世代儲存選型（2026）", "https://speakerdeck.com/lycorptech_jp/20260226a"], ["Tech-Verse 2026：Active-Active 多資料中心", "https://tech-verse.lycorp.co.jp/2026/en/sessions/35.html"], ["LINE：HBase 與 Kafka 資料管線（2021）", "https://engineering.linecorp.com/en/interview/messaging-platform_hbase-kafka-data-pipeline-and-applications"], ["LINE：用戶端連線由 SPDY 改為 HTTP/2（2021）", "https://revent.8card.net/columns/axzz8i1vrd"], ["LINE：新年流量準備（2020）", "https://engineering.linecorp.com/en/blog/how-line-messaging-servers-prepare-for-new-years-traffic"], ["Armeria", "https://github.com/line/armeria"]);
+Object.assign(RM.arch.find(a => a.id === "instagram"), {
+  dim: {
+    fe: ["0|手機 App 以原生為主；動態牆會先載入低解析度預覽，再換成清楚的圖片。"],
+    be: ["1|後端使用 Python 與 Django。", "3|使用 Cinder 提升 Python 執行效能。"],
+    db: ["1|早期以分片的 PostgreSQL 保存使用者、照片資訊與標籤。", "5|後來也使用 TAO 保存社交圖，並以 Cassandra 保存部分資料。", "9|Meta 產品的檔案存放在以 Tectonic 為底層的儲存系統。"],
+    conn: ["8|iOS 與 Android 都使用 QUIC。", "7|直播上傳改用開放標準的 Media over QUIC（2026）。"],
+    cache: ["2|多資料中心下，資料庫更新後要讓其他地區的 Memcache 失效，才不會讀到舊資料。"],
+    async: ["1|早期用 Gearman 處理分享與推送等背景工作。", "0|上傳後的縮圖、審核與通知都不應擋住發文。"],
+    scale: ["2|跨資料中心部署，讀取就近處理，寫入送到主要資料庫。", "6|以 RocksDB 取代 Cassandra 的儲存引擎，某叢集 p99 讀取延遲由 60 ms 降到 20 ms。"],
+    sec: ["0|私人帳號的圖片網址要有期限並經過簽章，權限在讀取時檢查。"]
+  },
+  model: [["Media", "id、owner_id、caption、object_key、created_at", "ID 內含時間與分片編號，不需要中央序號產生器"], ["Like", "media_id、user_id、created_at", "（media_id, user_id）唯一，避免重複按讚"], ["FeedItem", "user_id、rank、media_id", "預先計算一部分，再加上即時排序"]]
+}).src.push(["USENIX：Instagram 跨洋擴展（2018）", "https://www.usenix.org/blog/how-instagram-scaling-its-infrastructure-across-ocean"], ["Instagram：Rocksandra（2018）", "https://instagram-engineering.com/open-sourcing-a-10x-reduction-in-apache-cassandra-tail-latency-d64f86b43589"], ["Meta：Instagram Live 改用 Media over QUIC（2026）", "https://engineering.fb.com/2026/10/12/video-engineering/shipping-media-over-quic-at-meta-scale-for-instagram-live-ingest"], ["Meta：QUIC 部署（2020）", "https://engineering.fb.com/2020/10/21/networking-traffic/how-facebook-is-bringing-quic-to-billions"], ["Meta：AI 儲存藍圖（Tectonic，2026）", "https://engineering.fb.com/2026/07/01/data-infrastructure/metas-ai-storage-blueprint-at-scale"]);
+Object.assign(RM.arch.find(a => a.id === "brawl-stars"), {
+  dim: {
+    fe: ["3|Supercell 有自己的內部遊戲引擎 Titan。", "0|用戶端先播放移動與射擊動畫，再依伺服器結果修正。"],
+    be: ["1|Supercell 的遊戲後端執行在 AWS 上。", "0|大廳、配對、社團與商店適合做成一般服務，對戰則由獨立伺服器處理。"],
+    db: ["1|AWS 案例提到把 Kinesis 資料寫入 DynamoDB。", "0|玩家資料以玩家 ID 分片；對戰中的狀態只放在記憶體。"],
+    conn: ["2|遊戲素材經由 CloudFront 從靠近玩家的節點下載。", "0|即時對戰一般使用 UDP；大廳使用可靠連線。"],
+    cache: ["1|使用代管的 ElastiCache。", "0|排行榜適合用排序集合保存。"],
+    async: ["1|以 Kinesis 收集遊戲事件，案例發表時每天 450 億筆。", "0|賽後獎勵用佇列處理，並確保不會重複發放。"],
+    scale: ["2|依地區分散對戰流量，減少往返時間。"],
+    sec: ["0|由伺服器判定命中與傷害；購買則要向商店平台驗證收據。"]
+  },
+  model: [["Player", "player_id、trophies、resources、version", "更新時檢查 version，避免兩個裝置互相覆蓋"], ["BattleResult", "battle_id、mode、players[]、result", "battle_id 唯一，重送結果也不會重複給獎勵"], ["Purchase", "store_tx_id、player_id、product_id", "以商店交易編號為唯一鍵"]]
+}).src.push();
+Object.assign(RM.arch.find(a => a.id === "aov"), {
+  dim: {
+    fe: ["0|以 Unity 等引擎開發，並把遊戲邏輯與畫面分開：邏輯固定頻率，畫面以插值顯示。"],
+    be: ["1|對戰伺服器收集玩家操作並定時廣播（王者榮耀，同團隊的架構可作為參考）。"],
+    db: ["4|王者榮耀的核心資料存放在 TcaplusDB；傳說對決是否相同沒有公開。", "5|TcaplusDB 有接入層與主備儲存節點。"],
+    conn: ["1|大廳以 TCP 連線並每 3 秒送出心跳，對戰使用 UDP。", "1|伺服器約每 60 ms 廣播一次操作。"],
+    cache: ["5|TcaplusDB 把熱資料放記憶體、冷資料放 SSD，不需要另外維護快取。"],
+    async: ["0|戰績、成就與回放在賽後處理。"],
+    scale: ["0|每場對戰互相獨立，可以平均分配到很多伺服器。", "4|TcaplusDB 以分片水平擴充。"],
+    sec: ["2|所有用戶端必須算出相同結果，因此使用固定點數與相同亂數種子。", "0|定時比對各用戶端的狀態雜湊，可以找出不同步或作弊。"]
+  },
+  model: [["FrameInput", "battle_id、frame_no、player_id、command", "只要保存操作序列，就能重播整場對戰"], ["PlayerProfile", "player_id、rank、heroes[]、version", "以玩家 ID 為鍵，一次讀出全部資料"], ["StateHash", "battle_id、frame_no、player_id、hash", "比對後發現不同步就重新同步"]]
+}).src.push(["騰訊雲：王者榮耀與 TcaplusDB", "https://www.tencentcloud.com/customers/detail/2906"], ["騰訊雲開發者社群：TcaplusDB 架構", "https://developer.cloud.tencent.com/article/1637625"]);
+Object.assign(RM.arch.find(a => a.id === "discord"), {
+  dim: {
+    fe: ["8|桌面版使用 React，iOS 與 Android 使用 React Native。"],
+    be: ["2|即時系統以 Elixir 撰寫，並用 Rust 加速大型清單的運算。", "1|資料服務以 Rust 撰寫，放在 API 與資料庫之間。"],
+    db: ["1|訊息由 177 個 Cassandra 節點遷移到 72 個 ScyllaDB 節點。", "4|訊息搜尋使用 Elasticsearch。"],
+    conn: ["5|Gateway 使用 WebSocket，以心跳確認連線，斷線後可以用工作階段與序號恢復。", "9|語音與視訊使用 WebRTC，經由 SFU 轉送。"],
+    cache: ["1|資料服務合併相同請求，熱門頻道同時被讀取時只查一次資料庫。"],
+    async: ["3|訊息由 guild 程序扇出；大型社群會加入中繼層，並減少不活躍使用者的更新。"],
+    scale: ["1|遷移後，讀取歷史訊息的 p99 延遲約 15 ms。", "6|改用串流 zstd 壓縮並減少資料，Gateway 流量下降約 40%。"],
+    sec: ["7|2026 年 3 月起，除了舞台頻道，所有語音與視訊都強制端對端加密；文字訊息不在範圍內。"]
+  },
+  model: [["Message", "（channel_id, bucket）、message_id、author、content", "依頻道加時間區間分區，避免單一分區無限成長"], ["GuildMember", "guild_id、user_id、roles[]", "大型社群不能一次傳完整名單，只傳看得到的部分"], ["Session", "session_id、user_id、last_seq", "保留短時間的事件，供斷線恢復"]]
+}).src.push(["Discord：Gateway 文件", "https://docs.discord.com/developers/events/gateway"], ["Discord：WebSocket 流量減少 40%（2024）", "https://discord.com/blog/how-discord-reduced-websocket-traffic-by-40-percent"], ["Discord：所有語音與視訊都已端對端加密（2026）", "https://discord.com/blog/every-voice-and-video-call-on-discord-is-now-end-to-end-encrypted"], ["Discord：行動版效能（2025）", "https://discord.com/blog/supercharging-discord-mobile-our-journey-to-a-faster-app"], ["Discord：DAVE 協定", "https://github.com/discord/dave-protocol/blob/main/protocol.md"]);
+Object.assign(RM.arch.find(a => a.id === "youtube"), {
+  dim: {
+    fe: ["0|播放器依頻寬與緩衝量選擇下一段的畫質，並預先建立連線。"],
+    be: ["1|上傳後以自製的 VCU 晶片轉碼成多種格式。", "3|推薦分成候選產生與排序兩個神經網路。"],
+    db: ["2|為了分片 MySQL 而開發 Vitess。", "5|目前以 Spanner 作為上游的交易資料庫，並用 Bigtable 保存大量活動資料。"],
+    conn: ["6|使用 QUIC 後，桌面播放的重新緩衝率減少 18%，行動裝置減少 15.3%（2017）。"],
+    cache: ["4|熱門影片放在網路業者機房內的 Google Global Cache。"],
+    async: ["0|轉碼切成小段平行處理，低畫質先完成，讓影片能盡快觀看。"],
+    scale: ["7|觀看數等統計由 Procella 提供，每天處理數千億次查詢。"],
+    sec: ["0|觀看數允許延遲並會過濾異常流量；私人影片的播放網址需要簽章與期限。"]
+  },
+  model: [["Video", "id、channel_id、title、status、visibility", "處理中也能先顯示，狀態逐步更新"], ["Rendition", "video_id、codec、height、segments_key", "一支影片有數十種版本，播放清單由此產生"], ["ViewEvent", "video_id、session_id、watch_ms、ts", "先寫入串流再彙整，不直接更新影片資料列"]]
+}).src.push(["Google Cloud：YouTube runs on Bigtable", "https://cloud.google.com/blog/products/databases/youtube-runs-on-bigtable"], ["QUIC 論文（SIGCOMM 2017）", "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/46403.pdf"], ["Procella 論文（VLDB 2019）", "http://www.vldb.org/pvldb/vol12/p2022-chattopadhyay.pdf"]);
+Object.assign(RM.arch.find(a => a.id === "gdrive"), {
+  dim: {
+    fe: ["5|文件、試算表與簡報可在 Chrome 或 Edge 離線編輯，連線後再同步。", "0|桌面版監看資料夾變更，只上傳有改動的檔案。"],
+    be: ["2|上傳 API 提供簡單、多部分與可續傳三種方式。", "0|檔案管理、共同編輯與預覽轉檔是不同服務。"],
+    db: ["1|Google 說明儲存服務由 Spanner 保存存取權限與資料位置，Colossus 保存內容。"],
+    conn: ["2|大檔案以分段的 HTTP 請求上傳，中斷後查詢已接收的位元組再繼續。", "0|共同編輯需要雙向即時連線，送出小型操作而不是整份文件。"],
+    cache: ["1|Colossus 會把熱資料放在快閃記憶體，舊資料移到硬碟。", "0|縮圖與預覽結果可以長時間快取。"],
+    async: ["0|病毒掃描、文字辨識與全文索引在上傳後處理。"],
+    scale: ["3|檔案切成多個區塊，分散儲存並保留備援。"],
+    sec: ["3|資料在傳輸與靜態保存時都會加密。", "0|資料夾分享會繼承權限，移動檔案時要重新計算誰能看到。"]
+  },
+  model: [["File", "id、parent_id、name、owner_id、head_revision", "重新命名只改中繼資料，不需要搬動內容"], ["Revision", "file_id、revision、blob_key、size、md5", "內容不修改，每次儲存都是新版本"], ["DocOperation", "doc_id、revision、op、author", "伺服器決定順序，落後的操作先轉換再套用"]]
+}).src.push(["Google Drive 說明：離線使用檔案", "https://support.google.com/drive/answer/2375012?hl=en&ref_topic=14940"]);
+Object.assign(RM.arch.find(a => a.id === "claude"), {
+  dim: {
+    fe: ["0|Web、桌面與手機 App 逐段顯示回覆，並把工具執行的過程呈現給使用者。"],
+    be: ["3|模型只提出工具呼叫的要求，由應用程式或 Anthropic 的伺服器工具執行。", "4|以 MCP 作為連接外部工具與資料的開放協定。"],
+    db: ["1|Messages API 本身沒有狀態，對話歷史由呼叫者保存。", "0|App 的對話、專案與檔案需要另外的資料庫，官方沒有公開選型。"],
+    conn: ["7|串流回應使用 SSE，依序送出訊息開始、內容增量與結束事件。"],
+    cache: ["8|提示快取比對相同的前綴，預設保留 5 分鐘，也可以選擇 1 小時。"],
+    async: ["0|大量不急的請求適合用批次處理，避免佔用即時容量。"],
+    scale: ["9|模型在 AWS Trainium、Google TPU 與 NVIDIA GPU 上訓練與執行。", "10|使用超過 100 萬顆 Trainium2 晶片（2026）。"],
+    sec: ["5|以憲法說明模型的價值與行為原則。", "0|工具取得的外部內容可能藏有惡意指示，高風險操作應由人確認。"]
+  },
+  model: [["Conversation", "id、user_id、title、updated_at", "由應用程式保存，不屬於 Messages API"], ["Message", "conversation_id、seq、role、content[]", "content 是區塊陣列，可包含文字、圖片與工具結果"], ["ToolCall", "tool_use_id、name、input、result、status", "用 tool_use_id 把要求和結果配對"]]
+}).src.push(["Claude 文件：Streaming messages", "https://platform.claude.com/docs/en/build-with-claude/streaming"], ["Claude 文件：Prompt caching", "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"], ["Anthropic：與 Google、Broadcom 擴大合作（2026）", "http://anthropic.com/news/google-broadcom-partnership-compute"], ["Anthropic：與 Amazon 擴大算力合作（2026）", "https://www.anthropic.com/news/anthropic-amazon-compute"]);
+</script>
+<script>/* data/arch-cmp.js */
+/* 產品分類與比較。ids 依頁面順序；sets：預設比較組合 [名稱, ids]（最多 4 個）；
+   diff：關鍵差異 [主題, 說明]，說明開頭 1| 依公開資料整理、0| 本站推論；pick：[你的情況, 建議做法] */
+RM.archDims = [["fe", "前端／用戶端"], ["be", "後端服務"], ["db", "資料庫與儲存"], ["conn", "連線模式"], ["cache", "快取"], ["async", "訊息佇列／事件"], ["scale", "擴展與可用性"], ["sec", "安全與一致性"]];
+RM.archCat = [
+{ id: "im", t: "即時通訊", ids: ["line", "wechat", "messenger", "discord"], sets: [["四大通訊軟體", ["line", "wechat", "messenger", "discord"]]],
+  diff: [
+    ["連線方式", "1|LINE 使用 HTTP/2 並由伺服器推送；Messenger 推出時用 MQTT；Discord 使用 WebSocket；微信則同時使用長連線與短連線。"],
+    ["歷史訊息放在哪裡", "1|Discord 在伺服器長期保存，並可搜尋；LINE 的伺服器只保留加密訊息約兩週；Messenger 以加密備份保存歷史訊息。"],
+    ["端對端加密", "1|Messenger 的一對一訊息與 LINE 的 Letter Sealing 會加密內容；Discord 只加密語音與視訊；微信沒有宣稱訊息採用端對端加密。"],
+    ["扇出規模", "0|一對一與小群組可以替每個人寫一份收件匣；Discord 的大型社群只能存一份訊息，再推送給正在線上的人。"]],
+  pick: [["以一對一與小群組為主", "每人一條有序的更新序列，裝置用版本號補齊漏掉的訊息。"], ["有上萬人的公開頻道", "訊息依頻道與時間分區，只推送給在線且正在看的人。"], ["內容必須保密", "先決定換手機後如何還原歷史訊息，再選加密方式。"]] },
+{ id: "social", t: "社群", ids: ["facebook", "instagram", "threads", "x"], sets: [["四大社群", ["facebook", "instagram", "threads", "x"]]],
+  diff: [
+    ["社交圖儲存", "1|Facebook、Instagram 與 Threads 都使用 TAO 與 MySQL；X 的社交圖存放在分片的 MySQL，貼文等資料使用自製的 Manhattan。"],
+    ["首頁怎麼產生", "1|X 先把貼文 ID 寫進時間軸快取，再混合其他候選內容排序；Facebook 以排名模型從大量內容中挑選。"],
+    ["後端語言", "1|Instagram 與 Threads 使用 Python 與 Django；X 的 Home Mixer 由 Scala 改用 Rust。"],
+    ["對外互通", "1|四者之中，Threads 透過 ActivityPub 和其他社群伺服器互通。"]],
+  pick: [["剛開始做、使用者不多", "讀取時才組合時間軸，用一個關聯式資料庫就夠。"], ["讀取遠多於寫入", "發文時把 ID 寫進追蹤者的時間軸，追蹤者很多的帳號改成讀取時合併。"], ["首頁由推薦決定", "把挑選候選、排序與過濾分成三步，才能各自調整。"]] },
+{ id: "video", t: "影音", ids: ["youtube", "tiktok"], sets: [["長影片與短影音", ["youtube", "tiktok"]]],
+  diff: [
+    ["載入策略", "0|YouTube 要讓一支長影片播放穩定；TikTok 要讓下一支立刻開始，所以會先下載後面幾支的開頭。"],
+    ["內容傳送", "1|YouTube 使用 Google 自己放在網路業者機房的快取；TikTok 由多家 CDN 傳送並可切換。"],
+    ["推薦更新", "1|YouTube 公開的論文分成候選產生與排序；字節跳動的 Monolith 以串流方式持續更新線上模型。"],
+    ["資料儲存", "1|YouTube 使用 Spanner、Bigtable 與 Vitess；字節跳動使用 ByteGraph 與 Abase。"]],
+  pick: [["影片數量少、長度長", "先轉成多種畫質並用 HLS 或 DASH，再交給一家 CDN。"], ["以滑動瀏覽為主", "縮短第一個片段並預先下載，用卡頓率與開始時間衡量。"]] },
+{ id: "music", t: "音樂串流", ids: ["spotify", "ytmusic", "kkbox", "netease"], sets: [["四大音樂服務", ["spotify", "ytmusic", "kkbox", "netease"]]],
+  diff: [
+    ["雲端與機房", "1|Spotify 已經關閉自有機房並搬到 Google Cloud；KKBOX 把音檔儲存搬到 AWS；網易雲音樂的訊息佇列部署在 3 個機房。"],
+    ["省下儲存費用", "1|KKBOX 只保存原始檔，需要時才轉檔，並依使用頻率自動分級，儲存成本減少 93%。"],
+    ["核心資料庫", "1|Spotify 採用 Bigtable 與 Datastore；網易雲音樂由自製的分庫分表搬到 OceanBase；KKBOX 的推薦系統使用 RDS 與 Aurora。"],
+    ["社群的影響", "0|網易雲音樂以評論為特色，寫入與內容審核的壓力，比只提供播放的服務大。"]],
+  pick: [["曲庫固定、讀取為主", "音檔放物件儲存與 CDN，資料庫只處理曲目、授權與歌單。"], ["冷門歌曲很多", "比較「先轉好所有格式」與「播放時才轉檔」的儲存和運算費用。"], ["要支援離線", "下載的檔案需要加密，並定期連線確認會員資格。"]] },
+{ id: "pay", t: "支付", ids: ["linepay", "jkopay", "wechatpay", "alipay", "applepay", "googlepay", "paypal", "stripe"], sets: [["電子錢包與掃碼", ["linepay", "jkopay", "wechatpay", "alipay"]], ["手機感應付款", ["applepay", "googlepay"]], ["線上金流", ["paypal", "stripe"]]],
+  diff: [
+    ["誰負責保管錢", "0|支付寶、微信支付與街口有自己的餘額，所以核心是帳務；Apple Pay 與 Google Pay 不保管餘額，只替銀行卡提供安全的付款方式。"],
+    ["卡號放在哪裡", "1|Apple Pay 把裝置帳號放在手機的安全晶片；Google Pay 的裝置不保存真正卡號，用限用金鑰搭配 HCE 感應付款。"],
+    ["怎麼得知付款結果", "1|微信支付、街口與 Stripe 都會主動通知商家，並在失敗時重試；LINE Pay 需要由商家呼叫確認 API 完成付款。"],
+    ["請求如何驗證", "1|LINE Pay 使用 HMAC-SHA256；微信支付使用 RSA 簽章；街口使用 api-key 與內容摘要。"],
+    ["帳務資料庫", "1|支付寶使用 OceanBase；微信支付以一主兩備的 MySQL 組成條帶；Stripe 使用以 MongoDB 為基礎的 DocDB。"]],
+  pick: [["網站第一次加上付款", "使用金流平台提供的付款頁，不要自己收集卡號。"], ["收到付款通知", "先驗證簽章，再用交易編號去重，並主動查詢一次狀態。"], ["自己保管餘額", "使用只能新增的分錄，並每天和銀行對帳；許多地區還需要執照。"]] },
+{ id: "shop", t: "電商", ids: ["shopee", "momo", "pchome", "taobao", "jd", "pdd", "amazon", "shopify"], sets: [["台灣電商", ["shopee", "momo", "pchome"]], ["中國大陸電商", ["taobao", "jd", "pdd"]], ["全球平台", ["amazon", "shopify"]]],
+  diff: [
+    ["庫存屬於誰", "0|momo、PChome 與京東有大量自營倉儲，要處理倉庫分配；淘寶、蝦皮與拼多多以賣家為主，每個賣家自己管理庫存。"],
+    ["怎麼切分流量", "1|淘寶依使用者分成單元；Shopify 依商店分成 pod；兩者都讓一次交易盡量留在同一組機器內。"],
+    ["資料庫選擇", "1|蝦皮以 MySQL 搭配 TiDB；京東用 Vitess 管理 MySQL；momo 部分系統改用 MongoDB；Amazon 將 Oracle 換成 DynamoDB 與 Aurora。"],
+    ["促銷尖峰", "1|淘寶以全鏈路壓測並用佇列削峰；PChome 與 momo 使用雲端在活動時擴充，結束後縮小。"]],
+  pick: [["一般商店", "用一個關聯式資料庫，下單時以條件更新扣庫存。"], ["熱門商品秒殺", "先在 Redis 把庫存分成多桶扣減，再用佇列建立訂單。"], ["同時服務很多商家", "所有資料帶上商店編號，並以它作為分片鍵。"]] },
+{ id: "ai", t: "AI 助理", ids: ["chatgpt", "claude", "gemini"], sets: [["三大 AI 助理", ["chatgpt", "claude", "gemini"]]],
+  diff: [
+    ["對話狀態", "1|Claude 的 Messages API 不保存對話，每次都要送出歷史；Gemini 的 Interactions API 可以由伺服器保存並接續。"],
+    ["即時語音", "1|ChatGPT 使用 WebRTC；Gemini 的 Live API 使用 WebSocket。"],
+    ["執行模型的硬體", "1|Gemini 使用 Google 的 TPU；Claude 同時使用 Trainium、TPU 與 NVIDIA GPU。"],
+    ["提示快取", "1|Gemini 2.5 之後預設啟用隱含快取；Claude 的快取保留 5 分鐘或 1 小時。兩者都要讓開頭的內容保持相同才能命中。"]],
+  pick: [["文字聊天", "用 SSE 逐字傳送就夠，並提供停止按鈕。"], ["即時語音", "瀏覽器直接連線時優先考慮 WebRTC；伺服器之間可以使用 WebSocket。"], ["費用太高", "把固定的提示放在最前面，提高快取命中率，再換用較小的模型處理簡單問題。"]] },
+{ id: "work", t: "信箱、檔案與筆記", ids: ["gmail", "gdrive", "gphotos", "notion"], sets: [["檔案、照片與筆記", ["gdrive", "gphotos", "notion"]], ["Google 三項服務", ["gmail", "gdrive", "gphotos"]]],
+  diff: [
+    ["資料的最小單位", "1|Google Drive 以檔案為單位；Notion 以區塊為單位，一頁會讀取很多小紀錄；Google 相簿以媒體項目為單位。"],
+    ["中繼資料儲存", "1|Google 相簿與 Gmail 使用 Spanner；Notion 使用分片的 PostgreSQL，依工作區切分。"],
+    ["裝置如何得知變更", "1|Gmail 用 historyId 補上差異；Notion 用 WebSocket 通知，再讀取新內容。"],
+    ["同時編輯", "0|Google 文件公開採用操作轉換；Notion 的離線編輯使用 CRDT；照片多半不會被兩人同時修改，所以處理起來較簡單。"]],
+  pick: [["主要是上傳大檔案", "內容放物件儲存並支援續傳，資料庫只保存中繼資料。"], ["多人一起編輯文字", "使用現成的 CRDT 函式庫（例如 Yjs），不要自己寫合併規則。"], ["資料屬於團隊", "用工作區作為分片鍵，查詢與權限檢查會簡單很多。"]] },
+{ id: "game", t: "遊戲", ids: ["pubg", "brawl-stars", "aov"], sets: [["三種對戰遊戲", ["pubg", "brawl-stars", "aov"]]],
+  diff: [
+    ["同步方式", "0|PUBG 由專用伺服器計算狀態；傳說對決可參考同類遊戲的幀同步，只交換玩家操作；荒野亂鬥的實作沒有公開，本站以伺服器決定結果的常見做法說明。"],
+    ["更新頻率", "1|PUBG 對遠處角色減少更新，將伺服器更新率由 18.5 提高到 22.9；同類的王者榮耀約每 60 ms 廣播一次操作。"],
+    ["伺服器放置", "1|PUBG 把大廳集中在一個區域，對戰伺服器分散在各地；Supercell 也使用新的 AWS 區域與 Local Zones 靠近玩家。"],
+    ["外掛風險", "0|伺服器計算可以隱藏看不到的敵人；幀同步的每台手機都有完整狀態，比較難防止透視。"]],
+  pick: [["每局人數多、射擊遊戲", "由伺服器計算，並只傳送附近的物件。"], ["單位很多、人數少", "幀同步的頻寬較低，但所有運算都必須有固定結果。"], ["回合制遊戲", "用一般 HTTP 或 WebSocket 就夠，不需要 UDP。"]] },
+{ id: "rail", t: "票務與交通", ids: ["tra", "thsr"], sets: [["台鐵與高鐵", ["tra", "thsr"]]],
+  diff: [
+    ["新系統進度", "1|台鐵已經使用第四代票務系統；高鐵 2025 年的永續報告書說明，新世代訂位系統仍在建置。"],
+    ["解決搶票尖峰", "1|台鐵第四代系統每分鐘可處理 60 萬筆交易；高鐵先把查詢移到獨立系統，減輕核心訂位的負擔。"],
+    ["座位資料", "1|台鐵的規劃文件把座位查對改用記憶體內的鍵值資料；高鐵的核心訂位資料原本在大型主機上。"]],
+  pick: [["同一時間開賣", "先用排隊頁控制進入人數，座位以原子操作保留並設定期限。"], ["舊系統不能馬上換掉", "先把查詢移出來並同步一份資料，再逐步搬移訂位。"]] },
+{ id: "infra", t: "搜尋、網路平台與運動", ids: ["google-search", "cloudflare", "strava"], sets: [],
+  diff: [], pick: [] }
+];
+/* 依分類排序，讓「上一篇／下一篇」停留在同類產品；facts 可寫成 [文字, src 順序] */
+RM.arch.forEach(a => { a.facts = a.facts.map(f => typeof f[1] === "number" ? [f[0], a.src[f[1] - 1][0], a.src[f[1] - 1][1]] : f); });
+{
+  const o = RM.archCat.flatMap(c => c.ids), k = a => a.g === "os" ? -2 : a.g === "hw" ? -1 : o.indexOf(a.id);
+  RM.arch.sort((x, y) => k(x) - k(y));
+}
+</script>
 <script>/* data/version.js */
 /* 版本紀錄：最新的放最上面，頁尾與匯出檔會自動使用第一筆。
    第一碼：通過規則或資料格式改變；第二碼：新增功能或內容；第三碼：修正錯誤 */
 RM.versions = [
+{ v: "3.9.0", day: "2026-12-26", t: "產品架構拆解擴充與比較模式", items: ["產品架構拆解從 12 個增加到 45 個，依即時通訊、社群、影音、音樂、支付、電商、AI 助理、信箱與檔案、遊戲、票務等分類", "新增 ChatGPT、Gemini、Cloudflare、TikTok、X、Threads、Messenger、微信、Spotify、YouTube Music、KKBOX、網易雲音樂、Strava、Gmail、Google 相簿、Notion、PUBG、台鐵與高鐵", "新增 LINE Pay、街口支付、微信支付、支付寶、Apple Pay、Google Pay、PayPal、Stripe，以及 Amazon、京東、拼多多、momo、PChome、Shopify", "每個產品（包含原本的 12 個）都說明前端、後端、資料庫、連線、快取、訊息佇列、擴展與安全，並逐句標示公開資料或推論", "每個產品附教學用的資料模型", "新增產品比較：一次比較 2 到 4 個產品，附同類產品的關鍵差異與選擇建議，網址可以分享", "改寫原本 12 個產品的自我檢查選項，避免一眼看出答案"] },
 { v: "3.8.0", day: "2026-12-26", t: "開發規範與 Agent Skills", items: ["新增開發規範：網站前端、API、後端、資料庫、手機 App、安全、測試與維運共 8 份，每份列出架構分層、參考檔案樹、必須與應該遵守的規則、檢查方式與來源", "每份規範可下載或複製成 SKILL.md，放進專案後 Claude Code 等工具會照著做", "新增 Agent Skills 精選：從 GitHub 挑選 36 個開發用專案，標示維護者、授權、注意事項與安裝指令，並附安裝前的安全檢查", "開發規範與 Agent Skills 都可以搜尋"] },
 { v: "3.7.0", day: "2026-12-26", t: "更多職涯、技能路線與檢查表", items: ["職涯路線從 7 條增加到 31 條，新增前端、後端、Android、iOS、測試、網路、DevSecOps、資料庫、MLOps、推論、資料分析、遊戲、設計、產品與工程主管等方向，並依性質分組", "新增技能路線：語言、框架、資料庫、雲端、架構與 AI 開發共 60 條，每條分階段列出重點、練習與學會的標準", "新增檢查表：前端效能、後端效能、API 安全、Code Review、雲端與上線，可勾選並保存", "我的路線新增 18 個目標，前端、後端、資料科學、遊戲、區塊鏈與 DevRel 目標也補上對應職涯的節點；技能路線與檢查表可搜尋，也包含在備份檔裡"] },
 { v: "3.6.0", day: "2026-12-25", t: "操作更順手", items: ["返回上一頁與關閉節點說明後，會留在原本的捲動位置", "心智圖支援 Ctrl＋滾輪與雙指縮放、全螢幕、方向鍵移動，展開時節點會滑到新位置", "心智圖搜尋會標出結果，可按 Enter 或按鈕逐個查看；選取的節點會寫進網址，可複製連結", "手機在心智圖點節點，說明會從底部出現，不必往下捲", "檔案樹的資料夾可以收合，架構頁的分類列固定在上方", "按 / 或 Ctrl＋K 開始搜尋；注音選字按 Enter 不會誤開結果", "長頁面加入回到頂端按鈕"] },
@@ -11130,7 +12197,7 @@ setInterval(() => { if (S.timer) renderTimer(); }, 1000);
 /* ---------------- 頂部、側欄 ---------------- */
 const NAV = [
   ["路線", "M4 5h6v5H4zM14 14h6v5h-6zM7 10v6.5h7", [["map", "知識樹"], ["careers", "職涯路線"], ["route", "我的路線"], ["graph", "知識圖譜"], ["paths", "學習路徑"], ["skills", "技能路線"], ["checks", "檢查表"], ["stds", "開發規範"]]],
-  ["圖鑑", "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", [["langs", "程式語言"], ["fws", "框架與工具"], ["pats", "設計模式"], ["repos", "GitHub 熱門"], ["oses", "作業系統"], ["hws", "硬體"], ["arch", "系統架構"], ["stack", "技術棧總覽"], ["mind", "技術棧心智圖"], ["bps", "架構與檔案樹"], ["agskills", "Agent Skills"]]],
+  ["圖鑑", "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", [["langs", "程式語言"], ["fws", "框架與工具"], ["pats", "設計模式"], ["repos", "GitHub 熱門"], ["oses", "作業系統"], ["hws", "硬體"], ["arch", "系統架構"], ["cmp", "產品比較"], ["stack", "技術棧總覽"], ["mind", "技術棧心智圖"], ["bps", "架構與檔案樹"], ["agskills", "Agent Skills"]]],
   ["練習", "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16", [["quiz", "測驗"], ["fwquiz", "框架測驗"], ["wrong", "錯題本"], ["assess", "能力評估"], ["cards", "知識卡"], ["dsa", "競程"], ["security", "資安"], ["projects", "專案"]]],
   ["進度", "M4 20V11h4v9M10 20V4h4v16M16 20v-6h4v6", [["plan", "本週計畫"], ["progress", "我的進度"], ["analytics", "學習分析"], ["certs", "證照"], ["proof", "學習證明"]]],
   ["資源", "M5 4h14v16H5zM9 8h6M9 12h6", [["learn", "學習資源"], ["changelog", "更新紀錄"], ["spec", "規格"]]]
@@ -11157,7 +12224,7 @@ function renderTop() {
   let label = "";
   $$("#tabs a").forEach(a => { if (a.getAttribute("href") === "#" + tab) { a.setAttribute("aria-current", "page"); label = a.textContent; const t = $("#tabs"), l = a.offsetLeft - t.offsetLeft; if (l < t.scrollLeft || l + a.offsetWidth > t.scrollLeft + t.clientWidth) t.scrollLeft = l - 16; } else a.removeAttribute("aria-current"); });
   document.body.dataset.view = S.view.startsWith("d-") ? "domain" : S.view === "map" ? "map" : "page";
-  const id = S.view.slice(base.length + 1), sub = base === "d" && D[id] ? D[id].zh : base === "lang" && LG[id] ? LG[id].t : base === "pat" && PT[id] ? PT[id].t : base === "career" && CAR[id] ? CAR[id].t : base === "bp" && BP[id] ? BP[id].t : base === "skill" && SK[id] ? SK[id].t : base === "check" && CK[id] ? CK[id].t + "檢查表" : base === "std" && SD[id] ? stdT(SD[id]) : S.view === "map" ? "" : label;
+  const id = S.view.slice(base.length + 1), sub = base === "d" && D[id] ? D[id].zh : base === "lang" && LG[id] ? LG[id].t : base === "pat" && PT[id] ? PT[id].t : base === "career" && CAR[id] ? CAR[id].t : base === "bp" && BP[id] ? BP[id].t : base === "skill" && SK[id] ? SK[id].t : base === "check" && CK[id] ? CK[id].t + "檢查表" : base === "std" && SD[id] ? stdT(SD[id]) : base === "arch" && ABY[id] ? ABY[id].t + "架構" : base === "cmp" && cmpIds(id).length ? cmpIds(id).map(x => ABY[x].t).join("、") + "比較" : S.view === "map" ? "" : label;
   document.title = (sub ? sub + "｜" : "") + "軟體工程師學習地圖";
 }
 
@@ -11721,7 +12788,7 @@ function bindLearn() {
 }
 
 /* ---------------- 系統與架構 ---------------- */
-const AG = { os: ["作業系統", "從開機到點開 App：Android、iOS、Windows、Linux、macOS 怎麼運作"], hw: ["硬體", "電腦、手機、CPU、顯卡、記憶體、晶片、單片機與開發板"], app: ["產品架構拆解", "Google、Facebook、淘寶、蝦皮、LINE、IG、荒野亂鬥、傳說對決、Discord、YouTube、Google Drive、Claude"] };
+const AG = { os: ["作業系統", "從開機到點開 App：Android、iOS、Windows、Linux、macOS 怎麼運作"], hw: ["硬體", "電腦、手機、CPU、顯卡、記憶體、晶片、單片機與開發板"], app: ["產品架構拆解", `${RM.arch.filter(a => a.g === "app").length} 個產品，依類型分組；每個都說明前後端、資料庫、連線與快取，並可和同類產品比較`] };
 const CONF = { official: ["官方文件", "內容依據官方文件或規格"], public: ["公開工程資料", "依據公司公開的工程文章、論文與演講；部分數據有年份，現況可能已改變"], partial: ["部分公開", "公開資料有限，標示「推論」的段落是業界常見做法，不代表該公司的實際實作"] };
 const ABY = {}; (RM.arch || []).forEach(a => { ABY[a.id] = a; });
 const AP = id => S.docs["a." + id] || {};
@@ -11739,28 +12806,84 @@ function archQuiz(a) {
 function archDiagram(a) {
   return `<div class="adiag" role="img" aria-label="${esc(a.t)}分層架構圖：${esc(a.layers.map(l => l[0] + "（" + l[1].join("、") + "）").join("；"))}">${a.layers.map((l, i) => `<div class="arow"><div class="alab">${esc(l[0])}</div><div class="aboxes">${l[1].map(b => `<span class="abox">${esc(b)}</span>`).join("")}</div></div>${i < a.layers.length - 1 ? `<div class="aarrow" aria-hidden="true">↕</div>` : ""}`).join("")}</div>`;
 }
+/* ---------------- 產品分類、技術面向與比較 ---------------- */
+const ACAT = {}; RM.archCat.forEach(c => c.ids.forEach(id => (ACAT[id] = c)));
+const dimS = s => { const i = s.indexOf("|"); return [+s.slice(0, i), s.slice(i + 1)]; };
+const CMAX = 4, CMP = { pub: false };
+const cmpIds = s => [...new Set(String(s || "").split("_"))].filter(id => ABY[id] && ABY[id].dim).slice(0, CMAX);
+const cmpHref = ids => "#cmp" + (ids.length ? "-" + ids.join("_") : "");
+const cmpSet = id => { const c = ACAT[id], s = c && c.sets.find(x => x[1].includes(id)); return s ? s[1] : []; };
+function dimLi(a, s) {
+  const [n, t] = dimS(s), r = n && a.src[n - 1];
+  return `<li>${esc(t)} ${r ? `<a class="srct" href="${esc(r[1])}" target="_blank" rel="noopener" aria-label="公開資料，出處：${esc(r[0])}" title="${esc(r[0])}">公開 ↗</a>` : `<span class="srct inf" title="公開資料沒有說明，這是業界常見做法">推論</span>`}</li>`;
+}
+const archDims = a => !a.dim ? "" : `<div class="dsec"><h3>前後端、資料庫、連線與快取</h3>
+  <p class="muted" style="font-size:14px"><b>公開</b>：有出處，點標籤可以查看。<b>推論</b>：公開資料沒有說明，依業界常見做法補上，不代表實際實作。</p>
+  <dl class="dimt">${RM.archDims.map(([k, t]) => `<div><dt>${esc(t)}</dt><dd><ul>${a.dim[k].map(s => dimLi(a, s)).join("")}</ul></dd></div>`).join("")}</dl></div>
+  <div class="dsec"><h3>資料模型（教學設計）</h3>
+  <p class="muted" style="font-size:14px">本站為了練習而設計的簡化版本，不是這個產品真正的資料表。</p>
+  <dl class="dimt">${a.model.map(m => `<div><dt>${esc(m[0])}</dt><dd><code>${esc(m[1])}</code><br>${esc(m[2])}</dd></div>`).join("")}</dl></div>`;
+const archCmpLink = a => { const s = cmpSet(a.id); return s.length ? `<p><a class="btn" href="${cmpHref([a.id, ...s.filter(x => x !== a.id)])}">和${s.filter(x => x !== a.id).map(x => esc(ABY[x].t)).join("、")}比較</a></p>` : ""; };
+const archCard = x => `<a class="acard" href="#arch-${x.id}"><b>${esc(x.t)}</b><span class="muted" style="font-size:13px">${esc(x.en)}</span><span style="font-size:14px">${esc(x.s.length > 64 ? x.s.slice(0, 64) + "…" : x.s)}</span><span class="row" style="gap:6px"><span class="pill">${esc(CONF[x.conf][0])}</span>${AP(x.id).pass ? `<span class="pill">✓ 全對</span>` : AP(x.id).read ? `<span class="pill">已讀</span>` : ""}</span></a>`;
+const archNavLi = (x, a) => `<li><a href="#arch-${x.id}" ${a && a.id === x.id ? 'aria-current="page"' : ""}><span>${esc(x.t)}</span>${AP(x.id).pass ? `<span class="muted" title="自我檢查全對">✓</span>` : AP(x.id).read ? `<span class="muted" title="已讀">・</span>` : ""}</a></li>`;
+const archCats = () => `<nav class="cats" aria-label="產品分類">${RM.archCat.map(c => `<a href="#arch" data-jump="ac-${c.id}">${esc(c.t)}</a>`).join("")}</nav>` +
+  RM.archCat.map(c => `<div class="acat" id="ac-${c.id}"><div class="row" style="justify-content:space-between"><h4>${esc(c.t)}</h4><span class="row">${c.sets.map(s => `<a href="${cmpHref(s[1])}">比較${esc(s[0])}</a>`).join("")}</span></div><div class="agrid">${c.ids.map(id => archCard(ABY[id])).join("")}</div></div>`).join("");
+function viewCmp(arg) {
+  const ids = cmpIds(arg), as = ids.map(id => ABY[id]);
+  const cat = as.length > 1 && as.every(a => ACAT[a.id] === ACAT[as[0].id]) ? ACAT[as[0].id] : null;
+  const cell = (a, k) => { const l = a.dim[k].filter(s => !CMP.pub || dimS(s)[0]); return l.length ? `<ul>${l.map(s => dimLi(a, s)).join("")}</ul>` : `<span class="muted">沒有公開資料</span>`; };
+  const row = (t, f) => `<tr><th scope="row">${t}</th>${as.map(a => `<td data-l="${esc(a.t)}">${f(a)}</td>`).join("")}</tr>`;
+  const diff = cat ? cat.diff.filter(d => !CMP.pub || dimS(d[1])[0]) : [];
+  return `<h2>產品架構比較</h2>
+  <p class="lead">把類似的產品放在一起，看它們在前後端、資料庫、連線與快取上做了哪些不同的選擇。最多選 ${CMAX} 個。</p>
+  <div class="sec"><h3>常用組合</h3><div class="row">${RM.archCat.flatMap(c => c.sets).map(s => `<a class="btn ${s[1].length === ids.length && s[1].every(x => ids.includes(x)) ? "pri" : ""}" href="${cmpHref(s[1])}">${esc(s[0])}</a>`).join("")}</div></div>
+  <details class="lstart" id="c-pick" ${as.length < 2 ? "open" : ""} style="margin-top:14px"><summary><b>自己選產品</b>（已選 ${ids.length}／${CMAX}）</summary>
+    ${RM.archCat.map(c => `<fieldset class="cset"><legend>${esc(c.t)}</legend>${c.ids.map(id => `<label><input type="checkbox" id="c-${id}" data-cmp="${id}" ${ids.includes(id) ? "checked" : ""} ${!ids.includes(id) && ids.length >= CMAX ? "disabled" : ""}> ${esc(ABY[id].t)}</label>`).join("")}</fieldset>`).join("")}
+    ${ids.length ? `<button class="btn" type="button" id="c-clear">清除選擇</button>` : ""}</details>
+  ${as.length < 2 ? `<div class="note" role="status">${as.length ? `已選 ${esc(as[0].t)}，再選一個就能開始比較。` : "請選一個常用組合，或自己選 2 到 4 個產品。"}</div>` : `
+  <label class="opt" style="margin-top:12px"><input type="checkbox" id="c-pub" ${CMP.pub ? "checked" : ""}> 只看有公開出處的內容</label>
+  ${cat && diff.length ? `<div class="sec"><h3>${esc(cat.t)}的關鍵差異</h3><p class="muted" style="font-size:14px">整理自各產品頁的公開資料，出處列在下表；標示推論的是本站判斷。內容涵蓋整個類別，可能提到你沒有選的產品。</p><dl class="dimt">${diff.map(d => { const [n, t] = dimS(d[1]); return `<div><dt>${esc(d[0])}</dt><dd>${esc(t)} ${n ? "" : `<span class="srct inf">推論</span>`}</dd></div>`; }).join("")}</dl></div>` : ""}
+  <div class="sec"><h3 id="c-h">逐項比較</h3><div class="cwrap" tabindex="0" role="region" aria-labelledby="c-h"><table class="cmpt" style="--n:${as.length}"><thead><tr><th scope="col">面向</th>${as.map(a => `<th scope="col"><a href="#arch-${a.id}">${esc(a.t)}</a><br><span class="muted">${esc(CONF[a.conf][0])}</span></th>`).join("")}</tr></thead><tbody>
+    ${row("簡介", a => esc(a.s))}
+    ${RM.archDims.map(([k, t]) => row(esc(t), a => cell(a, k))).join("")}
+    ${row("公開數據", a => `<ul>${a.facts.map(f => `<li>${esc(f[0])} <a class="srct" href="${esc(f[2])}" target="_blank" rel="noopener" aria-label="出處：${esc(f[1])}" title="${esc(f[1])}">公開 ↗</a></li>`).join("")}</ul>`)}
+    ${CMP.pub ? "" : row("資料模型（教學設計）", a => `<ul>${a.model.map(m => `<li><b>${esc(m[0])}</b>：${esc(m[2])}</li>`).join("")}</ul>`)}
+  </tbody></table></div></div>
+  ${cat && cat.pick.length && !CMP.pub ? `<div class="sec"><h3>自己做類似產品時怎麼選</h3><p class="muted" style="font-size:14px">本站建議，請依實際規模調整。</p><dl class="dimt">${cat.pick.map(d => `<div><dt>${esc(d[0])}</dt><dd>${esc(d[1])}</dd></div>`).join("")}</dl></div>` : ""}`}`;
+}
+function bindCmp(arg) {
+  const ids = cmpIds(arg);
+  const go = (l, f) => { const h = cmpHref(l).slice(1), y = scrollY; history.replaceState(history.state, "", "#" + h); S.view = S.lastHash = h; render(); const d = $("#c-pick"); if (d) d.open = true; scrollTo(0, y); if (f && $("#" + f)) $("#" + f).focus({ preventScroll: true }); };
+  $$("[data-cmp]").forEach(c => (c.onchange = () => go(c.checked ? [...ids, c.dataset.cmp] : ids.filter(x => x !== c.dataset.cmp), c.id)));
+  const x = $("#c-clear"); if (x) x.onclick = () => go([]);
+  const p = $("#c-pub"); if (p) p.onchange = () => { CMP.pub = p.checked; const y = scrollY, o = $("#c-pick").open; render(); $("#c-pick").open = o; scrollTo(0, y); $("#c-pub").focus({ preventScroll: true }); };
+}
+
 function viewArch(aid) {
   const list = RM.arch || [], a = ABY[aid];
   const readN = list.filter(x => AP(x.id).read).length, passN = list.filter(x => AP(x.id).pass).length;
-  const nav = `<nav class="anav" aria-label="系統與架構主題">${Object.entries(AG).map(([g, v]) => `<h3>${esc(v[0])}</h3><ol>${list.filter(x => x.g === g).map(x => `<li><a href="#arch-${x.id}" ${a && a.id === x.id ? 'aria-current="page"' : ""}><span>${esc(x.t)}</span>${AP(x.id).pass ? `<span class="muted" title="自我檢查全對">✓</span>` : AP(x.id).read ? `<span class="muted" title="已讀">・</span>` : ""}</a></li>`).join("")}</ol>`).join("")}</nav>`;
+  const nav = `<nav class="anav" aria-label="系統與架構主題">${Object.entries(AG).map(([g, v]) => `<h3>${esc(v[0])}</h3>${g === "app" ? RM.archCat.map(c => `<h4>${esc(c.t)}</h4><ol>${c.ids.map(id => archNavLi(ABY[id], a)).join("")}</ol>`).join("") : `<ol>${list.filter(x => x.g === g).map(x => archNavLi(x, a)).join("")}</ol>`}`).join("")}</nav>`;
   if (!a) {
     return `<h2>系統與架構</h2>
     <p class="lead">${list.length} 個主題，拆解作業系統、硬體與知名產品的架構原理：每個主題都有分層架構圖、元件說明、一步一步的實例流程、關鍵原理、公開數據與來源、動手練習和自我檢查。</p>
+    <p class="row"><a class="btn" href="#arch" data-jump="ac-im">直接看產品</a><a class="btn pri" href="#cmp">比較同類產品</a></p>
     ${hbar("已讀", list.length ? readN / list.length : 0, `${readN}/${list.length}`)}${hbar("自我檢查全對", list.length ? passN / list.length : 0, `${passN}/${list.length}`)}
     <div class="note">每個主題都標示資料可信度：<b>官方文件</b>、<b>公開工程資料</b>（公司自己發表的文章、論文、演講，可能有年份差）、<b>部分公開</b>（標「推論」的段落是業界常見做法，不代表該公司實作）。</div>
-    ${Object.entries(AG).map(([g, v]) => `<div class="sec"><h3>${esc(v[0])}</h3><p class="muted">${esc(v[1])}</p><div class="agrid">${list.filter(x => x.g === g).map(x => `<a class="acard" href="#arch-${x.id}"><b>${esc(x.t)}</b><span class="muted" style="font-size:13px">${esc(x.en)}</span><span style="font-size:14px">${esc(x.s.slice(0, 64))}…</span><span class="row" style="gap:6px"><span class="pill">${esc(CONF[x.conf][0])}</span>${AP(x.id).pass ? `<span class="pill">✓ 全對</span>` : AP(x.id).read ? `<span class="pill">已讀</span>` : ""}</span></a>`).join("")}</div></div>`).join("")}`;
+    ${Object.entries(AG).map(([g, v]) => `<div class="sec"><h3>${esc(v[0])}</h3><p class="muted">${esc(v[1])}</p>${g === "app" ? archCats() : `<div class="agrid">${list.filter(x => x.g === g).map(archCard).join("")}</div>`}</div>`).join("")}`;
   }
   const i = list.indexOf(a), prev = list[i - 1], next = list[i + 1], p = AP(a.id);
   const labs = p.labs || [];
   return `<div class="awrap">${nav}<article class="adoc">
-    <p class="muted"><a href="#arch">系統與架構</a> ／ ${esc(AG[a.g][0])}</p>
+    <p class="muted"><a href="#arch">系統與架構</a> ／ ${esc(AG[a.g][0])}${ACAT[a.id] ? " ／ " + esc(ACAT[a.id].t) : ""}</p>
     <div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2 style="font-size:30px;margin:0">${esc(a.t)}</h2><p class="muted" style="margin:4px 0 0">${esc(a.en)}</p></div><span class="pill" title="${esc(CONF[a.conf][1])}">資料可信度：${esc(CONF[a.conf][0])}</span></div>
     ${a.warn ? `<div class="note" role="note"><b>安全提醒：</b>${esc(a.warn)}</div>` : ""}
     <p class="lead">${esc(a.s)}</p>
     ${a.conf !== "official" ? `<p class="muted" style="font-size:14px">${esc(CONF[a.conf][1])}。</p>` : ""}
+    ${archCmpLink(a)}
     <div class="dsec"><h3>分層架構圖</h3>${archDiagram(a)}</div>
+    ${archDims(a)}
     <div class="dsec"><h3>主要元件</h3><dl class="adl">${a.parts.map(x => `<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl></div>
-    <div class="dsec"><h3>${esc(a.flow.t)}</h3><ol class="aflow">${a.flow.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>
+    <div class="dsec"><h3>${esc(a.flow.t)}</h3>${a.dim ? `<p class="muted" style="font-size:14px">為了說明而整理的步驟，細節不一定和實際系統相同。</p>` : ""}<ol class="aflow">${a.flow.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>
     <div class="dsec"><h3>關鍵原理</h3><dl class="adl">${a.keys.map(x => `<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl></div>
     <div class="dsec"><h3>公開數據與出處</h3><ul>${a.facts.map(f => `<li>${esc(f[0])}<br><span class="muted" style="font-size:14px">出處：<a href="${esc(f[2])}" target="_blank" rel="noopener">${esc(f[1])}</a></span></li>`).join("")}</ul></div>
     <div class="dsec"><h3>動手練習</h3>${a.labs.map((x, k) => `<label class="opt"><input type="checkbox" data-alab="${k}" ${labs[k] ? "checked" : ""}> ${esc(x)}</label>`).join("")}</div>
@@ -12625,6 +13748,7 @@ function viewSpec() {
     ["最佳實務檢查表", "#checks", `${RM.checks.length} 份、共 ${RM.checks.reduce((n, x) => n + ckN(x), 0)} 項，可勾選並保存`],
     ["開發規範", "#stds", `${RM.stds.length} 份、共 ${RM.stds.reduce((n, x) => n + x.rules.length, 0)} 條規則，附架構、檢查方式與可下載的 SKILL.md`],
     ["Agent Skills 精選", "#agskills", `${RM.agskills.length} 個 GitHub 專案，標示維護者、授權與注意事項`],
+    ["產品架構拆解與比較", "#cmp", `${Object.keys(ACAT).length} 個產品的前後端、資料庫、連線與快取，可比較同類產品`],
     ["知識圖譜與學習分析", "#graph", "先修鏈、領域依賴圖；每週投入、正確率、弱點與進步幅度"],
     ["GitHub、作業系統與硬體圖鑑", "#repos", `${RM.repos.items.length} 個專案、${RM.oses.items.length} 個系統、${RM.hws.items.length} 種硬體`],
     ["各領域完整知識樹", "#d-cs", "領域頁：每級含說明、目標、核心觀念、完成標準"],
@@ -13179,7 +14303,8 @@ const IDX = [
   ...DOMS.map(d => ({ l: d.zh, sub: "領域", h: "#d-" + d.id, k: (d.zh + " " + d.en + " " + d.s).toLowerCase(), w: (d.zh + d.en).toLowerCase() })),
   ...RM.dsa.map(t => ({ l: t.t, sub: "競程演算法", h: "#dsa-" + t.id, k: (t.t + " " + t.th).toLowerCase(), w: t.t.toLowerCase() })),
   ...LRN.items.map(x => ({ l: x[1], sub: "學習資源 · " + LRN.types[x[3]][0], h: "#learn", url: x[2], k: (x[1] + " " + x[7]).toLowerCase(), w: x[1].toLowerCase() })),
-  ...(RM.arch || []).map(a => ({ l: a.t, sub: "系統與架構 · " + AG[a.g][0], h: "#arch-" + a.id, k: (a.t + " " + a.en + " " + a.layers.flatMap(l => l[1]).join(" ") + " " + a.parts.map(x => x[0]).join(" ")).toLowerCase(), w: (a.t + " " + a.en).toLowerCase() })),
+  ...(RM.arch || []).map(a => ({ l: a.t, sub: "系統與架構 · " + AG[a.g][0], h: "#arch-" + a.id, k: (a.t + " " + a.en + " " + a.layers.flatMap(l => l[1]).join(" ") + " " + a.parts.map(x => x[0]).join(" ") + (a.dim ? " " + Object.values(a.dim).flat().map(s => dimS(s)[1]).join(" ") : "")).toLowerCase(), w: (a.t + " " + a.en).toLowerCase() })),
+  ...RM.archCat.flatMap(c => c.sets.map(s => ({ l: s[0] + "比較", sub: "產品比較・" + c.t, h: cmpHref(s[1]), k: (s[0] + " " + c.t + " 比較 " + s[1].map(x => ABY[x].t + " " + ABY[x].en).join(" ")).toLowerCase(), w: (s[0] + "比較").toLowerCase() }))),
   ...(RM.stackToc || []).filter(x => !["toc", "keywords"].includes(x[0])).map(x => ({ l: x[2], sub: "技術棧總覽", h: "#stack-" + x[0], k: x[2].toLowerCase(), w: x[2].toLowerCase() })),
   ...RM.dsa.flatMap(t => alMap(t.id).map(x => ({ l: x[0], sub: "AlgoLab 視覺化 · " + t.t, h: "#dsa-" + t.id, k: (x[0] + " " + x[1] + " algolab").toLowerCase(), w: x[0].toLowerCase() }))),
   ...RM.sec.map(t => ({ l: t.t, sub: "資安模組", h: "#sec-" + t.id, k: (t.t + " " + t.pr + " " + t.def.join(" ")).toLowerCase(), w: t.t.toLowerCase() })),
@@ -13264,6 +14389,7 @@ function render() {
   else if (v === "checks" || v.startsWith("check-")) { el.innerHTML = viewChecks(v.slice(6)); bindChecks(v.slice(6)); }
   else if (v === "stds" || v.startsWith("std-")) el.innerHTML = viewStd(v.slice(4));
   else if (v === "agskills" || v.startsWith("agskill-")) el.innerHTML = viewAgs();
+  else if (v === "cmp" || v.startsWith("cmp-")) { el.innerHTML = viewCmp(v.slice(4)); bindCmp(v.slice(4)); }
   else if (v === "graph" || v.startsWith("graph-")) { el.innerHTML = viewGraph(v.slice(6)); bindGraph(); }
   else if (v === "assess") { el.innerHTML = viewAssess(); bindAssess(); }
   else if (v === "analytics") el.innerHTML = viewAnalytics();
@@ -13343,7 +14469,7 @@ function routeTo() {
   const isStack = h === "stack" || /^stack-[\w-]+$/.test(h);
   if (isStack && (S.view === "stack" || S.view.startsWith("stack-")) && RM.stackHTML && $("#stack-doc")) { S.view = S.lastHash = h; render(); stJump(); return; }
   const isArch = h === "arch" || /^arch-[\w-]+$/.test(h) || h === "learn" || /^learn-\w+$/.test(h) || h === "account";
-  const valid = isStack || isArch || ["map", "paths", "dsa", "security", "projects", "progress", "quiz", "fwquiz", "wrong", "spec", "changelog", "plan", "route", "cards", "certs", "proof", "langs", "fws", "pats", "repos", "oses", "hws", "careers", "graph", "assess", "analytics", "mind", "bps", "skills", "checks", "stds", "agskills"].includes(h) || /^mind-[\w.-]+$/.test(h) || /^((?:lang|fws|fwq|fw|pat|repos|gh|oses|os|hws|hw|career|graph|bp|skill|check|std|agskill)-[\w-]+|d-(\w+)|dsa-[\w-]+|sec-[\w-]+|p-[\w-]+|cert-[\w-]+)$/.test(h);
+  const valid = isStack || isArch || ["map", "paths", "dsa", "security", "projects", "progress", "quiz", "fwquiz", "wrong", "spec", "changelog", "plan", "route", "cards", "certs", "proof", "langs", "fws", "pats", "repos", "oses", "hws", "careers", "graph", "assess", "analytics", "mind", "bps", "skills", "checks", "stds", "agskills", "cmp"].includes(h) || /^mind-[\w.-]+$/.test(h) || /^((?:lang|fws|fwq|fw|pat|repos|gh|oses|os|hws|hw|career|graph|bp|skill|check|std|agskill|cmp)-[\w-]+|d-(\w+)|dsa-[\w-]+|sec-[\w-]+|p-[\w-]+|cert-[\w-]+)$/.test(h);
   if (h === "fws") CF.fwc = ""; else if (h.startsWith("fws-")) CF.fwc = RM.fwCats[h.slice(4)] ? h.slice(4) : "";
   else if (h.startsWith("fw-")) Object.assign(CF, { fwc: "", fwl: "", fwt: "", fwq: "" });
   if (h === "graph") GR.d = "";
