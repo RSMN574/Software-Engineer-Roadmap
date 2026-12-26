@@ -10551,10 +10551,215 @@ RM.checks = [
  ["上線後", [["告警對應使用者感受到的問題", "並指定誰會收到"], ["有儀表板顯示流量、錯誤與延遲", "上線時有人看著"], ["先開放給少量使用者", "確認指標再擴大"], ["有回報管道與狀態公告方式", "先寫好範本"], ["一週後安排回顧", "記錄意外與待辦"]]]] }
 ];
 </script>
+<script>/* data/stds.js */
+/* 開發規範（本站自行撰寫，來源列在 src）。arch：[層, 負責, 不可以]；rules：[等級 M 必須／S 應該, 規範, 原因, 怎麼檢查, 來源在 src 的順序]；gate：[自動檢查, 什麼情況要擋下合併]；ag：RM.agskills 的 id */
+RM.stds = [
+{ id: "web", slug: "web-standards", t: "網站前端", en: "Web frontend", s: "瀏覽器端的程式怎麼分層，以及效能、無障礙與安全的最低標準。", when: "建立或修改網頁、元件、樣式、表單與前端資料抓取時",
+ arch: [["頁面與路由", "組合功能、決定載入與錯誤畫面、設定標題與中繼資料", "直接寫商業規則或呼叫資料庫"], ["功能模組", "一個使用者任務的元件、狀態與資料抓取", "匯入另一個功能的內部檔案"], ["共用元件", "按鈕、表單欄位、對話框與設計變數", "知道任何商業名詞"], ["資料存取", "呼叫 API、驗證回應、快取與重試", "處理畫面或樣式"]],
+ dep: "依賴只能往下：頁面 → 功能模組 → 共用元件與資料存取。兩個功能要合作時，由頁面層組合。",
+ tree: "src/\n  app/  # 路由、版面與全域設定\n  features/\n    checkout/  # 一個使用者任務\n      components/\n      hooks/\n      api.ts  # 這個功能的請求與回應驗證\n      index.ts  # 對外只公開這裡\n  components/  # 沒有商業名詞的共用元件\n  lib/  # API 用戶端、日期與格式\n  styles/  # 設計變數\ntests/\n  e2e/",
+ rules: [
+  ["M", "第 75 百分位的 LCP 在 2.5 秒內、INP 在 200 毫秒內、CLS 在 0.1 以下", "這是 Core Web Vitals 的「良好」門檻", "看實際使用者數據；還沒上線時用 Lighthouse 測 LCP 與 CLS，並以 TBT 預估互動反應", 0],
+  ["M", "符合 WCAG 2.2 AA：可只用鍵盤操作、焦點看得見、一般文字對比至少 4.5:1", "AA 是多數法規與採購採用的等級", "先跑 axe，再用鍵盤與螢幕報讀器走一次主要流程；自動工具只找得到部分問題", 1],
+  ["M", "表單欄位有對應的標籤，錯誤訊息以文字說明並與欄位關聯", "只用顏色標示時，部分使用者看不出哪裡錯", "檢查 label 與 aria-describedby，並用報讀器送出一次錯誤的表單", 1],
+  ["M", "使用者提供的內容一律經框架跳脫；必須輸出 HTML 時先用白名單清理", "防止跨站腳本攻擊", "搜尋 innerHTML、dangerouslySetInnerHTML 與 v-html，逐一確認來源", 2],
+  ["M", "工作階段權杖放在 HttpOnly、Secure、SameSite 的 Cookie", "放在 localStorage 時，任何注入的腳本都讀得到", "在瀏覽器的 Application 面板查看 Cookie 與儲存內容", 2],
+  ["M", "前端程式碼與環境變數裡沒有機密", "送到瀏覽器的內容都是公開的", "在建置產物中搜尋金鑰格式，並確認公開變數的清單", 2],
+  ["S", "伺服器資料、網址狀態與畫面狀態分開管理", "把伺服器資料複製進全域狀態，會出現過期與不同步", "檢查全域狀態裡有沒有 API 回應", 3],
+  ["S", "獨立的請求平行送出，篩選與分頁條件寫進網址", "減少等待，也讓使用者能分享與返回", "看網路瀑布圖，並複製網址到新分頁確認結果相同", 3],
+  ["S", "每個資料畫面都設計載入中、空白、錯誤與成功四種狀態", "缺少的狀態通常在正式環境才被發現", "用開發者工具模擬離線、慢速與空清單", 3]],
+ gate: [["型別檢查與 lint", "有任何錯誤"], ["單元與元件測試", "有任何失敗"], ["axe 自動無障礙檢查", "出現新的嚴重問題"], ["JavaScript 大小上限", "主要頁面超過團隊訂的上限"]],
+ src: [["web.dev：Web Vitals", "https://web.dev/articles/vitals"], ["W3C：WCAG 2.2", "https://www.w3.org/TR/WCAG22/"], ["OWASP ASVS 5.0", "https://github.com/OWASP/ASVS"], ["React 官方文件", "https://react.dev/learn"]],
+ nodes: ["fe-3", "fe-4", "i18n-1"], checks: ["fe-perf"], bps: ["react-feature", "fsd", "next-fullstack"], ag: ["vercel", "webq", "angular"] },
+
+{ id: "api", slug: "api-standards", t: "API 設計", en: "API contract", s: "對外介面的命名、錯誤、分頁、版本與重試，讓呼叫的人不用猜。", when: "新增或修改 HTTP 端點、GraphQL 結構、Webhook 或任何對外介面時",
+ arch: [["契約", "用 OpenAPI 或 GraphQL 結構定義路徑、欄位、錯誤與範例", "等程式寫完才補"], ["入口", "驗證身分、限制速率、檢查輸入格式", "寫商業規則"], ["應用服務", "執行用途、檢查權限、控制交易", "知道 HTTP 狀態碼"], ["回應轉換", "把內部資料轉成契約裡的欄位", "直接輸出資料表的整列"]],
+ dep: "先改契約，再改程式。內部資料表與對外欄位分開，兩邊才能各自調整。",
+ tree: "api/\n  openapi.yaml  # 契約，和程式一起審查\n  examples/  # 請求與回應範例\nsrc/\n  http/\n    routes/  # 解析請求、呼叫服務、組回應\n    schemas/  # 輸入與輸出的驗證結構\n    errors.ts  # 錯誤轉成統一格式\n  services/\ntests/\n  contract/  # 比對實作與 openapi.yaml",
+ rules: [
+  ["M", "資源用複數名詞，動作用 HTTP 方法表達；GET 不改變資料", "快取、重試與爬蟲都假設 GET 是安全的", "檢視路徑清單，確認沒有 GET 會寫入資料", 0],
+  ["M", "錯誤使用同一種格式，建議採 RFC 9457 的 application/problem+json", "呼叫端只需寫一次錯誤處理", "契約測試逐一觸發 400、401、403、404、409、422、500", 1],
+  ["M", "錯誤內容不含堆疊、SQL 或內部主機名稱，改附追蹤編號", "內部細節會幫助攻擊者", "刻意觸發 500，檢查回應本文", 2],
+  ["M", "用使用者給的編號取資料時，每次都檢查該使用者能不能存取這一筆", "物件層級授權失效是 OWASP API 風險的第一名", "用乙帳號請求甲帳號的資料，預期 403 或 404", 2],
+  ["M", "所有清單都有分頁與每頁上限", "沒有上限的端點會拖垮資料庫", "送出極大的 limit，確認被限制或拒絕", 2],
+  ["M", "付款、下單等不可重複的 POST 支援冪等鍵，並以原子操作搶占該鍵", "網路逾時後的重試不該造成第二次扣款", "同一個鍵同時送出兩次，確認只執行一次", 3],
+  ["M", "只新增選填欄位；刪除欄位、改型別或改意義都算破壞性變更，需要新版本", "你無法得知誰依賴了舊行為", "在 CI 比較新舊 OpenAPI 的差異", 0],
+  ["S", "變動頻繁的清單使用游標分頁", "用 offset 時，新增資料會造成重複或漏掉", "翻頁途中插入資料，檢查結果", 0],
+  ["S", "超過速率限制時回 429，並附上 Retry-After", "讓呼叫端知道何時再試", "壓測單一金鑰並檢查標頭", 4],
+  ["S", "時間用含時區的 RFC 3339，金額用最小單位整數加幣別", "避免時區誤差與浮點誤差", "檢查契約裡的欄位格式與範例", 5]],
+ gate: [["OpenAPI 格式檢查", "契約無效或缺少錯誤回應"], ["破壞性變更比對", "同一版本出現破壞性變更"], ["契約測試", "實作與契約不一致"], ["權限測試", "跨帳號請求成功"]],
+ src: [["OpenAPI 規格", "https://spec.openapis.org/oas/latest.html"], ["RFC 9457：Problem Details", "https://www.rfc-editor.org/rfc/rfc9457.html"], ["OWASP API Security Top 10（2023）", "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"], ["Stripe：Idempotent requests", "https://docs.stripe.com/api/idempotent_requests"], ["RFC 6585：429 狀態碼", "https://www.rfc-editor.org/rfc/rfc6585.html"], ["RFC 3339：日期時間格式", "https://www.rfc-editor.org/rfc/rfc3339.html"]],
+ nodes: ["api-0", "api-1", "api-3"], checks: ["api-sec"], bps: ["express-layered", "fastapi-domain", "microservices"], ag: ["addy", "wshobson"] },
+
+{ id: "backend", slug: "backend-standards", t: "後端服務", en: "Backend service", s: "商業邏輯放哪裡、依賴往哪個方向，以及服務在故障時怎麼反應。", when: "建立後端服務、調整分層，或加入外部服務、佇列與背景工作時",
+ arch: [["介面", "HTTP、佇列或排程的進入點，負責轉換格式", "包含商業判斷"], ["應用", "一個用途一個流程，控制交易與權限", "直接使用特定廠商的 SDK"], ["領域", "商業規則、狀態轉換與不變條件", "匯入框架、ORM 或 HTTP"], ["基礎設施", "資料庫、快取、郵件與第三方的實作", "決定商業規則"]],
+ dep: "依賴往內指向領域。應用層定義需要的介面，由基礎設施層實作，啟動時才組裝在一起。",
+ tree: "src/\n  orders/  # 依領域分，不依技術分\n    domain/  # 規則，不匯入框架\n    application/  # 用途與需要的介面\n    infrastructure/  # 資料庫與第三方實作\n    http/  # 路由與輸入輸出結構\n  shared/  # 日誌、設定、錯誤型別\n  main.ts  # 唯一組裝依賴的地方\nmigrations/\ntests/\n  unit/\n  integration/",
+ rules: [
+  ["M", "領域層不匯入網頁框架、ORM 或廠商 SDK", "規則才能單獨測試，也能更換技術", "用匯入限制規則檢查，例如 dependency-cruiser、ArchUnit 或 import-linter", 0],
+  ["M", "設定來自環境，啟動時驗證；缺少必要設定就拒絕啟動", "同一份建置產物才能用在每個環境", "拿掉一個必要變數，確認啟動失敗且訊息清楚", 1],
+  ["M", "程序不保存狀態，工作階段與檔案放在外部服務", "重新啟動或增加實例時才不會遺失", "執行兩個實例，隨機重啟其中一個", 1],
+  ["M", "每個外部呼叫都有逾時；重試有次數上限、退避與隨機延遲", "一個變慢的依賴會占滿所有連線", "把依賴換成不回應的假服務，確認在時限內失敗", 2],
+  ["M", "佇列消費者可以重複執行，失敗的訊息最後進入死信佇列", "多數佇列保證至少送達一次，不保證只有一次", "同一則訊息送兩次，結果應相同", 2],
+  ["M", "收到 SIGTERM 時停止接新請求，完成手上的工作再結束", "部署時才不會中斷使用者", "壓測期間重新部署，錯誤數應為零", 1],
+  ["S", "寫入資料庫並發送事件時，用 outbox 確保兩者一致", "兩個系統無法共用一個交易", "在寫入與發送之間強制中斷，再確認事件會補送", 3],
+  ["S", "先做模組化單體，等到團隊或擴展需求明確再拆服務", "拆分會增加網路、部署與一致性的成本", "拆分前先寫 ADR，列出要解決的具體問題", 4],
+  ["S", "日誌為結構化格式並帶追蹤編號，不含密碼、權杖與個資", "事故時才能串起同一個請求", "抽查正式環境的日誌", 1]],
+ gate: [["依賴方向檢查", "內層匯入外層"], ["單元測試", "領域規則測試失敗"], ["整合測試", "用真實資料庫的測試失敗"], ["啟動檢查", "容器無法啟動或健康檢查失敗"]],
+ src: [["Microsoft：常見的網頁應用程式架構", "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures"], ["The Twelve-Factor App", "https://12factor.net/"], ["AWS Builders' Library：逾時、重試與退避", "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"], ["microservices.io：Transactional outbox", "https://microservices.io/patterns/data/transactional-outbox.html"], ["Martin Fowler：MonolithFirst", "https://martinfowler.com/bliki/MonolithFirst.html"]],
+ nodes: ["be-3", "sd-1", "rel-1"], checks: ["be-perf"], bps: ["hexagonal", "modular-monolith", "go-service"], ag: ["wshobson", "dotnet", "golang", "fastapi", "laravel", "nestjs"] },
+
+{ id: "db", slug: "database-standards", t: "資料庫", en: "Database", s: "結構、索引、交易與遷移的規則，以 PostgreSQL 為例，多數觀念也適用其他關聯式資料庫。", when: "建立或修改資料表、索引、查詢、交易與資料庫遷移時",
+ arch: [["結構", "用型別、NOT NULL、CHECK、外鍵與唯一限制保證資料正確", "只靠應用程式檢查"], ["查詢", "參數化查詢，只取需要的欄位", "拼接使用者輸入"], ["連線", "透過連線池，總數低於資料庫上限", "每個請求開新連線"], ["遷移", "有版本、可審查、與新舊程式相容", "手動在正式環境修改"]],
+ dep: "只有擁有資料的服務可以直接讀寫它的資料表；其他服務透過 API 或事件取得。",
+ tree: "db/\n  migrations/  # 依時間排序，合併後不再修改\n    20261226_1000_add_order_status.sql\n    20261226_1010_backfill_order_status.sql\n  seeds/  # 只放開發用的假資料\n  schema.sql  # 目前的完整結構，方便審查\ndocs/\n  data-model.md  # 關係圖、保存期限與個資欄位\ntests/\n  migrations/  # 從空資料庫與舊版本各跑一次",
+ rules: [
+  ["M", "每個表都有主鍵；必要欄位設 NOT NULL，並用外鍵、唯一與 CHECK 限制守住規則", "資料庫是最後一道防線，會有多個程式寫入", "列出沒有主鍵或外鍵的表，逐一說明理由", 0],
+  ["M", "時間用 timestamptz，金額用 numeric 或最小單位整數", "沒有時區的時間與浮點金額都會產生難以修正的錯誤", "檢查結構中的 timestamp、real 與 double precision", 1],
+  ["M", "所有查詢參數化，動態的欄位與排序使用白名單", "防止 SQL 注入", "靜態分析加上搜尋字串拼接的 SQL", 2],
+  ["M", "破壞性變更分成擴充、回填、切換、移除，分次部署", "部署期間新舊程式會同時執行", "在 CI 用上一版程式搭配新結構跑測試", 3],
+  ["M", "大表建立索引使用 CREATE INDEX CONCURRENTLY，遷移設定 lock_timeout", "一般建立索引會擋住寫入", "審查遷移的鎖定等級，並在接近正式規模的資料上計時", 4],
+  ["M", "應用程式帳號只有需要的權限，不使用超級使用者", "限制程式漏洞造成的損害", "用應用程式帳號嘗試 DROP TABLE，預期失敗", 5],
+  ["M", "備份自動執行、加密，並定期實際還原", "沒有還原過的備份不能算備份", "每季還原一次並記錄花費時間", 6],
+  ["S", "為外鍵與常用的篩選、排序建立索引；移除長期沒用到的索引", "PostgreSQL 不會自動替外鍵的參照欄位建立索引", "看 EXPLAIN (ANALYZE, BUFFERS) 與 pg_stat_user_indexes", 4],
+  ["S", "交易保持簡短，裡面不呼叫外部服務", "長交易會持有鎖並妨礙 VACUUM", "監控執行超過 1 分鐘的交易", 7],
+  ["S", "多租戶資料啟用資料列層級安全性（RLS），或在資料存取層強制帶租戶條件", "漏寫一個條件就會洩漏別人的資料", "用甲租戶的身分查詢乙租戶的資料，預期零筆", 8]],
+ gate: [["遷移測試", "無法從空資料庫或上一版升級"], ["遷移審查", "出現長時間鎖表或直接刪除欄位"], ["查詢次數測試", "主要頁面出現 N+1"], ["結構比對", "遷移結果與 schema.sql 不同"]],
+ src: [["PostgreSQL：限制條件", "https://www.postgresql.org/docs/current/ddl-constraints.html"], ["PostgreSQL Wiki：Don't Do This", "https://wiki.postgresql.org/wiki/Don%27t_Do_This"], ["OWASP：SQL 注入防護", "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"], ["Martin Fowler：Parallel Change", "https://martinfowler.com/bliki/ParallelChange.html"], ["PostgreSQL：CREATE INDEX", "https://www.postgresql.org/docs/current/sql-createindex.html"], ["PostgreSQL：權限", "https://www.postgresql.org/docs/current/ddl-priv.html"], ["PostgreSQL：備份與還原", "https://www.postgresql.org/docs/current/backup.html"], ["PostgreSQL：例行 VACUUM", "https://www.postgresql.org/docs/current/routine-vacuuming.html"], ["PostgreSQL：Row Security", "https://www.postgresql.org/docs/current/ddl-rowsecurity.html"]],
+ nodes: ["db-2", "db-3", "db-4"], checks: ["be-perf"], bps: ["express-layered", "modular-monolith"], ag: ["supabase", "pgaiguide", "planetscale", "redis", "mongodb", "clickhouse", "prisma"] },
+
+{ id: "app", slug: "mobile-app-standards", t: "手機 App", en: "Mobile app", s: "Android、iOS 與跨平台 App 共用的分層、離線、安全與上架要求。", when: "開發或審查 Android、iOS、Flutter、React Native App，或準備送審上架時",
+ arch: [["畫面", "把狀態畫出來，並送出使用者事件", "發送網路請求或存取資料庫"], ["狀態管理", "ViewModel 或同類物件，產生唯一的畫面狀態", "持有畫面元件或 Activity 的參考"], ["領域（選用）", "多個畫面共用的商業規則", "依賴平台 API"], ["資料", "Repository 整合網路與本機資料，決定以誰為準", "把網路格式直接交給畫面"]],
+ dep: "狀態往下傳、事件往上送（單向資料流）。畫面依賴狀態管理，狀態管理依賴 Repository 的介面。",
+ tree: "app/\n  features/\n    orders/\n      ui/  # 畫面與元件\n      state/  # ViewModel、Notifier 或 Store\n  domain/  # 選用：共用規則\n  data/\n    remote/  # API 用戶端與回應格式\n    local/  # 本機資料庫\n    repositories/\n  core/  # 設計系統、導覽、日誌\ntests/\n  unit/\n  ui/",
+ rules: [
+  ["M", "每個畫面只有一個狀態來源，且可在旋轉或系統回收後恢復", "系統隨時可能結束背景中的 App", "Android 開啟「不保留活動」，iOS 從背景強制結束後重開", 0],
+  ["M", "權杖與金鑰存放在 Keychain 或以 Android Keystore 保護的儲存空間", "一般偏好設定檔可能被備份或讀出", "檢查 App 的資料目錄與備份內容", 1],
+  ["M", "App 套件裡沒有伺服器機密，權限一律由伺服器判斷", "套件可以被解開，用戶端檢查可以被略過", "解開 APK 或 IPA 搜尋金鑰，並直接呼叫 API 測試權限", 1],
+  ["M", "全程使用 TLS，不為了測試而在正式版關閉憑證驗證", "公共網路上的流量可能被攔截", "檢查 network security config 與 ATS 例外設定", 1],
+  ["M", "Android 新 App 與更新以 API 36 為目標（Google Play 自 2026-08-31 起要求；Wear OS、Android TV、Automotive 與 XR 標準不同）", "未達標的版本無法送出", "檢查 targetSdk，並測試 Android 16 的行為變更", 2],
+  ["M", "iOS App 以 Xcode 26 以上與 iOS 26 SDK 建置（App Store 自 2026-04-28 起要求），最低支援版本為 iOS 13 以上", "未達標的版本無法上傳", "檢查 CI 的 Xcode 版本與 deployment target", 3],
+  ["M", "只在需要的當下要求權限，被拒絕時仍可使用其他功能", "一開啟就要求權限容易被拒絕，也可能影響審核", "拒絕全部權限後，走一次主要流程", 4],
+  ["M", "商店填寫的隱私資料與 App 和第三方 SDK 的實際行為一致", "不一致可能被退件或下架", "列出每個 SDK 蒐集的資料，逐項對照", 4],
+  ["S", "離線時可以查看已載入的內容，寫入先排隊再同步", "行動網路經常中斷", "用飛航模式操作，恢復連線後檢查結果", 0],
+  ["S", "分階段發布，並監控崩潰率、ANR 與啟動時間", "App 無法像網站一樣立即退回上一版", "先開放少量使用者，超過門檻就暫停發布", 5],
+  ["S", "支援動態字級、螢幕報讀與足夠大的觸控範圍（Android 48dp、iOS 44pt）", "這是兩個平台的無障礙建議", "把字級調到最大，並開啟 TalkBack 或 VoiceOver 操作", 6]],
+ gate: [["靜態分析", "Android Lint、SwiftLint 或 flutter analyze 有錯誤"], ["單元與畫面測試", "有任何失敗"], ["發行版建置", "無法產生已簽章的發行版"], ["機密掃描", "套件或原始碼中出現金鑰"]],
+ src: [["Android：App 架構指南", "https://developer.android.com/topic/architecture"], ["OWASP MASVS", "https://mas.owasp.org/MASVS/"], ["Google Play：目標 API 級別要求", "https://support.google.com/googleplay/android-developer/answer/11926878?hl=en"], ["Apple：Upcoming Requirements", "https://developer.apple.com/news/upcoming-requirements/"], ["Apple：App Review Guidelines", "https://developer.apple.com/app-store/review/guidelines/"], ["Android vitals", "https://developer.android.com/topic/performance/vitals"], ["Apple HIG：無障礙", "https://developer.apple.com/design/human-interface-guidelines/accessibility"]],
+ nodes: ["mobile-2", "mobile-3", "mobile-4"], checks: ["launch"], bps: ["android-mvvm", "ios-mvvm", "flutter-mvvm", "expo-feature"], ag: ["android", "swiftui", "flutter", "dart", "expo", "callstack", "preflight"] },
+
+{ id: "security", slug: "security-standards", t: "應用程式安全", en: "Application security", s: "從設計到上線的安全底線，適用網站、API 與 App。只在自己擁有或獲授權的系統測試。", when: "處理登入、權限、使用者輸入、檔案上傳、金鑰、個資、第三方套件或 AI 功能時",
+ arch: [["信任邊界", "標出不可信資料進入系統的每個位置", "假設內部網路就是安全的"], ["身分", "確認對方是誰，管理工作階段與多因素驗證", "自行設計密碼學"], ["授權", "在伺服器對每個動作與每筆資料判斷", "只靠隱藏按鈕"], ["資料保護", "分類、加密、保存期限與刪除", "蒐集用不到的資料"], ["偵測", "記錄安全事件並發出告警", "把機密寫進日誌"]],
+ dep: "每一層都假設前一層可能失效。預設拒絕，再逐項開放。",
+ tree: "docs/\n  threat-model.md  # 信任邊界、資產、威脅與對策\nSECURITY.md  # 回報漏洞的方式\nsrc/\n  auth/  # 登入與工作階段\n  policies/  # 集中的授權規則\n.github/\n  dependabot.yml  # 相依套件更新\n  workflows/\n    security.yml  # 機密、相依與靜態掃描",
+ rules: [
+  ["M", "新功能先畫資料流並做簡短的威脅建模", "設計上的缺陷無法靠後來的修補解決", "PR 或設計文件列出信任邊界與至少三個濫用情境", 0],
+  ["M", "所有端點預設需要登入，並檢查對該筆資料的權限", "存取控制失效是 OWASP Top 10:2025 的第一名", "對每個角色與端點建立允許、拒絕的測試表", 0],
+  ["M", "密碼用 Argon2id、scrypt 或 bcrypt 雜湊；優先提供通行金鑰或多因素驗證", "一般雜湊太快，外洩後容易被破解", "檢查雜湊參數，並確認登入有嘗試次數限制", 1],
+  ["M", "外部輸入在邊界用白名單驗證，輸出依情境跳脫", "注入攻擊仍然常見", "靜態分析，加上針對每種輸入的惡意測試資料", 0],
+  ["M", "伺服器會抓取的網址限制協定與主機，並擋下內部位址與重新導向", "避免 SSRF 讀到雲端中繼資料", "嘗試 127.0.0.1、169.254.169.254 與轉址", 2],
+  ["M", "機密不進版本控制；一旦外洩就立即輪替，不能只刪除提交", "推送過的內容應視為已公開", "在提交前與 CI 都執行機密掃描", 3],
+  ["M", "鎖定相依版本、審查新套件，並定期掃描已知漏洞", "軟體供應鏈失效是 OWASP Top 10:2025 的第三名", "CI 使用鎖定檔安裝，並執行 npm audit、pip-audit 或 osv-scanner", 0],
+  ["M", "把 AI 模型的輸出與它讀到的外部內容都當成不可信輸入", "提示注入可能讓模型執行攻擊者的指令", "確認輸出不會直接進入 SQL、Shell 或 HTML，危險動作需要人確認", 4],
+  ["S", "以 ASVS 選定驗證等級，逐項記錄結果", "比「有注意安全」更容易檢查與交接", "在文件標明 ASVS 版本與要求編號", 5],
+  ["S", "發生錯誤時拒絕存取並安全結束", "例外處理不當是 OWASP Top 10:2025 的新類別", "讓授權服務故障，確認請求被拒絕", 0]],
+ gate: [["機密掃描", "發現任何有效金鑰"], ["相依掃描", "正式環境會執行到的嚴重漏洞未處理"], ["靜態分析", "新增高風險問題"], ["授權測試", "任何越權請求成功"]],
+ src: [["OWASP Top 10:2025", "https://owasp.org/Top10/2025/"], ["OWASP：密碼儲存", "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"], ["OWASP：SSRF 防護", "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html"], ["OWASP：機密管理", "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"], ["OWASP：LLM 應用十大風險", "https://genai.owasp.org/llm-top-10/"], ["OWASP ASVS 5.0", "https://github.com/OWASP/ASVS"]],
+ nodes: ["sec-2", "sec-3", "supply-1"], checks: ["api-sec", "cloud"], bps: [], ag: ["trailofbits", "addy", "agentscan"] },
+
+{ id: "testing", slug: "testing-standards", t: "測試與程式碼品質", en: "Testing and code quality", s: "什麼該測、測在哪一層，以及合併前要通過什麼。", when: "撰寫測試、修正錯誤、重構或審查 PR 時",
+ arch: [["靜態檢查", "型別、格式與 lint，數秒內完成", "用人工審查代替"], ["單元測試", "純邏輯與邊界值，數量最多", "連線到網路或資料庫"], ["整合測試", "真實資料庫、佇列與 HTTP 介面", "模擬自己擁有的每個模組"], ["端對端測試", "少數最重要的使用者流程", "涵蓋所有組合"]],
+ dep: "能在較低層測到的行為，就不要放到較高層。層級越高越慢，也越容易不穩定。",
+ tree: "src/\n  orders/\n    total.ts\n    total.test.ts  # 單元測試放在程式旁邊\ntests/\n  integration/  # 使用容器啟動真實資料庫\n  e2e/  # 主要使用者流程\n  fixtures/  # 測試資料工廠\n.github/\n  workflows/\n    ci.yml",
+ rules: [
+  ["M", "修正錯誤時先寫一個會失敗的測試，再修正", "證明真的重現問題，也避免再次發生", "還原修正，確認測試會失敗", 0],
+  ["M", "測試驗證行為與結果，不驗證內部呼叫順序", "重構時測試才不會無故失敗", "改變內部實作但保持行為，測試應全部通過", 1],
+  ["M", "測試彼此獨立，可以任意順序與平行執行", "共用狀態會造成時好時壞的結果", "以隨機順序連續執行多次", 1],
+  ["M", "時間、亂數與外部服務可以替換", "結果才能重現", "把系統時間改到跨年與閏日再執行一次", 1],
+  ["M", "合併前 CI 必須全綠，不穩定的測試要指定負責人與期限", "習慣忽略紅燈後，真正的錯誤也會被略過", "分支保護設定必要檢查，並追蹤重跑後才通過的測試", 2],
+  ["S", "PR 保持小且只做一件事；約 100 行通常合適，1,000 行通常太大", "審查品質會隨變更變大而下降", "統計 PR 大小，過大的請作者拆分", 3],
+  ["S", "覆蓋率用來找沒測到的地方，不當作品質目標", "高覆蓋率仍可能沒有任何有意義的斷言", "對核心邏輯做變異測試", 4],
+  ["S", "重要的技術決定寫成 ADR：背景、選項、決定與後果", "半年後才知道當初為什麼這樣做", "審查時確認新的依賴或架構變更附有 ADR", 5]],
+ gate: [["格式、lint 與型別", "有任何錯誤"], ["單元與整合測試", "有任何失敗"], ["主要流程端對端測試", "有任何失敗"], ["人工審查", "沒有至少一位熟悉該區域的人核准"]],
+ src: [["Google Testing Blog", "https://testing.googleblog.com/"], ["Software Engineering at Google：單元測試", "https://abseil.io/resources/swe-book/html/ch12.html"], ["GitHub：分支保護", "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"], ["Google：小型變更", "https://google.github.io/eng-practices/review/developer/small-cls.html"], ["Martin Fowler：Test Coverage", "https://martinfowler.com/bliki/TestCoverage.html"], ["ADR 說明與範本", "https://adr.github.io/"]],
+ nodes: ["qa-1", "qa-2", "se-1"], checks: ["review"], bps: [], ag: ["superpowers", "matt", "playwright", "webtest", "sentry"] },
+
+{ id: "ops", slug: "delivery-standards", t: "部署與維運", en: "Delivery and operations", s: "從提交到正式環境的流程，以及上線後怎麼知道服務正常。", when: "設定 CI/CD、容器、基礎設施、監控、告警，或規劃上線與退版時",
+ arch: [["建置", "產生一次不可變的產物並標上版本", "每個環境各自重新建置"], ["部署", "同一份產物依序進入測試與正式環境", "登入主機手動修改"], ["執行", "健康檢查、資源上限與自動擴展", "把資料存在容器裡"], ["觀測", "日誌、指標、追蹤與告警", "只監控機器而不看使用者"]],
+ dep: "正式環境的任何變更都來自版本控制。能重建，就能退回。",
+ tree: ".github/\n  workflows/\n    ci.yml  # 測試與掃描\n    deploy.yml  # 部署同一份產物\nDockerfile\ninfra/\n  modules/\n  envs/\n    staging/\n    production/\ndocs/\n  runbooks/  # 每個告警對應的處理步驟\n  adr/",
+ rules: [
+  ["M", "建置、發布與執行分開，每個版本可追溯到一個提交", "出問題時才知道正在執行什麼", "從正式環境查出版本，再找到對應的提交", 0],
+  ["M", "CI 以 OIDC 取得短期憑證，不保存長期雲端金鑰", "長期金鑰外洩後很難發現", "檢查 CI 的機密清單", 1],
+  ["M", "第三方 GitHub Actions 固定到完整的提交 SHA，工作權限設為最小", "標籤可以被改指向惡意版本", "搜尋 workflow 中的 uses，並檢查 permissions", 2],
+  ["M", "容器以非 root 執行，使用小型且固定版本的基礎映像", "減少可攻擊的範圍", "執行 docker inspect 與映像掃描", 3],
+  ["M", "每次部署都有測試過的退版方式", "事故當下不適合第一次嘗試", "在測試環境實際退版並計時", 4],
+  ["M", "告警對應使用者感受到的症狀，且每個告警都有處理文件", "太多無法處理的告警會讓人忽略真正的問題", "檢視上個月的告警，刪除不需行動的項目", 5],
+  ["S", "為重要流程訂 SLO，用錯誤預算決定何時放慢發布", "讓穩定與速度的取捨有依據", "儀表板顯示目前剩餘的錯誤預算", 6],
+  ["S", "先給少量使用者新版本，確認指標後再擴大", "縮小錯誤的影響範圍", "檢查部署流程是否有自動停止條件", 4],
+  ["S", "使用 OpenTelemetry 等開放標準產生遙測資料", "更換監控廠商時不必改寫程式", "確認一個請求能從入口追到資料庫", 7]],
+ gate: [["映像與相依掃描", "有可修正的嚴重漏洞"], ["基礎設施計畫", "terraform plan 出現未預期的刪除"], ["測試環境冒煙測試", "主要流程失敗"], ["部署後觀察", "錯誤率或延遲超過門檻就自動退回"]],
+ src: [["12-Factor：建置、發布、執行", "https://12factor.net/build-release-run"], ["GitHub：OIDC", "https://docs.github.com/en/actions/concepts/security/openid-connect"], ["GitHub Actions：安全使用", "https://docs.github.com/en/actions/reference/security/secure-use"], ["Docker：建置最佳實務", "https://docs.docker.com/build/building/best-practices/"], ["Google SRE Workbook：Canarying Releases", "https://sre.google/workbook/canarying-releases/"], ["Google SRE：監控分散式系統", "https://sre.google/sre-book/monitoring-distributed-systems/"], ["Google SRE：SLO", "https://sre.google/sre-book/service-level-objectives/"], ["OpenTelemetry", "https://opentelemetry.io/docs/"]],
+ nodes: ["devops-2", "obs-3", "rel-4"], checks: ["cloud", "launch"], bps: ["microservices", "serverless-edge"], ag: ["hashicorp", "otel", "cloudflare", "google", "microsoft"] }
+];
+</script>
+<script>/* data/agskills.js */
+/* Agent Skills 精選（2026-12-26 查核）。v：2 讀過其中的 SKILL.md、1 讀過專案說明；off：1 官方團隊維護；cmd 為專案說明列出的安裝方式 */
+RM.agDay = "2026-12-26";
+RM.agGroups = { flow: "架構與開發流程", web: "網站前端", app: "手機 App", be: "後端", db: "資料庫", sec: "安全與測試", ops: "雲端與維運" };
+RM.agskills = [
+{ id: "addy", r: "addyosmani/agent-skills", g: "flow", by: "Addy Osmani", off: 0, lic: "MIT", v: 2, d: "涵蓋規格、實作、測試、審查到上線的完整流程，附安全、效能、無障礙與維運檢查表。想先裝一套通用的，從這裡開始。", sk: ["api-and-interface-design", "security-and-hardening", "test-driven-development", "code-review-and-quality", "ci-cd-and-automation"], note: "數量多，只安裝需要的幾個，避免占用太多上下文。", cmd: "npx skills add addyosmani/agent-skills --skill api-and-interface-design" },
+{ id: "wshobson", r: "wshobson/agents", g: "flow", by: "Seth Hobson", off: 0, lic: "MIT", v: 2, d: "大型合集，後端架構的部分最完整：Clean Architecture、六角架構、DDD、微服務、CQRS 與 Saga。", sk: ["architecture-patterns", "api-design-principles", "microservices-patterns", "saga-orchestration", "postgresql-table-design"], note: "收錄近兩百個 skills，品質不一，請逐個挑選。小專案不需要 CQRS 或 Saga。", cmd: "npx skills add wshobson/agents --skill architecture-patterns" },
+{ id: "superpowers", r: "obra/superpowers", g: "flow", by: "Jesse Vincent", off: 0, lic: "MIT", v: 1, d: "一套開發方法：先釐清需求與寫計畫，再以測試驅動開發，完成前必須驗證。", sk: ["brainstorming", "writing-plans", "test-driven-development", "systematic-debugging", "verification-before-completion"], note: "會改變 Agent 的整體工作方式，小修改可能顯得繁瑣。", cmd: "/plugin install superpowers@claude-plugins-official" },
+{ id: "matt", r: "mattpocock/skills", g: "flow", by: "Matt Pocock", off: 0, lic: "MIT", v: 1, d: "短小的工程 skills，著重領域用語、模組設計、測試與程式碼審查。", sk: ["domain-modeling", "codebase-design", "tdd", "code-review"], note: "適合想逐個挑選、自行組合的人。", cmd: "claude plugin install mattpocock-skills@claude-plugins-official" },
+{ id: "vercel", r: "vercel-labs/agent-skills", g: "web", by: "Vercel", off: 1, lic: "MIT", v: 2, d: "React 與 Next.js 的效能規則，依影響程度排序，另有介面審查與元件組合指南。", sk: ["react-best-practices", "web-design-guidelines", "composition-patterns", "react-native-guidelines"], note: "舊的 next-skills 專案已搬到 vercel/next.js 的 skills 目錄。", cmd: "npx skills add vercel-labs/agent-skills" },
+{ id: "webq", r: "addyosmani/web-quality-skills", g: "web", by: "Addy Osmani", off: 0, lic: "MIT", v: 1, d: "依 Lighthouse 與 Core Web Vitals 檢查網站的效能、無障礙、SEO 與安全，不限框架。", sk: ["web-quality-audit", "core-web-vitals", "accessibility", "seo", "best-practices"], note: "自動檢查無法取代鍵盤與報讀器的實測。", cmd: "npx skills add addyosmani/web-quality-skills" },
+{ id: "angular", r: "angular/skills", g: "web", by: "Angular 團隊", off: 1, lic: "MIT（原始檔在 angular/angular）", v: 1, d: "新版 Angular 的 Signals、表單、依賴注入、路由、SSR 與測試寫法。", sk: ["angular-developer", "angular-new-app"], note: "這個專案由 angular/angular 同步產生，回報問題請到主專案。", cmd: "npx skills add https://github.com/angular/skills" },
+{ id: "android", r: "android/skills", g: "app", by: "Google Android 團隊", off: 1, lic: "Apache-2.0", v: 1, d: "Android 官方 skills，涵蓋 Compose、導覽、效能、安全、測試與 Google Play 政策，專補 AI 容易做錯的部分。", sk: ["android-intent-security", "android-permissions-security", "play-policy-insights", "r8-analyzer"], note: "刻意不收錄 AI 已經擅長的基本 Compose 寫法。", cmd: "android skills add r8-analyzer --project=." },
+{ id: "swiftui", r: "twostraws/SwiftUI-Agent-Skill", g: "app", by: "Paul Hudson", off: 0, lic: "MIT", v: 1, d: "檢查 SwiftUI 的過時 API、VoiceOver、效能與常見錯誤。", sk: ["swiftui-pro"], note: "作者另有 Swift Testing 等 skills，可從專案說明找到。", cmd: "npx skills add https://github.com/twostraws/swiftui-agent-skill --skill swiftui-pro" },
+{ id: "flutter", r: "flutter/agent-plugins", g: "app", by: "Flutter 團隊", off: 1, lic: "BSD-3-Clause", v: 1, d: "Flutter 官方建議的分層架構、響應式版面、路由、在地化與測試。", sk: ["flutter-apply-architecture-best-practices", "flutter-build-responsive-layout", "flutter-add-widget-test", "flutter-setup-declarative-routing"], note: "舊名稱是 flutter/skills，網址會轉到這裡。", cmd: "npx skills add flutter/agent-plugins" },
+{ id: "dart", r: "dart-lang/skills", g: "app", by: "Dart 團隊", off: 1, lic: "BSD-3-Clause", v: 1, d: "Dart 的單元測試、靜態分析、模式比對、套件衝突與文件寫法。", sk: ["dart-add-unit-test", "dart-run-static-analysis", "dart-use-pattern-matching", "dart-resolve-package-conflicts"], note: "可與 Flutter 的 skills 一起使用。", cmd: "npx skills add dart-lang/skills --skill '*' --agent universal --yes" },
+{ id: "expo", r: "expo/skills", g: "app", by: "Expo", off: 1, lic: "MIT", v: 1, d: "Expo 專案結構、路由、資料抓取、原生模組、升級與上架流程。", sk: ["expo-project-structure", "expo-router", "expo-data-fetching", "expo-upgrade", "eas-app-stores"], note: "eas 開頭的 skills 需要 Expo 帳號，部分服務收費。", cmd: "npx skills@latest add expo/skills --skill '*'" },
+{ id: "callstack", r: "callstackincubator/agent-skills", g: "app", by: "Callstack", off: 0, lic: "MIT", v: 1, d: "React Native 的效能分析、導覽、升級與測試，由長期參與社群的顧問公司維護。", sk: ["react-native-best-practices", "react-navigation", "upgrading-react-native"], note: "與 Expo 的 skills 互補。", cmd: "npx skills@latest add callstackincubator/agent-skills --skill react-native-best-practices" },
+{ id: "preflight", r: "truongduy2611/app-store-preflight-skills", g: "app", by: "社群", off: 0, lic: "MIT", v: 1, d: "送審前掃描 iOS 與 macOS 專案中常見的退件原因。", sk: ["送審前檢查"], note: "規模較小，且會搭配第三方 asc 指令工具；結果仍以 Apple 的審核指南為準。", cmd: "npx skills add truongduy2611/app-store-preflight-skills" },
+{ id: "dotnet", r: "dotnet/skills", g: "be", by: ".NET 團隊", off: 1, lic: "MIT", v: 1, d: "ASP.NET Core、Entity Framework、測試、診斷與升級，並公開每個 skill 的評測結果。", sk: ["dotnet-aspnetcore", "dotnet-data", "dotnet-test", "dotnet-diag"], note: "上面列的是外掛名稱，每個外掛包含多個 skills。", cmd: "/plugin marketplace add dotnet/skills" },
+{ id: "golang", r: "samber/cc-skills-golang", g: "be", by: "Samuel Berthe", off: 0, lic: "MIT", v: 1, d: "Go 正式專案的結構、並行、錯誤處理、資料庫、gRPC、安全與觀測。", sk: ["golang-project-layout", "golang-concurrency", "golang-error-handling", "golang-database", "golang-security"], note: "部分 skills 專門介紹作者自己的函式庫，不需要可以略過。", cmd: "npx skills add https://github.com/samber/cc-skills-golang --skill golang-project-layout" },
+{ id: "fastapi", r: "fastapi/fastapi", g: "be", by: "FastAPI 團隊", off: 1, lic: "MIT", v: 1, d: "FastAPI 把 skill 放在套件原始碼裡，內容跟著版本更新。", sk: ["fastapi"], note: "位置在 fastapi/.agents/skills/fastapi，請對照專案使用的版本。", cmd: "" },
+{ id: "laravel", r: "laravel/boost", g: "be", by: "Laravel 團隊", off: 1, lic: "MIT", v: 1, d: "Laravel 官方的 AI 開發套件，提供 MCP 伺服器，讓 Agent 取得專案的實際資訊。", sk: ["Laravel Boost"], note: "這是 Composer 開發套件，不是單純的 SKILL.md；只裝在開發環境。", cmd: "composer require laravel/boost --dev" },
+{ id: "nestjs", r: "Kadajett/agent-nestjs-skills", g: "be", by: "社群", off: 0, lic: "未標示授權", v: 1, d: "NestJS 的架構、依賴注入、錯誤處理、安全、測試與微服務規則。", sk: ["nestjs-best-practices"], note: "專案沒有授權檔，不要複製到公開專案或重新發布。", cmd: "" },
+{ id: "supabase", r: "supabase/agent-skills", g: "db", by: "Supabase", off: 1, lic: "MIT", v: 2, d: "PostgreSQL 的查詢、連線、結構、鎖定與 RLS 規則，依影響程度排序。不使用 Supabase 也適用。", sk: ["supabase-postgres-best-practices", "supabase"], note: "PostgreSQL 專案建議先裝這個。", cmd: "npx skills add supabase/agent-skills --skill supabase-postgres-best-practices" },
+{ id: "pgaiguide", r: "timescale/pg-aiguide", g: "db", by: "Tiger Data（Timescale）", off: 1, lic: "Apache-2.0", v: 1, d: "PostgreSQL 結構設計與既有資料庫探索，另提供可查詢官方文件的 MCP 伺服器。", sk: ["postgres", "schema-exploration"], note: "探索既有資料庫時，請使用唯讀帳號。", cmd: "npx skills add timescale/pg-aiguide --skill postgres" },
+{ id: "planetscale", r: "planetscale/database-skills", g: "db", by: "PlanetScale", off: 1, lic: "MIT", v: 1, d: "MySQL／InnoDB 的結構、索引、交易與鎖定，也包含 PostgreSQL。", sk: ["mysql", "postgres", "neki"], note: "postgres 與 neki 以 PlanetScale 的服務為主；使用 MySQL 時最有幫助。", cmd: "npx skills add planetscale/database-skills" },
+{ id: "redis", r: "redis/agent-skills", g: "db", by: "Redis", off: 1, lic: "MIT", v: 1, d: "Redis 的資料結構、鍵命名、過期時間、連線、搜尋、安全與監控。", sk: ["redis-core", "redis-connections", "redis-security", "redis-observability"], note: "搜尋與語意快取需要對應的 Redis 功能或服務。", cmd: "npx skills add redis/agent-skills" },
+{ id: "mongodb", r: "mongodb/agent-skills", g: "db", by: "MongoDB", off: 1, lic: "Apache-2.0", v: 1, d: "MongoDB 官方的開發 skills，外掛可另外連到 Atlas 或自管資料庫。", sk: ["mongodb-atlas", "mongodb"], note: "上面列的是外掛名稱。連接資料庫前先確認權限，避免讓 Agent 直接寫入正式環境。", cmd: "/plugin install mongodb-atlas" },
+{ id: "clickhouse", r: "ClickHouse/agent-skills", g: "db", by: "ClickHouse", off: 1, lic: "Apache-2.0", v: 1, d: "分析型資料庫 ClickHouse 與 ClickHouse Cloud 的官方 skills。", sk: ["結構設計、查詢最佳化與資料匯入"], note: "適合大量分析查詢，不適合取代交易型資料庫。", cmd: "npx skills add clickhouse/agent-skills" },
+{ id: "prisma", r: "prisma/skills", g: "db", by: "Prisma", off: 1, lic: "MIT", v: 1, d: "Prisma ORM 的指令、遷移、用戶端產生與升級。", sk: ["prisma-cli", "prisma-client-api", "prisma-orm-setup", "prisma-upgrade-v7"], note: "migrate reset 會清空資料庫，只能用在開發環境。", cmd: "npx skills add prisma/skills" },
+{ id: "trailofbits", r: "trailofbits/skills", g: "sec", by: "Trail of Bits", off: 1, lic: "CC-BY-SA-4.0", v: 1, d: "資安公司維護的審查 skills：差異審查、不安全預設值、靜態分析與供應鏈風險。", sk: ["differential-review", "insecure-defaults", "static-analysis", "supply-chain-risk-auditor"], note: "改作後公開發布時，需標示來源並採相同授權。只用在自己擁有或獲授權的系統。", cmd: "/plugin marketplace add trailofbits/skills" },
+{ id: "sentry", r: "getsentry/skills", g: "sec", by: "Sentry", off: 1, lic: "Apache-2.0", v: 1, d: "Sentry 工程團隊內部使用的開發 skills，適合參考團隊如何寫自己的 skill。", sk: ["code-review", "agents-md", "claude-settings-audit"], note: "部分 skills 包含 Sentry 的品牌與內部流程，請挑選通用的。", cmd: "npx skills add getsentry/skills --skill code-review" },
+{ id: "playwright", r: "microsoft/playwright-cli", g: "sec", by: "Microsoft Playwright", off: 1, lic: "Apache-2.0", v: 1, d: "讓 Agent 操作瀏覽器、擷取畫面並產生 Playwright 測試。", sk: ["playwright-cli"], note: "只登入測試帳號，不要讓 Agent 使用個人的瀏覽器資料。", cmd: "playwright-cli install --skills=claude" },
+{ id: "webtest", r: "anthropics/skills", g: "sec", by: "Anthropic", off: 1, lic: "各 skill 不同，多數為 Apache-2.0", v: 1, d: "官方範例庫，可學 skill 的寫法；開發常用的有本機網頁測試、介面設計與 MCP 伺服器。", sk: ["webapp-testing", "frontend-design", "mcp-builder", "skill-creator"], note: "文件處理類的 skills 只公開原始碼，不是開源授權，複製前先看各自的 LICENSE.txt。", cmd: "/plugin marketplace add anthropics/skills" },
+{ id: "agentscan", r: "snyk/agent-scan", g: "sec", by: "Snyk", off: 1, lic: "Apache-2.0", v: 1, d: "這是掃描工具，不是 skill：檢查已安裝的 skills 與 MCP 伺服器有沒有提示注入、惡意程式或外洩機密。", sk: ["snyk-agent-scan"], note: "執行前先確認它會把哪些資料送到 Snyk。掃描通過也不代表安全，仍要自己讀過。", cmd: "" },
+{ id: "hashicorp", r: "hashicorp/agent-skills", g: "ops", by: "HashiCorp", off: 1, lic: "MPL-2.0", v: 1, d: "Terraform 的寫作風格、模組重構、測試與政策，以及 Packer 映像。", sk: ["terraform-style-guide", "refactor-module", "terraform-policy", "terraform-stacks"], note: "修改過的檔案若要散布，需依 MPL-2.0 公開該檔案。apply 前一定要由人確認計畫。", cmd: "npx skills add hashicorp/agent-skills/plugins/terraform/skills/terraform-style-guide" },
+{ id: "otel", r: "ollygarden/opentelemetry-agent-skills", g: "ops", by: "OllyGarden", off: 0, lic: "Apache-2.0", v: 1, d: "OpenTelemetry 的 Collector 設定、語意慣例、各語言埋點與 CI/CD 觀測，不綁定廠商。", sk: ["otel-collector", "otel-semantic-conventions", "otel-go", "otel-cicd"], note: "語意慣例會更新，請對照使用中的版本。", cmd: "npx skills add https://github.com/ollygarden/opentelemetry-agent-skills" },
+{ id: "cloudflare", r: "cloudflare/skills", g: "ops", by: "Cloudflare", off: 1, lic: "Apache-2.0", v: 1, d: "在 Workers 上部署各種框架，以及 Durable Objects、Agents SDK 等服務。", sk: ["cloudflare", "frameworks-on-cloudflare", "durable-objects", "agents-sdk"], note: "只適用 Cloudflare 平台。", cmd: "gh skill install cloudflare/skills" },
+{ id: "google", r: "google/skills", g: "ops", by: "Google", off: 1, lic: "Apache-2.0", v: 1, d: "Google 產品與技術的官方 skills。", sk: ["依產品分類，請看專案說明"], note: "只安裝實際使用的服務。", cmd: "" },
+{ id: "microsoft", r: "microsoft/skills", g: "ops", by: "Microsoft", off: 1, lic: "MIT", v: 1, d: "Azure SDK 的官方 skills，分成 Python、.NET、TypeScript、Java 與 Rust。", sk: ["依語言分類，請看專案說明"], note: "總數超過一百個，全部安裝會讓 Agent 變慢，也更容易選錯。", cmd: "/plugin marketplace add microsoft/skills" }
+];
+RM.agSafe = [
+ ["讀完 SKILL.md、scripts 與 references", "它們會成為 Agent 的指令，scripts 也可能在你的電腦上執行"],
+ ["找可疑內容", "例如要求忽略先前指示、編碼過的文字、看不見的字元、從不明網址下載或讀取金鑰"],
+ ["確認授權", "沒有授權檔就不能假設可以複製；把 skill 放進公開專案等於重新發布"],
+ ["檢查 allowed-tools", "這個欄位會預先核准工具，範圍越小越好"],
+ ["固定版本", "記下提交編號，更新時先看差異再合併"],
+ ["先在測試專案試用", "比較有無 skill 的結果，沒有幫助就移除"]
+];
+RM.agTree = "my-project/\n  .claude/\n    skills/  # Claude Code 的專案 skills；許多其他工具使用 .agents/skills/\n      api-standards/  # 資料夾名稱要和 name 相同\n        SKILL.md  # 必要：name、description 與步驟\n        references/  # 選用：需要時才讀的細節\n        scripts/  # 選用：可執行的檢查\n        assets/  # 選用：範本";
+</script>
 <script>/* data/version.js */
 /* 版本紀錄：最新的放最上面，頁尾與匯出檔會自動使用第一筆。
    第一碼：通過規則或資料格式改變；第二碼：新增功能或內容；第三碼：修正錯誤 */
 RM.versions = [
+{ v: "3.8.0", day: "2026-12-26", t: "開發規範與 Agent Skills", items: ["新增開發規範：網站前端、API、後端、資料庫、手機 App、安全、測試與維運共 8 份，每份列出架構分層、參考檔案樹、必須與應該遵守的規則、檢查方式與來源", "每份規範可下載或複製成 SKILL.md，放進專案後 Claude Code 等工具會照著做", "新增 Agent Skills 精選：從 GitHub 挑選 36 個開發用專案，標示維護者、授權、注意事項與安裝指令，並附安裝前的安全檢查", "開發規範與 Agent Skills 都可以搜尋"] },
 { v: "3.7.0", day: "2026-12-26", t: "更多職涯、技能路線與檢查表", items: ["職涯路線從 7 條增加到 31 條，新增前端、後端、Android、iOS、測試、網路、DevSecOps、資料庫、MLOps、推論、資料分析、遊戲、設計、產品與工程主管等方向，並依性質分組", "新增技能路線：語言、框架、資料庫、雲端、架構與 AI 開發共 60 條，每條分階段列出重點、練習與學會的標準", "新增檢查表：前端效能、後端效能、API 安全、Code Review、雲端與上線，可勾選並保存", "我的路線新增 18 個目標，前端、後端、資料科學、遊戲、區塊鏈與 DevRel 目標也補上對應職涯的節點；技能路線與檢查表可搜尋，也包含在備份檔裡"] },
 { v: "3.6.0", day: "2026-12-25", t: "操作更順手", items: ["返回上一頁與關閉節點說明後，會留在原本的捲動位置", "心智圖支援 Ctrl＋滾輪與雙指縮放、全螢幕、方向鍵移動，展開時節點會滑到新位置", "心智圖搜尋會標出結果，可按 Enter 或按鈕逐個查看；選取的節點會寫進網址，可複製連結", "手機在心智圖點節點，說明會從底部出現，不必往下捲", "檔案樹的資料夾可以收合，架構頁的分類列固定在上方", "按 / 或 Ctrl＋K 開始搜尋；注音選字按 Enter 不會誤開結果", "長頁面加入回到頂端按鈕"] },
 { v: "3.5.0", day: "2026-12-25", t: "加入第三方 SDK 與中國大陸生態，並附完整介紹", items: ["新增「第三方 SDK」：地圖、支付、登入、推播、分析、崩潰監控、音視訊、遊戲音效、端側 AI、儲存、廣告與安全，每類都分成中國大陸與國際", "新增「中國大陸生態」：小程序、前端、後端、資料庫、AI、遊戲與上線合規", "心智圖加上地區標示與篩選，可只看中國大陸，或排除大陸項目", "553 個項目有完整介紹：能做什麼、適合情境、注意事項與開始使用", "其他套件補上安裝指令與同類項目"] },
@@ -10924,8 +11129,8 @@ setInterval(() => { if (S.timer) renderTimer(); }, 1000);
 
 /* ---------------- 頂部、側欄 ---------------- */
 const NAV = [
-  ["路線", "M4 5h6v5H4zM14 14h6v5h-6zM7 10v6.5h7", [["map", "知識樹"], ["careers", "職涯路線"], ["route", "我的路線"], ["graph", "知識圖譜"], ["paths", "學習路徑"], ["skills", "技能路線"], ["checks", "檢查表"]]],
-  ["圖鑑", "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", [["langs", "程式語言"], ["fws", "框架與工具"], ["pats", "設計模式"], ["repos", "GitHub 熱門"], ["oses", "作業系統"], ["hws", "硬體"], ["arch", "系統架構"], ["stack", "技術棧總覽"], ["mind", "技術棧心智圖"], ["bps", "架構與檔案樹"]]],
+  ["路線", "M4 5h6v5H4zM14 14h6v5h-6zM7 10v6.5h7", [["map", "知識樹"], ["careers", "職涯路線"], ["route", "我的路線"], ["graph", "知識圖譜"], ["paths", "學習路徑"], ["skills", "技能路線"], ["checks", "檢查表"], ["stds", "開發規範"]]],
+  ["圖鑑", "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", [["langs", "程式語言"], ["fws", "框架與工具"], ["pats", "設計模式"], ["repos", "GitHub 熱門"], ["oses", "作業系統"], ["hws", "硬體"], ["arch", "系統架構"], ["stack", "技術棧總覽"], ["mind", "技術棧心智圖"], ["bps", "架構與檔案樹"], ["agskills", "Agent Skills"]]],
   ["練習", "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16", [["quiz", "測驗"], ["fwquiz", "框架測驗"], ["wrong", "錯題本"], ["assess", "能力評估"], ["cards", "知識卡"], ["dsa", "競程"], ["security", "資安"], ["projects", "專案"]]],
   ["進度", "M4 20V11h4v9M10 20V4h4v16M16 20v-6h4v6", [["plan", "本週計畫"], ["progress", "我的進度"], ["analytics", "學習分析"], ["certs", "證照"], ["proof", "學習證明"]]],
   ["資源", "M5 4h14v16H5zM9 8h6M9 12h6", [["learn", "學習資源"], ["changelog", "更新紀錄"], ["spec", "規格"]]]
@@ -10944,7 +11149,7 @@ function renderTop() {
   $("#domains").innerHTML = CORE.map(li).join("");
   $("#tracks").innerHTML = TRACKS.map(li).join("");
   const base = S.view.split("-")[0];
-  const tab = { d: "map", sec: "security", p: "projects", cert: "certs", lang: "langs", fw: "fws", fwq: "fwquiz", pat: "pats", gh: "repos", os: "oses", hw: "hws", career: "careers", bp: "bps", skill: "skills", check: "checks" }[base] || base;
+  const tab = { d: "map", sec: "security", p: "projects", cert: "certs", lang: "langs", fw: "fws", fwq: "fwquiz", pat: "pats", gh: "repos", os: "oses", hw: "hws", career: "careers", bp: "bps", skill: "skills", check: "checks", std: "stds", agskill: "agskills" }[base] || base;
   const g = NAV.find(x => x[2].some(y => y[0] === tab));
   $("#groups").innerHTML = NAV.map(x => `<a href="#${x[2][0][0]}" ${x === g ? 'aria-current="true"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x[1]}"/></svg>${x[0]}</a>`).join("");
   const key = g ? g[0] : "";
@@ -10952,7 +11157,7 @@ function renderTop() {
   let label = "";
   $$("#tabs a").forEach(a => { if (a.getAttribute("href") === "#" + tab) { a.setAttribute("aria-current", "page"); label = a.textContent; const t = $("#tabs"), l = a.offsetLeft - t.offsetLeft; if (l < t.scrollLeft || l + a.offsetWidth > t.scrollLeft + t.clientWidth) t.scrollLeft = l - 16; } else a.removeAttribute("aria-current"); });
   document.body.dataset.view = S.view.startsWith("d-") ? "domain" : S.view === "map" ? "map" : "page";
-  const id = S.view.slice(base.length + 1), sub = base === "d" && D[id] ? D[id].zh : base === "lang" && LG[id] ? LG[id].t : base === "pat" && PT[id] ? PT[id].t : base === "career" && CAR[id] ? CAR[id].t : base === "bp" && BP[id] ? BP[id].t : base === "skill" && SK[id] ? SK[id].t : base === "check" && CK[id] ? CK[id].t + "檢查表" : S.view === "map" ? "" : label;
+  const id = S.view.slice(base.length + 1), sub = base === "d" && D[id] ? D[id].zh : base === "lang" && LG[id] ? LG[id].t : base === "pat" && PT[id] ? PT[id].t : base === "career" && CAR[id] ? CAR[id].t : base === "bp" && BP[id] ? BP[id].t : base === "skill" && SK[id] ? SK[id].t : base === "check" && CK[id] ? CK[id].t + "檢查表" : base === "std" && SD[id] ? stdT(SD[id]) : S.view === "map" ? "" : label;
   document.title = (sub ? sub + "｜" : "") + "軟體工程師學習地圖";
 }
 
@@ -12418,6 +12623,8 @@ function viewSpec() {
     ["職涯路線與能力評估", "#careers", `${RM.careers.length} 條分階段路線、${RM.goals.length} 個路線目標、依方向抽題的能力評估`],
     ["技能路線", "#skills", `${RM.skills.length} 種語言、框架與工具，各分階段列出重點與練習`],
     ["最佳實務檢查表", "#checks", `${RM.checks.length} 份、共 ${RM.checks.reduce((n, x) => n + ckN(x), 0)} 項，可勾選並保存`],
+    ["開發規範", "#stds", `${RM.stds.length} 份、共 ${RM.stds.reduce((n, x) => n + x.rules.length, 0)} 條規則，附架構、檢查方式與可下載的 SKILL.md`],
+    ["Agent Skills 精選", "#agskills", `${RM.agskills.length} 個 GitHub 專案，標示維護者、授權與注意事項`],
     ["知識圖譜與學習分析", "#graph", "先修鏈、領域依賴圖；每週投入、正確率、弱點與進步幅度"],
     ["GitHub、作業系統與硬體圖鑑", "#repos", `${RM.repos.items.length} 個專案、${RM.oses.items.length} 個系統、${RM.hws.items.length} 種硬體`],
     ["各領域完整知識樹", "#d-cs", "領域頁：每級含說明、目標、核心觀念、完成標準"],
@@ -12812,6 +13019,51 @@ function bindChecks(id) {
   const r = $("#ckreset"); if (r) r.onclick = () => { put("ck." + id, { d: {} }); toast("已清除這份檢查表的勾選"); };
 }
 
+/* ---------------- 開發規範與 Agent Skills ---------------- */
+const SD = {}; RM.stds.forEach(x => (SD[x.id] = x));
+const AGS = {}; RM.agskills.forEach(x => (AGS[x.id] = x));
+const srcA = s => `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])} ↗</a>`;
+const agA = id => `<a href="#agskill-${id}">${esc(AGS[id].r)}</a>`;
+const stdT = x => x.t + (/[A-Za-z]$/.test(x.t) ? " " : "") + "規範";
+const LVS = { M: "必須", S: "應該" };
+/* 把一份規範轉成符合 agentskills.io 格式的 SKILL.md */
+function stdSkill(x) {
+  return `---\nname: ${x.slug}\ndescription: ${JSON.stringify(`${x.t}的架構規範與檢查項目。在${x.when}使用。`)}\n---\n\n# ${stdT(x)}\n\n${x.s}\n\n## 使用步驟\n\n1. 先確認專案現有的架構與慣例；與本規範衝突時，說明差異並詢問，不要直接改寫。\n2. 依「架構」決定程式放在哪一層。\n3. 逐項套用「規範」。「必須」不可省略；不採用「應該」時要寫出理由。\n4. 完成後執行「檢查」，回報每一項的結果與證據。沒有實際執行的項目標為「未驗證」。\n\n## 架構\n\n${x.arch.map(a => `- **${a[0]}**：${a[1]}。不可以：${a[2]}。`).join("\n")}\n\n${x.dep}\n\n\`\`\`text\n${bpText(x)}\n\`\`\`\n\n## 規範\n\n${x.rules.map((r, i) => `${i + 1}. **${LVS[r[0]]}**：${r[1]}。原因：${r[2]}。`).join("\n")}\n\n## 檢查\n\n${x.rules.map((r, i) => `- [ ] 規範 ${i + 1}：${r[3]}`).join("\n")}\n\n合併前的自動檢查：\n\n${x.gate.map(g => `- ${g[0]}：${g[1]}時擋下`).join("\n")}\n\n## 來源\n\n${x.src.map(s => `- [${s[0]}](${s[1]})`).join("\n")}\n`;
+}
+function viewStds() {
+  return `<h2>開發規範</h2><p class="lead">${RM.stds.length} 份規範，涵蓋網站、API、後端、資料庫、App、安全、測試與維運。每份都說明架構怎麼分層、要遵守什麼，以及怎麼檢查有沒有做到。</p>
+  <div class="agrid" style="margin-top:18px">${RM.stds.map(x => `<a class="acard" href="#std-${x.id}"><b class="xt">${esc(x.t)}</b><span class="muted cs">${esc(x.en)}</span><span class="cs">${esc(x.s)}</span><span class="cs"><b>${x.rules.filter(r => r[0] === "M").length}</b> 項必須　<b>${x.rules.filter(r => r[0] === "S").length}</b> 項應該</span></a>`).join("")}</div>
+  <div class="sec"><h3>怎麼使用</h3><ul><li><b>必須</b>：違反時不應合併或上線。<b>應該</b>：預設要做，不做時寫下理由。這個分法參考 ${srcA(["RFC 2119", "https://www.rfc-editor.org/rfc/rfc2119"])}。</li><li>每份規範都可以下載成 SKILL.md，放進自己的專案後，Claude Code 等開發 Agent 就會照著做並回報檢查結果。</li><li>想找別人寫好的，請看 <a href="#agskills">Agent Skills 精選</a>；上線或送審前的勾選清單在 <a href="#checks">檢查表</a>。</li></ul></div>
+  <div class="note">內容由本站依公開標準與官方文件整理並改寫，來源列在每份規範下方。商店要求與標準版本查核於 ${esc(RM.agDay)}，送審前請再確認官方公告。</div>`;
+}
+function viewStd(id) {
+  const x = SD[id]; if (!x) return viewStds();
+  return `<article class="entry"><p class="muted"><a href="#stds">開發規範</a></p><h2>${esc(x.t)}</h2><p class="muted">${esc(x.en)}</p><p class="lead">${esc(x.s)}</p>
+  <div class="row"><button class="btn" type="button" data-stddl="${x.id}">下載 SKILL.md</button><button class="btn" type="button" data-stdcp="${x.id}">複製 SKILL.md</button></div>
+  <p class="muted">放到專案的 <code>.claude/skills/${esc(x.slug)}/SKILL.md</code>，Claude Code 會在相關工作自動使用。</p>
+  <div class="sec"><h3>架構</h3><table class="tbl combo bpc"><thead><tr><th>層</th><th>負責</th><th>不可以</th></tr></thead><tbody>${x.arch.map(a => `<tr><td data-l="層"><b>${esc(a[0])}</b></td><td data-l="負責">${esc(a[1])}</td><td data-l="不可以">${esc(a[2])}</td></tr>`).join("")}</tbody></table><p><b>依賴方向：</b>${esc(x.dep)}</p></div>
+  <div class="sec"><div class="row" style="justify-content:space-between"><h3>參考檔案樹</h3><button class="btn" type="button" data-stdtree="${x.id}">複製檔案樹</button></div>${bpTree(x)}</div>
+  <div class="sec"><h3>規範與檢查方式</h3><table class="tbl combo bpc"><thead><tr><th>等級</th><th>規範</th><th>原因</th><th>怎麼檢查</th></tr></thead><tbody>${x.rules.map(r => `<tr><td data-l="等級" style="white-space:nowrap"><b ${r[0] === "M" ? 'style="color:var(--red)"' : ""}>${LVS[r[0]]}</b></td><td data-l="規範">${esc(r[1])}<br><span class="cs">${srcA(x.src[r[4]])}</span></td><td data-l="原因">${esc(r[2])}</td><td data-l="檢查">${esc(r[3])}</td></tr>`).join("")}</tbody></table></div>
+  <div class="sec"><h3>合併前的自動檢查</h3><table class="tbl combo bpc"><thead><tr><th>檢查</th><th>什麼情況要擋下</th></tr></thead><tbody>${x.gate.map(g => `<tr><td data-l="檢查"><b>${esc(g[0])}</b></td><td data-l="擋下">${esc(g[1])}</td></tr>`).join("")}</tbody></table></div>
+  <div class="sec"><h3>延伸</h3><p>現成的 Agent Skills：${x.ag.map(agA).join("、")}</p>${x.checks.length ? `<p>檢查表：${x.checks.map(c => `<a href="#check-${c}">${esc(CK[c].t)}</a>`).join("、")}</p>` : ""}${x.bps.length ? `<p>完整的專案架構：${x.bps.map(bpA).join("、")}</p>` : ""}<p>對應知識節點：${x.nodes.map(nlink).join("、")}</p><p>來源：${x.src.map(srcA).join("、")}</p></div>
+  ${pager(RM.stds, RM.stds.indexOf(x), "std-")}</article>`;
+}
+function viewAgs() {
+  return `<h2>Agent Skills 精選</h2><p class="lead">Agent Skill 是一個資料夾，裡面的 SKILL.md 告訴 Claude Code、Codex、Cursor 等工具如何完成某類工作。這裡從 GitHub 挑出 ${RM.agskills.length} 個和開發有關的專案，依領域分類。</p>
+  <nav class="cats stick" aria-label="Agent Skills 分類">${Object.entries(RM.agGroups).map(([k, t]) => `<a href="#agskills" data-jump="ag-${k}">${esc(t)}</a>`).join("")}<a href="#agskills" data-jump="ag-safe">安裝前檢查</a></nav>
+  ${Object.entries(RM.agGroups).map(([k, t]) => `<div class="sec" id="ag-${k}"><h3>${esc(t)}</h3>${RM.agskills.filter(x => x.g === k).map(x => { const ss = RM.stds.filter(s => s.ag.includes(x.id)); return `<section class="card" id="agskill-${x.id}" style="margin-top:12px;scroll-margin-top:130px"><h4 style="margin:0;overflow-wrap:anywhere"><a href="https://github.com/${esc(x.r)}" target="_blank" rel="noopener">${esc(x.r)} ↗</a></h4><p class="muted cs" style="margin:4px 0">${x.off ? "官方維護" : "社群維護"}：${esc(x.by)}　授權：${esc(x.lic)}　${x.v === 2 ? "已讀過部分 SKILL.md" : "已讀過專案說明"}</p><p>${esc(x.d)}</p><p class="cs"><b>代表內容：</b>${x.sk.map(s => /^[\w-]+$/.test(s) ? `<code>${esc(s)}</code>` : esc(s)).join("　")}</p><p class="cs"><b>注意：</b>${esc(x.note)}</p>${x.cmd ? `<div class="row" style="flex-wrap:nowrap"><code style="overflow-x:auto;white-space:nowrap;min-width:0;flex:1;padding:8px;background:var(--soft)">${esc(x.cmd)}</code><button class="btn" type="button" data-agcp="${x.id}" aria-label="複製 ${esc(x.r)} 的安裝指令">複製</button></div>` : ""}${ss.length ? `<p class="cs">對應規範：${ss.map(s => `<a href="#std-${s.id}">${esc(s.t)}</a>`).join("、")}</p>` : ""}</section>`; }).join("")}</div>`).join("")}
+  <div class="sec" id="ag-safe"><h3>安裝前檢查</h3><p>Skill 會影響 Agent 的行為，應該像審查相依套件一樣審查它。Snyk 在 2026 年 2 月調查 3,984 個公開 skills，有 13.4% 至少含一個嚴重的安全問題，計入所有等級則約 37%（${srcA(["調查全文", "https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/"])}）。</p><ol>${RM.agSafe.map(a => `<li><b>${esc(a[0])}</b>：${esc(a[1])}。</li>`).join("")}</ol></div>
+  <div class="sec"><h3>資料夾結構</h3>${bpTree({ tree: RM.agTree })}<ul><li><code>name</code> 最多 64 個字元，只能用小寫英文、數字與連字號，並與資料夾同名。</li><li><code>description</code> 最多 1,024 個字元，要寫清楚做什麼、什麼時候用；Agent 靠它決定要不要載入。</li><li>SKILL.md 建議少於 500 行，細節移到 references。</li></ul><p>格式說明：${srcA(["Agent Skills 規格", "https://agentskills.io/specification"])}、${srcA(["Claude Code：Skills", "https://code.claude.com/docs/en/skills"])}</p></div>
+  <div class="note">資料查核於 ${esc(RM.agDay)}，挑選標準是維護者可辨識、用途明確、說明完整。本站只列出連結與自己的說明，沒有轉載 skill 內容，也沒有逐一安裝測試；安裝指令取自各專案或 skills 工具的說明。想要中文版本，可以下載本站的 <a href="#stds">開發規範</a>。</div>`;
+}
+document.addEventListener("click", e => {
+  const q = k => e.target.closest(`[data-${k}]`); let b;
+  if ((b = q("stdcp"))) copyText(stdSkill(SD[b.dataset.stdcp]), "已複製 SKILL.md");
+  else if ((b = q("stdtree"))) copyText(bpText(SD[b.dataset.stdtree]), "已複製檔案樹");
+  else if ((b = q("agcp"))) copyText(AGS[b.dataset.agcp].cmd, "已複製安裝指令");
+  else if ((b = q("stddl"))) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([stdSkill(SD[b.dataset.stddl])], { type: "text/markdown" })); a.download = "SKILL.md"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
+});
+
 /* ---------------- 知識圖譜 ---------------- */
 const GR = { n: "", d: "" };
 function ancestors(id) { const set = new Set(); const go = x => byId[x].pre.forEach(p => { if (!set.has(p)) { set.add(p); go(p); } }); go(id); return set; }
@@ -12936,6 +13188,8 @@ const IDX = [
   ...RM.careers.map(c => ({ l: c.t, sub: "職涯路線", h: "#career-" + c.id, k: (c.t + " " + c.en + " " + c.day + " " + c.stages.map(s => s[0]).join(" ")).toLowerCase(), w: (c.t + c.en).toLowerCase() })),
   ...RM.skills.map(x => ({ l: x.t, sub: "技能路線", h: "#skill-" + x.id, k: (x.t + " " + x.id + " " + x.s + " " + x.st.map(s => s.t + " " + s.c.join(" ")).join(" ")).toLowerCase(), w: (x.t + " " + x.id).toLowerCase() })),
   ...RM.checks.map(x => ({ l: x.t + "檢查表", sub: "檢查表", h: "#check-" + x.id, k: (x.t + " 檢查表 最佳實務 " + x.s + " " + x.gs.flatMap(g => g[1].map(i => i[0])).join(" ")).toLowerCase(), w: x.t.toLowerCase() })),
+  ...RM.stds.map(x => ({ l: stdT(x), sub: "開發規範", h: "#std-" + x.id, k: (x.t + " " + x.en + " 開發規範 業界規範 標準 " + x.s + " " + x.rules.map(r => r[1]).join(" ")).toLowerCase(), w: (x.t + " " + x.en).toLowerCase() })),
+  ...RM.agskills.map(x => ({ l: x.r, sub: "Agent Skills", h: "#agskill-" + x.id, k: (x.r + " " + x.by + " " + x.d + " " + x.sk.join(" ") + " agent skills").toLowerCase(), w: x.r.toLowerCase() })),
   ...RM.bps.map(b => ({ l: b.t, sub: "架構與檔案樹", h: "#bp-" + b.id, k: (b.t + " " + b.en + " " + b.s + " 檔案樹 架構").toLowerCase(), w: (b.t + " " + b.en).toLowerCase() })),
   ...RM.goals.map(g => ({ l: g.t, sub: "路線目標", h: "#route", k: (g.t + " " + g.s).toLowerCase(), w: g.t.toLowerCase() })),
   ...RM.projects.map(p => ({ l: p.t, sub: "專案・" + p.diff, h: "#p-" + p.id, k: (p.t + " " + p.goal + " " + p.stack.join(" ")).toLowerCase(), w: p.t.toLowerCase() })),
@@ -13008,6 +13262,8 @@ function render() {
   else if (v === "careers" || v.startsWith("career-")) { el.innerHTML = viewCareers(v.slice(7)); bindCareers(); }
   else if (v === "skills" || v.startsWith("skill-")) { el.innerHTML = viewSkills(v.slice(6)); bindSkills(v.slice(6)); }
   else if (v === "checks" || v.startsWith("check-")) { el.innerHTML = viewChecks(v.slice(6)); bindChecks(v.slice(6)); }
+  else if (v === "stds" || v.startsWith("std-")) el.innerHTML = viewStd(v.slice(4));
+  else if (v === "agskills" || v.startsWith("agskill-")) el.innerHTML = viewAgs();
   else if (v === "graph" || v.startsWith("graph-")) { el.innerHTML = viewGraph(v.slice(6)); bindGraph(); }
   else if (v === "assess") { el.innerHTML = viewAssess(); bindAssess(); }
   else if (v === "analytics") el.innerHTML = viewAnalytics();
@@ -13087,7 +13343,7 @@ function routeTo() {
   const isStack = h === "stack" || /^stack-[\w-]+$/.test(h);
   if (isStack && (S.view === "stack" || S.view.startsWith("stack-")) && RM.stackHTML && $("#stack-doc")) { S.view = S.lastHash = h; render(); stJump(); return; }
   const isArch = h === "arch" || /^arch-[\w-]+$/.test(h) || h === "learn" || /^learn-\w+$/.test(h) || h === "account";
-  const valid = isStack || isArch || ["map", "paths", "dsa", "security", "projects", "progress", "quiz", "fwquiz", "wrong", "spec", "changelog", "plan", "route", "cards", "certs", "proof", "langs", "fws", "pats", "repos", "oses", "hws", "careers", "graph", "assess", "analytics", "mind", "bps", "skills", "checks"].includes(h) || /^mind-[\w.-]+$/.test(h) || /^((?:lang|fws|fwq|fw|pat|repos|gh|oses|os|hws|hw|career|graph|bp|skill|check)-[\w-]+|d-(\w+)|dsa-[\w-]+|sec-[\w-]+|p-[\w-]+|cert-[\w-]+)$/.test(h);
+  const valid = isStack || isArch || ["map", "paths", "dsa", "security", "projects", "progress", "quiz", "fwquiz", "wrong", "spec", "changelog", "plan", "route", "cards", "certs", "proof", "langs", "fws", "pats", "repos", "oses", "hws", "careers", "graph", "assess", "analytics", "mind", "bps", "skills", "checks", "stds", "agskills"].includes(h) || /^mind-[\w.-]+$/.test(h) || /^((?:lang|fws|fwq|fw|pat|repos|gh|oses|os|hws|hw|career|graph|bp|skill|check|std|agskill)-[\w-]+|d-(\w+)|dsa-[\w-]+|sec-[\w-]+|p-[\w-]+|cert-[\w-]+)$/.test(h);
   if (h === "fws") CF.fwc = ""; else if (h.startsWith("fws-")) CF.fwc = RM.fwCats[h.slice(4)] ? h.slice(4) : "";
   else if (h.startsWith("fw-")) Object.assign(CF, { fwc: "", fwl: "", fwt: "", fwq: "" });
   if (h === "graph") GR.d = "";
@@ -13097,7 +13353,7 @@ function routeTo() {
   render();
   if (S.view === "stack" || S.view.startsWith("stack-")) stJump();
   else if (S.view === "mind" || S.view.startsWith("mind-")) mJump(S.view.slice(5));
-  else if (S.view.startsWith("p-") || S.view.startsWith("cert-")) { const t = document.getElementById(S.view); if (t) t.scrollIntoView(); }
+  else if (S.view.startsWith("p-") || S.view.startsWith("cert-") || S.view.startsWith("agskill-")) { const t = document.getElementById(S.view); if (t) t.scrollIntoView(); }
   else if (S.view.startsWith("fw-") || CATA[cb]) { const t = document.getElementById(S.view); if (t) { t.classList.add("hit"); t.scrollIntoView(); } }
   else if (S.view.startsWith("fws-") || (CNAV[cb] && h.includes("-"))) { const t = $(".cats"); t.scrollIntoView(); const a = $("[aria-current]", t); if (a) t.scrollLeft = a.offsetLeft - 16; }
   else window.scrollTo(0, 0);
