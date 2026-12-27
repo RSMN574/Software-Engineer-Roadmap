@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zigbee｜接口與協定・智慧家庭｜軟體工程師學習地圖</title>
+<meta name="description" content="已經使用多年的智慧家庭網狀網路，燈泡與感測器的選擇很多。Zigbee的說明、重點與相關主題，收錄在軟體工程師學習地圖的接口與協定。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/if-zigbee.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Zigbee｜接口與協定・智慧家庭｜軟體工程師學習地圖">
+<meta property="og:description" content="已經使用多年的智慧家庭網狀網路，燈泡與感測器的選擇很多。Zigbee的說明、重點與相關主題，收錄在軟體工程師學習地圖的接口與協定。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/if-zigbee.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"接口與協定","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/ifs.html"},{"@type":"ListItem","position":4,"name":"Zigbee"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#if-zigbee">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="ifs.html">接口與協定</a></li><li><span aria-current="page">Zigbee</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="40" y="20" width="40" height="40" rx="0" class="ink"></rect><polyline points="48 20 48 10" class="ln "></polyline><polyline points="60 20 60 10" class="ln "></polyline><polyline points="72 20 72 10" class="ln "></polyline><polyline points="48 60 48 70" class="ln "></polyline><polyline points="60 60 60 70" class="ln "></polyline><polyline points="72 60 72 70" class="ln "></polyline><polyline points="40 28 30 28" class="ln "></polyline><polyline points="40 40 30 40" class="ln "></polyline><polyline points="40 52 30 52" class="ln "></polyline><polyline points="80 28 90 28" class="ln "></polyline><polyline points="80 40 90 40" class="ln "></polyline><polyline points="80 52 90 52" class="ln "></polyline><circle cx="60" cy="40" r="7" class="hot"></circle><path d="M96 14a14 14 0 0 1 12 12M98 4a24 24 0 0 1 20 20" class="red"></path></svg></span><h1 class="ph1">Zigbee</h1><p class="muted">Zigbee 4.0・智慧家庭</p>
+  <p class="lead">已經使用多年的智慧家庭網狀網路，燈泡與感測器的選擇很多。</p>
+  <div class="dsec"><h3>規格</h3><dl class="dimt"><div><dt>制定組織</dt><dd>CSA 連接標準聯盟</dd></div><div><dt>版本</dt><dd>Zigbee 4.0（2025 年 11 月） <a class="srct" href="https://csa-iot.org/newsroom/the-connectivity-standards-alliance-announces-zigbee-4-0-and-suzi-empowering-the-next-generation-of-secure-interoperable-iot-devices" target="_blank" rel="noopener" aria-label="公開資料，出處：CSA：Zigbee 4.0 與 Suzi 公告" title="CSA：Zigbee 4.0 與 Suzi 公告">公開 ↗</a></dd></div><div><dt>速度</dt><dd>2.4 GHz 下 250 kbit/s <a class="srct" href="https://theiotfieldguide.com/reference/protocol-matrix" target="_blank" rel="noopener" aria-label="公開資料，出處：IoT Field Guide：協定對照" title="IoT Field Guide：協定對照">公開 ↗</a></dd></div><div><dt>距離</dt><dd>每一段約 10 到 30 公尺，可以逐段轉送 <span class="srct inf" title="本站整理或業界常見做法">推論</span></dd></div></dl></div>
+  <div class="dsec"><h3>怎麼運作</h3><ul><li>同時公布的 Suzi 使用 1 GHz 以下頻段，提供更遠的距離。 <a class="srct" href="https://csa-iot.org/newsroom/the-connectivity-standards-alliance-announces-zigbee-4-0-and-suzi-empowering-the-next-generation-of-secure-interoperable-iot-devices" target="_blank" rel="noopener" aria-label="公開資料，出處：CSA：Zigbee 4.0 與 Suzi 公告" title="CSA：Zigbee 4.0 與 Suzi 公告">公開 ↗</a></li><li>裝置需要一台閘道器，才能連到家中網路與手機。 <span class="srct inf" title="本站整理或業界常見做法">推論</span></li></ul></div>
+  <div class="dsec"><h3>開發與選購時注意</h3><ul><li>Zigbee 與 Thread 使用相同的無線實體層，但上層不同，不能直接互通。 <span class="srct inf" title="本站整理或業界常見做法">推論</span></li><li>既有 Zigbee 產品可以由閘道器轉換後加入 Matter。 <span class="srct inf" title="本站整理或業界常見做法">推論</span></li></ul></div>
+  <div class="dsec"><h3>容易混淆</h3><dl class="dimt"><div><dt>Matter 與 Thread</dt><dd>Matter 是應用層，定義開燈與調光；Thread 是網路層，負責傳送。Zigbee 則兩者都包含。<br><a href="if-matter.html">Matter</a>、<a href="if-thread.html">Thread</a></dd></div></dl></div>
+  <div class="dsec"><h3>使用它的裝置</h3><p><a href="arch-echo.html">Amazon Echo</a>、<a href="arch-esp32.html">ESP32</a></p></div>
+  <div class="dsec"><h3>來源</h3><p class="muted" style="font-size:14px">版本查詢日期：2026-12-27。</p><ul><li><a href="https://csa-iot.org/newsroom/the-connectivity-standards-alliance-announces-zigbee-4-0-and-suzi-empowering-the-next-generation-of-secure-interoperable-iot-devices" target="_blank" rel="noopener">CSA：Zigbee 4.0 與 Suzi 公告</a></li><li><a href="https://theiotfieldguide.com/reference/protocol-matrix" target="_blank" rel="noopener">IoT Field Guide：協定對照</a></li></ul></div></article><div class="pager"><a class="btn" href="if-thread.html">← Thread</a><a class="btn" href="if-cast.html">Google Cast →</a></div></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#if-zigbee">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>
