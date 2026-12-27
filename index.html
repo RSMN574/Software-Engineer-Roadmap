@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- 單一檔案版：所有資料與程式都在這個檔案中；進度存在瀏覽器（localStorage）。 -->
 <title>軟體工程師學習地圖</title>
-<meta name="claude:search" content="互動式軟體工程師學習路線圖：24 個核心領域加 13 個專精領域、5 個等級共 185 個知識節點，題庫 1855 題，以知識樹顯示先修與跨領域關係。另有 26 種程式語言、111 個框架與工具、69 個設計模式、113 個 GitHub 熱門專案、34 個作業系統與 33 種硬體的圖鑑，技術棧心智圖，271 個電腦與圖形專有名詞，31 種專案架構的檔案樹，35 條職涯路線、69 條技能路線與 6 份最佳實務檢查表，附範例程式與選用建議。可搜尋、測驗、間隔複習、追蹤進度並產生學習證明。黑白底配紅色的瑞士風格版面。">
+<meta name="claude:search" content="互動式軟體工程師學習路線圖：24 個核心領域加 13 個專精領域、5 個等級共 185 個知識節點，題庫 1855 題，以知識樹顯示先修與跨領域關係。另有 26 種程式語言、111 個框架與工具、69 個設計模式、113 個 GitHub 熱門專案、34 個作業系統與 33 種硬體的圖鑑，技術棧心智圖，457 個電腦、圖形與程式開發專有名詞，31 種專案架構的檔案樹，35 條職涯路線、69 條技能路線與 6 份最佳實務檢查表，附範例程式與選用建議。可搜尋、測驗、間隔複習、追蹤進度並產生學習證明。黑白底配紅色的瑞士風格版面。">
 <meta name="description" content="繁體中文的互動式軟體工程師學習路線圖：知識樹、程式語言、框架、設計模式、測驗與進度追蹤。">
 <meta property="og:title" content="軟體工程師學習地圖">
 <meta property="og:description" content="185 個知識節點、1855 題測驗、35 條職涯路線，以及語言、框架、GitHub 專案、作業系統與硬體圖鑑。">
@@ -405,6 +405,7 @@ td.yes{box-shadow:inset 4px 0 var(--ok)}td.nope{box-shadow:inset 4px 0 var(--no)
 .calg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:0 16px}.calg .sel{width:100%;min-height:44px}.calg [aria-invalid=true]{border-color:var(--red)}.calo{border-left:4px solid var(--ink);padding:2px 0 2px 16px;margin:14px 0}.calo p{margin:4px 0}.calr{font-size:18px}.calr b{font-size:30px;font-variant-numeric:tabular-nums}.calp{flex-wrap:wrap;margin:8px 0}
 .csol{padding-left:1.4em}.csol>li{margin:0 0 16px}
 #cal-llm summary{display:list-item;cursor:pointer;min-height:44px;padding:10px 0;font-weight:700}
+@media(max-width:700px){.tool .seg:has([data-tk]){display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.tool .seg [data-tk]{grid-column:span 2}.tool .seg [data-tk]:nth-child(-n+2){grid-column:span 3}.tool .seg [data-tk]:nth-child(n+3){border-top:2px solid var(--ink)}.tool .seg [data-tk]:nth-child(3){border-left:0}}
 .adl dt{font-weight:700;margin-top:10px}.adl dd{margin:2px 0 0}
 .aflow li{margin:6px 0}
 label.opt{display:flex;gap:10px;align-items:flex-start;padding:5px 0;min-height:40px}
@@ -12097,7 +12098,7 @@ RM.stds.forEach(x => { const e = RM.stdX[x.id]; Object.assign(x, e); e.sty.forEa
    RM.guideGo：[想做的事, [[頁面, 顯示文字], …]]；RM.tour：[網址, 要框起來的元素, 標題, 說明] */
 RM.guide = {
   map: "37 個領域的完整知識樹，點節點看教材、先修與測驗", careers: "各種職位要學什麼、依什麼順序學", route: "選一個目標，產生自己的學習順序", graph: "看節點之間的先修與關聯", paths: "依程度與方向整理的學習順序", skills: "單一語言、框架或工具的分階段路線", checks: "上線、審查與資安前的勾選清單", stds: "主題、平臺與框架的規則、檔案樹與不應該的例子", claudemd: "選擇技術，產生給 Claude Code 使用的專案規則",
-  langs: "比較程式語言的用途與特色", fws: "框架與工具的介紹與選擇建議", pats: "常見設計模式與使用時機", repos: "值得閱讀的 GitHub 專案", oses: "各種作業系統的用途與差異", hws: "電腦、手機與開發板的硬體", terms: "硬體、軟體、CUDA、DLSS 等名詞的白話解釋", calc: "估算模型需要的顯示記憶體、升頻解析度與記憶體頻寬", cudasetup: "Windows、WSL 與 Linux 的安裝步驟和常見錯誤", tmquiz: "20 個名詞分類，每類 5 題", arch: "知名產品、作業系統與硬體如何運作", cmp: "把 2 到 4 個類似產品放在一起比較", vs: "React 與 Vue、Firebase 與 Supabase 等選擇的差異", stack: "一份文件看完各領域的主流技術", mind: "可展開與搜尋的套件和工具地圖", bps: "各種專案架構與可複製的檔案樹", agskills: "GitHub 上給開發 Agent 使用的 skills",
+  langs: "比較程式語言的用途與特色", fws: "框架與工具的介紹與選擇建議", pats: "常見設計模式與使用時機", repos: "值得閱讀的 GitHub 專案", oses: "各種作業系統的用途與差異", hws: "電腦、手機與開發板的硬體", terms: "硬體、軟體、CUDA、DLSS 與程式開發名詞的白話解釋", calc: "估算模型需要的顯示記憶體、升頻解析度與記憶體頻寬", cudasetup: "Windows、WSL 與 Linux 的安裝步驟和常見錯誤", tmquiz: "32 個名詞分類，每類 5 題", arch: "知名產品、作業系統與硬體如何運作", cmp: "把 2 到 4 個類似產品放在一起比較", vs: "React 與 Vue、Firebase 與 Supabase 等選擇的差異", stack: "一份文件看完各領域的主流技術", mind: "可展開與搜尋的套件和工具地圖", bps: "各種專案架構與可複製的檔案樹", agskills: "GitHub 上給開發 Agent 使用的 skills",
   quiz: "快速診斷程度，或練習各領域的題目", fwquiz: "每個框架 5 題，全對才通過", wrong: "集中重練答錯的題目", assess: "依方向抽題，評估目前能力", cards: "用卡片複習重要觀念", dsa: "演算法與競程題型", security: "合法環境中的資安練習", projects: "可以放進作品集的專案題目",
   plan: "安排這週要學的節點", progress: "查看、匯出與匯入學習進度", analytics: "學習時數、正確率與弱點", certs: "證照和學習節點的對照", proof: "整理可以給別人看的學習成果",
   learn: "依領域、語言與費用尋找教材", guide: "所有頁面的目錄與逐步導覽", changelog: "每個版本改了什麼", spec: "網站功能與通過規則"
@@ -16359,6 +16360,500 @@ lai: [
 ["14B 的模型以 8 位元保存，光是權重約需要幾 GB？", [], ["14"], "140 億個參數，每個 1 位元組，約 14 GB。", "f"]]
 };
 </script>
+<script>/* data/terms3.js */
+/* 專有名詞第三批：程式開發。欄位和 terms.js 相同；RM.termCode：id → [說明, 程式碼] */
+RM.termKinds.dev = ["程式開發", "寫程式、團隊合作與上線時的用語"];
+RM.termCats.push(
+["prog", "dev", "程式基礎", "從變數到遞迴，每一種語言都會遇到。"],
+["type", "dev", "型別與物件導向", "資料的形狀，以及怎麼組織程式。"],
+["conc", "dev", "非同步與並行", "同時處理很多事情時的觀念與陷阱。"],
+["algo", "dev", "資料結構與演算法", "選對資料的放法，程式才會快。"],
+["web", "dev", "前端與瀏覽器", "網頁如何顯示、更新與互動。"],
+["apis", "dev", "後端與 API", "程式之間怎麼溝通。"],
+["dbs", "dev", "資料庫", "資料怎麼保存、查詢並維持正確。"],
+["soft", "dev", "軟體架構", "把大系統拆成能維護的部分。"],
+["vcs", "dev", "版本控制與協作", "Git 與團隊開發每天會聽到的字。"],
+["tst", "dev", "測試與除錯", "怎麼知道程式是對的，錯了怎麼找。"],
+["ops", "dev", "部署與維運", "程式寫完之後，讓它穩定地執行。"],
+["sect", "dev", "帳號與資安", "登入、權限與常見的攻擊。"]
+);
+Object.assign(RM.termNodes, { prog: ["cs-1", "pl-0"], type: ["pl-1", "pl-3", "sd-1"], conc: ["cs-4", "perf-3"], algo: ["dsa-0", "dsa-1", "dsa-2"], web: ["fe-0", "fe-1", "fe-2"], apis: ["be-1", "api-0", "api-2"], dbs: ["db-1", "db-2", "db-3"], soft: ["sd-1", "sd-2", "se-3"], vcs: ["git-1", "git-2", "se-1"], tst: ["qa-1", "qa-2", "obs-0"], ops: ["devops-1", "devops-2", "rel-4"], sect: ["be-2", "sec-1", "sec-2"] });
+Object.assign(RM.termSrc, {
+ mdnclosure: ["MDN：閉包", "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"],
+ mdnloop: ["MDN：JavaScript 執行模型", "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model"],
+ mdnpromise: ["MDN：使用 Promise", "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"],
+ mdndom: ["MDN：DOM", "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model"],
+ mdncors: ["MDN：CORS", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"],
+ mdncache: ["MDN：HTTP 快取", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"],
+ mdnstatus: ["MDN：HTTP 狀態碼", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"],
+ mdncookie: ["MDN：Cookie", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"],
+ mdncsp: ["MDN：內容安全政策", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP"],
+ webvitals: ["web.dev：Web Vitals", "https://web.dev/articles/vitals"],
+ tsdoc: ["TypeScript 手冊", "https://www.typescriptlang.org/docs/handbook/intro.html"],
+ graphql: ["GraphQL 官方學習頁", "https://graphql.org/learn/"],
+ grpc: ["gRPC 簡介", "https://grpc.io/docs/what-is-grpc/introduction/"],
+ openapi: ["OpenAPI 規格", "https://spec.openapis.org/oas/latest.html"],
+ pgtx: ["PostgreSQL：交易隔離", "https://www.postgresql.org/docs/current/transaction-iso.html"],
+ pgidx: ["PostgreSQL：索引", "https://www.postgresql.org/docs/current/indexes.html"],
+ pgexp: ["PostgreSQL：使用 EXPLAIN", "https://www.postgresql.org/docs/current/using-explain.html"],
+ progit: ["Pro Git", "https://git-scm.com/book/en/v2"],
+ semver: ["語意化版本", "https://semver.org/lang/zh-TW/"],
+ ghflow: ["GitHub Flow", "https://docs.github.com/en/get-started/using-github/github-flow"],
+ fowler: ["Martin Fowler：測試金字塔", "https://martinfowler.com/bliki/TestPyramid.html"],
+ docker: ["Docker：什麼是容器", "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/"],
+ k8s: ["Kubernetes 概覽", "https://kubernetes.io/docs/concepts/overview/"],
+ twelve: ["The Twelve-Factor App", "https://12factor.net/"],
+ sre: ["Google SRE：服務水準目標", "https://sre.google/sre-book/service-level-objectives/"],
+ otel: ["OpenTelemetry：可觀測性入門", "https://opentelemetry.io/docs/concepts/observability-primer/"],
+ owasp: ["OWASP Cheat Sheet", "https://cheatsheetseries.owasp.org/"],
+ oauth: ["OAuth 2.0", "https://oauth.net/2/"],
+ passkey: ["FIDO 聯盟：通行金鑰", "https://fidoalliance.org/passkeys/"],
+ bigo: ["Big-O Cheat Sheet", "https://www.bigocheatsheet.com/"]
+});
+RM.terms.push(...[
+/* 程式基礎 */
+["variable", "prog", "變數與常數", "Variable, constant", "替一個值取名字，之後用名字存取。", "變數可以重新指定，常數指定後不能換成別的值。", "JavaScript 的 let 與 const，Rust 的 let mut 與 let。", "const 只保證名字不指向別的東西，物件的內容仍可能被修改。", "scope mutable", ""],
+["scope", "prog", "作用域", "Scope", "一個名字在哪些地方看得到。", "多數語言以大括號或函式為界，內層可以使用外層的名字，外層看不到內層。", "is not defined 這類錯誤。", "作用域是名字的可見範圍，生命週期是資料存在多久，兩者不同。", "variable closure", ""],
+["funcp", "prog", "參數與引數", "Parameter, argument", "參數是函式定義時的名字，引數是呼叫時傳入的值。", "呼叫時把引數依序或依名稱交給參數。", "function add(a, b) 的 a、b 是參數，add(1, 2) 的 1、2 是引數。", "口語常混用，看文件與錯誤訊息時才需要分清楚。", "passby purefn", ""],
+["passby", "prog", "傳值與傳參考", "Pass by value, reference", "函式拿到的是資料的副本，還是指向同一份資料。", "Java、Python、JavaScript 傳物件時，複製的是指向物件的參考，因此函式裡修改內容，外面也看得到。", "函式改了陣列，呼叫端的資料也變了。", "在函式中把參數換成新物件，不會影響外面，因為換掉的只是副本。", "mutable copydeep pointer", ""],
+["mutable", "prog", "可變與不可變", "Mutable, immutable", "建立之後能不能修改內容。", "不可變資料要「修改」時會產生新的一份，因此可以安全共用。", "Python 的 list 可變、tuple 不可變，字串通常不可變。", "在迴圈中一直串接不可變字串可能很慢，應改用專門的建構工具。", "passby copydeep purefn", ""],
+["copydeep", "prog", "淺拷貝與深拷貝", "Shallow and deep copy", "只複製最外層，或連裡面的物件一起複製。", "淺拷貝的內層仍指向同一份資料，改一邊另一邊也會變。", "JavaScript 的 {...obj} 是淺拷貝，structuredClone 是深拷貝。", "深拷貝成本較高，也不一定能複製函式與特殊物件。", "passby mutable", ""],
+["nullv", "prog", "空值", "null, None, undefined", "表示沒有值的特殊值。", "對空值取屬性會造成錯誤。新語言用可空型別或 Option，讓編譯器提醒你處理。", "Cannot read properties of undefined。", "空值、0、空字串與空陣列意義不同，不能只用真假值判斷。", "exception generic", ""],
+["exception", "prog", "例外處理", "Exception, try/catch", "發生錯誤時跳離目前流程，由上層決定怎麼處理。", "丟出例外後沿著呼叫堆疊往上找處理者，找不到就終止程式。Go 與 Rust 則把錯誤當成回傳值。", "try、catch、finally。", "捕捉之後什麼都不做，會讓錯誤消失，之後更難找。", "stacktrace callstack nullv", ""],
+["callstack", "prog", "呼叫堆疊", "Call stack", "記錄目前執行到哪個函式、結束後要回到哪裡。", "每次呼叫放上一層，返回時移除。層數太多就會堆疊溢位。", "除錯器中的 Call Stack 面板。", "它和堆積（heap）不同，堆積存放生命週期較長的資料。", "recursion stackheap stacktrace", ""],
+["stackheap", "prog", "堆疊與堆積記憶體", "Stack and heap", "程式放資料的兩個區域。", "堆疊隨函式進出自動清理、速度快、空間小。堆積大小彈性，由程式或垃圾回收器釋放。", "C 的區域變數在堆疊，malloc 取得的在堆積。", "堆積記憶體和資料結構中的堆積（heap）同名但沒有關係。", "callstack gc pointer", ""],
+["pointer", "prog", "指標與參考", "Pointer, reference", "保存另一份資料所在位置的值。", "透過位置讀寫資料，不必搬移整份內容。C 可以計算指標，多數高階語言只提供安全的參考。", "C 的 int *p，C++ 的 int &r。", "使用已經釋放的指標是許多資安漏洞的來源。", "stackheap passby memleak", ""],
+["gc", "prog", "垃圾回收", "Garbage collection", "自動找出不再使用的記憶體並釋放。", "從仍在使用的資料開始追蹤，碰不到的就回收。過程可能造成短暫停頓。", "Java、C#、Go、JavaScript 與 Python。", "有垃圾回收仍會記憶體洩漏，例如忘了移除事件監聽或快取無限增長。", "memleak stackheap", ""],
+["memleak", "prog", "記憶體洩漏", "Memory leak", "不需要的資料一直沒有釋放，使用量持續上升。", "程式仍保留著參考，或忘了釋放。長時間執行後會變慢或被系統終止。", "分頁開一整天後越來越慢。", "用量高不一定是洩漏。要觀察重複同一操作後，是否回到原本的水準。", "gc pointer", ""],
+["recursion", "prog", "遞迴", "Recursion", "函式呼叫自己來處理較小的同類問題。", "要有停止條件，而且每次都更接近它。", "走訪資料夾、解析 JSON、樹的搜尋。", "層數太深會堆疊溢位，可以改成迴圈加上自己的堆疊。", "callstack tree dynprog", ""],
+["closure", "prog", "閉包", "Closure", "函式記得它建立時周圍的變數。", "即使外層函式已經結束，內層函式仍能讀寫那些變數。", "事件處理函式、React Hook、計數器。", "閉包記住的是變數本身，不是當時的值，迴圈中使用 var 時常因此出錯。", "scope hofn", "mdnclosure"],
+["hofn", "prog", "高階函式與回呼", "Higher-order function, callback", "把函式當成資料傳遞。", "map、filter 接受一個函式並套用到每個元素。交給別人稍後呼叫的函式稱為回呼。", "array.map(x => x * 2)。", "傳函式時不要加括號，加了會立刻執行並傳入結果。", "closure purefn promise", ""],
+["purefn", "prog", "純函式與副作用", "Pure function, side effect", "相同輸入一定得到相同輸出，也不改變外界。", "不讀寫全域狀態、檔案或網路，因此容易測試與快取。", "金額計算、格式轉換。", "程式總要有副作用，重點是把它集中在邊界，不是完全消滅。", "mutable idempotent unittest", ""],
+["regex", "prog", "正規表示式", "Regular expression", "用符號描述文字的樣式，用來搜尋或驗證。", "例如 \\d+ 表示一個以上的數字。", "編輯器的搜尋取代、表單驗證。", "不適合解析 HTML。設計不良的樣式可能花費指數時間，成為攻擊目標。", "parsing", ""],
+["encoding", "prog", "字元編碼與 UTF-8", "Character encoding, Unicode", "文字與位元組之間的對應方式。", "Unicode 給每個字一個編號，UTF-8 決定編號怎麼存成 1 到 4 個位元組。常用中文字占 3 個位元組。", "檔案打開變成亂碼。", "字串長度在不同語言代表不同單位，一個表情符號可能算成 2 個以上。", "serial", ""],
+["parsing", "prog", "解析與 AST", "Parsing, abstract syntax tree", "把文字轉成程式能處理的結構。", "先切成詞彙，再依文法組成樹。編譯器、格式化與檢查工具都在樹上工作。", "JSON.parse、ESLint、Prettier。", "解析成功只代表格式正確，不代表內容合理，仍要驗證。", "regex compiler lintfmt", ""],
+["floaterr", "prog", "浮點數誤差", "Floating-point error", "小數以二進位近似保存，所以 0.1 + 0.2 不等於 0.3。", "許多十進位小數無法用有限的二進位位數表示，計算後誤差會累積。", "結果顯示 0.30000000000000004。", "金額不要用浮點數，改用整數的最小單位或十進位型別。", "fp16", ""],
+["syntaxsugar", "prog", "語法糖", "Syntactic sugar", "讓寫法更簡短，但能力沒有增加的語法。", "編譯器會轉成原本就有的寫法。", "a?.b、解構賦值、列表推導式。", "寫起來短不代表執行較快。", "compiler", ""],
+/* 型別與物件導向 */
+["typing", "type", "靜態與動態型別", "Static and dynamic typing", "型別在編譯時檢查，還是執行時才檢查。", "靜態型別提早找到錯誤並改善自動完成，動態型別寫起來較自由。", "TypeScript、Java 與 Go 為靜態，Python 與 JavaScript 為動態。", "靜態不等於強型別。強弱型別談的是會不會自動轉換，和檢查時間是兩件事。", "tsinfer typecast", "tsdoc"],
+["tsinfer", "type", "型別推論", "Type inference", "不寫型別，由編譯器從內容判斷。", "依初始值與使用方式推導，仍然會做檢查。", "TypeScript 的 const n = 1，C++ 的 auto。", "推論不是動態型別，推出來之後就固定。公開函式仍建議寫明型別。", "typing", "tsdoc"],
+["typecast", "type", "型別轉換", "Type conversion, coercion", "把資料從一種型別變成另一種。", "明確轉換由程式寫出，隱含轉換由語言自動進行。", "JavaScript 中 \"5\" * 2 得到 10，\"5\" + 2 得到 \"52\"。", "TypeScript 的 as 只是告訴編譯器，不會真的轉換或驗證資料。", "typing", ""],
+["generic", "type", "泛型", "Generics", "把型別當成參數，同一段程式適用多種型別。", "使用時才決定型別，仍保有檢查。", "Array<string>、Map<K, V>。", "和 any 不同，any 會放棄檢查，泛型會保留型別之間的關係。", "typing interface", "tsdoc"],
+["enumt", "type", "列舉與聯集型別", "Enum, union type", "限制一個值只能是幾種選項之一。", "搭配完整性檢查，漏處理一種情況時編譯器會提醒。", "訂單狀態：未付款、已付款、已取消。", "用多個布林值表示狀態，會出現不可能同時成立的組合。", "typing statem", ""],
+["classo", "type", "類別與物件", "Class, object, instance", "類別是設計圖，物件是依設計圖做出的實體。", "類別定義資料與方法，每個物件有自己的資料。", "class User 與 new User()。", "不是所有程式都要用類別，只有資料時用簡單結構即可。", "encaps inherit", ""],
+["encaps", "type", "封裝", "Encapsulation", "把內部細節藏起來，只公開必要的操作。", "外部透過方法使用，內部可以自由修改而不影響別人。", "private 欄位、模組只匯出部分函式。", "每個欄位都加上取值與設值方法，不算真正的封裝。", "classo coupling", ""],
+["inherit", "type", "繼承與組合", "Inheritance, composition", "重複使用程式的兩種方式。", "繼承是「它是一種」，組合是「它擁有一個」。組合把功能拆成小零件再組起來。", "class Dog extends Animal；車子擁有引擎。", "一般先考慮組合。繼承層數太深時，改父類別會影響全部子類別。", "classo poly", ""],
+["poly", "type", "多型", "Polymorphism", "同一個呼叫，依物件不同執行不同行為。", "呼叫端只知道共同的介面，不需要用一連串 if 判斷種類。", "所有圖形都有 area()。", "多型是手段，種類固定而且很少時，用 switch 反而較清楚。", "interface inherit", ""],
+["interface", "type", "介面與抽象類別", "Interface, abstract class", "規定要有哪些方法，不管怎麼實作。", "程式依賴介面，就能替換實作，測試時也能換成假的。", "Java 的 interface、Go 的 interface、Swift 的 protocol。", "只有一個實作而且不需要替換時，介面只會增加閱讀負擔。", "poly di mockt", ""],
+["overload", "type", "覆寫與多載", "Override, overload", "覆寫是子類別換掉父類別的方法，多載是同名但參數不同。", "覆寫在執行時依物件決定，多載通常在編譯時依參數決定。", "@Override、print(int) 與 print(String)。", "兩者中英文都很像，看參數是否相同就能分辨。", "poly inherit", ""],
+["reflect", "type", "反射與裝飾器", "Reflection, decorator, annotation", "程式在執行時檢查或修改自己的結構。", "框架用它讀取標註，自動建立路由、欄位對應或測試。", "Java 的 @Autowired、Python 的 @app.get。", "裝飾器在不同語言作法不同。Python 是包住函式，Java 註解只是附加資料。", "di frameworkt", ""],
+["dto", "type", "DTO 與實體", "Data transfer object, entity", "DTO 用來在系統之間傳資料，實體代表核心資料。", "API 只回傳 DTO 列出的欄位，避免把密碼雜湊等內部欄位傳出去。", "CreateUserRequest、UserResponse。", "直接回傳資料庫實體很方便，但會洩漏欄位，也讓資料表難以修改。", "serial orm", ""],
+/* 非同步與並行 */
+["syncasync", "conc", "同步與非同步", "Synchronous, asynchronous", "等結果回來才繼續，或先去做別的事。", "非同步呼叫立刻返回，完成後再通知。適合等待網路與磁碟。", "fetch、讀檔、查詢資料庫。", "非同步不會讓單一工作變快，只是等待時不浪費時間。", "promise blocking", "mdnloop"],
+["blocking", "conc", "阻塞與非阻塞", "Blocking, non-blocking", "呼叫時會不會卡住目前的執行緒。", "非阻塞 I/O 讓少數執行緒處理大量連線。", "Node.js 的 readFileSync 會阻塞。", "在事件迴圈中做大量計算同樣是阻塞，加上 async 也沒有用。", "syncasync evloop", ""],
+["conpar", "conc", "並行與平行", "Concurrency, parallelism", "並行是交替處理多件事，平行是真的同時執行。", "單核心可以並行，平行需要多個核心。", "一位廚師輪流顧三道菜是並行，三位廚師各做一道是平行。", "多開執行緒不一定更快，等待型工作與計算型工作適合的作法不同。", "proc racecond", ""],
+["promise", "conc", "Promise 與 async/await", "Promise, Future", "代表將來才會有的結果。", "狀態從等待變成完成或失敗。await 等它有結果，再繼續後面的程式。", "const r = await fetch(url)。", "忘了寫 await，拿到的是 Promise 而不是結果，錯誤也可能沒有人處理。", "syncasync evloop hofn", "mdnpromise"],
+["evloop", "conc", "事件迴圈", "Event loop", "不斷取出等待中的工作並執行的機制。", "目前的程式跑完後，先清空微任務，再處理下一個一般任務。", "瀏覽器、Node.js、Python asyncio。", "setTimeout(fn, 0) 不是立刻執行，要等目前的程式與微任務都結束。", "promise blocking", "mdnloop"],
+["racecond", "conc", "競態條件", "Race condition", "結果取決於誰先執行完，因此時好時壞。", "兩邊都讀到舊值再寫回，就會遺失一次更新。", "同時搶最後一張票、連點兩次送出。", "單執行緒的 JavaScript 也會發生，因為 await 之間狀態可能已改變。", "mutexlock atomicop deadlock", ""],
+["mutexlock", "conc", "鎖與互斥", "Mutex, lock", "同一時間只允許一個執行者進入某段程式。", "進入前取得鎖，離開時釋放。範圍越小，等待越少。", "Java 的 synchronized、Go 的 sync.Mutex。", "行程內的鎖管不到其他伺服器，多臺機器要用資料庫或分散式鎖。", "racecond deadlock", ""],
+["deadlock", "conc", "死結", "Deadlock", "互相等待對方釋放資源，永遠無法繼續。", "甲拿著 A 等 B，乙拿著 B 等 A。固定取得鎖的順序就能避免。", "資料庫回報 deadlock detected。", "程式沒有回應不一定是死結，也可能是無窮迴圈或等待逾時。", "mutexlock dbtx", ""],
+["atomicop", "conc", "原子性操作", "Atomic operation", "不會被打斷，看起來一步完成的操作。", "處理器或資料庫保證讀取、修改與寫回之間沒有別人插入。", "UPDATE stock SET qty = qty - 1 WHERE qty > 0。", "count++ 看起來是一行，實際是三個步驟，並不具原子性。", "racecond barrier acid", ""],
+["threadpool", "conc", "執行緒池與連線池", "Thread pool, connection pool", "預先建立一批資源重複使用。", "省去反覆建立的成本，也限制同時使用的數量。", "資料庫連線池設為 10。", "池子越大不一定越好，資料庫能同時處理的數量有限。", "proc throughput", ""],
+["debounce", "conc", "防抖與節流", "Debounce, throttle", "減少太頻繁的觸發。", "防抖等停止一段時間才執行，節流則是固定間隔最多執行一次。", "搜尋框用防抖，捲動事件用節流。", "兩者都不能防止重複付款，伺服器仍要做冪等處理。", "idempotent evloop", ""],
+["pubsub", "conc", "發布與訂閱", "Publish/subscribe", "發送者不必知道誰會接收。", "訊息送到主題，由中間者轉給所有訂閱者。", "聊天室、即時通知、事件匯流排。", "一般佇列的每則訊息只由一位處理，發布訂閱則每位訂閱者都收到。", "msgqueue eventdriven", ""],
+/* 資料結構與演算法 */
+["bigo", "algo", "時間複雜度", "Big O notation", "資料變多時，執行步驟增加得多快。", "只看成長趨勢，忽略常數。O(n) 加倍資料時間約加倍，O(n²) 約變四倍。", "雙層迴圈通常是 O(n²)。", "資料量小時，複雜度較差的作法可能更快，因為常數較小。", "hashmap sortalg", "bigo"],
+["arraylist", "algo", "陣列與鏈結串列", "Array, linked list", "連續存放，或每個元素指向下一個。", "陣列用編號取值很快，中間插入要搬移。鏈結串列插入快，但要從頭找起。", "Python 的 list 是動態陣列。", "實務上陣列通常更快，因為連續資料對快取友善。", "locality bigo", ""],
+["hashmap", "algo", "雜湊表", "Hash map, dictionary", "用鍵直接找到值，平均只需要固定時間。", "雜湊函式把鍵算成位置，位置相同時要處理碰撞。", "Python 的 dict、JavaScript 的 Map。", "可以當鍵的資料必須不可變，或至少雜湊值不會變。", "hashing bigo", ""],
+["stackq", "algo", "堆疊與佇列", "Stack, queue", "後進先出，與先進先出。", "堆疊像一疊盤子，佇列像排隊。", "復原功能用堆疊，工作排程用佇列。", "這裡的堆疊是資料結構，和呼叫堆疊概念相同但用途不同。", "callstack msgqueue", ""],
+["tree", "algo", "樹與二元搜尋樹", "Tree, binary search tree", "一個父節點底下有多個子節點的結構。", "二元搜尋樹左小右大，平衡時搜尋只要 O(log n)。", "檔案系統、DOM、資料庫索引。", "依序插入已排序的資料會退化成一條線，因此實務使用會自動平衡的樹。", "btree recursion graphs", ""],
+["graphs", "algo", "圖", "Graph, node, edge", "用點與連線表示關係。", "廣度優先一層一層找，深度優先一路走到底再回頭。", "地圖路線、好友關係、套件相依。", "和統計圖表無關。", "tree topo", ""],
+["heapq", "algo", "優先佇列與堆積", "Priority queue, heap", "每次都能快速取出最重要的一個。", "堆積讓最小或最大的元素保持在頂端，放入與取出為 O(log n)。", "排程、最短路徑、前十名。", "堆積內部沒有完全排序，只保證頂端正確。", "stackheap stackq", ""],
+["sortalg", "algo", "排序與穩定性", "Sorting, stability", "依順序排列資料，穩定排序會保留相同項目的原順序。", "比較式排序最快為 O(n log n)。", "先依日期、再依類別排序時需要穩定性。", "JavaScript 的 sort 預設以文字比較，[10, 9, 1] 會變成 [1, 10, 9]。", "bigo", ""],
+["binsearch", "algo", "二分搜尋", "Binary search", "每次排除一半，在排序好的資料中尋找。", "一百萬筆最多約比較 20 次。", "在版本歷史中用 git bisect 找出錯誤。", "資料必須先排序，否則結果沒有意義。", "sortalg bisect", ""],
+["dynprog", "algo", "動態規劃與記憶化", "Dynamic programming, memoization", "把重複出現的小問題只算一次。", "記憶化由上往下並保存結果，動態規劃常由下往上填表。", "找零錢、最長共同子序列、diff 工具。", "只有子問題會重複時才有幫助。", "recursion greedy", ""],
+["greedy", "algo", "貪婪與回溯", "Greedy, backtracking", "貪婪每步選當下最好的，回溯則嘗試後可以反悔。", "貪婪很快但不一定最佳，回溯能找到解但可能很慢。", "找零錢、數獨、排課。", "使用貪婪之前要能說明為什麼它會得到最佳解。", "dynprog", ""],
+["topo", "algo", "拓撲排序", "Topological sort", "依照先後關係排出可以執行的順序。", "每次取出沒有前置條件的項目。有循環時無法排序。", "套件安裝、建置順序、課程先修。", "可行的順序通常不只一種。", "graphs", ""],
+["hashing", "algo", "雜湊函式", "Hash function", "把任意資料變成固定長度的值。", "相同輸入得到相同輸出，無法從結果推回原文。", "SHA-256 檔案驗證、Git 的提交編號。", "雜湊不是加密，不能還原。密碼要用專門的慢速雜湊。", "hashmap pwhash", ""],
+/* 前端與瀏覽器 */
+["domt", "web", "DOM", "Document Object Model", "瀏覽器把 HTML 變成可以操作的樹。", "JavaScript 修改 DOM，畫面就會跟著更新。", "document.querySelector。", "DOM 不等於 HTML 原始檔，執行後的內容可能完全不同。", "tree reflow vdom", "mdndom"],
+["vdom", "web", "虛擬 DOM", "Virtual DOM", "先在記憶體算出差異，再更新真正的畫面。", "框架比較前後兩份描述，只修改有變的部分。", "React 與 Vue。", "它不一定比直接操作快，好處是讓開發者只描述結果。Svelte 與 Solid 不使用它。", "domt component", ""],
+["reflow", "web", "重排與重繪", "Reflow, repaint", "重新計算位置，與重新畫出外觀。", "改寬高會觸發重排，影響較大。改顏色只需重繪。transform 與 opacity 通常最省。", "動畫卡頓。", "交替讀取尺寸與修改樣式，會強迫瀏覽器反覆重排。", "domt webvital", ""],
+["component", "web", "元件、Props 與狀態", "Component, props, state", "把畫面拆成可重複使用的部分。", "Props 由外面傳入，狀態由元件自己保存，改變時重新繪製。", "React、Vue、Flutter 的 Widget。", "能從現有資料算出來的東西，不要再存成一份狀態。", "vdom statemgmt", ""],
+["statemgmt", "web", "狀態管理", "State management", "決定共用資料放在哪裡、如何更新。", "區域狀態留在元件，多處共用的才提升或放進全域儲存。", "Redux、Pinia、Riverpod。", "伺服器資料屬於快取問題，用查詢套件處理通常比全域狀態適合。", "component", ""],
+["hydrate", "web", "水合", "Hydration", "替伺服器產生的 HTML 接上互動功能。", "先看到內容，等 JavaScript 載入並執行後才能操作。", "Next.js 的 hydration mismatch 錯誤。", "伺服器與瀏覽器第一次產生的內容必須一致，目前時間與亂數常造成不一致。", "renderm component", ""],
+["renderm", "web", "CSR、SSR 與 SSG", "Rendering strategies", "在瀏覽器、伺服器或建置時產生 HTML。", "CSR 互動方便，SSR 適合即時資料與搜尋引擎，SSG 最快但內容固定。", "後台用 CSR，部落格用 SSG。", "同一個網站可以依頁面混用，不必只選一種。", "hydrate cdnt", ""],
+["responsive", "web", "響應式設計與斷點", "Responsive design, breakpoint", "同一個頁面依螢幕寬度調整版面。", "用媒體查詢與彈性版面，在某些寬度切換排列。", "@media (min-width: 768px)。", "斷點應依內容決定，不必對應特定手機型號。", "ppi a11yt", ""],
+["bundle", "web", "打包與 Tree shaking", "Bundling, tree shaking", "把許多檔案合併，並移除沒用到的程式。", "依靜態的 import 分析哪些匯出被使用。", "Vite、webpack、Rollup。", "有副作用的模組或 CommonJS 寫法，常常無法移除。", "codesplit transpile", ""],
+["codesplit", "web", "程式碼分割與延遲載入", "Code splitting, lazy loading", "需要時才下載那一部分。", "依路由或元件切成多個檔案，減少第一次載入的大小。", "import()、圖片的 loading=\"lazy\"。", "首屏最重要的圖片不要延遲載入，會讓畫面更慢出現。", "bundle webvital", ""],
+["transpile", "web", "轉譯與 Polyfill", "Transpile, polyfill", "把新語法轉成舊語法，並補上缺少的功能。", "轉譯處理語法，Polyfill 用程式補上瀏覽器沒有的 API。", "TypeScript、Babel。", "轉譯不會自動補 API，兩者要分開處理。", "compiler bundle", ""],
+["cookiest", "web", "Cookie 與 Local Storage", "Cookie, localStorage", "在瀏覽器保存資料的兩種方式。", "Cookie 會隨請求自動送出，Local Storage 只有 JavaScript 能讀寫，容量約 5 MB。", "登入狀態、深色模式設定。", "登入憑證放在 Local Storage，遇到 XSS 時會直接被讀走。", "sessiont xss", "mdncookie"],
+["cors", "web", "同源政策與 CORS", "Same-origin policy, CORS", "瀏覽器限制網頁讀取其他來源的資料，由對方伺服器決定是否開放。", "協定、網域與連接埠都相同才算同源。某些請求會先送出 OPTIONS 詢問。", "blocked by CORS policy。", "它只限制瀏覽器，不能當作 API 的權限檢查。要改的是伺服器，不是前端。", "csrf restapi", "mdncors"],
+["webvital", "web", "Core Web Vitals", "LCP, INP, CLS", "Google 用來衡量網頁體驗的三個指標。", "LCP 看主要內容多快出現，INP 看互動反應，CLS 看版面是否跳動。", "良好標準：LCP 2.5 秒、INP 200 毫秒、CLS 0.1 以內。", "本機測試分數和真實使用者的數據不同，要以實際數據為主。", "reflow codesplit", "webvitals"],
+["a11yt", "web", "無障礙與 ARIA", "Accessibility, a11y", "讓所有人，包括使用螢幕報讀器與鍵盤的人，都能使用。", "優先使用正確的 HTML 元素，不足時才用 ARIA 補充。", "按鈕、表單標籤、替代文字、對比。", "用 div 做按鈕再加 role，仍要自己處理鍵盤操作，直接用 button 更好。", "responsive", ""],
+["pwat", "web", "PWA 與 Service Worker", "Progressive web app", "能安裝、離線使用的網頁。", "Service Worker 在背景攔截請求，決定使用快取或網路。", "可以加到主畫面的網站。", "快取策略設錯會讓使用者一直看到舊版。", "httpcache", ""],
+/* 後端與 API */
+["apiw", "apis", "API", "Application programming interface", "程式之間約定好的使用方式。", "提供者規定輸入與輸出，使用者不需要知道內部怎麼做。", "天氣 API、作業系統 API、函式庫的公開函式。", "API 不一定是網路服務，呼叫函式庫也是使用 API。", "restapi sdkt abi", ""],
+["sdkt", "apis", "SDK、函式庫與框架", "SDK, library, framework", "三種可以拿來用的程式。", "函式庫由你呼叫，框架則由它呼叫你的程式。SDK 是包含函式庫、工具與文件的整組套件。", "Lodash 是函式庫，Django 是框架，Android SDK。", "差別在誰控制流程，稱為控制反轉。", "apiw frameworkt", ""],
+["frameworkt", "apis", "控制反轉", "Inversion of control", "由框架決定何時執行你的程式。", "你註冊路由或元件，框架在適當時機呼叫。", "Spring、NestJS、React。", "依賴注入是控制反轉的一種作法，兩個詞不完全相同。", "di sdkt", ""],
+["restapi", "apis", "REST", "Representational state transfer", "用網址表示資源，用 HTTP 方法表示動作。", "GET 讀取、POST 新增、PUT 取代、PATCH 部分更新、DELETE 刪除。", "GET /users/42。", "網址應該是名詞，/getUser 這種寫法不是 REST 的風格。", "httpstatus idempotent graphqlt", ""],
+["httpstatus", "apis", "HTTP 狀態碼", "HTTP status codes", "三位數字，表示請求的結果。", "2 開頭成功，3 開頭轉址，4 開頭是用戶端問題，5 開頭是伺服器問題。", "404 找不到，500 伺服器錯誤。", "401 是還沒登入或憑證無效，403 是知道你是誰但沒有權限。", "restapi", "mdnstatus"],
+["idempotent", "apis", "冪等", "Idempotency", "同一個操作做一次與做多次，結果相同。", "用戶端附上唯一的冪等鍵，伺服器遇到重複的就回傳第一次的結果。", "付款請求逾時後重試。", "冪等不代表每次回應都一樣，重複刪除可能先回 204 再回 404，資源狀態仍相同。", "restapi retry debounce", ""],
+["serial", "apis", "序列化與 JSON", "Serialization, JSON", "把記憶體中的資料變成可以傳送或保存的格式。", "接收端再反序列化還原。JSON 易讀，Protocol Buffers 較小較快。", "JSON.stringify。", "JSON 沒有日期型別，太大的整數在 JavaScript 也會失去精確度。", "encoding dto grpct", ""],
+["graphqlt", "apis", "GraphQL", "GraphQL", "由用戶端指定要哪些欄位的查詢語言。", "通常只有一個端點，依綱要驗證查詢。", "一次取得使用者與他的文章標題。", "可能造成大量資料庫查詢，也要限制查詢的深度與成本。", "restapi nplus1", "graphql"],
+["grpct", "apis", "RPC 與 gRPC", "Remote procedure call", "像呼叫本機函式一樣呼叫遠端服務。", "gRPC 用 Protocol Buffers 定義介面，走 HTTP/2，並支援串流。", "微服務之間的內部通訊。", "瀏覽器不能直接使用完整的 gRPC，需要 gRPC-Web 或閘道轉換。", "serial microsvc", "grpc"],
+["websock", "apis", "WebSocket 與 SSE", "WebSocket, server-sent events", "讓伺服器主動送資料給瀏覽器。", "WebSocket 雙向傳送，SSE 只有伺服器到瀏覽器，但會自動重連。", "聊天室用 WebSocket，AI 逐字輸出常用 SSE。", "這裡的輪詢是定時詢問伺服器，資料更新很慢時反而最簡單。", "pubsub webhook poll", ""],
+["webhook", "apis", "Webhook", "Webhook", "事件發生時，對方主動呼叫你的網址。", "你提供網址，對方送出 POST。收到後要驗證簽章、快速回應，並處理重複的通知。", "付款完成通知、GitHub 事件。", "和一般 API 方向相反，是對方呼叫你。", "idempotent restapi", ""],
+["middleware", "apis", "中介軟體", "Middleware", "在請求與主要處理之間執行的共用步驟。", "依序執行登入檢查、紀錄、壓縮等工作。", "Express 與 Django 的 middleware。", "順序很重要，例如解析內容要在驗證內容之前。", "frameworkt ratelimit", ""],
+["pagination", "apis", "分頁與游標", "Pagination, cursor", "把大量資料分批取得。", "偏移分頁用頁碼，游標分頁用上一批最後一筆的位置。", "?page=3 或 ?cursor=abc。", "偏移分頁越後面越慢，資料新增時也會重複或漏掉。", "dbindex restapi", ""],
+["ratelimit", "apis", "速率限制", "Rate limiting", "限制一段時間內的請求次數。", "超過時回傳 429，並可用 Retry-After 告訴對方多久後再試。", "每分鐘 60 次。", "多臺伺服器要共用計數，否則實際上限會變成倍數。", "httpstatus retry", ""],
+["openapit", "apis", "OpenAPI 與 Swagger", "OpenAPI Specification", "描述 REST API 的標準格式。", "一份檔案可以產生文件、用戶端程式與測試。", "openapi.yaml、Swagger UI。", "OpenAPI 是規格，Swagger 是使用這份規格的一組工具。", "restapi", "openapi"],
+/* 資料庫 */
+["sqlnosql", "dbs", "關聯式與 NoSQL", "SQL, NoSQL", "用固定欄位的表格，或較彈性的文件、鍵值等形式。", "關聯式重視關係與交易，NoSQL 依特定存取方式設計。", "PostgreSQL、MySQL；MongoDB、Redis。", "NoSQL 不等於比較快，也不代表不必設計結構。", "keys acid", ""],
+["keys", "dbs", "主鍵與外鍵", "Primary key, foreign key", "主鍵辨識每一列，外鍵指向另一張表的主鍵。", "外鍵限制可以防止出現指向不存在資料的紀錄。", "orders.user_id 指向 users.id。", "外鍵不一定會自動建立索引，PostgreSQL 就不會。", "joint dbindex uuidt", ""],
+["uuidt", "dbs", "UUID 與自動編號", "UUID, auto increment", "產生主鍵的兩種方式。", "自動編號簡短有序，UUID 可以在任何地方產生而不重複。UUIDv7 依時間排序，對索引較友善。", "/orders/1024 與 /orders/018f…。", "使用 UUID 不能取代權限檢查，網址猜不到不代表安全。", "keys", ""],
+["joint", "dbs", "JOIN", "Join", "依關係把兩張表的資料合在一起。", "INNER JOIN 只留下兩邊都有的，LEFT JOIN 保留左邊全部。", "查詢訂單與顧客名稱。", "在 WHERE 篩選右表欄位，常會讓 LEFT JOIN 變得像 INNER JOIN。", "keys nplus1", ""],
+["dbindex", "dbs", "索引", "Database index", "像書後的索引，不必掃過整張表。", "多數使用 B 樹，讓查找與範圍查詢變快，代價是寫入變慢並占用空間。", "CREATE INDEX。", "複合索引有順序。(a, b) 的索引對只查 b 的條件幫助有限。", "btree explainq", "pgidx"],
+["btree", "dbs", "B 樹與 LSM 樹", "B-tree, LSM tree", "資料庫在磁碟上組織資料的兩種方式。", "B 樹讀取穩定，LSM 樹先寫記憶體再合併，寫入較快。", "PostgreSQL 用 B 樹，RocksDB 用 LSM 樹。", "B 樹不是二元樹，每個節點可以有數百個子節點。", "tree dbindex", ""],
+["explainq", "dbs", "執行計畫", "Query plan, EXPLAIN", "資料庫打算怎麼執行這個查詢。", "顯示使用哪個索引、讀取幾列與預估成本。", "EXPLAIN ANALYZE SELECT …。", "全表掃描不一定不好，資料少或要取大部分資料時它最快。ANALYZE 會真的執行查詢。", "dbindex nplus1", "pgexp"],
+["dbtx", "dbs", "交易", "Transaction", "一組操作全部成功，或全部取消。", "COMMIT 確認，ROLLBACK 取消。", "轉帳時扣款與入帳必須一起成功。", "交易中不要呼叫外部 API，等待時會一直占用鎖與連線。", "acid isolation deadlock", "pgtx"],
+["acid", "dbs", "ACID", "Atomicity, consistency, isolation, durability", "可靠交易的四個性質。", "不可分割、符合限制、互不干擾、確認後不會遺失。", "多數關聯式資料庫。", "這裡的一致性指符合資料限制，和 CAP 的一致性意思不同。", "dbtx capth", ""],
+["isolation", "dbs", "隔離等級", "Isolation level", "同時進行的交易能看到彼此多少。", "等級越高越安全，等待或重試也越多。", "Read Committed、Serializable。", "預設等級通常不是最高，讀取後再更新時可能遺失更新。", "dbtx racecond", "pgtx"],
+["normalize", "dbs", "正規化與反正規化", "Normalization", "避免重複存放，或刻意重複以加快讀取。", "正規化讓一件事實只存在一個地方，反正規化用空間換速度。", "把地址拆成另一張表。", "訂單要保存當時的價格，這是歷史事實，不算不良的重複。", "joint cachepat", ""],
+["orm", "dbs", "ORM", "Object-relational mapping", "用物件操作資料庫，由工具產生 SQL。", "把資料表對應到類別，並處理型別與關聯。", "Prisma、Hibernate、Django ORM。", "仍要看懂產生的 SQL，否則很容易寫出很慢的查詢。", "nplus1 migration", ""],
+["nplus1", "dbs", "N+1 查詢", "N+1 query problem", "先查一次清單，再為每一筆各查一次。", "100 筆文章變成 101 次查詢。用 JOIN 或批次載入可以減少到一兩次。", "列表頁顯示每篇文章的作者。", "本機資料少時看不出來，要在開發環境記錄查詢次數。", "orm joint", ""],
+["migration", "dbs", "資料庫遷移", "Schema migration", "用有順序的檔案記錄結構變更。", "每個環境依序執行，保持結構一致。", "Prisma Migrate、Flyway、Alembic。", "刪除欄位要分階段：先停止使用，確認後再刪除，否則舊版程式會壞掉。", "orm bluegreen", ""],
+["shard", "dbs", "複寫與分片", "Replication, sharding", "複寫把同一份資料存多份，分片把資料切成多份。", "複寫提高可用性與讀取量，分片提高總容量與寫入量。", "主從架構、依使用者編號分片。", "複本可能落後，剛寫入就去讀複本會看到舊資料。複寫也不是備份。", "capth consistency", ""],
+/* 軟體架構 */
+["monolith", "soft", "單體式架構", "Monolith", "整個系統打包成一個程式部署。", "內部用函式呼叫，交易與除錯都簡單。", "多數新產品的第一個版本。", "單體不代表混亂，模組化單體可以有清楚的邊界。", "microsvc layered", ""],
+["microsvc", "soft", "微服務", "Microservices", "拆成多個能各自部署的小服務。", "每個服務有自己的資料，透過網路溝通。", "大型電商的訂單、庫存、付款服務。", "主要解決團隊與部署的規模問題，小團隊採用通常只會增加成本。", "monolith grpct tracing", ""],
+["layered", "soft", "分層架構與 MVC", "Layered architecture, MVC", "依責任把程式分成幾層。", "畫面、商業規則、資料存取各自獨立，依賴只往一個方向。", "Controller、Service、Repository。", "每層只是把資料原樣往下傳，代表分層過多。", "monolith dip coupling", ""],
+["coupling", "soft", "耦合與內聚", "Coupling, cohesion", "模組之間牽連多深，以及內部是否專注。", "好的設計是低耦合、高內聚：改一個地方不會影響一堆地方。", "改一個欄位要修改十個檔案，代表耦合太高。", "完全沒有耦合就無法合作，目標是讓依賴少而清楚。", "encaps solid", ""],
+["solid", "soft", "SOLID 原則", "SOLID principles", "五個讓物件導向程式容易修改的原則。", "單一職責、開放封閉、里氏替換、介面隔離、依賴反轉。", "程式碼審查與面試。", "它是判斷的參考，為了符合原則而拆出大量小類別，反而更難讀。", "coupling dip", ""],
+["dip", "soft", "依賴反轉", "Dependency inversion", "核心規則不直接依賴資料庫或框架，雙方都依賴介面。", "介面放在核心這一側，外部實作它。", "乾淨架構、六角形架構。", "依賴反轉是設計原則，依賴注入是實作方法。", "di interface", ""],
+["di", "soft", "依賴注入", "Dependency injection", "需要的東西由外面給，不在裡面自己建立。", "透過建構式傳入，測試時就能換成假的。", "Spring、Angular、NestJS。", "不需要容器或框架，直接傳參數也是依賴注入。", "dip mockt frameworkt", ""],
+["designp", "soft", "設計模式", "Design patterns", "常見問題的常見解法，並有共同的名稱。", "例如觀察者、策略、工廠。", "更多說明在本站的設計模式圖鑑。", "先有問題才用模式，不要為了使用模式而找問題。", "solid statem", ""],
+["statem", "soft", "狀態機", "State machine", "列出所有狀態，以及哪些事件能切換。", "不在清單中的切換一律拒絕。", "訂單流程、播放器、登入流程。", "狀態很多時，把它們寫成表格會比多層 if 清楚。", "enumt", ""],
+["eventdriven", "soft", "事件驅動", "Event-driven architecture", "發生事情後發出事件，由其他部分各自反應。", "發送者不必等待，也不必知道誰會處理。", "下單後寄信、扣庫存、更新報表。", "流程分散在各處，除錯較難，也要處理重複與順序不同的事件。", "pubsub msgqueue consistency", ""],
+["msgqueue", "soft", "訊息佇列", "Message queue", "先把工作放進佇列，由背景程式慢慢處理。", "處理完才確認，失敗則重試，多次失敗的放進死信佇列。", "RabbitMQ、SQS、BullMQ。", "多數佇列保證至少送達一次，因此處理程式要能承受重複。", "idempotent eventdriven pubsub", ""],
+["cachepat", "soft", "快取策略", "Caching strategies", "把常用結果放在較快的地方。", "旁路快取先查快取，沒有再查資料庫並寫回，並設定過期時間。", "Redis、瀏覽器快取。", "最難的是何時失效。快取同時過期會讓大量請求一起衝向資料庫。", "httpcache cache", ""],
+["capth", "soft", "CAP 定理", "CAP theorem", "網路分區時，一致性與可用性只能選一個。", "選一致性就拒絕部分請求，選可用性就可能回傳舊資料。", "選擇分散式資料庫時。", "不是三選二。分區無法避免，沒有分區時兩者可以兼顧。", "consistency shard", ""],
+["consistency", "soft", "最終一致性", "Eventual consistency", "各處的資料會暫時不同，停止更新後終會相同。", "更新以非同步方式傳到其他副本。", "按讚數、搜尋索引、DNS。", "最終可能是幾毫秒，也可能是幾分鐘，畫面要能處理這段落差。", "capth shard saga", ""],
+["saga", "soft", "Saga 與補償", "Saga pattern", "把跨服務的交易拆成多步，失敗時執行反向動作。", "例如訂房成功但付款失敗，就取消訂房。", "旅遊訂購、跨服務下單。", "補償不是復原，信寄出去就收不回來，只能再寄更正。", "consistency dbtx microsvc", ""],
+["scaleud", "soft", "垂直與水平擴展", "Scale up, scale out", "換更大的機器，或增加更多機器。", "水平擴展需要服務不保存狀態，並由負載平衡器分配。", "從 1 臺增加到 10 臺伺服器。", "加機器不能解決資料庫瓶頸，可能讓它更嚴重。", "loadbal threadpool", ""],
+["techdebt", "soft", "技術債與重構", "Technical debt, refactoring", "為了趕時間留下的代價，以及在不改變行為下改善程式。", "重構前先有測試，再用小步驟修改。", "「之後再改」的暫時作法。", "重寫不是重構。重構期間不應同時增加新功能。", "coupling codereview unittest", ""],
+/* 版本控制與協作 */
+["repo", "vcs", "儲存庫、提交與暫存區", "Repository, commit, staging area", "保存專案歷史的地方，以及每一次的紀錄。", "修改先放進暫存區，再成為一個提交。", "git add、git commit。", "Git 是工具，GitHub 是放置儲存庫的網站。", "branch mergereb", "progit"],
+["branch", "vcs", "分支", "Branch", "從同一點分出去，互不影響地開發。", "分支只是指向某個提交的標籤，建立幾乎不花時間。", "main、feature/login。", "分支存活越久越難合併，盡量在幾天內完成。", "repo pullreq mergereb", "progit"],
+["mergereb", "vcs", "合併與變基", "Merge, rebase", "把兩條歷史合在一起的兩種方式。", "合併保留分岔並增加合併提交，變基把提交重新接到新的起點。", "git merge、git rebase。", "已經分享給別人的分支不要變基，會改寫歷史。", "branch conflict", "progit"],
+["conflict", "vcs", "合併衝突", "Merge conflict", "兩邊改了同一個地方，工具無法決定。", "檔案中會出現 <<<<<<< 標記，要人工選擇後再提交。", "多人同時修改同一個設定檔。", "沒有衝突不代表沒問題，兩邊邏輯可能互相矛盾，仍要跑測試。", "mergereb", "progit"],
+["pullreq", "vcs", "Pull Request", "PR, merge request", "請別人檢查並合併你的分支。", "包含差異、說明、討論與自動檢查結果。GitLab 稱為 Merge Request。", "GitHub 的 Pull requests 分頁。", "它不是 git pull。前者是平臺的審查流程，後者是下載並合併遠端變更。", "codereview branch cicd", "ghflow"],
+["codereview", "vcs", "程式碼審查", "Code review", "由另一位開發者在合併前檢查。", "先看設計與正確性，再看可讀性。格式交給工具。", "LGTM 表示看起來沒問題。", "一次幾百行以上時很難看仔細，拆小比催人更有效。", "pullreq lintfmt", ""],
+["semvert", "vcs", "語意化版本", "Semantic versioning", "用主版號、次版號、修訂號表示變更程度。", "破壞相容升主版號，新增功能升次版號，修正錯誤升修訂號。", "2.4.1。^2.4.1 允許更新到 3.0.0 之前。", "0 開頭的版本隨時可能有破壞性變更。", "lockf changelogt", "semver"],
+["lockf", "vcs", "相依與鎖定檔", "Dependency, lockfile", "記錄實際安裝的每個套件版本。", "讓每個人與伺服器都裝到相同版本。", "package-lock.json、poetry.lock。", "應用程式的鎖定檔要提交，不要手動編輯。", "semvert supplychain", ""],
+["changelogt", "vcs", "標籤與發行", "Tag, release, changelog", "替某個提交取一個固定的版本名稱。", "發行附上說明與可下載的檔案。", "v3.14.0。", "分支會移動，標籤不應該再移動。", "semvert repo", ""],
+["gitignore", "vcs", ".gitignore", ".gitignore", "列出不要納入版本控制的檔案。", "常見的有相依資料夾、建置結果與含有金鑰的設定。", "node_modules/、.env。", "已經提交過的檔案不會因此消失。金鑰外洩時要立刻撤銷，只刪檔案沒有用。", "envvar repo", ""],
+["monorepo", "vcs", "Monorepo", "Monorepo, polyrepo", "把多個專案放在同一個儲存庫。", "共用程式可以一次修改，但需要工具只建置受影響的部分。", "Turborepo、Nx、Bazel。", "和單體式架構不同，Monorepo 可以放很多獨立部署的服務。", "monolith repo", ""],
+["agile", "vcs", "敏捷、Scrum 與看板", "Agile, Scrum, Kanban", "以短週期交付並依回饋調整。", "Scrum 用固定長度的衝刺，看板限制同時進行的工作數量。", "站立會議、待辦清單、回顧。", "每天開站立會議不等於敏捷，重點是能否依回饋改變方向。", "mvp", ""],
+["mvp", "vcs", "MVP", "Minimum viable product", "用最少的功能驗證想法。", "先確認有人需要，再投入更多開發。", "只有一種付款方式的第一版。", "最小不代表品質差，做到的部分仍要能用。和架構的 MVP 模式也不同。", "agile", ""],
+/* 測試與除錯 */
+["unittest", "tst", "單元、整合與 E2E 測試", "Unit, integration, end-to-end tests", "依範圍大小分成三種測試。", "單元測試快而多，整合測試檢查元件合作，E2E 模擬真實使用者。", "Vitest、pytest、Playwright。", "只有 E2E 會很慢且難以定位問題，只有單元測試則可能漏掉串接錯誤。", "mockt coverage", "fowler"],
+["tdd", "tst", "TDD", "Test-driven development", "先寫會失敗的測試，再寫剛好能通過的程式。", "紅燈、綠燈、重構，一小步一小步循環。", "修錯時先寫出能重現問題的測試。", "它是設計與回饋的方法，不是追求覆蓋率。", "unittest techdebt", ""],
+["mockt", "tst", "Mock 與 Stub", "Test doubles", "測試時代替真實元件的假物件。", "Stub 回傳固定答案，Mock 還會檢查有沒有被正確呼叫。", "假的付款服務、假的時間。", "假物件太多時，測試只證明了假設，真實服務改變也不會失敗。", "unittest di", ""],
+["coverage", "tst", "測試覆蓋率", "Code coverage", "測試執行到多少比例的程式。", "可以依行、分支或函式計算。", "CI 顯示 82%。", "執行過不代表檢查過。沒有斷言的測試也能得到 100%。", "unittest", ""],
+["regression", "tst", "迴歸測試與冒煙測試", "Regression test, smoke test", "確認舊功能沒壞，以及快速確認基本功能能用。", "每次修錯都留下一個測試，避免再次發生。", "部署後先檢查首頁與登入。", "機器學習中的迴歸是預測數值，和這裡無關。", "unittest cicd", ""],
+["flaky", "tst", "不穩定測試", "Flaky test", "程式沒變，結果卻時好時壞。", "常見原因是時間、順序、網路與共用資料。", "重跑一次就通過。", "一直重跑會讓團隊習慣忽略失敗，應儘快修好或隔離並追蹤。", "racecond unittest", ""],
+["lintfmt", "tst", "Linter 與 Formatter", "Linter, formatter", "找出可疑寫法，以及統一格式。", "在編輯器與 CI 自動執行，不需要人工爭論。", "ESLint、Ruff、Prettier。", "通過檢查只代表沒有常見問題，不代表邏輯正確。", "parsing codereview", ""],
+["breakpoint", "tst", "中斷點與除錯器", "Breakpoint, debugger", "讓程式停在某一行，查看當時的變數。", "可以逐行執行，也可以設定條件才停下。", "瀏覽器開發者工具、VS Code。", "和響應式設計的斷點英文相同，意思不同。", "stacktrace callstack", ""],
+["stacktrace", "tst", "堆疊追蹤", "Stack trace", "錯誤發生時，一路呼叫過來的函式清單。", "先找第一個屬於自己程式的檔案與行號。", "Traceback、at foo (app.js:12)。", "錯誤出現的位置不一定是原因，不正確的資料可能來自更早的地方。", "exception callstack sourcemap", ""],
+["sourcemap", "tst", "Source map", "Source map", "把壓縮後的程式對應回原始碼。", "讓瀏覽器與錯誤追蹤工具顯示原本的行號。", "app.js.map。", "公開 source map 會讓人看到原始碼，可以只上傳到錯誤追蹤服務。", "bundle stacktrace", ""],
+["bisect", "tst", "Git bisect", "Git bisect", "用二分法找出哪一次提交造成錯誤。", "標記一個好的與一個壞的版本，逐次測試中間點。", "git bisect start。", "需要每個提交都能建置，因此提交應該小而完整。", "binsearch repo", "progit"],
+["rubber", "tst", "最小重現範例", "Minimal reproducible example", "能讓別人看到同樣錯誤的最少程式。", "逐步刪除無關部分，直到剩下必要內容。", "回報錯誤或在論壇提問時。", "縮小的過程常常自己就找到原因。記得移除金鑰與個資。", "breakpoint", ""],
+/* 部署與維運 */
+["cicd", "ops", "CI/CD", "Continuous integration and delivery", "每次提交自動建置與測試，並自動準備上線。", "持續交付隨時可以上線但由人決定，持續部署則自動上線。", "GitHub Actions、GitLab CI。", "有設定管線不等於持續整合，還要經常合併到主分支。", "pullreq artifact bluegreen", ""],
+["artifact", "ops", "建置與產物", "Build, artifact", "把原始碼變成可以部署的檔案。", "同一份產物依序送到測試與正式環境，只換設定。", "JAR、Docker 映像檔、dist 資料夾。", "每個環境重新建置，可能得到不同的結果。", "cicd envvar", ""],
+["envs", "ops", "開發、測試與正式環境", "Development, staging, production", "同一個系統的不同執行地點。", "預備環境盡量和正式環境相同，用來做最後確認。", "dev、staging、prod。", "不要把正式的個人資料直接複製到測試環境。", "envvar cicd", ""],
+["envvar", "ops", "環境變數與機密", "Environment variable, secret", "把設定放在程式外面。", "同一份程式依環境讀取不同的資料庫位址與金鑰。", "DATABASE_URL、.env 檔。", "前端建置時寫入的變數，所有使用者都看得到，不能放機密。", "gitignore envs", "twelve"],
+["containerd", "ops", "映像檔與容器", "Image, container", "映像檔是打包好的範本，容器是執行中的實體。", "映像檔分層保存，包含程式與需要的系統檔案。", "Dockerfile、docker run。", "容器內的檔案預設會隨容器刪除，要保留的資料放在磁碟區。", "virt k8st", "docker"],
+["k8st", "ops", "Kubernetes 與 Pod", "Kubernetes", "自動部署、擴展與修復容器的平臺。", "你宣告想要的狀態，它持續調整到符合。Pod 是最小的部署單位。", "kubectl apply。", "少量服務使用託管平臺通常更省事。", "containerd iac", "k8s"],
+["iac", "ops", "基礎設施即程式碼", "Infrastructure as code", "用檔案描述伺服器與網路，並納入版本控制。", "先看變更計畫再套用，可以重複建立相同環境。", "Terraform、Pulumi。", "手動改過雲端設定後，會和檔案不一致，稱為漂移。", "k8st repo", ""],
+["serverlesst", "ops", "Serverless 與冷啟動", "Serverless, cold start", "不必管理伺服器，依使用量執行與計費。", "閒置後第一次呼叫要先準備環境，所以較慢，稱為冷啟動。", "AWS Lambda、Cloudflare Workers。", "仍然有伺服器，只是由平臺管理。長時間執行的工作不一定適合。", "containerd latency", ""],
+["bluegreen", "ops", "藍綠、金絲雀與滾動部署", "Blue-green, canary, rolling", "降低上線風險的三種方式。", "藍綠準備兩套並切換，金絲雀先給少數人，滾動則逐臺更換。", "先給 5% 使用者。", "新舊版本會同時存在，資料庫變更必須兩邊都相容。", "rollback featflag migration", ""],
+["featflag", "ops", "功能開關", "Feature flag", "不重新部署就能開啟或關閉功能。", "依使用者、比例或環境決定。", "先給內部員工使用新介面。", "用完要刪除，否則條件組合會越來越難測試。", "bluegreen", ""],
+["rollback", "ops", "回滾", "Rollback", "出問題時回到上一個正常版本。", "保留舊產物，切換回去通常比趕著修正快。", "部署後錯誤率上升。", "資料庫變更不一定能回滾，要事先設計。", "bluegreen migration", ""],
+["loadbal", "ops", "負載平衡與反向代理", "Load balancer, reverse proxy", "站在伺服器前面，接收並分配請求。", "依輪流或連線數分配，並移除不健康的機器。", "Nginx、雲端負載平衡器。", "正向代理代表使用者，反向代理代表伺服器。", "scaleud healthc", ""],
+["healthc", "ops", "健康檢查", "Health check, liveness, readiness", "定期確認服務是否正常。", "存活檢查失敗會重新啟動，就緒檢查失敗則暫時不送流量。", "GET /healthz。", "把資料庫放進存活檢查，資料庫故障時所有服務會一起重啟。", "loadbal k8st", ""],
+["cdnt", "ops", "CDN", "Content delivery network", "把檔案放在離使用者較近的節點。", "第一次向來源取得，之後由節點直接回應。", "圖片、JavaScript、影片。", "檔名加上內容雜湊，才能放心設定很長的快取時間。", "httpcache latency", ""],
+["httpcache", "ops", "HTTP 快取", "Cache-Control, ETag", "用標頭告訴瀏覽器與 CDN 能保存多久。", "過期後用 ETag 詢問，沒有變更就回傳 304。", "Cache-Control: max-age=31536000。", "no-cache 是使用前要先確認，完全不保存要用 no-store。", "cdnt cachepat", "mdncache"],
+["loglevel", "ops", "日誌與等級", "Logging, log level", "記錄程式發生的事，並區分重要程度。", "DEBUG、INFO、WARN、ERROR。結構化日誌以欄位保存，方便搜尋。", "JSON 格式的紀錄。", "不要記錄密碼、權杖與完整卡號。", "tracing observ", ""],
+["observ", "ops", "可觀測性", "Observability", "從外部資料推斷系統內部發生什麼事。", "常用日誌、指標與追蹤三種資料。", "Grafana、OpenTelemetry。", "監控回答已知的問題，可觀測性幫助調查沒預料到的問題。", "loglevel tracing slo", "otel"],
+["tracing", "ops", "分散式追蹤", "Distributed tracing", "記錄一個請求經過哪些服務、各花多久。", "每個請求有一個追蹤編號，隨呼叫傳給下一個服務。", "Jaeger、Tempo。", "漏傳編號時鏈條就會中斷，佇列也要一起傳遞。", "observ microsvc", "otel"],
+["slo", "ops", "SLI、SLO 與 SLA", "Service level indicator, objective, agreement", "量測值、內部目標與對外承諾。", "99.9% 的月可用性約允許 43 分鐘中斷，剩下的額度稱為錯誤預算。", "雲端服務的賠償條款是 SLA。", "目標不是越高越好，每多一個 9 成本都大幅增加。", "observ p99", "sre"],
+["p99", "ops", "P95 與 P99", "Percentile latency", "99% 的請求都比這個時間快。", "把所有時間由小到大排列，取第 99% 的位置。", "P99 為 800 毫秒。", "不能把各臺機器的 P99 平均，要用原始分布重新計算。", "latency low1 slo", ""],
+["retry", "ops", "重試、退避與熔斷", "Retry, backoff, circuit breaker", "處理暫時失敗的方法。", "每次重試等更久並加上隨機時間。連續失敗時熔斷，暫停呼叫。", "呼叫外部付款服務。", "不冪等的操作不能直接重試。每一層都重試會讓流量成倍增加。", "idempotent ratelimit", ""],
+/* 帳號與資安 */
+["authnz", "sect", "認證與授權", "Authentication, authorization", "先確認你是誰，再確認你能做什麼。", "認證通常在入口處理，授權必須在每次存取資料時檢查。", "登入是認證，管理員權限是授權。", "登入後沒有檢查資料的擁有者，是最常見的嚴重漏洞之一。", "sessiont rbac oauthl", "owasp"],
+["sessiont", "sect", "Session 與 JWT", "Session, JSON Web Token", "記住使用者已登入的兩種方式。", "Session 把資料放在伺服器，瀏覽器只保存編號。JWT 把資料簽章後交給用戶端。", "登入後的 Cookie、Authorization 標頭。", "JWT 的內容只是編碼，任何人都能讀。它發出後也很難立即撤銷，因此期限要短。", "cookiest authnz", "owasp"],
+["oauthl", "sect", "OAuth 2.0 與 OIDC", "OAuth 2.0, OpenID Connect", "OAuth 讓使用者授權程式存取資料，OIDC 在上面加入登入。", "使用者在原本的網站同意，程式取得權杖，看不到密碼。", "使用 Google 登入。", "OAuth 本身是授權，不是登入協定，要登入應使用 OIDC。", "authnz sso", "oauth"],
+["sso", "sect", "SSO", "Single sign-on", "登入一次就能使用多個系統。", "由身分提供者負責登入，各系統信任它的結果。", "公司帳號、SAML 與 OIDC。", "員工離職時也只要停用一個帳號，但該帳號被盜的影響也更大。", "oauthl mfa", ""],
+["mfa", "sect", "多因素驗證與通行金鑰", "MFA, passkey", "除了密碼，再加上手機、金鑰或生物辨識。", "通行金鑰用公開金鑰取代密碼，並綁定網域，因此能抵抗釣魚。", "驗證器 App、指紋、安全金鑰。", "簡訊驗證碼比沒有好，但可能被攔截或騙走。", "authnz publickey", "passkey"],
+["rbac", "sect", "RBAC 與最小權限", "Role-based access control", "把權限給角色，再把角色給人。", "只給完成工作所需的權限，並定期檢查。", "檢視者、編輯者、管理員。", "只在前端隱藏按鈕不是權限控制，伺服器一定要檢查。", "authnz", "owasp"],
+["pwhash", "sect", "密碼雜湊與加鹽", "Password hashing, salt", "不保存密碼本身，只保存很難反推的結果。", "每個密碼加上不同的隨機鹽，並使用刻意很慢的演算法。", "Argon2id、bcrypt。", "SHA-256 太快，不適合單獨用來保存密碼。", "hashing", "owasp"],
+["publickey", "sect", "對稱與非對稱加密", "Symmetric, asymmetric encryption", "加密與解密用同一把鑰匙，或用一對鑰匙。", "對稱加密很快，非對稱加密用來交換金鑰與簽章。", "AES；RSA 與橢圓曲線。", "Base64 是編碼，不是加密，任何人都能還原。", "tlst hashing", ""],
+["tlst", "sect", "HTTPS 與 TLS", "HTTPS, TLS", "在傳輸途中加密，並確認伺服器身分。", "連線時驗證憑證並協商金鑰，之後用對稱加密。", "網址列的鎖頭、Let's Encrypt。", "有 HTTPS 只表示連線安全，不代表網站可信。", "publickey", ""],
+["xss", "sect", "XSS", "Cross-site scripting", "攻擊者讓惡意程式在別人的瀏覽器執行。", "沒有處理就把使用者輸入放進頁面。輸出時依位置編碼，並用 CSP 作第二層防護。", "留言中的 \u003cscript>。", "框架預設會編碼，但 innerHTML 與 dangerouslySetInnerHTML 會跳過保護。", "cookiest csp sqli", "owasp"],
+["csp", "sect", "內容安全政策", "Content Security Policy", "告訴瀏覽器只能載入哪些來源的程式。", "用回應標頭設定，可以先以只回報模式觀察。", "script-src 'self'。", "它是第二道防線，不能取代輸出編碼。", "xss", "mdncsp"],
+["csrf", "sect", "CSRF", "Cross-site request forgery", "利用瀏覽器自動帶上 Cookie，冒用已登入的身分送出請求。", "用 SameSite Cookie 與 CSRF 權杖防護。", "惡意網頁偷偷送出轉帳表單。", "CORS 擋的是讀取回應，不能完全阻止請求送出。", "cors cookiest xss", "owasp"],
+["sqli", "sect", "SQL 注入", "SQL injection", "使用者輸入被當成 SQL 執行。", "用參數化查詢把資料與指令分開。", "' OR 1=1 --。", "自己過濾引號不可靠。使用 ORM 時，直接拼接的原始 SQL 仍然危險。", "xss orm", "owasp"],
+["ssrf", "sect", "SSRF", "Server-side request forgery", "騙伺服器去存取內部網址。", "功能接受網址並由伺服器下載時，攻擊者填入內部位址。", "網址預覽、Webhook 測試。", "只檢查網域字串不夠，還要檢查解析後的 IP 與轉址。", "webhook", "owasp"],
+["promptinj", "sect", "提示注入", "Prompt injection", "外部內容中的文字，讓 AI 做出使用者沒有要求的事。", "模型難以完全分辨資料與指令，因此要限制工具權限，並讓人確認重要動作。", "網頁或郵件裡藏著給 AI 的指示。", "只在提示中寫「忽略惡意指令」並不足夠。", "raglocal rbac", "owasp"],
+["supplychain", "sect", "供應鏈攻擊與 SBOM", "Supply chain attack", "從你使用的套件或建置工具下手。", "鎖定版本、檢查來源並保存軟體物料清單，出事時才能查出誰受影響。", "名稱相似的惡意套件。", "通過弱點掃描只代表沒有已知問題。", "lockf cve", ""],
+["cve", "sect", "CVE 與零時差", "CVE, zero-day", "公開漏洞的統一編號，以及還沒有修補的漏洞。", "CVSS 以 0 到 10 表示嚴重程度。", "CVE-2021-44228。", "分數高不一定要最先處理，還要看是否真的用到、能否從外部觸及。", "supplychain", ""]
+].map(([id, c, t, en, s, how, eg, note, rel, src]) => ({ id, c, t, en, s, how, eg, note, rel: rel ? rel.split(" ") : [], src })));
+Object.assign(RM.termTab, {
+ bigo: ["資料量 1,000 與 1,000,000 時的約略步驟", ["複雜度", "n = 1,000", "n = 1,000,000", "例子"], [["O(1)", "1", "1", "雜湊表查詢"], ["O(log n)", "10", "20", "二分搜尋"], ["O(n)", "1,000", "100 萬", "逐一尋找"], ["O(n log n)", "1 萬", "2,000 萬", "排序"], ["O(n²)", "100 萬", "1 兆", "兩兩比較"]], "bigo"],
+ restapi: ["HTTP 方法", ["方法", "用途", "冪等", "常見成功狀態碼"], [["GET", "讀取", "是", "200"], ["POST", "新增或執行動作", "否", "201"], ["PUT", "整個取代", "是", "200 或 204"], ["PATCH", "部分更新", "不保證", "200"], ["DELETE", "刪除", "是", "204"]], ""],
+ httpstatus: ["常見狀態碼", ["代碼", "意思", "通常要檢查什麼"], [["200", "成功", "內容是否符合預期"], ["201", "已建立", "Location 標頭或回傳的資料"], ["301／302", "永久／暫時轉址", "新的網址"], ["304", "沒有變更", "使用快取即可"], ["400", "請求格式錯誤", "送出的內容與型別"], ["401", "未登入或憑證無效", "權杖是否過期"], ["403", "沒有權限", "角色與資料擁有者"], ["404", "找不到", "網址或編號"], ["409", "和目前狀態衝突", "重複資料或版本"], ["429", "請求太頻繁", "Retry-After"], ["500", "伺服器程式錯誤", "伺服器日誌"], ["502／504", "上游錯誤／逾時", "後面的服務"]], "mdnstatus"],
+ isolation: ["標準中各等級可能發生的現象", ["等級", "髒讀", "不可重複讀", "幻讀"], [["Read Uncommitted", "可能", "可能", "可能"], ["Read Committed", "不會", "可能", "可能"], ["Repeatable Read", "不會", "不會", "可能"], ["Serializable", "不會", "不會", "不會"]], "pgtx"],
+ semvert: ["版本怎麼增加", ["變更", "2.4.1 之後"], [["修正錯誤", "2.4.2"], ["新增相容的功能", "2.5.0"], ["破壞相容", "3.0.0"]], "semver"],
+ slo: ["可用性與允許中斷時間", ["目標", "每月（30 天）", "每年"], [["99%", "約 7.2 小時", "約 3.65 天"], ["99.9%", "約 43 分鐘", "約 8.8 小時"], ["99.99%", "約 4.3 分鐘", "約 53 分鐘"], ["99.999%", "約 26 秒", "約 5.3 分鐘"]], "sre"],
+ hashing: ["雜湊、加密與編碼", ["方式", "能還原嗎", "需要金鑰嗎", "用途"], [["雜湊", "不能", "不需要", "驗證檔案、保存密碼（要用慢速演算法）"], ["加密", "有金鑰才能", "需要", "保護傳輸與保存的內容"], ["編碼", "任何人都能", "不需要", "轉成方便傳送的格式，例如 Base64"]], ""]
+});
+RM.termCode = {
+closure: ["每次呼叫都記得同一個 n", `function counter() {
+  let n = 0;
+  return () => ++n;
+}
+const next = counter();
+next(); // 1
+next(); // 2`],
+copydeep: ["淺拷貝的內層仍然共用", `const a = { tags: ["js"] };
+const shallow = { ...a };
+const deep = structuredClone(a);
+a.tags.push("ts");
+shallow.tags; // ["js", "ts"]
+deep.tags;    // ["js"]`],
+passby: ["改內容會影響外面，換掉參數不會", `function change(list) {
+  list.push(3);   // 外面看得到
+  list = [];      // 只換掉這裡的名字
+}
+const x = [1, 2];
+change(x);
+x; // [1, 2, 3]`],
+floaterr: ["金額改用整數的分", `0.1 + 0.2 === 0.3;  // false
+(10 + 20) / 100;    // 0.3`],
+recursion: ["停止條件加上更小的問題", `const sum = a => a.length === 0 ? 0 : a[0] + sum(a.slice(1));
+sum([1, 2, 3]); // 6`],
+hofn: ["把函式交給 filter 與 map", `const prices = [120, 80, 200];
+prices.filter(p => p >= 100).map(p => p * 0.9); // [108, 180]`],
+purefn: ["左邊會改變外界，右邊不會", `let total = 0;
+const addBad = x => { total += x; };     // 有副作用
+const add = (sum, x) => sum + x;         // 純函式`],
+generic: ["T 保留了輸入與輸出的關係", `function first<T>(list: T[]): T | undefined {
+  return list[0];
+}
+const n = first([1, 2, 3]); // number | undefined`],
+enumt: ["漏掉一種狀態時編譯不過", `type State = "unpaid" | "paid" | "cancelled";
+function label(s: State): string {
+  switch (s) {
+    case "unpaid": return "未付款";
+    case "paid": return "已付款";
+    case "cancelled": return "已取消";
+  }
+}`],
+poly: ["呼叫端不必知道是哪一種圖形", `class Circle { constructor(r) { this.r = r; } area() { return Math.PI * this.r ** 2; } }
+class Square { constructor(a) { this.a = a; } area() { return this.a ** 2; } }
+[new Circle(1), new Square(2)].map(s => s.area());`],
+di: ["測試時可以傳入假的寄信服務", `class SignUp {
+  constructor(mailer) { this.mailer = mailer; }
+  async run(email) { await this.mailer.send(email, "歡迎"); }
+}
+new SignUp({ send: async () => {} }); // 測試用`],
+promise: ["同時送出兩個請求，並處理失敗", `try {
+  const [user, posts] = await Promise.all([getUser(id), getPosts(id)]);
+  show(user, posts);
+} catch (e) {
+  showError(e);
+}`],
+evloop: ["輸出順序是 1、4、3、2", `console.log(1);
+setTimeout(() => console.log(2), 0);
+Promise.resolve().then(() => console.log(3));
+console.log(4);`],
+racecond: ["兩個請求同時讀到 1，就會多賣一件", `-- 錯誤：先讀再寫
+SELECT qty FROM stock WHERE id = 7;
+UPDATE stock SET qty = 0 WHERE id = 7;
+
+-- 正確：一次完成，再檢查影響的列數
+UPDATE stock SET qty = qty - 1 WHERE id = 7 AND qty > 0;`],
+debounce: ["停止輸入 300 毫秒後才搜尋", `function debounce(fn, ms) {
+  let t;
+  return (...args) => {
+    clearTimeout(t);
+    t = setTimeout(() => fn(...args), ms);
+  };
+}
+input.oninput = debounce(search, 300);`],
+hashmap: ["計算每個字出現幾次", `const count = new Map();
+for (const c of "banana") count.set(c, (count.get(c) ?? 0) + 1);
+count.get("a"); // 3`],
+binsearch: ["每次排除一半", `function find(a, x) {
+  let l = 0, r = a.length - 1;
+  while (l <= r) {
+    const m = (l + r) >> 1;
+    if (a[m] === x) return m;
+    if (a[m] < x) l = m + 1; else r = m - 1;
+  }
+  return -1;
+}
+find([1, 3, 5, 7], 5); // 2`],
+dynprog: ["記住算過的結果", `const memo = new Map();
+function fib(n) {
+  if (n < 2) return n;
+  if (!memo.has(n)) memo.set(n, fib(n - 1) + fib(n - 2));
+  return memo.get(n);
+}
+fib(50); // 12586269025`],
+sortalg: ["數字要自己提供比較方式", `[10, 9, 1].sort();                // [1, 10, 9]
+[10, 9, 1].sort((a, b) => a - b); // [1, 9, 10]`],
+component: ["count 是狀態，label 是 props", `function Counter({ label }) {
+  const [count, setCount] = useState(0);
+  return <button onClick={() => setCount(c => c + 1)}>{label}：{count}</button>;
+}`],
+idempotent: ["同一把鑰匙重試，不會重複扣款", `POST /payments
+Idempotency-Key: 8f14e45f-ceea-4a5b-9c1d-2b6f0d3a7e10
+
+{ "orderId": 42, "amount": 1200 }`],
+joint: ["沒有訂單的使用者也會列出", `SELECT u.name, o.total
+FROM users u
+LEFT JOIN orders o ON o.user_id = u.id;`],
+dbindex: ["適合先用使用者、再用時間查詢", `CREATE INDEX idx_orders_user_time
+  ON orders (user_id, created_at DESC);`],
+dbtx: ["兩筆更新一起成功或一起取消", `BEGIN;
+UPDATE accounts SET balance = balance - 100 WHERE id = 1;
+UPDATE accounts SET balance = balance + 100 WHERE id = 2;
+COMMIT;`],
+nplus1: ["把 N 次查詢改成 1 次", `-- 每篇文章各查一次作者
+SELECT * FROM users WHERE id = 1;
+SELECT * FROM users WHERE id = 2;
+
+-- 一次取得
+SELECT * FROM users WHERE id IN (1, 2, 3);`],
+conflict: ["留下正確內容並刪除三行標記", `<<<<<<< HEAD
+timeout: 30
+=======
+timeout: 60
+>>>>>>> feature/slow-api`],
+tdd: ["先寫測試，再寫程式", `test("滿 1000 免運費", () => {
+  expect(shipping(1000)).toBe(0);
+  expect(shipping(999)).toBe(80);
+});`],
+containerd: ["先複製套件清單，才能善用分層快取", `FROM node:24-slim
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY . .
+USER node
+CMD ["node", "server.js"]`],
+retry: ["等待時間加倍，再加上隨機", `for (let i = 0; i < 4; i++) {
+  try { return await call(); }
+  catch (e) {
+    if (i === 3) throw e;
+    await sleep(2 ** i * 200 + Math.random() * 100);
+  }
+}`],
+xss: ["把輸入當成文字，而不是 HTML", `el.innerHTML = comment;   // 危險
+el.textContent = comment; // 安全`],
+sqli: ["用參數，不要拼接字串", `db.query("SELECT * FROM users WHERE email = '" + email + "'"); // 危險
+db.query("SELECT * FROM users WHERE email = $1", [email]);      // 安全`],
+authnz: ["查詢時一併確認擁有者", `const order = await db.order.findFirst({
+  where: { id: orderId, userId: session.userId },
+});
+if (!order) return notFound();`]
+};
+RM.termRead.push(
+["錯誤訊息", "TypeError: Cannot read properties of undefined (reading 'name') at Profile (app.js:12)", ["nullv", "exception", "stacktrace"]],
+["徵才條件", "熟悉 RESTful API、ORM、Docker、CI/CD，有單元測試經驗", ["restapi", "orm", "containerd", "cicd", "unittest"]],
+["程式碼審查", "這裡有 N+1，另外 callback 沒處理 race condition，先 rebase 再開 PR", ["nplus1", "hofn", "racecond", "mergereb", "pullreq"]],
+["維運對話", "金絲雀的 P99 變高，先 rollback，再看 trace", ["bluegreen", "p99", "rollback", "tracing"]]
+);
+</script>
+<script>/* data/termquiz2.js */
+/* 名詞測驗：程式開發的 12 個分類，每類 5 題，只能接在後面 */
+Object.assign(RM.termq, {
+prog: [
+["JavaScript 用 const 宣告陣列之後，仍然可以 push 新元素。原因是？", ["const 限制的是名字不能指向別的陣列，內容仍可修改", "push 會建立一個新陣列，並自動重新指定給原本的名字", "陣列屬於基本型別，因此不受到 const 的規則限制", "const 只在嚴格模式有效，一般模式會被當成 let"], 0, "想要內容也不能改，可以使用 Object.freeze 或不可變的資料結構。"],
+["函式收到物件後，把參數重新指定成新物件。呼叫端的變數會如何？", ["不變，因為被換掉的只是函式內的名字", "改變，因為物件都以參考的方式傳入", "改變，但只有第一層的屬性會被取代", "變成空值，因為原本的物件已被釋放"], 0, "修改同一個物件的內容才會影響外面。"],
+["有垃圾回收的語言仍發生記憶體洩漏，最典型的原因是？", ["不再需要的資料仍被清單或監聽器參考著", "垃圾回收器只清理堆疊，不處理堆積的資料", "變數名稱太長，超出了回收器能處理的範圍", "函式執行得太快，回收器來不及開始工作"], 0, "回收器只會釋放已經沒有任何參考的資料。"],
+["哪些屬於副作用？", ["寫入檔案", "修改全域變數", "送出網路請求", "回傳兩個參數的總和"], [0, 1, 2], "只依輸入計算並回傳結果，不影響外界，就是純函式。", "m"],
+["一個常用中文字以 UTF-8 保存，占幾個位元組？", [], ["3"], "基本多文種平面中的常用漢字使用 3 個位元組，部分罕用字是 4 個。", "f"]],
+type: [
+["TypeScript 的 value as User，在執行時會做什麼？", ["什麼都不做，只影響編譯時的型別檢查", "檢查所有欄位，不符合時丟出例外錯誤", "把物件轉換成 User 類別的真正實體", "移除 User 沒有定義的其他多餘欄位"], 0, "外部資料要用驗證工具在執行時檢查。"],
+["泛型相較於 any，最主要的好處是？", ["保留輸入與輸出型別的關係，仍能檢查錯誤", "執行速度較快，因為不需要產生任何的函式", "可以略過所有檢查，讓舊程式更容易編譯", "自動把資料轉成呼叫端需要的那一種型別"], 0, "any 會關閉檢查，錯誤要到執行時才會發現。"],
+["「車子有引擎」與「狗是一種動物」，分別適合用什麼表達？", ["組合與繼承", "繼承與組合", "多載與覆寫", "封裝與反射"], 0, "「擁有」用組合，「是一種」才考慮繼承。"],
+["訂單有多種狀態，用列舉或聯集型別取代多個布林值，有哪些好處？", ["不會出現同時已付款又已取消的組合", "漏處理一種狀態時，編譯器能提醒", "閱讀時能一次看到所有可能的狀態", "資料庫會自動加快所有狀態的查詢"], [0, 1, 2], "查詢速度和型別的表達方式沒有直接關係。", "m"],
+["JavaScript 中 \"5\" * 2 的結果是什麼數字？", [], ["10"], "乘法會把字串轉成數字；加法則會變成字串串接。", "f"]],
+conc: [
+["依序輸出：先印 1，再排 setTimeout 0 印 2，再排 Promise.then 印 3，最後印 4。結果是？", ["1、4、3、2", "1、2、3、4", "1、4、2、3", "1、3、4、2"], 0, "同步程式先執行完，再清空微任務，最後才執行計時器。"],
+["在 Node.js 的 async 函式中做十秒的大量計算，其他請求會怎麼樣？", ["一起被卡住，因為計算占用了事件迴圈", "照常處理，因為 async 會自動開新執行緒", "照常處理，因為計算會自動切成許多小段", "全部失敗，因為 async 內不能做數學計算"], 0, "計算密集的工作要移到工作執行緒或其他服務。"],
+["兩筆交易互相等待對方的鎖。最有效的預防方式是？", ["所有程式都依相同順序取得鎖", "把每一筆交易都改成唯讀模式", "增加資料庫的連線池大小上限", "讓兩筆交易同時重試直到成功"], 0, "順序一致就不會形成循環等待。"],
+["哪些做法能避免最後一件商品被賣出兩次？", ["在 UPDATE 中同時檢查數量並扣除", "在交易中先鎖定那一列再處理", "以唯一限制保證同一編號只能賣一次", "在前端把購買按鈕設為停用狀態"], [0, 1, 2], "前端限制只能改善體驗，無法防止不同使用者同時購買。", "m"],
+["三個互不相依的請求各需 200、300、500 毫秒，用 Promise.all 同時送出，約需幾毫秒？", [], ["500"], "總時間由最慢的一個決定。", "f"]],
+algo: [
+["資料從 1 萬筆變成 2 萬筆，O(n²) 的程式時間大約變成幾倍？", ["4 倍", "2 倍", "8 倍", "14 倍"], 0, "2 的平方等於 4。"],
+["理論上鏈結串列插入較快，實務卻常使用陣列。主要原因是？", ["陣列資料連續，對處理器快取友善", "陣列插入時不需要移動任何一個元素", "鏈結串列不能存放超過一百個元素", "陣列使用的記憶體一定是零額外成本"], 0, "鏈結串列要先走到插入點，每個節點還可能造成快取未命中。"],
+["雜湊表的查詢平均是 O(1)，什麼情況會明顯變慢？", ["大量的鍵落在同一個位置，產生碰撞", "所有的鍵都是長度相同的英文字串", "資料依照字母的順序放進雜湊表中", "查詢的鍵剛好是最後放入的那一個"], 0, "好的雜湊函式與適時擴充容量可以減少碰撞。"],
+["哪些問題適合用佇列（先進先出）？", ["依到達順序處理印表工作", "廣度優先搜尋", "編輯器的復原功能", "背景寄信工作"], [0, 1, 3], "復原要先取消最後一步，屬於後進先出的堆疊。", "m"],
+["在 1024 筆排序好的資料中做二分搜尋，把範圍縮小到 1 筆需要對半幾次？", [], ["10"], "2 的 10 次方等於 1024。", "f"]],
+web: [
+["瀏覽器顯示 blocked by CORS policy，正確的處理位置是？", ["由 API 伺服器回傳允許該來源的標頭", "在前端程式加入 Access-Control 標頭", "請使用者把瀏覽器更新到最新的版本", "把 GET 請求改成 POST 就能避開檢查"], 0, "由伺服器決定允許誰讀取，前端無法自行開放。"],
+["水合錯誤最常見的原因是？", ["伺服器與瀏覽器第一次產生的內容不同", "瀏覽器的快取空間不足以保存 HTML", "伺服器回傳的圖片沒有設定替代文字", "使用者的網路太慢，程式來不及下載"], 0, "目前時間、亂數與只存在瀏覽器的資料都要延後到水合後再使用。"],
+["把登入權杖放在 Local Storage 的主要風險是？", ["發生 XSS 時，惡意程式可以直接讀取", "資料會自動隨著每個請求送到第三方", "瀏覽器關閉之後資料會立刻全部消失", "其他網站可以透過同源政策直接讀取"], 0, "HttpOnly 的 Cookie 無法由 JavaScript 讀取。"],
+["哪些改動通常會觸發重排？", ["修改元素寬度", "增加一段文字", "改變字體大小", "只修改 transform"], [0, 1, 2], "transform 多半只在合成階段處理，因此適合動畫。", "m"],
+["Core Web Vitals 的 LCP，良好標準是幾秒以內？", [], ["2.5"], "以實際使用者第 75 百分位計算，2.5 秒以內為良好。", "f"]],
+apis: [
+["使用者已登入，但要看別人的訂單。最合適的狀態碼是？", ["403，或為了不透露是否存在而回 404", "401，因為使用者沒有權限看這筆資料", "500，因為伺服器拒絕處理這一個請求", "200，並在內容中說明沒有權限存取"], 0, "401 表示身分沒有確認。已經知道身分但沒有權限用 403。"],
+["付款請求逾時，用戶端不確定有沒有成功。最安全的設計是？", ["用同一把冪等鍵重試，伺服器回傳第一次的結果", "立刻用新的編號重試，直到收到成功訊息為止", "直接告訴使用者付款失敗，並取消這一筆訂單", "把逾時時間延長到一小時，避免需要重試"], 0, "逾時不代表失敗，因此重試必須不會重複扣款。"],
+["函式庫與框架最關鍵的差別是？", ["函式庫由你呼叫，框架會呼叫你的程式", "函式庫要付費使用，框架一定是免費的", "函式庫只能用在前端，框架只用在後端", "函式庫檔案比較大，框架檔案比較小"], 0, "這稱為控制反轉。"],
+["處理 Webhook 時應該做到哪些？", ["驗證簽章", "能承受重複的通知", "快速回應，耗時工作放到背景", "相信內容，因為網址沒有公開"], [0, 1, 2], "網址可能外洩，沒有驗證就等於任何人都能偽造通知。", "m"],
+["請求次數超過限制時，標準的 HTTP 狀態碼是？", [], ["429"], "429 Too Many Requests，可以搭配 Retry-After。", "f"]],
+dbs: [
+["索引建立在 (user_id, created_at)。哪個條件無法有效利用它？", ["只查 created_at 的範圍", "只查某一個 user_id", "同時查 user_id 與 created_at", "查 user_id 並依 created_at 排序"], 0, "複合索引要從最左邊的欄位開始才能有效縮小範圍。"],
+["在交易中呼叫外部付款 API，有什麼問題？", ["等待期間一直占用連線與鎖，而且無法一起回滾", "資料庫會拒絕所有來自外部網路的付款資料", "外部 API 會自動加入交易，讓提交速度變慢", "交易會自動變成唯讀，因此無法更新訂單"], 0, "應先記錄狀態並提交，再呼叫外部服務，最後更新結果。"],
+["有複本自動同步，是否還需要備份？", ["需要，誤刪資料也會同步到所有複本", "不需要，複本就是即時更新的備份檔", "不需要，因為複本可以回到任何時間", "需要，但只有在使用 NoSQL 時才需要"], 0, "備份要能回到過去的時間點，並定期演練還原。"],
+["哪些方法能解決 N+1 查詢？", ["使用 JOIN", "用 IN 一次取得所有關聯資料", "使用 ORM 的預先載入", "把每一次查詢都放進迴圈"], [0, 1, 2], "在迴圈中查詢正是 N+1 的成因。", "m"],
+["列表有 50 篇文章，先查清單，再為每篇各查一次作者，共幾次查詢？", [], ["51"], "1 次清單加上 50 次作者。", "f"]],
+soft: [
+["三人團隊開發新產品，需求還在變動。較合理的起點是？", ["模組邊界清楚的單體式架構", "每個功能各自一個微服務", "先建立訊息佇列與分散式交易", "每位成員使用不同的語言與資料庫"], 0, "先保持簡單，等團隊或負載真的需要再拆。"],
+["依賴反轉與依賴注入的關係是？", ["前者是設計原則，後者是常用的實作方法", "兩者是同一件事，只是不同語言的稱呼", "前者用在前端，後者只能用在後端框架", "前者在編譯時進行，後者由資料庫執行"], 0, "依賴注入只是由外部傳入，若傳入的仍是具體類別，並沒有反轉依賴。"],
+["對 CAP 定理的正確理解是？", ["發生網路分區時，要在一致性與可用性間取捨", "任何時候都只能從三個性質中任意選擇兩個", "使用雲端服務之後，就能同時滿足三個性質", "單機資料庫必須放棄可用性才能維持一致性"], 0, "沒有分區時，一致性與可用性可以兼顧，此時的取捨是延遲。"],
+["使用訊息佇列之後，需要額外處理哪些事？", ["重複收到同一則訊息", "處理失敗與死信佇列", "資料暫時不一致", "前端的字體載入"], [0, 1, 2], "多數佇列只保證至少送達一次。", "m"],
+["一臺伺服器每秒可處理 200 個請求。尖峰 1500 個時，至少需要幾臺？", [], ["8"], "1500 ÷ 200 = 7.5，進位為 8。實務上還要保留餘裕。", "f"]],
+vcs: [
+["為什麼不應該對多人共用的分支做 rebase？", ["提交會被改寫，別人的歷史就對不起來", "變基會刪除遠端儲存庫中的所有標籤", "變基只能在 main 分支執行，其他會失敗", "變基會把所有檔案的權限改成唯讀狀態"], 0, "只對自己還沒分享的提交變基。"],
+["不小心把 API 金鑰提交到公開儲存庫，第一步應該？", ["立刻撤銷並更換金鑰", "刪除檔案後再提交一次", "把檔案加入 .gitignore", "把儲存庫改成私人的"], 0, "金鑰可能在幾分鐘內就被掃描到，歷史中也仍然存在。"],
+["套件從 2.4.1 升級到 3.0.0，依語意化版本代表？", ["可能有破壞相容的變更，要看升級說明", "只有修正錯誤，可以直接升級不必測試", "只新增相容的功能，舊的寫法完全不變", "套件已經停止維護，應該立即移除它"], 0, "主版號增加表示不保證相容。"],
+["哪些檔案通常不應該提交？", ["node_modules", "含有密碼的 .env", "建置產生的 dist", "package-lock.json"], [0, 1, 2], "應用程式的鎖定檔要提交，才能安裝相同版本。", "m"],
+["目前版本是 1.8.3，新增一個相容的功能，下一個版本號是？", [], ["1.9.0"], "次版號加一，修訂號歸零。", "f"]],
+tst: [
+["覆蓋率 100% 但仍有很多錯誤。最合理的解釋是？", ["程式有執行到，但沒有檢查結果或漏掉情況", "覆蓋率工具只計算註解，不計算程式的內容", "測試執行得太快，來不及發現所有的錯誤", "覆蓋率超過 90% 之後，數字就不再有意義"], 0, "覆蓋率能指出沒測到的地方，不能證明測得好。"],
+["Stub 與 Mock 的差別，最接近哪一項？", ["Stub 提供固定答案，Mock 還會驗證呼叫方式", "Stub 用在前端測試，Mock 只用在後端測試", "Stub 會連到真實服務，Mock 則完全離線", "Stub 由機器產生，Mock 必須由人工撰寫"], 0, "實務上常混用，但測試的重點不同。"],
+["測試偶爾失敗，重跑就通過。最好的處理是？", ["找出時間、順序或共用資料的問題並修正", "設定自動重跑十次，只要一次成功就通過", "把這個測試刪除，因為它不代表真的錯誤", "只在晚上執行，避免影響白天的開發進度"], 0, "不穩定的測試可能也反映了真正的競態問題。"],
+["回報錯誤時，哪些資訊最有幫助？", ["能重現的最少步驟", "預期結果與實際結果", "版本與環境", "只寫「壞掉了」並附上手機照片"], [0, 1, 2], "文字的錯誤訊息比照片好，可以搜尋與複製。", "m"],
+["用二分法在 64 個提交中找出出錯的那一個，最多約需要測試幾次？", [], ["6"], "2 的 6 次方等於 64。", "f"]],
+ops: [
+["在正式與測試環境各自重新建置，有什麼風險？", ["兩份產物可能不同，測過的不是上線的那份", "建置時間會加倍，因此一定會超過預算上限", "正式環境無法安裝套件，因為它沒有網路", "測試環境會自動覆蓋正式環境的設定檔"], 0, "同一份產物搭配不同的環境變數才可靠。"],
+["存活檢查把資料庫連線也算進去，資料庫短暫故障時會發生什麼？", ["所有服務被反覆重啟，讓故障擴大", "負載平衡器會自動修復資料庫的連線", "服務會改用本機的檔案保存全部資料", "沒有影響，因為檢查只記錄在日誌中"], 0, "依賴的狀態應放在就緒檢查，或以降級方式處理。"],
+["Cache-Control: no-cache 的意思是？", ["可以保存，但使用前要先向伺服器確認", "完全不保存，每次都要重新下載全部內容", "只保存在 CDN，瀏覽器不能保存任何內容", "永久保存，直到使用者手動清除為止"], 0, "完全不保存要用 no-store。"],
+["安全的重試應該包含哪些？", ["每次等待時間逐漸變長", "加入隨機的時間差", "限制最多重試次數", "對所有錯誤都立刻重試"], [0, 1, 2], "400 這類錯誤重試也不會成功，立刻重試則會加重負擔。", "m"],
+["可用性目標 99.9%，以 30 天計算，允許中斷約幾分鐘？請四捨五入到整數。", [], ["43"], "30 × 24 × 60 × 0.001 = 43.2。", "f"]],
+sect: [
+["JWT 的內容可以放身分證字號嗎？", ["不應該，內容只是編碼，拿到的人都能讀", "可以，因為 JWT 會自動加密全部的內容", "可以，只要使用 HTTPS 就沒有人能解讀", "可以，因為簽章會把敏感欄位變成雜湊"], 0, "簽章只能防止竄改，不能隱藏內容。"],
+["API 有檢查是否登入，但改網址編號就能看別人的資料。缺少的是？", ["授權檢查，要確認資料是否屬於該使用者", "認證檢查，要請使用者重新輸入一次密碼", "加密傳輸，要把所有的網址改成 HTTPS", "速率限制，要避免使用者太快切換編號"], 0, "把編號改成 UUID 只是更難猜，不能取代檢查。"],
+["為什麼不用單純的 SHA-256 保存密碼？", ["計算太快，攻擊者可以大量嘗試", "結果太長，資料庫放不下這個欄位", "它可以被解密，因此能還原成密碼", "它只能用在檔案，不能處理文字內容"], 0, "應使用 Argon2id 或 bcrypt 等刻意較慢並加鹽的演算法。"],
+["哪些做法能降低 XSS 的風險？", ["輸出時依位置編碼", "設定內容安全政策", "避免把輸入放進 innerHTML", "把表單改成 GET 方法"], [0, 1, 2], "請求方法和 XSS 沒有關係。", "m"],
+["防止 SQL 注入最主要的作法，是使用哪一種查詢？中文或英文名稱都可以。", [], ["參數化查詢", "參數化", "預處理語句", "parameterized query", "prepared statement"], "把資料與 SQL 分開傳送，輸入就不會被當成指令。", "f"]]
+});
+</script>
 <script>/* data/vs2.js */
 /* 硬體與圖形的技術對比（opts 沒有對應規範時只寫名稱） */
 RM.vs.push(
@@ -16462,6 +16957,7 @@ src: [["NVIDIA：Windows 安裝指南", "https://docs.nvidia.com/cuda/cuda-insta
 /* 版本紀錄：最新的放最上面，頁尾與匯出檔會自動使用第一筆。
    第一碼：通過規則或資料格式改變；第二碼：新增功能或內容；第三碼：修正錯誤 */
 RM.versions = [
+{ v: "3.14.0", day: "2026-12-27", t: "程式開發的專有名詞", items: ["專有名詞新增「程式開發」類型：12 個分類、186 個名詞，涵蓋程式基礎、型別與物件導向、非同步與並行、資料結構、前端、後端與 API、資料庫、架構、版本控制、測試、部署、帳號與資安", "32 個名詞附上簡短的程式碼範例", "新增 HTTP 方法、狀態碼、時間複雜度、交易隔離等對照表", "名詞測驗新增 12 個分類、60 題，共 160 題", "「看懂規格」加入錯誤訊息、徵才條件與團隊對話的例句"] },
 { v: "3.13.0", day: "2026-12-26", t: "更多名詞、CUDA 安裝、計算工具與名詞測驗", items: ["專有名詞新增 6 個分類、91 個名詞：顯示卡世代與選購、遊戲畫質設定、本機 AI、組裝電腦、手機相機與音訊、網路與無線", "新增「安裝 CUDA」頁：Windows、WSL 與 Linux 的步驟、Python 套件、測試程式與 12 種常見錯誤", "新增計算工具：模型需要多少顯示記憶體、升頻的實際解析度、記憶體頻寬", "新增名詞測驗：20 個分類、100 題，答錯的題目會進入錯題本", "CPU 與 GPU 的 10 個節點各增加 3 題較難的題目", "新增技能路線：嵌入式 C 與 RTOS、除錯與逆向工程、Linux 驅動程式與 eBPF、用 Python 寫 GPU 程式、著色器與 WebGPU", "新增作品：開機程式、SIMD 影像處理、光線追蹤器、在自己的電腦執行語言模型", "新增職涯路線：數位 IC 設計與驗證工程師、圖形程式工程師", "新增技術對比：GDDR 與 HBM；Vulkan、DirectX 12、Metal 與 WebGPU；G-SYNC 與 FreeSync；四種螢幕面板", "新增 13 個學習資源"] },
 { v: "3.12.0", day: "2026-12-26", t: "CPU 底層、GPU 與 CUDA，以及專有名詞", items: ["新增領域「CPU 底層開發」：指令集、組合語言、用 Verilog 設計 RISC-V 處理器、微架構、開機程式與 JIT", "新增領域「GPU 開發與 CUDA」：GPU 架構、CUDA C++、記憶體與串流、效能調校、即時算繪與神經渲染", "兩個領域共 10 個節點、80 題，並新增 2 條職涯路線、2 個作品、2 條知識鏈與 13 個學習資源", "新增專有名詞頁：180 個名詞分成硬體、軟體與軟硬體合作，可搜尋與篩選；DLSS、FSR、XeSS 附支援的顯示卡表格", "新增技能路線：組合語言、Verilog、CUDA、Vulkan", "新增開發規範：底層與韌體、CUDA；新增架構：裸機韌體、CUDA 函式庫", "新增技術對比：DLSS、FSR、XeSS 與 MetalFX；CUDA、HIP、SYCL 與 WebGPU；CPU、GPU、NPU 與 FPGA；三大指令集", "CLAUDE.md 產生器新增 CUDA 與韌體的常用組合"] },
 { v: "3.11.0", day: "2026-12-26", t: "平臺與框架規範、技術對比與 CLAUDE.md 產生器", items: ["開發規範從 11 份增加到 32 份，並分成主題、平臺、框架與工具", "新增主題：SEO、無障礙、網頁效能", "新增平臺：Firebase、Supabase、Vercel、Cloudflare、Google Cloud、Search Console、Play Console、App Store Connect", "新增框架與工具：Vue、Vuex 與 Pinia、Vite、React、Next.js、Nuxt、TypeScript、Flutter、GetX 等狀態管理、React Native，並標示版本與維護狀態", "每份規範再增加 3 組正確與錯誤的寫法，全部規範共 265 組", "正確與錯誤的寫法改用綠色與紅色區分，並標出不同的行；必須與應該、適合與不適合也有顏色和文字標示", "新增技術對比：14 組常見選擇，例如 React 與 Vue、Firebase 與 Supabase、GetX 與 Riverpod，每個選項有自己的顏色與字母", "產品比較的每個產品也有自己的顏色與字母", "新增 CLAUDE.md 產生器：選擇技術後產生專案規則，可複製、下載，或連同各份 SKILL.md 一起下載"] },
@@ -18261,7 +18757,7 @@ function viewQuiz() {
       <div class="field"><label for="dd">領域</label><select id="dd" class="sel">${DOMS.map(d => `<option value="${d.id}">${d.n}. ${esc(d.zh)}</option>`).join("")}</select></div>
       <button class="btn pri" type="button" id="dqd">開始領域診斷</button></div>
     <div class="card"><h3>框架測驗（${FQ.length} 個框架、${TOTAL_FQ} 題）</h3><p>React、Next.js、FastAPI、LangGraph、Kubernetes 等熱門框架，每個 5 題難題。</p><a class="btn" href="#fwquiz" style="text-decoration:none;display:inline-flex;align-items:center">選擇框架</a></div>
-    <div class="card"><h3>名詞測驗（${RM.termCats.length} 類、${TQ_ALL} 題）</h3><p>顯示卡、CUDA、DLSS、組裝電腦與本機 AI 的名詞，每類 5 題。</p><a class="btn" href="#tmquiz" style="text-decoration:none;display:inline-flex;align-items:center">選擇分類</a></div>
+    <div class="card"><h3>名詞測驗（${RM.termCats.length} 類、${TQ_ALL} 題）</h3><p>硬體、CUDA、DLSS、本機 AI 與程式開發的名詞，每類 5 題。</p><a class="btn" href="#tmquiz" style="text-decoration:none;display:inline-flex;align-items:center">選擇分類</a></div>
     <div class="card"><h3>依職涯方向評估</h3><p>選定方向後，從最重要的領域抽基礎題與難題，並保留每次成績。</p><a class="btn" href="#assess" style="text-decoration:none;display:inline-flex;align-items:center">前往能力評估</a></div>
   </div>
   ${META().dq ? `<div class="sec" id="dq-last"><p class="muted">上次快速診斷：${esc(META().dq.day)}</p>${diagAdvice(META().dq)}</div>` : ""}
@@ -18892,7 +19388,7 @@ function viewVs(id) {
 /* ---------------- 專有名詞 ---------------- */
 const TM = {}; RM.terms.forEach(t => (TM[t.id] = t));
 const TMC = Object.fromEntries(RM.termCats.map(c => [c[0], c])), tmK = t => TMC[t.c][1];
-const TMN = { hw: 0, sw: 1, mix: 2 }, TMF = { k: "", q: "" };
+const TMN = { hw: 0, sw: 1, mix: 2, dev: 3 }, TMF = { k: "", q: "" };
 const kTag = k => `<span class="tag ktag c${TMN[k]}">${esc(RM.termKinds[k][0])}</span>`;
 const tmA = i => `<a href="#term-${i}">${esc(TM[i].t)}</a>`;
 const tmIn = i => RM.terms.filter(t => t.rel.includes(i)).map(t => t.id);
@@ -18905,11 +19401,11 @@ function termList() {
 }
 function viewTerms() {
   const n = k => RM.terms.filter(t => !k || tmK(t) === k).length;
-  return `<h2>專有名詞</h2><p class="lead">${RM.terms.length} 個電腦規格、GPU、CUDA、遊戲畫質、手機與網路常見的名詞，分成硬體、軟體，以及兩者合作的技術。讀完可以做<a href="#tmquiz">名詞測驗</a>，也有<a href="#calc">計算工具</a>。</p>
-  <div class="tool"><div class="field grow"><label for="tm-q">關鍵字</label><input id="tm-q" class="sel" type="search" value="${esc(TMF.q)}" placeholder="例如：DLSS、快取、VRAM"></div><div class="seg" role="group" aria-label="類型">${[["", "全部"], ...Object.entries(RM.termKinds).map(([k, v]) => [k, v[0]])].map(([k, t]) => `<button type="button" data-tk="${k}" aria-pressed="${TMF.k === k}">${esc(t)} ${n(k)}</button>`).join("")}</div></div>
+  return `<h2>專有名詞</h2><p class="lead">${RM.terms.length} 個常見的名詞，分成硬體、軟體、兩者合作的技術，以及寫程式會用到的程式開發用語。讀完可以做<a href="#tmquiz">名詞測驗</a>，也有<a href="#calc">計算工具</a>。</p>
+  <div class="tool"><div class="field grow"><label for="tm-q">關鍵字</label><input id="tm-q" class="sel" type="search" value="${esc(TMF.q)}" placeholder="例如：DLSS、閉包、冪等"></div><div class="seg" role="group" aria-label="類型">${[["", "全部"], ...Object.entries(RM.termKinds).map(([k, v]) => [k, v[0]])].map(([k, t]) => `<button type="button" data-tk="${k}" aria-pressed="${TMF.k === k}">${esc(t)} ${n(k)}</button>`).join("")}</div></div>
   <div id="tm-list">${termList()}</div>
-  <div class="sec"><h3>看懂規格</h3><p class="muted tcs">把常見的規格句子拆開來看。</p><table class="tbl combo bpc"><thead><tr><th>項目</th><th>規格上寫的</th><th>裡面的名詞</th></tr></thead><tbody>${RM.termRead.map(r => `<tr><td data-l="項目"><b>${esc(r[0])}</b></td><td data-l="規格">${esc(r[1])}</td><td data-l="名詞">${r[2].map(tmA).join("、")}</td></tr>`).join("")}</tbody></table></div>
-  <div class="note">版本與支援的硬體查核於 ${esc(RM.termDay)}，購買前請再看官方規格。網頁開發的名詞在 <a href="#stack-glossary">技術棧總覽的名詞表</a>，想看電腦零組件請到 <a href="#hws">硬體圖鑑</a>。</div>`;
+  <div class="sec"><h3>看懂規格與對話</h3><p class="muted tcs">把規格、錯誤訊息與團隊對話中的句子拆開來看。</p><table class="tbl combo bpc"><thead><tr><th>項目</th><th>看到的句子</th><th>裡面的名詞</th></tr></thead><tbody>${RM.termRead.map(r => `<tr><td data-l="項目"><b>${esc(r[0])}</b></td><td data-l="句子">${esc(r[1])}</td><td data-l="名詞">${r[2].map(tmA).join("、")}</td></tr>`).join("")}</tbody></table></div>
+  <div class="note">版本與支援的硬體查核於 ${esc(RM.termDay)}，購買前請再看官方規格。只想快速查網頁縮寫，可以看<a href="#stack-glossary">技術棧總覽的名詞表</a>，想看電腦零組件請到 <a href="#hws">硬體圖鑑</a>。</div>`;
 }
 function bindTerms() {
   const up = () => { $("#tm-list").innerHTML = termList(); };
@@ -18922,6 +19418,7 @@ function viewTerm(id) {
   const vs = RM.vs.filter(v => v.g === "gpu" && (RM.termVs[v.id] || []).includes(id));
   return `<article class="entry"><p class="muted"><a href="#terms">專有名詞</a>／${esc(c[2])}</p><h2>${esc(t.t)}</h2><p class="muted ten2">${t.en === t.t ? "" : esc(t.en) + " "}${kTag(c[1])}</p><p class="lead">${esc(t.s)}</p>
   <dl class="tdl"><dt>怎麼運作</dt><dd>${esc(t.how)}</dd><dt>在哪裡會看到</dt><dd>${esc(t.eg)}</dd><dt>別搞混</dt><dd>${esc(t.note)}</dd></dl>
+  ${RM.termCode[id] ? `<div class="sec"><h3>程式碼範例</h3><p>${esc(RM.termCode[id][0])}</p>${codeBlock(RM.termCode[id][1])}</div>` : ""}
   ${tab ? `<div class="sec"><h3>${esc(tab[0])}</h3><table class="tbl combo bpc tmt"><thead><tr>${tab[1].map(x => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${tab[2].map(r => `<tr>${r.map((x, i) => cell(x, i, tab[1])).join("")}</tr>`).join("")}</tbody></table>${tab[3] ? `<p class="muted">來源：${srcA(RM.termSrc[tab[3]])}，查核於 ${esc(RM.termDay)}。</p>` : ""}</div>` : ""}
   <div class="sec"><h3>相關名詞</h3><ul class="tlist">${rel.map(i => `<li><a href="#term-${i}"><b>${esc(TM[i].t)}</b><span class="tss">${esc(TM[i].s)}</span></a></li>`).join("")}</ul></div>
   <div class="sec"><h3>繼續學</h3><p>對應知識節點：${RM.termNodes[t.c].map(nlink).join("、")}</p><p>測驗：<a href="#tmq-${t.c}">${esc(c[2])}</a></p>${vs.length ? `<p>技術對比：${vs.map(v => `<a href="#vs-${v.id}">${esc(v.t)}</a>`).join("、")}</p>` : ""}${src ? `<p>延伸閱讀：${srcA(src)}</p>` : ""}</div>

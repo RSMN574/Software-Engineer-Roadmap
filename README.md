@@ -7,12 +7,12 @@
 ## 內容
 
 - **路線**：37 個領域、185 個節點的知識樹，35 條分階段的職涯路線、69 條技能路線、6 份最佳實務檢查表、34 份開發規範（主題、平臺、框架與工具；165 種常用架構與檔案樹、307 條規則與檢查方式、281 組正確與錯誤的寫法，可下載成 SKILL.md）、CLAUDE.md 產生器、22 組技術對比、個人路線、知識圖譜
-- **圖鑑**：26 種程式語言、111 個框架與工具、69 個設計模式、113 個 GitHub 熱門專案、34 個作業系統、33 種硬體、271 個專有名詞（硬體、軟體、軟硬體合作，含 CPU、GPU、CUDA、DLSS、顯示卡選購、畫質設定、本機 AI、組裝電腦、手機與網路）、計算工具（顯示記憶體、升頻、頻寬）、CUDA 安裝與排錯、系統架構與技術棧總覽
+- **圖鑑**：26 種程式語言、111 個框架與工具、69 個設計模式、113 個 GitHub 熱門專案、34 個作業系統、33 種硬體、457 個專有名詞（硬體、軟體、軟硬體合作、程式開發，含 CPU、GPU、CUDA、DLSS、顯示卡選購、畫質設定、本機 AI、組裝電腦、手機與網路）、計算工具（顯示記憶體、升頻、頻寬）、CUDA 安裝與排錯、系統架構與技術棧總覽
 - **產品架構拆解與比較**：45 個產品（通訊、社群、影音、音樂、支付、電商、AI、遊戲、票務等）的前後端、資料庫、連線、快取、佇列、擴展與安全，逐句標示公開資料或推論，並可比較 2 到 4 個同類產品
 - **技術棧心智圖**：技術棧總覽的全部章節，加上 898 個各語言、框架、App、AI、第三方 SDK 與中國大陸生態的常用套件與工具，標示地區並附 553 個完整介紹，可展開、搜尋、縮放、全螢幕與用鍵盤操作
 - **架構與檔案樹**：31 種網站、App、後端、遊戲與底層的專案架構，附可複製的檔案樹、資料流與規則
 - **Agent Skills 精選**：36 個 GitHub 上的開發用 skills 專案與工具，標示維護者、授權、注意事項與安裝指令；只放連結與自己的說明，不轉載內容
-- **練習**：1,855 題節點測驗、58 個框架共 290 題的框架測驗、20 個分類共 100 題的名詞測驗、錯題本、能力評估、知識卡、競程、資安、46 個專案
+- **練習**：1,855 題節點測驗、58 個框架共 290 題的框架測驗、32 個分類共 160 題的名詞測驗、錯題本、能力評估、知識卡、競程、資安、46 個專案
 - **進度**：每週計畫、學習紀錄、學習分析、證照對照、學習證明
 - **網站導覽**：逐步介紹主要功能，並有依目的與分類整理的全站目錄
 - **資源**：335 個學習地點，可依領域、語言與費用篩選
@@ -28,7 +28,7 @@
 
 ## 修改內容
 
-所有資料與程式都在 `index.html`。每個 `<script>` 區塊開頭的註解標示它的用途，例如 `data/langs.js`（語言）、`data/frameworks.js`（框架）、`data/patterns.js`（設計模式）、`data/nodes7.js`（第 24 到 35 領域）、`data/nodes8.js`（CPU 底層與 GPU 領域，含職涯、作品與技能路線）、`data/terms.js` 與 `data/terms2.js`（專有名詞）、`data/termquiz.js`（名詞測驗）、`data/nodes9.js`（CPU 與 GPU 的追加題目、技能、作品與職涯）、`data/setup.js`（CUDA 安裝與排錯）、`data/vs2.js`（硬體與圖形對比）、`data/extend.js`（既有節點的補充）、`data/catalog2.js`（GitHub 專案、作業系統、硬體）、`data/mindmap.js`（心智圖）、`data/blueprints.js`（架構與檔案樹）、`data/careers2.js`（更多職涯路線）、`data/skills.js`（技能路線）、`data/checks.js`（檢查表）、`data/stds.js`／`data/stds2.js`／`data/stds3.js`／`data/stds4.js`／`data/stds5.js`（開發規範；`stds5.js` 另含底層與 GPU 的架構與技術對比）、`data/cases.js`（補充的正確與錯誤案例）、`data/vs.js`（技術對比）、`data/guide.js`（網站導覽）、`data/agskills.js`（Agent Skills）、`data/arch-app.js`／`data/arch-app2.js`／`data/arch-dim.js`（產品架構拆解）、`data/arch-cmp.js`（產品分類與比較）與 `app.js`（畫面與邏輯）。
+所有資料與程式都在 `index.html`。每個 `<script>` 區塊開頭的註解標示它的用途，例如 `data/langs.js`（語言）、`data/frameworks.js`（框架）、`data/patterns.js`（設計模式）、`data/nodes7.js`（第 24 到 35 領域）、`data/nodes8.js`（CPU 底層與 GPU 領域，含職涯、作品與技能路線）、`data/terms.js`、`data/terms2.js` 與 `data/terms3.js`（專有名詞，第三個是程式開發）、`data/termquiz.js` 與 `data/termquiz2.js`（名詞測驗）、`data/nodes9.js`（CPU 與 GPU 的追加題目、技能、作品與職涯）、`data/setup.js`（CUDA 安裝與排錯）、`data/vs2.js`（硬體與圖形對比）、`data/extend.js`（既有節點的補充）、`data/catalog2.js`（GitHub 專案、作業系統、硬體）、`data/mindmap.js`（心智圖）、`data/blueprints.js`（架構與檔案樹）、`data/careers2.js`（更多職涯路線）、`data/skills.js`（技能路線）、`data/checks.js`（檢查表）、`data/stds.js`／`data/stds2.js`／`data/stds3.js`／`data/stds4.js`／`data/stds5.js`（開發規範；`stds5.js` 另含底層與 GPU 的架構與技術對比）、`data/cases.js`（補充的正確與錯誤案例）、`data/vs.js`（技術對比）、`data/guide.js`（網站導覽）、`data/agskills.js`（Agent Skills）、`data/arch-app.js`／`data/arch-app2.js`／`data/arch-dim.js`（產品架構拆解）、`data/arch-cmp.js`（產品分類與比較）與 `app.js`（畫面與邏輯）。
 
 - 題目（含名詞測驗）、子題、技能路線的階段與檢查表的項目只能加在陣列最後面：學習紀錄是用順序編號儲存的，插入或刪除會讓舊紀錄對錯位置。
 - 產品架構的 `dim` 每句以「來源順序|」開頭，`0|` 代表推論；新來源只能加在 `src` 最後面，否則出處會對錯。
