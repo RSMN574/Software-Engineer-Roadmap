@@ -455,7 +455,27 @@ html:has(#menu[open]){overflow:hidden}
 .ckm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px 24px;margin:16px 0}.ckm dt{font-size:13px;color:var(--grey)}.ckm dd{margin:0}
 .ckc .hbar{grid-template-columns:auto minmax(0,1fr) auto}
 @media (max-width:600px){.cki details{margin-left:0}}
-.adl dt{font-weight:700;margin-top:10px}.adl dd{margin:2px 0 0}
+.adl dt{font-weight:700;margin-top:10px}
+/* 圖片與圖解 */
+.art{display:block;width:100%;height:auto;color:var(--ink);overflow:visible}
+.art text{fill:var(--ink);text-anchor:middle;font-weight:600;font-family:var(--f)}.art text.lb{fill:var(--red);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}.art text.st{text-anchor:start}
+.art .on{fill:#fff}.art .inv{fill:var(--bg)}.art .mu{fill:var(--grey)}.art .rd{fill:var(--red)}
+.art rect,.art circle,.art path,.art polyline{stroke:var(--ink);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.art .bx{fill:var(--bg)}.art .hot{fill:light-dark(#e4002b,#d1163a);stroke:light-dark(#e4002b,#d1163a)}.art .dim{fill:var(--soft);stroke:var(--grey)}.art .ink{fill:var(--ink)}.art .sf{fill:var(--bg);stroke:none}.art .no{fill:none}.art .red{stroke:var(--red)}.art .wh{stroke:#fff}.art .gr{stroke:var(--soft2);stroke-width:1}.art .dk{stroke:var(--grey);stroke-dasharray:4 5}.art .cut{fill:var(--soft2);opacity:.45}
+.art .ln{fill:none}.art .da{stroke-dasharray:5 5}.art .tip{fill:var(--ink);stroke:none}.art .tip.red{fill:var(--red)}.art .tip.dk{fill:var(--grey)}
+.fig{margin:16px 0;border:2px solid var(--ink);padding:16px;max-width:600px;background:var(--bg)}.fig .art{max-height:420px;margin:0 auto}.fig figcaption{font-size:13px;color:var(--grey);margin-top:12px;border-top:1px solid var(--soft2);padding-top:8px}
+.fig .ph{display:block;width:100%;height:auto;background:var(--soft)}.fcard .fig{margin:4px 0 0;padding:0;border:0}.fcard .fig figcaption{margin-top:6px;padding:0;border:0;font-size:12px}
+.lg{width:40px;height:40px;object-fit:contain;background:#fff;border:1px solid var(--soft2);padding:5px;flex:none}.lg.big{width:72px;height:72px;padding:8px}.lg.xs{width:22px;height:22px;padding:2px;vertical-align:-5px;margin-left:6px}
+.lg.mono{display:grid;place-items:center;background:var(--ink);color:var(--bg);font-weight:800;font-size:20px;line-height:1;padding:0}.lg.big.mono{font-size:34px}
+.acard>.th,.fcard>.th{height:110px;width:auto;max-width:100%;align-self:flex-start;margin-bottom:4px}.acard>.th.ic,.fcard>.th.ic{height:44px;width:66px;margin:0 0 0 -8px}
+.pgart{float:right;width:132px;margin:0 0 8px 16px}.pgart .lg{float:right}.pgart.sm{width:72px;margin-top:10px}.pgart.fx{float:none;flex:0 0 auto;width:110px;margin:0 0 0 auto}.ehead>.pgart.fx{order:1}.ehead>.seg{order:2}.ehead>.pgart.fx:has(.lg){width:auto}.sec h3>.lg,.sec h4>.lg{vertical-align:middle;margin-right:10px}.ic.sm{display:inline-block;width:54px;height:36px;vertical-align:middle;margin-right:10px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:12px}.pics .fig{margin:0}
+.pcard{display:flex;flex-direction:column;justify-content:space-between;gap:12px;border:2px solid var(--ink);padding:14px;text-decoration:none}.pcard:hover{border-color:var(--red)}.pcard .art{max-height:170px;margin:auto}.pcard span{font-weight:700;border-top:1px solid var(--soft2);padding-top:8px}
+.pics.row1{display:flex;overflow-x:auto;padding-bottom:6px}.pics.row1 .pcard{flex:0 0 220px}
+@media(max-width:700px){.pgart{width:84px}.pgart.fx{width:76px}.ehead:has(>.fx)>:first-child{flex:1 1 calc(100% - 120px)}.row:has(>.fx)>div{flex:1 1 0}.pgart .lg.big{width:56px;height:56px;padding:6px}.fig{padding:12px 8px}.pics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pics.row1{display:flex}.pcard{padding:8px;font-size:14px}.pics.ph{grid-template-columns:1fr}}
+@media print{.pgart,.th{display:none}}
+@media(max-width:700px){.tbl.combo td{padding-left:6.5em}}
+.adl dd{margin:2px 0 0}
 .aflow li{margin:6px 0}
 label.opt{display:flex;gap:10px;align-items:flex-start;padding:5px 0;min-height:40px}
 @media(max-width:760px){.awrap{grid-template-columns:minmax(0,1fr)}.anav{order:2}.arow{grid-template-columns:minmax(0,1fr)}}
@@ -12146,6 +12166,7 @@ RM.stds.forEach(x => { const e = RM.stdX[x.id]; Object.assign(x, e); e.sty.forEa
 /* 網站導覽。RM.guide：每個頁面的一句說明（鍵值和導覽列相同，新增頁面時要一起加）；
    RM.guideGo：[想做的事, [[頁面, 顯示文字], …]]；RM.tour：[網址, 要框起來的元素, 標題, 說明] */
 RM.guide = {
+  pics: "用一張圖看懂一個觀念，並列出圖片來源",
   map: "37 個領域的完整知識樹，點節點看教材、先修與測驗", careers: "各種職位要學什麼、依什麼順序學", route: "選一個目標，產生自己的學習順序", graph: "看節點之間的先修與關聯", paths: "依程度與方向整理的學習順序", skills: "單一語言、框架或工具的分階段路線", checks: "上線、審查與資安前的勾選清單", stds: "主題、平臺與框架的規則、檔案樹與不應該的例子", claudemd: "選擇技術，產生給 Claude Code 使用的專案規則",
   langs: "比較程式語言的用途與特色", fws: "框架與工具的介紹與選擇建議", pats: "常見設計模式與使用時機", repos: "值得閱讀的 GitHub 專案", oses: "各種作業系統的用途與差異", hws: "電腦、手機與開發板的硬體", terms: "硬體、軟體、CUDA、DLSS 與程式開發名詞的白話解釋", calc: "估算模型需要的顯示記憶體、升頻解析度與記憶體頻寬", cudasetup: "Windows、WSL 與 Linux 的安裝步驟和常見錯誤", tmquiz: "32 個名詞分類，每類 5 題", arch: "知名產品、作業系統與硬體如何運作", cmp: "把 2 到 4 個類似產品放在一起比較", vs: "React 與 Vue、Firebase 與 Supabase 等選擇的差異", stack: "一份文件看完各領域的主流技術", mind: "可展開與搜尋的套件和工具地圖", bps: "各種專案架構與可複製的檔案樹", agskills: "GitHub 上給開發 Agent 使用的 skills",
   quiz: "快速診斷程度，或練習各領域的題目", fwquiz: "每個框架 5 題，全對才通過", wrong: "集中重練答錯的題目", assess: "依方向抽題，評估目前能力", cards: "用卡片複習重要觀念", dsa: "演算法與競程題型", security: "合法環境中的資安練習", projects: "可以放進作品集的專案題目",
@@ -17413,6 +17434,271 @@ Object.entries({ db: ["db"], supabase: ["db"], a11y: ["a11y"], web: ["a11y"], te
  .forEach(([id, cs]) => { const s = RM.stds.find(x => x.id === id); cs.forEach(c => s.checks.includes(c) || s.checks.push(c)); });
 }
 </script>
+<script>/* data/art-flow.js：自繪流程圖（本站繪製）。「代號 文字 欄,列 樣式; …;;起點>終點 文字」；_ 是空格，^ 換行；樣式 * 強調、~ 次要、o 圓角 */
+RM.artF = {
+"pat-singleton": "a 模組A 0,0;b 模組B 0,1;c 模組C 0,2;s 唯一實例 2,1 *;;a>s;b>s 取得;c>s",
+"pat-factory-method": "u 呼叫端 0,1;f 工廠方法 1,1 *;a 產品A 2,0;b 產品B 2,1;c 產品C 2,2;;u>f 要一個;f>a;f>b 建立;f>c",
+"pat-abstract-factory": "f 淺色工廠 0,0 *;g 深色工廠 0,2 *;a 淺色按鈕 2,0;b 淺色輸入框 2,1;c 深色按鈕 2,2;d 深色輸入框 2,3;;f>a;f>b;g>c;g>d",
+"pat-builder": "a 設標題 0,0;b 設欄位 1,0;c 設條件 2,0;d build() 2,1 *;e 完整物件 1,1 o;;a>b;b>c;c>d;d>e",
+"pat-prototype": "a 原型物件 0,1 *;b 複本1 2,0;c 複本2 2,1;d 複本3 2,2;;a>b;a>c clone;a>d",
+"pat-adapter": "a 你的程式 0,0;b 轉接器 1,0 *;c 舊介面 2,0 ~;;a>b 新格式;b>c 轉換",
+"pat-bridge": "b 圓形 0,1;c 方形 0.72,1;e SVG 1.44,1;f Canvas 2.16,1;a 形狀 0.36,0 *;d 繪圖引擎 1.8,0 *;;a>d 持有;b>a;c>a;e>d;f>d",
+"pat-composite": "a 資料夾 1,0 *;b 檔案 0,1;c 資料夾 2,1 *;d 檔案 1.4,2;e 檔案 2.4,2;;a>b;a>c;c>d;c>e",
+"pat-decorator": "a 呼叫端 0,0;b 記錄日誌 1,0 *;c 快取 2,0 *;d 原本的功能 2,1;;a>b;b>c;c>d 層層包住",
+"pat-facade": "u 呼叫端 0,1;f 外觀 1,1 *;a 庫存 2,0 ~;b 付款 2,1 ~;c 出貨 2,2 ~;;u>f 下單;f>a;f>b;f>c",
+"pat-flyweight": "a 樹1^位置 0,0;b 樹2^位置 0,1;c 樹3^位置 0,2;s 共用外觀^模型與貼圖 2,1 *;;a>s;b>s 共用;c>s",
+"pat-proxy": "a 呼叫端 0,0;b 代理 1,0 *;c 真正物件 2,0;d 檢查權限^快取、延遲載入 1,1 ~;;a>b 同介面;b>c 必要時;b-d",
+"pat-strategy": "a 結帳 0,1;s 折扣策略 1,1 *;b 滿額折 2,0;c 會員價 2,1;d 無折扣 2,2;;a>s 使用;b>s;c>s;d>s",
+"pat-observer": "a 主體 0,1 *;b 訂閱者A 2,0;c 訂閱者B 2,1;d 訂閱者C 2,2;;a>b;a>c 逐一通知;a>d",
+"pat-command": "a 按鈕 0,0;b 命令物件 1,0 *;c 編輯器 2,0;h 歷史紀錄 1,1 ~;;a>b 建立;b>c 執行;b>h 存入;h>c 復原",
+"pat-state": "a 草稿 0,0 o;b 審核中 1,0 o*;c 已發布 2,0 o;;a>b 送審;b>c 通過;b~a 退回",
+"pat-template-method": "a 固定流程 1,0 *;b 讀取檔案 0,1;c 解析內容 1,1 ~;d 儲存結果 2,1;e CSV_版本 0.5,2;f JSON_版本 1.6,2;;a>b;a>c;a>d;e>c;f>c 覆寫",
+"pat-chain": "r 請求 0,0 o;a 驗證身分 1,0 *;b 檢查權限 2,0 *;c 檢查流量 2,1 *;d 處理 1,1;;r>a;a>b;b>c;c>d",
+"pat-iterator": "a 集合^陣列、樹、圖 0,0;b 迭代器 1,0 *;c 呼叫端 2,0;;a>b 產生;b>c next()",
+"pat-mediator": "m 中介者 1,1 *;a 輸入框 0,0;b 清單 2,0;c 按鈕 0,2;d 提示 2,2;;a<>m;b<>m;c<>m;d<>m",
+"pat-memento": "a 編輯器 0,0 *;b 快照1 2,0 ~;c 快照2 2,1 ~;d 快照3 2,2 ~;;a>b 儲存;a>c;d>a 還原",
+"pat-visitor": "v 訪問者 0,1 *;a 數字節點 2,0;b 加法節點 2,1;c 變數節點 2,2;;v>a;v>b 逐一拜訪;v>c",
+"pat-interpreter": "a a_>_3_且_b 0,1;n 且 1,1 *;b a_>_3 2,0;c b 2,2;;a>n 解析;n>b;n>c",
+"pat-container-presentational": "a API 0,0 ~;b 容器元件^抓資料 1,0 *;c 展示元件^只負責畫面 2,0;;a>b 資料;b>c props;",
+"pat-custom-hook": "h useCart() 1,0 *;a 購物車頁 0,1;b 導覽列 1,1;c 結帳頁 2,1;;h>a;h>b 共用邏輯;h>c",
+"pat-compound": "a Tabs 1,0 *;b Tabs.List 0,1;c Tabs.Tab 1,1;d Tabs.Panel 2,1;;a>b;a>c 共享狀態;a>d",
+"pat-flux": "a 畫面 0,1;b 動作 1,0;c 狀態庫 2,1 *;;a>b 點擊;b>c 送出;c>a 更新後重畫",
+"pat-signals": "a 訊號^count 0,1 *;b 計算值^double 1,0;c 文字節點 2,0;d 徽章節點 2,2;;a>b;b>c 只更新;a>d 只更新",
+"pat-islands": "a 靜態頁首 0,0 ~;b 搜尋框 1,0 *;c 靜態內文 0,1 ~;d 靜態內文 1,1 ~;e 購物車 2,0 *;f 靜態頁尾 2,1 ~;j JavaScript^只給紅色區塊 1.5,2 o;;j>b;j>e",
+"pat-render-modes": "a SSG^建置時 0,0;b ISR^定期重建 0,1;c SSR^每次請求 0,2;d CSR^在瀏覽器 0,3;u 使用者^看到畫面 2,1.5 *;;a>u 最快;b>u;c>u 最新;d>u 需等_JS",
+"pat-optimistic": "a 按下讚 0,0;b 畫面先更新 1,0 *;c 伺服器 2,0;d 失敗就還原 1,1 ~;;a>b 立刻;b>c 送出;c>d 錯誤時",
+"pat-mvc": "u 使用者 0,1;c Controller 1,0 *;m Model 2,1;v View 1,2;;u>c 操作;c>m 更新;m>v 資料;v>u 顯示",
+"pat-mvvm": "v View 0,0;w ViewModel 1,0 *;m Model 2,0;;v<>w 綁定;w<>m 讀寫",
+"pat-layered": "a 展示層 1,0;b 應用層 1,1;c 領域層 1,2 *;d 資料層 1,3;;a>b;b>c;c>d",
+"pat-hexagonal": "k 核心邏輯 1,1 *;a 網頁 0,0;b 測試 0,2;c 資料庫 2,0;d 訊息佇列 2,2;;a>k 埠;b>k;k>c 轉接器;k>d",
+"pat-di": "c 容器 1,0 *;a 正式資料庫 0,1;b 測試替身 2,1 ~;s 訂單服務 1,2;;a>c;b>c;c>s 注入",
+"pat-ddd": "a 訂單^界限上下文 0,0 *;b 庫存^界限上下文 2,0 *;c 帳務^界限上下文 1,1 *;;a>b 事件;a>c;b>c",
+"pat-modular-monolith": "a 訂單模組 0,0;b 會員模組 1,0;c 庫存模組 2,0;d 同一個程序^一起部署 1,1 *;e 資料庫 1,2;;a-d;b-d;c-d;d>e",
+"pat-microservices": "g 閘道 1,0 *;a 訂單服務 0,1;b 會員服務 1,1;c 庫存服務 2,1;x 訂單庫 0,2 ~;y 會員庫 1,2 ~;z 庫存庫 2,2 ~;;g>a;g>b;g>c;a>x;b>y;c>z",
+"pat-event-driven": "a 訂單服務 0,1;q 事件匯流排 1,1 *;b 寄信 2,0;c 扣庫存 2,1;d 統計 2,2;;a>q 已下單;q>b;q>c;q>d",
+"pat-serverless": "a 事件^上傳、請求 0,0;b 函式 1,0 *;c 雲端服務 2,0;d 沒有流量^縮到零 1,1 ~;;a>b 觸發;b>c;b.>d",
+"pat-circuit-breaker": "a 關閉^正常放行 0,0 o;b 開啟^直接失敗 2,0 o*;c 半開^放行少量 1,1 o;;a>b 失敗太多;b>c 等待後;c>a 成功;c~b",
+"pat-retry": "a 第1次 0,0;b 第2次 1,0;c 第3次 2,0;d 放棄並回報 2,1 *;;a>b 1_秒;b>c 2_秒;c>d 仍失敗",
+"pat-bulkhead": "a 結帳請求 0,0;b 報表請求 0,1;p 連線池A 1,0 *;q 連線池B 1,1 *;x 正常 2,0;y 塞住了 2,1 ~;;a>p;b>q;p>x;q>y",
+"pat-rate-limit": "a 請求 0,0;b 令牌桶^每秒補10個 1,0 *;c 處理 2,0;d 回應_429 1,1 ~;;a>b;b>c 有令牌;b>d 沒有",
+"pat-saga": "a 建立訂單 0,0;b 扣款 1,0;c 扣庫存 2,0 *;d 退款 1,1 ~;e 取消訂單 0,1 ~;;a>b;b>c;c>d 失敗;d>e 補償",
+"pat-outbox": "a 服務 0,0;b 訂單表 1,0;c 寄件匣表 1,1 *;d 轉送程式 2,1;e 訊息佇列 2,0;;a>b 同一交易;a>c;c>d 讀取;d>e 發布",
+"pat-idempotency": "a 第1次_鍵K 0,0;b 重送_鍵K 0,1;s 伺服器 1,0.5 *;c 扣款一次 2,0;d 回傳^原本結果 2,1 ~;;a>s;b>s;s>c;s>d",
+"pat-api-gateway": "a 網頁 0,0;b App 0,1;c 合作夥伴 0,2;g API_閘道^驗證、限流 1,1 *;x 服務A 2,0;y 服務B 2,1;z 服務C 2,2;;a>g;b>g;c>g;g>x;g>y;g>z",
+"pat-strangler": "u 使用者 0,1;r 路由層 1,1 *;n 新系統^逐步增加 2,0;o 舊系統^逐步減少 2,2 ~;;u>r;r>n 已搬移;r>o 其餘",
+"pat-sidecar": "a 主程式 0,0;b 邊車^日誌、加密 1,0 *;c 其他服務 2,0;d 同一個_Pod 0.5,1 ~;;a<>b;b<>c 網路;a-d;b-d",
+"pat-producer-consumer": "a 生產者1 0,0;b 生產者2 0,2;q 緩衝佇列 1,1 *;c 消費者1 2,0;d 消費者2 2,2;;a>q 放入;b>q;q>c 取出;q>d",
+"pat-worker-pool": "q 工作佇列 0,1 *;a 工作者1 1,0;b 工作者2 1,1;c 工作者3 1,2;r 結果 2,1;;q>a;q>b;q>c;a>r;b>r;c>r",
+"pat-pubsub": "a 發布者 0,1;t 主題 1,1 *;b 訂閱者1 2,0;c 訂閱者2 2,1;d 訂閱者3 2,2;;a>t 發布;t>b;t>c;t>d",
+"pat-actor": "a Actor_A^自己的狀態 0,0 *;m 信箱 1,0 ~;b Actor_B^自己的狀態 2,0 *;;a>m 訊息;m>b 依序處理",
+"pat-object-pool": "u 遊戲程式 0,0.5;p 物件池 2,0.5 *;b 子彈×100 2,1.5 ~;;u<>p 借出與歸還;p-b",
+"pat-repository": "a 商業邏輯 0,0.5;r 儲存庫介面 1,0.5 *;b PostgreSQL 2,0;c 記憶體^測試用 2,1 ~;;a>r 找訂單;r>b;r>c",
+"pat-unit-of-work": "a 新增訂單 0,0;b 改庫存 0,1;c 寫紀錄 0,2;u 工作單元 1,1 *;d 資料庫 2,1;;a>u;b>u;c>u;u>d 一次提交",
+"pat-cqrs": "u 使用者 0,1;c 寫入模型 1,0 *;q 讀取模型 1,2;d 主資料庫 2,0;r 讀取副本 2,2 ~;;u>c 命令;u>q 查詢;c>d;d>r 同步;r>q",
+"pat-event-sourcing": "a 開戶 0,0;b 存入_500 1,0;c 提出_200 2,0;s 重播全部事件 1,1 *;r 餘額_300 2,1 o;;a>b;b>c;c>s;s>r",
+"pat-cache-aside": "a 應用程式 0,0.5 *;c 快取 2,0;d 資料庫 2,1;;a>c ①先查;a>d ②沒有才查;d>c ③寫回",
+"pat-sharding": "a 請求 0,1;r 依使用者_ID^計算位置 1,1 *;x 分片_0 2,0;y 分片_1 2,1;z 分片_2 2,2;;a>r;r>x;r>y;r>z",
+"pat-rag": "q 問題 0,0;v 檢索文件 1,0 *;d 向量資料庫 1,1 ~;m 語言模型 2,0;a 附出處的回答 2,1 o;;q>v;d>v 片段;v>m;m>a",
+"pat-tool-use": "a 語言模型 0,0 *;t 你的程式 2,0;x 查資料、計算 2,1 ~;r 最終回答 0,1 o;;a>t 要求呼叫;t>x;x>a 結果;a>r",
+"pat-prompt-chain": "a 列大綱 0,0;b 檢查 1,0 *;c 寫內文 2,0;d 翻譯 2,1;e 完成 1,1 o;;a>b;b>c 合格;c>d;d>e",
+"pat-router": "q 問題 0,1;r 分類 1,1 *;a 退款流程 2,0;b 技術支援 2,1;c 一般問答 2,2;;q>r;r>a;r>b;r>c",
+"pat-orchestrator": "o 協調者 1,0 *;a 工作者1 0,1;b 工作者2 1,1;c 工作者3 2,1;s 彙整 1,2;;o>a;o>b 分派;o>c;a>s;b>s;c>s",
+"pat-evaluator": "a 產生 0,0 *;b 評估 2,0;c 完成 2,1 o;;a>b 草稿;b~a 意見;b>c 達標",
+"pat-human-loop": "a Agent 0,0;b 需要核准？ 1,0 *;c 執行 2,0;d 人工審核 1,1;;a>b;b>c 低風險;b>d 高風險;d>c 同意",
+"sec-web": "a 攻擊者留言^含有腳本 0,0 ~;b 網站資料庫 1,0;c 使用者瀏覽器 2,0;d 輸出編碼＋CSP 1,1 *;e 只當文字顯示 2,1 o;;a>b 存入;b>c 直接執行;b>d;d>e",
+"sec-network": "a 網際網路 0,1;f 防火牆 1,1 *;w DMZ^網站 2,0;d 內網^資料庫 2,2;;a>f;f>w 只開_443;w>d 限定來源",
+"sec-appsec": "a 輸入 0,0;b 驗證格式 1,0 *;c 檢查權限 2,0 *;d 參數化查詢 2,1 *;e 記錄 1,1;;a>b;b>c;c>d;d>e",
+"sec-os": "a 一般程式 0,0;b 權限檢查 1,0 *;c 系統資源 2,0;d 拒絕並記錄 1,1 ~;;a>b 請求;b>c 允許;b>d 不允許",
+"sec-crypto": "a 明文 0,0;e 加密 1,0 *;c 密文 2,1 ~;d 解密 1,2 *;p 明文 0,2;k 金鑰 1,1 o;;a>e;e>c;c>d;d>p;k>d;k>e",
+"sec-vuln": "a 發現 0,0;b 評分^CVSS 1,0;c 排序 2,0 *;d 修補 2,1;e 重新驗證 1,1;;a>b;b>c;c>d;d>e;e>a 持續",
+"sec-forensics": "a 保全現場 0,0;b 製作映像^計算雜湊 1,0 *;c 分析複本 2,0;d 時間軸 2,1;e 報告 1,1;;a>b;b>c;c>d;d>e",
+"sec-secure-coding": "a 寫程式 0,0;b 靜態掃描 1,0 *;c 審查 2,0;d 測試 2,1;e 發布 1,1 o;;a>b;b>c;c>d;d>e;b~a 有問題",
+"sec-pentest": "z 書面授權 0,0 *;a 蒐集資訊 1,0;b 找出弱點 2,0;c 驗證影響 2,1;d 報告與修補 1,1;;z>a;a>b;b>c;c>d",
+"sec-threat-model": "a 畫資料流 0,0;b 找信任邊界 1,0 *;c 列出威脅^STRIDE 2,0;d 決定對策 2,1;e 驗證 1,1;;a>b;b>c;c>d;d>e;e>a 改版時",
+"sec-ir": "a 準備 0,0;b 偵測與分析 1,0;c 控制 2,0 *;d 清除 2,1;e 復原 1,1;f 檢討 0,1;;a>b;b>c;c>d;d>e;e>f;f>a 改善",
+"sec-identity": "a 密碼 0,0;b 第二因素^手機、金鑰 0,1;c 身分驗證 1,0.5 *;d 短效權杖 2,0;e 服務 2,1;;a>c;b>c;c>d;d>e",
+"sec-cloud-sec": "u 使用者 0,1;i IAM^最小權限 1,1 *;s 儲存空間^不公開 2,0;d 資料庫^加密 2,1;l 稽核紀錄 2,2 ~;;u>i;i>s;i>d;i>l",
+"sec-supply-chain": "a 原始碼 0,0;b 相依套件^鎖定版本 0,1;c 建置環境 1,0.5 *;d 簽章與_SBOM 2,0;e 部署前驗證 2,1;;a>c;b>c;c>d;d>e",
+"sec-ai-sec": "a 外部網頁^藏有指令 0,0 ~;m 模型 1,0;t 工具 2,0;g 權限與確認 1,1 *;l 限制能做的事 2,1 o;;a>m 提示注入;m>t 想執行;m>g;g>l",
+"term-ir": "a C++ 0,0;b Rust 0,1;c Swift 0,2;i LLVM_IR 1,1 *;x x86-64 2,0;y Arm64 2,1;z RISC-V 2,2;;a>i;b>i 前端;c>i;i>x;i>y 後端;i>z",
+"term-jit": "a 原始碼 0,0;b 位元組碼 1,0;c 直譯執行 2,0;d 機器碼^常用的部分 2,1 *;;a>b;b>c;c>d 執行多次",
+"term-linker": "a main.o 0,0;b util.o 0,1;c libm.a 0,2 ~;l 連結器 1,1 *;e 執行檔 2,1 o;;a>l;b>l;c>l;l>e",
+"term-syscall": "a 應用程式 0,0;b 系統呼叫 1,0 *;c 核心 1,1;d 硬體 2,1;;a>b open();b>c;c>d;c>a 結果",
+"term-dma": "c CPU 0,0;d DMA_控制器 1,0 *;m 記憶體 2,1;s SSD 0,1;;c>d 下命令;s>d 資料;d>m 直接寫入",
+"term-uefi": "a 按下電源 0,0;b UEFI 1,0 *;c 開機載入程式 2,0;d 核心 2,1;e 登入畫面 1,1 o;;a>b 自我檢測;b>c;c>d;d>e",
+"term-raglocal": "a 你的文件 0,0;b 切段 1,0;c 嵌入向量 2,0 *;q 問題 0,1;f 找最接近 1,1 *;m 本機模型 2,1;;a>b;b>c;c>f;q>f;f>m",
+"term-specdec": "a 小模型^猜_4_個 0,0;b 大模型^一次檢查 1,0 *;c 接受_3_個 2,0;d 重算第_4_個 2,1 ~;;a>b;b>c;b>d",
+"term-nat": "a 手機^192.168.1.5 0,0;b 筆電^192.168.1.6 0,1;c 電視^192.168.1.7 0,2;n 路由器^NAT 1,1 *;w 網際網路^一個公開_IP 2,1;;a>n;b>n;c>n;n>w",
+"term-virt": "h 硬體 0,2;y 虛擬機管理器 0,1;v 虛擬機^各有核心 0,0 *;h2 硬體 2,2;k 共用核心 2,1;c 容器^只隔離程序 2,0 *;;h-y;y-v;h2-k;k-c",
+"term-moe": "a Token 0,1;r 路由 1,1 *;x 專家1 2,0;y 專家2 2,1 ~;z 專家3 2,2;;a>r;r>x 選中;r.>y;r>z 選中",
+"term-distill": "d 資料 0,0.5;t 老師模型^大 1,0;s 學生模型^小 1,1 *;r 學習^老師的輸出 2,0.5;;d>t;d>s;t>r;r>s",
+"term-routerap": "a 光纖線路 0,0;m 數據機 1,0;r 路由器 2,0 *;w 無線_AP 2,1;p 手機 1,1;;a>m;m>r;r>w;w>p Wi-Fi"
+};
+</script>
+<script>/* data/art-draw.js：自繪圖形（本站繪製）。第一段是畫布大小；r 矩形、c 圓、l 線、a 箭頭、p 路徑、t 文字；*次數,dx,dy 重複；!後面是樣式 */
+RM.artD = {
+/* 硬體：200×120 */
+"hw-uno": "200x120;r 20 16 160 88 6;r 8 30 34 26!dim;r 8 74 28 20!ink;*14,8.6,0 r 58 20 5 8!ink;*12,8.6,0 r 74 92 5 8!ink;r 96 58 64 18!ink;*8,7.4,0 l 101 58 101 53;*8,7.4,0 l 101 76 101 81;c 66 48 7!dim;c 50 70 4!hot;t 128 40 UNO 13",
+"hw-esp32": "200x120;r 36 18 128 84 4;r 92 28 64 64!dim;p M100 40h48M100 48h48M100 40v44;*15,8,0 c 44 24 2!ink;*15,8,0 c 44 96 2!ink;r 28 48 18 24!ink;c 64 60 5!hot;p M118 74a10 10 0 0 1 14 0M113 68a18 18 0 0 1 24 0!red;c 125 80 2.5!hot",
+"hw-stm32": "200x120;r 24 12 152 96 4;r 80 40 40 40!ink;*7,5,0 l 85 40 85 34;*7,5,0 l 85 80 85 86;*7,0,5 l 80 45 74 45;*7,0,5 l 120 45 126 45;*2,120,0 r 34 28 12 64!dim;*8,0,8 c 40 32 1.8!ink;*8,0,8 c 160 32 1.8!ink;r 56 18 24 12!dim;c 136 96 4!hot;c 150 96 5",
+"hw-pico": "200x120;r 14 36 172 48 4;*20,8.4,0 c 20 42 2!ink;*20,8.4,0 c 20 78 2!ink;r 6 50 20 20!dim;r 88 48 24 24!ink;r 46 53 18 14!dim;c 134 60 5;c 36 60 3!hot;t 162 60 Pico 11",
+"hw-rpi5": "200x120;r 12 14 176 92 6;*20,5,0 r 30 19 2.5 9!ink;r 62 42 34 34!ink;r 112 44 24 30!dim;r 160 20 34 22!dim;r 160 48 34 22!dim;r 158 76 36 24!dim;r 24 96 16 12!dim;*2,24,0 r 52 98 16 10!dim;c 22 24 3;c 146 98 3;c 28 60 4!hot",
+"hw-jetson": "200x120;r 22 20 156 84 4;*13,8,0 r 48 30 4 50!dim;c 100 55 22;p M100 55l0 -18a9 9 0 0 1 8 12zM100 55l16 9a9 9 0 0 1 -14 5zM100 55l-16 9a9 9 0 0 1 6 -14z!hot;*4,26,0 r 40 92 20 16!dim;r 150 92 16 16!ink",
+"hw-microbit": "200x120;r 44 10 112 96 12;*2,26,0 r 85 34 5 7!hot;*2,48,0 r 74 54 5 7!hot;*3,13,0 r 85 64 5 7!hot;c 58 52 8!ink;c 142 52 8!ink;*5,22,0 c 56 92 6!dim;r 62 100 76 6!dim",
+"hw-fpga": "200x120;r 20 12 160 96 4;r 66 28 64 64!ink;*4,0,14 r 71 34 10 8!dim;*4,0,14 r 86 34 10 8!hot;*4,0,14 r 101 34 10 8!dim;*4,0,14 r 116 34 10 8!hot;*6,0,12 r 28 26 14 7!dim;*6,0,12 r 152 26 14 7!dim",
+"hw-riscv": "200x120;r 20 14 160 92 4;r 70 32 58 56 4!hot;t 99 54 RISC-V 13 !on;t 99 72 開放 11 !on;*12,8,0 c 52 22 2!ink;r 30 40 24 38!dim;r 146 40 26 20!dim;r 146 68 26 20!dim",
+"hw-cpu": "200x120;r 58 18 84 84 4;r 72 32 56 56!dim;*2,24,0 r 78 38 20 18!hot;*2,24,0 r 78 64 20 18!hot;*8,9,0 l 68 18 68 8;*8,9,0 l 68 102 68 112;*8,0,9 l 58 28 48 28;*8,0,9 l 142 28 152 28;p M60 96l8 6h-8z!ink",
+"hw-gpu": "200x120;r 18 24 164 66 5;c 62 57 25!dim;c 134 57 25!dim;c 62 57 6!hot;c 134 57 6!hot;*3,0,0 p M62 51v-17M67 60l15 9M57 60l-15 9;p M134 51v-17M139 60l15 9M129 60l-15 9;r 58 90 84 9!ink;p M18 16v88h-8;r 148 17 24 7!ink",
+"hw-npu": "200x120;r 50 10 100 100 4!dim;*5,16,0 r 61 21 12 12!hot;*5,16,0 r 61 37 12 12;*5,16,0 r 61 53 12 12!hot;*5,16,0 r 61 69 12 12;*5,16,0 r 61 85 12 12!hot;a 16 40 46 40!red;a 16 60 46 60!red;a 154 60 184 60!red",
+"hw-ram": "200x120;r 8 34 184 46 2;*8,21.5,0 r 16 42 16 26!ink;r 8 80 184 9!dim;*28,6.3,0 l 13 81 13 88;r 96 80 6 9!bx",
+"hw-ecc": "200x120;r 8 34 184 46 2;*9,19.5,0 r 14 42 14 26!ink;r 92 42 14 26!hot;r 8 80 184 9!dim;*28,6.3,0 l 13 81 13 88;t 100 18 多一顆存檢查碼 12;a 99 25 99 39!red",
+"hw-nvme": "200x120;r 14 42 172 38 2;r 34 48 26 26!ink;*2,46,0 r 72 48 36 26!dim;r 14 46 7 30!hot;p M186 55a6 6 0 0 0 0 12!no;t 47 61 主控 10 !inv;t 90 61 快閃 11;t 136 61 快閃 11",
+"hw-hdd": "200x120;r 48 6 104 108 6;c 100 50 40!dim;c 100 50 24!no;c 100 50 9!ink;l 138 98 112 62!red;c 138 98 8!hot;*2,88,0 c 56 14 2.5!ink;c 56 106 2.5!ink",
+"hw-mobo": "200x120;r 40 4 120 112 3;r 60 16 40 40;r 68 24 24 24!hot;*4,8,0 r 112 14 5 46!ink;r 52 70 76 6!ink;r 52 84 76 6!dim;r 52 98 76 6!dim;r 138 74 16 16!dim;r 40 12 10 30!dim;r 104 66 24 3!dim",
+"hw-psu": "200x120;r 36 16 110 88 4;c 84 60 34!dim;c 84 60 22!no;c 84 60 10!hot;p M84 26v68M50 60h68!no;r 128 28 12 18!ink;p M146 60c20 0 10 20 26 20M146 70c16 0 8 26 26 26!red;r 170 74 14 12!ink;r 170 90 14 12!ink",
+"hw-cool": "200x120;*11,8,0 r 34 14 4 72!dim;p M50 86v14h60v-14M66 14v86M94 14v86!red;r 54 98 56 12!hot;c 154 52 34;c 154 52 8!ink;p M154 44c-4 -16 12 -22 14 -12c0 8 -6 10 -10 14M161 56c16 4 14 20 4 18c-6 -4 -6 -10 -8 -14M147 56c-16 4 -20 -12 -10 -14c6 0 8 6 12 8!no",
+"hw-server": "200x120;*4,0,26 r 24 8 152 22 2;*4,0,26 c 34 19 3!hot;*4,0,26 c 44 19 3!ink;*4,0,26 r 58 13 12 12!dim;*4,0,26 r 74 13 12 12!dim;*4,0,26 r 90 13 12 12!dim;*4,0,26 r 106 13 12 12!dim;*4,0,26 p M130 15h36M130 19h36M130 23h36",
+"hw-nas": "200x120;r 40 10 120 98 6;*4,27,0 r 48 20 23 68!dim;*4,27,0 r 52 26 15 6!ink;*4,27,0 c 59.5 80 3!hot;t 100 98 RAID 11",
+"hw-ups": "200x120;r 72 8 66 104 5;r 82 18 46 26!ink;t 105 31 98% 13 !inv;c 105 62 9!hot;*2,20,0 r 88 80 14 18!dim;a 14 60 66 60;a 142 60 190 60!red;t 40 46 市電 12;t 166 46 設備 12",
+"hw-hbm": "200x120;r 14 96 172 12!dim;r 26 84 148 10;r 66 52 58 30!hot;t 95 67 GPU 13 !on;*6,0,-9 r 30 74 28 8!ink;*6,0,-9 r 132 74 28 8!ink;t 100 16 記憶體往上疊 12;a 170 78 170 28!red",
+"hw-tpu": "200x120;r 30 10 140 100 4;*2,72,0 r 42 22 44 34!ink;*2,72,0 r 42 66 44 34!ink;*2,72,0 r 56 32 16 14!hot;*2,72,0 r 56 76 16 14!hot;a 88 39 112 39!red;a 112 83 88 83!red;l 64 58 64 64;l 136 58 136 64",
+"hw-router": "200x120;r 34 66 132 30 5;*4,34,0 l 49 66 49 22;*4,34,0 c 49 20 3!ink;c 52 81 3!hot;*4,10,0 c 64 81 2.5!ink;*3,16,0 r 118 74 11 14!dim;p M88 48a18 18 0 0 1 24 0M82 40a28 28 0 0 1 36 0!red",
+"hw-switch": "200x120;r 12 40 176 44 3;*12,13,0 r 24 47 10 12!ink;*12,13,0 r 24 65 10 12!ink;c 18 50 2!hot;p M40 40c0 -26 40 -26 40 -26M66 40c0 -14 40 -14 40 -26!red",
+"hw-ap": "200x120;c 100 70 36;c 100 70 26!dim;c 100 70 4!hot;p M70 28a44 44 0 0 1 60 0M60 18a58 58 0 0 1 80 0!red",
+"hw-fiber": "200x120;r 10 44 70 34 3;r 18 52 34 18!dim;t 35 61 SFP 11;r 80 50 10 9!ink;r 80 63 10 9!ink;p M90 54c40 0 30 -34 98 -34M90 68c50 0 40 34 98 34!red;c 188 20 4!hot;c 188 102 4!hot;t 144 61 光訊號 12",
+"hw-sensor": "200x120;r 60 14 80 64 4;c 86 44 16!dim;c 86 44 7!ink;c 122 34 6!hot;r 112 52 20 14!ink;*4,18,0 l 73 78 73 106;t 73 113 V 10;t 91 113 G 10;t 109 113 D 10;t 127 113 C 10",
+"hw-probe": "200x120;r 12 40 50 40 4!dim;t 37 60 USB 12;*4,0,10 l 62 45 84 45;p M90 44h10v-10h14v10h12v-10h20v10h12v-10h22v10h8!red;p M90 64h20v-10h20v10h20v-10h20v10h18;p M90 86h8v-10h30v10h30v-10h16v10h14!red",
+"hw-scope": "200x120;r 14 14 172 92 6;r 24 24 108 72!ink;p M24 60c9 -40 18 -40 27 0s18 40 27 0s18 -40 27 0s18 40 27 0!red;c 150 38 9!dim;c 172 38 9!dim;c 150 66 9!dim;c 172 66 9!dim;*3,12,0 r 144 86 8 8!hot",
+"hw-actuator": "200x120;r 28 34 70 52 8!dim;r 98 54 20 12!ink;c 134 60 20;c 134 60 5!hot;p M134 30a30 30 0 0 1 26 15!red;a 154 40 162 48!red;r 14 46 14 28!ink;r 62 96 60 18!hot;t 92 105 驅動板 11 !on;l 62 86 62 96",
+"hw-hsm": "200x120;r 62 28 76 64 6;r 80 46 40 32 3!hot;p M88 46v-8a12 12 0 0 1 24 0v8;c 100 60 4!sf;l 100 62 100 70 !wh;*4,16,0 l 76 28 76 16;*4,16,0 l 76 92 76 104;t 32 60 金鑰 12;a 48 60 60 60;t 170 60 不外流 12",
+/* 領域圖示：120×80 */
+"d-cs": "120x80;r 24 8 72 48 4;p M42 24l-8 8l8 8M78 24l8 8l-8 8;l 66 20 54 44!red;p M50 56v10M70 56v10M40 68h40",
+"d-fe": "120x80;r 14 8 92 64 4;l 14 22 106 22;*3,8,0 c 22 15 2!ink;r 22 30 26 34!hot;r 56 30 42 10!dim;r 56 46 42 6!dim;r 56 58 26 6!dim",
+"d-be": "120x80;*3,0,22 r 26 8 68 18 2;*3,0,22 c 36 17 3!hot;*3,0,22 l 48 17 84 17",
+"d-cp": "120x80;p M44 10h32v18a16 16 0 0 1 -32 0z!hot;p M44 14h-12c0 14 6 18 14 18M76 14h12c0 14 -6 18 -14 18!no;l 60 44 60 58;r 44 58 32 10!ink",
+"d-dsa": "120x80;l 60 14 34 38;l 60 14 86 38;l 34 38 20 64;l 34 38 48 64;l 86 38 100 64;c 60 14 9!hot;c 34 38 8;c 86 38 8;c 20 64 7!dim;c 48 64 7!dim;c 100 64 7!dim",
+"d-sec": "120x80;p M60 6l30 10v20c0 18 -14 30 -30 38c-16 -8 -30 -20 -30 -38v-20z!bx;p M46 40l10 10l20 -22!red",
+"d-db": "120x80;p M30 18v44c0 14 60 14 60 0v-44!bx;p M30 18c0 -13 60 -13 60 0s-60 13 -60 0!hot;p M30 34c0 13 60 13 60 0M30 48c0 13 60 13 60 0",
+"d-git": "120x80;l 16 56 104 56;p M34 56c16 0 12 -32 28 -32h12c14 0 12 32 24 32!red;c 34 56 7!ink;c 68 24 7!hot;c 98 56 7!ink;c 66 56 6",
+"d-devops": "120x80;p M60 40c-12 -22 -44 -22 -44 0s32 22 44 0s44 -22 44 0s-32 22 -44 0!no;a 40 24 34 23.5!red;a 82 56.5 88 56!red;c 60 40 6!hot",
+"d-linux": "120x80;r 14 10 92 60 4!ink;p M26 28l10 9l-10 9!wh;l 44 48 64 48!red;t 82 26 $ 14 !inv",
+"d-cloud": "120x80;p M36 58a16 16 0 0 1 2 -32a22 22 0 0 1 42 -2a17 17 0 0 1 4 34z!bx;a 60 72 60 40!red",
+"d-sd": "120x80;r 46 6 28 16!hot;r 10 34 28 16;r 46 34 28 16;r 82 34 28 16;r 30 62 60 12!dim;p M60 22v12M60 28h-36v6M60 28h36v6M24 50v18h6M96 50v18h-6M60 50v12",
+"d-qa": "120x80;r 26 6 56 68 3;*3,0,20 p M34 20l5 5l9 -10!red;*3,0,20 l 54 21 74 21;c 90 54 12;l 98 64 108 74",
+"d-ai": "120x80;l 22 16 60 28 22 40 60 52 22 64;l 22 16 60 52;l 22 64 60 28;l 60 28 98 40 60 52;*3,0,24 c 22 16 7;*2,0,24 c 60 28 8!hot;c 98 40 8!ink;",
+"d-net": "120x80;c 60 40 32;p M28 40h64M60 8c-22 18 -22 46 0 64M60 8c22 18 22 46 0 64M34 22h52M34 58h52!no;c 60 40 5!hot",
+"d-se": "120x80;c 60 40 20!hot;c 60 40 8!sf;p M60 20v-12M60 60v12M40 40h-12M80 40h12M46 26l-8 -8M74 26l8 -8M46 54l-8 8M74 54l8 8",
+"d-pl": "120x80;r 18 8 84 64 3;t 34 24 fn 13 !rd;l 48 24 84 24;l 40 38 72 38;l 40 50 88 50!red;l 28 62 50 62",
+"d-perf": "120x80;p M20 62a42 42 0 1 1 80 0!no;p M78 18a42 42 0 0 1 22 44!red;l 60 52 84 28!red;c 60 52 6!hot",
+"d-obs": "120x80;r 10 8 100 64 3;p M18 50h16l8 -24l12 36l10 -22l6 10h32!red;l 10 20 10 20",
+"d-api": "120x80;r 8 26 34 28!dim;r 78 26 34 28!hot;a 44 34 76 34;a 76 46 44 46!red;t 25 40 App 11;t 95 40 API 11 !on",
+"d-supply": "120x80;p M60 8l30 14v32l-30 16l-30 -16v-32z!bx;p M30 22l30 15l30 -15M60 37v33!no;p M74 46l6 6l12 -14!red",
+"d-rel": "120x80;r 12 20 38 40!dim;r 70 20 38 40!hot;p M22 30l18 20M40 30l-18 20!red;p M80 42l6 6l12 -14!wh;p M31 14c10 -10 44 -10 54 0;a 80 8.5 88 16",
+"d-product": "120x80;p M60 8a22 22 0 0 0 -12 40v8h24v-8a22 22 0 0 0 -12 -40z!bx;p M50 62h20M53 70h14;p M52 30l8 8l8 -8M60 38v16!red",
+"d-i18n": "120x80;r 10 8 52 40 3;t 36 28 文 22;r 56 32 54 40 3!hot;t 83 52 A 22 !on",
+"d-mobile": "120x80;r 40 4 42 72 7;l 54 10 68 10;r 47 18 28 20!hot;*2,15,0 r 47 44 12 12!dim;l 55 68 67 68",
+"d-game": "120x80;p M34 22h52a20 20 0 0 1 18 28c-4 16 -18 14 -24 2h-40c-6 12 -20 14 -24 -2a20 20 0 0 1 18 -28z!bx;p M36 30v16M28 38h16;c 80 34 4!hot;c 90 42 4!hot",
+"d-iot": "120x80;r 40 20 40 40!ink;*3,12,0 l 48 20 48 10;*3,12,0 l 48 60 48 70;*3,0,12 l 40 28 30 28;*3,0,12 l 80 28 90 28;c 60 40 7!hot;p M96 14a14 14 0 0 1 12 12M98 4a24 24 0 0 1 20 20!red",
+"d-data": "120x80;c 20 16 7!dim;c 20 40 7!dim;c 20 64 7!dim;p M28 16l26 18M28 40h26M28 64l26 -18;p M54 26h22l-7 14l7 14h-22l7 -14z!hot;a 78 40 92 40;*3,7,-8 r 94 50 5 14!ink",
+"d-devrel": "120x80;p M16 16c16 -8 32 -6 44 4c12 -10 28 -12 44 -4v48c-16 -8 -32 -6 -44 4c-12 -10 -28 -12 -44 -4z!bx;l 60 20 60 68;*3,0,11 l 26 26 50 29;l 70 29 94 26!red;l 70 40 94 37",
+"d-web3": "120x80;*3,36,0 r 10 28 26 26 3;*2,36,0 l 36 41 46 41!red;*3,36,0 t 23 41 #1|#2|#3 11;r 82 28 26 26 3!hot;t 95 41 #3 11 !on",
+"d-datasci": "120x80;p M16 8v62h90;c 34 56 4!ink;c 44 44 4!ink;c 56 48 4!ink;c 66 32 4!ink;c 80 30 4!ink;c 92 16 4!ink;l 24 62 100 14!red",
+"d-hpc": "120x80;*4,0,18 a 12 13 84 13;*4,0,18 r 88 6 20 13!hot;*4,0,18 c 12 13 4!ink",
+"d-rtos": "120x80;c 60 42 28;p M60 24v18l12 8!red;p M52 6h16M60 6v8M82 18l6 -6;c 60 42 3!hot",
+"d-search": "120x80;c 52 34 24;l 70 52 92 72;*3,0,10 l 40 25 62 25;l 40 35 64 35!red",
+"d-privacy": "120x80;r 34 34 52 38 3!hot;p M44 34v-10a16 16 0 0 1 32 0v10!no;c 60 50 5!sf;l 60 52 60 62!wh",
+"d-cpu": "120x80;r 34 14 52 52;r 46 26 28 28!hot;*4,11,0 l 43 14 43 5;*4,11,0 l 43 66 43 75;*4,0,11 l 34 23 25 23;*4,0,11 l 86 23 95 23;t 60 40 01 13 !on",
+"d-gpu": "120x80;r 10 18 100 44 4;c 38 40 16!dim;c 82 40 16!dim;c 38 40 4!hot;c 82 40 4!hot;r 34 62 50 7!ink;l 10 10 10 72",
+/* 演算法：寬約 340 */
+"dsa-complexity": "340x190;p M40 10v150h290;p M40 156h280!no;p M40 160c40 -22 120 -32 280 -36;l 40 160 320 70;p M40 160c90 -10 160 -60 190 -146!red;p M40 160c50 -8 66 -60 76 -146!red;t 306 146 O(1) 12;t 296 114 O(log_n) 12;t 300 62 O(n) 12;t 252 24 O(n²) 12 !rd;t 140 24 O(2ⁿ) 12 !rd;t 316 176 n 13;t 18 14 時間 12",
+"dsa-array": "340x120;*7,44,0 r 16 40 44 40;r 104 40 44 40!hot;t 38 60 7 15;t 82 60 2 15;t 126 60 9 15 !on;t 170 60 4 15;t 214 60 1 15;t 258 60 8 15;t 302 60 5 15;*7,44,0 t 38 94 0|1|2|3|4|5|6 12 !mu;a 126 10 126 36!red;t 196 16 a[2]_直接算出位置 12",
+"dsa-linked-list": "340x120;*3,108,0 r 8 40 72 38;*3,108,0 l 56 40 56 78;*3,108,0 t 32 59 3|7|1 15;*2,108,0 a 68 59 112 59!red;t 286 59 ∅ 14;t 60 22 每個節點記住下一個 12;t 170 100 插入只要改兩條線 12 !mu",
+"dsa-stack-queue": "340x170;p M30 30v110h80v-110;*3,0,-30 r 36 108 68 26;r 36 48 68 26!hot;t 70 61 最後放 13 !on;t 70 91 2 13;t 70 121 1 13;a 120 61 146 40!red;t 70 156 堆疊：後進先出 12;*4,34,0 r 186 70 32 32;r 186 70 32 32!hot;t 202 86 1 13 !on;t 236 86 2 13;t 270 86 3 13;t 304 86 4 13;a 184 86 164 86!red;a 338 86 324 86;t 254 156 佇列：先進先出 12",
+"dsa-hash": "340x170;*3,0,50 r 8 14 70 32;*3,0,50 t 43 30 apple|banana|cherry 13;r 116 54 64 52!hot;t 148 80 雜湊^函式 13 !on;*5,0,32 r 228 6 104 28;*5,0,32 t 214 20 0|1|2|3|4 12 !mu;a 80 30 114 70;a 80 80 114 80;a 80 130 114 92;a 182 72 206 54!red;a 182 80 206 116!red;a 182 90 206 148!red;t 280 52 banana 13;t 280 116 apple 13;t 280 148 cherry 13",
+"dsa-sorting": "340x140;*1,0 r 14 84 20 36!dim;r 40 34 20 86!dim;r 66 64 20 56!dim;r 92 14 20 106!dim;r 118 48 20 72!dim;a 152 70 186 70!red;t 169 54 排序 12;r 200 84 20 36!hot;r 226 64 20 56!hot;r 252 48 20 72!hot;r 278 34 20 86!hot;r 304 14 20 106!hot;l 10 122 330 122",
+"dsa-binary-search": "340x150;*8,40,0 r 10 40 40 36;r 130 40 40 36!hot;*8,40,0 t 30 58 1|3|5|7|9|12|15|20 14;t 150 58 7 14 !on;t 150 26 中間 12;*4,40,0 r 10 40 40 36!cut;p M172 90h158;t 250 106 目標_12_比較大，只看右半 12;t 170 134 每次刪掉一半 12 !mu",
+"dsa-tree": "340x170;l 170 26 90 78;l 170 26 250 78;l 90 78 50 136;l 90 78 130 136;l 250 78 210 136;l 250 78 290 136;c 170 26 20!hot;t 170 26 8 15 !on;c 90 78 20;t 90 78 3 15;c 250 78 20;t 250 78 12 15;c 50 136 18!dim;t 50 136 1 14;c 130 136 18!dim;t 130 136 6 14;c 210 136 18!dim;t 210 136 10 14;c 290 136 18!dim;t 290 136 14 14;t 72 34 左邊較小 12;t 270 34 右邊較大 12",
+"dsa-graph": "340x150;l 40 40 110 30;l 40 40 60 110;l 110 30 130 100;l 60 110 130 100;c 40 40 16!hot;t 40 40 A 13 !on;c 110 30 16;t 110 30 B 13;c 60 110 16;t 60 110 C 13;c 130 100 16;t 130 100 D 13;*4,0,32 t 206 24 A|B|C|D 14;*4,0,32 a 218 24 238 24;*4,0,32 t 278 24 B、C|A、D|A、D|B、C 13;t 268 146 鄰接表 12 !mu",
+"dsa-bfs-dfs": "340x160;*2,176,0 l 78 20 40 64;*2,176,0 l 78 20 116 64;*2,176,0 l 40 64 20 110;*2,176,0 l 40 64 60 110;*2,176,0 l 116 64 116 110;*2,176,0 c 78 20 15!hot;*2,176,0 t 78 20 1 13 !on;*2,176,0 c 40 64 15;*2,176,0 c 116 64 15;*2,176,0 c 20 110 15;*2,176,0 c 60 110 15;*2,176,0 c 116 110 15;t 40 64 2 13;t 116 64 3 13;t 20 110 4 13;t 60 110 5 13;t 116 110 6 13;t 216 64 2 13;t 292 64 5 13;t 196 110 3 13;t 236 110 4 13;t 292 110 6 13;t 72 146 BFS：一層一層 12;t 250 146 DFS：先走到底 12",
+"dsa-shortest-path": "340x150;l 36 76 130 26!red;l 36 76 130 122;l 130 26 220 76!red;l 130 122 220 76;l 220 76 306 76!red;l 130 26 130 122;c 36 76 17!hot;t 36 76 起 13 !on;c 130 26 17;t 130 26 A 13;c 130 122 17;t 130 122 B 13;c 220 76 17;t 220 76 C 13;c 306 76 17!hot;t 306 76 終 13 !on;t 78 40 2 13 !rd;t 78 112 5 13;t 180 40 3 13 !rd;t 180 112 4 13;t 263 62 1 13 !rd;t 142 74 1 13;t 280 124 最短_2+3+1=6 12",
+"dsa-mst": "340x150;l 40 40 150 24!red;l 40 40 70 122!red;l 70 122 170 116!dk;l 150 24 170 116!red;l 150 24 280 60!red;l 170 116 280 60!dk;c 40 40 15;c 150 24 15;c 70 122 15;c 170 116 15;c 280 60 15;t 92 22 2 13 !rd;t 42 84 1 13 !rd;t 120 132 6 13 !mu;t 172 70 3 13 !rd;t 220 30 2 13 !rd;t 234 98 5 13 !mu;t 290 126 不形成環 12",
+"dsa-union-find": "340x150;l 60 30 34 90;l 60 30 86 90;c 60 30 16!hot;t 60 30 A 13 !on;c 34 90 14;t 34 90 B 13;c 86 90 14;t 86 90 C 13;l 170 90 170 40;c 170 40 16!ink;t 170 40 D 13 !inv;c 170 90 14;t 170 90 E 13;p M152 34c-24 -14 -50 -14 -72 -6!red;a 90 24 78 28!red;t 254 40 合併：把一棵樹^接到另一棵的根 13;t 254 92 根相同^就是同一組 13;t 110 134 A_和_D_變成同一組 12 !mu",
+"dsa-greedy": "340x140;*4,0,28 l 10 32 330 32!gr;r 14 10 70 20!hot;r 60 38 110 20!dim;r 96 66 70 20!hot;r 150 94 110 20!dim;r 180 10 60 20!hot;r 252 38 76 20!hot;r 200 66 90 20!dim;t 170 130 每次選最早結束、又不重疊的活動 12",
+"dsa-dp": "340x170;*5,44,0 r 50 30 44 32;*5,44,0 r 50 62 44 32;*5,44,0 r 50 94 44 32;*5,44,0 t 72 46 1 14;*5,44,0 t 72 78 1|2|3|4|5 14;*5,44,0 t 72 110 1|3|6|10|? 14;r 226 94 44 32!hot;t 248 110 15 14 !on;a 263 80 263 95!red;a 208 122 226 122!red;t 306 82 上面_5 12;t 306 104 左邊_10 12;t 160 148 每格只用已經算好的格子 12 !mu;t 160 14 走方格有幾種走法 12",
+"dsa-backtracking": "340x160;l 170 20 80 66;l 170 20 260 66;l 80 66 40 116!dk;l 80 66 120 116!dk;l 260 66 220 116!dk;l 260 66 300 116!red;c 170 20 15!ink;c 80 66 15;c 260 66 15;c 40 116 14!dim;c 120 116 14!dim;c 220 116 14!dim;c 300 116 14!hot;t 40 116 ✕ 13;t 120 116 ✕ 13;t 220 116 ✕ 13;t 300 116 ✓ 13 !on;p M92 82c10 10 10 20 10 24!no;t 170 148 走不通就退回上一步，換另一條 12",
+"dsa-segment-tree": "340x180;r 10 10 320 30!hot;t 170 25 總和_[0,7]_=_36 13 !on;*2,162,0 r 10 48 158 30;*2,162,0 t 89 63 [0,3]_10|[4,7]_26 13;*4,81,0 r 10 86 77 30;*4,81,0 t 48 101 3|7|11|15 13;*8,40.4,0 r 10 124 37 28!dim;*8,40.4,0 t 28 138 1|2|3|4|5|6|7|8 13;t 170 168 查詢與更新只走_log_n_層 12 !mu",
+"dsa-fenwick": "340x180;*8,40,0 r 10 124 36 26!dim;*8,40,0 t 28 137 1|2|3|4|5|6|7|8 13;*4,80,0 r 10 98 36 18;*2,160,0 r 10 74 76 18;r 10 50 156 18;r 10 24 316 18!hot;t 168 33 8_管_1–8 12 !on;t 88 59 4_管_1–4 12;t 48 83 2_管_1–2 11;t 208 83 6_管_5–6 11;t 170 166 每格管的長度＝最低位的_1 12 !mu",
+"dsa-trie": "340x170;l 170 20 90 66;l 170 20 250 66;l 90 66 90 112!red;l 90 112 50 150!red;l 90 112 130 150!red;l 250 66 250 112;c 170 20 14!ink;c 90 66 15;t 90 66 c 14;c 90 112 15;t 90 112 a 14;c 50 150 15!hot;t 50 150 t 14 !on;c 130 150 15!hot;t 130 150 r 14 !on;c 250 66 15;t 250 66 d 14;c 250 112 15!hot;t 250 112 o 14 !on;t 34 92 cat、car^共用_ca 12;t 300 150 紅色＝完整單字 11",
+"dsa-topo": "340x140;*4,86,0 r 8 46 66 36;t 41 64 變數 14;t 127 64 函式 14;t 213 64 遞迴 14;t 299 64 樹 14;*3,86,0 a 74 64 92 64!red;p M41 46c20 -36 150 -36 170 -4!no;a 206 34 212 45;p M127 82c20 34 150 34 170 4!no;a 293 94 298 83;t 170 128 依賴都做完，才輪到自己 12",
+"dsa-adv-graph": "340x150;c 74 72 56!dim;c 260 72 56!dim;a 60 44 98 62!red;a 100 78 74 108!red;a 60 104 46 54!red;a 246 42 286 60!red;a 288 80 250 108!red;a 236 100 232 54!red;a 118 72 214 72;c 50 42 11!hot;c 108 68 11!hot;c 66 112 11!hot;c 236 42 11!ink;c 296 68 11!ink;c 240 110 11!ink;t 167 56 單向 12;t 167 142 每一圈是一個強連通分量 12",
+"dsa-number-theory": "340x170;c 100 84 62;*1,0 t 100 34 0 14;t 143 52 1 14;t 154 96 2 14;t 128 134 3 14;t 74 134 4 14;t 46 96 5 14;t 57 52 6 14;a 100 84 74 122!red;c 100 84 4!hot;t 262 46 餘數像時鐘 14;t 262 80 11_mod_7_=_4 15 !rd;t 262 112 轉一圈多_4_格 13",
+"dsa-string-algo": "340x130;*9,34,0 r 16 16 34 32;*9,34,0 t 33 32 a|b|a|b|a|b|a|c|a 14;*5,34,0 r 84 72 34 32!hot;*5,34,0 t 101 88 a|b|a|b|a 14 !on;r 254 72 34 32;t 271 88 c 14;a 40 88 78 88!red;t 40 70 往右滑 12;t 170 122 用已配對的前綴，不必從頭比 12 !mu",
+"dsa-bitmask-dp": "340x140;*4,56,0 r 58 16 52 40;r 58 16 52 40!hot;r 170 16 52 40!hot;t 84 36 1 18 !on;t 140 36 0 18;t 196 36 1 18 !on;t 252 36 0 18;*4,56,0 t 84 70 D|C|B|A 13;t 170 104 1010_＝_已選_D_和_B 14;t 170 128 一個整數就能代表一個集合 12 !mu",
+"dsa-lca": "340x160;l 170 20 100 60;l 170 20 240 60;l 100 60 60 104!red;l 100 60 140 104!red;l 140 104 140 140!red;c 170 20 15;c 100 60 16!hot;c 240 60 15;c 60 104 15!ink;t 60 104 u 14 !inv;c 140 104 15;c 140 142 15!ink;t 140 142 v 14 !inv;t 40 50 最低共同祖先 12;t 262 110 u_和_v_往上走^第一次相遇的點 13",
+"dsa-sparse-table": "340x150;*8,40,0 r 10 60 40 32;*8,40,0 t 30 76 2|8|5|6|3|7|9|4 14;p M52 48v-10h154v10!red;p M132 104v10h154v-10;t 130 24 長度_4 12;t 210 130 長度_4 12;r 170 60 40 32!hot;t 190 76 3 14 !on;t 170 146 兩段可以重疊，取較小的就是答案 12 !mu",
+"dsa-geometry": "340x160;p M40 116l50 -92l110 -8l84 66l-60 62l-120 6z!bx;c 40 116 6!hot;c 90 24 6!hot;c 200 16 6!hot;c 284 82 6!hot;c 224 144 6!hot;c 104 150 6!hot;c 130 70 4!ink;c 180 60 4!ink;c 200 100 4!ink;c 150 110 4!ink;c 110 100 4!ink;t 306 146 凸包 13;t 164 84 內部的點不影響外框 11",
+/* 名詞 */
+"term-cache": "340x190;p M170 8l34 40h-68z!hot;p M134 52h72l34 40h-140z!bx;p M98 96h144l32 38h-208z!bx;p M62 138h216l34 40h-284z!dim;t 170 36 L1 13 !on;t 170 72 L2 14;t 170 116 L3 14;t 170 160 主記憶體_DRAM 14;a 316 150 316 20!red;t 296 14 越快、越小 12;t 40 20 約_1_ns 12;t 36 116 約_10_ns 12;t 26 148 約_100_ns 12",
+"term-pipeline": "340x160;*5,46,0 t 86 12 1|2|3|4|5 12 !mu;t 26 38 指令_1 12;t 26 74 指令_2 12;t 26 110 指令_3 12;*4,46,0 r 64 22 44 30!hot;*4,46,0 r 110 58 44 30;*4,46,0 r 156 94 44 30!dim;*4,46,0 t 86 37 抓取|解碼|執行|寫回 12 !on;*4,46,0 t 132 73 抓取|解碼|執行|寫回 12;*4,46,0 t 178 109 抓取|解碼|執行|寫回 12;t 190 146 不必等前一個做完就開始下一個 12",
+"term-simd": "340x160;*4,40,0 r 60 10 38 28;*4,40,0 t 79 24 1|2|3|4 14;*4,40,0 r 60 62 38 28;*4,40,0 t 79 76 10|20|30|40 14;t 140 50 ＋_同時 13 !rd;*4,40,0 r 60 114 38 28!hot;*4,40,0 t 79 128 11|22|33|44 14 !on;*4,40,0 a 79 92 79 110!red;t 278 76 一個指令^算四個數 13",
+"term-ooo": "340x130;*4,60,0 r 10 14 54 30;*4,60,0 t 37 29 A|B|C|D 14;t 296 29 程式順序 12;r 70 14 54 30!dim;t 97 29 B_等待 12;a 125 52 125 78!red;*4,60,0 r 10 84 54 30!hot;*4,60,0 t 37 99 A|C|D|B 14 !on;t 296 99 執行順序 12;t 190 64 不等的先做 12",
+"term-branchp": "340x140;r 10 50 80 36!hot;t 50 68 if_(x>0) 13 !on;a 92 60 160 28!red;a 92 76 160 108!dk;r 164 10 90 34;t 209 27 猜會走這條 12;r 164 92 90 34!dim;t 209 109 另一條 12;t 300 27 猜對：不停頓 11;t 300 109 猜錯：重來 11",
+"term-hybrid": "340x130;*4,44,0 r 14 20 40 80!hot;*4,44,0 t 34 60 P 16 !on;*4,30,0 r 200 20 26 36!dim;*4,30,0 r 200 64 26 36!dim;*4,30,0 t 213 38 E 13;*4,30,0 t 213 82 E 13;t 98 116 效能核心：重工作 12;t 258 116 效率核心：背景工作 12",
+"term-gpu": "340x140;*4,34,0 r 10 14 32 40!hot;*4,34,0 r 10 58 32 40!dim;t 76 118 CPU：少數強核心 12;*12,13,0 r 176 14 10 10!hot;*12,13,0 r 176 28 10 10!hot;*12,13,0 r 176 42 10 10!hot;*12,13,0 r 176 56 10 10!hot;*12,13,0 r 176 70 10 10!hot;*12,13,0 r 176 84 10 10!hot;t 254 118 GPU：大量小核心 12",
+"term-grid": "340x160;r 8 8 210 128!no;*3,68,0 r 16 34 60 42;*3,68,0 r 16 84 60 42;r 16 34 60 42!hot;t 112 20 網格_Grid 12;t 46 55 區塊 13 !on;p M76 40l160 -24M76 72l160 56!no;r 238 14 92 116;*4,20,0 c 254 34 5!ink;*4,20,0 c 254 58 5!ink;*4,20,0 c 254 82 5!ink;*4,20,0 c 254 106 5!ink;t 284 146 執行緒 12",
+"term-raster": "340x150;*8,18,0 r 10 6 18 18!gr;*8,18,0 r 10 24 18 18!gr;*8,18,0 r 10 42 18 18!gr;*8,18,0 r 10 60 18 18!gr;*8,18,0 r 10 78 18 18!gr;*8,18,0 r 10 96 18 18!gr;p M82 10l62 100h-124z!red;a 164 60 190 60;*8,18,0 r 196 6 18 18!gr;*8,18,0 r 196 24 18 18!gr;*8,18,0 r 196 42 18 18!gr;*8,18,0 r 196 60 18 18!gr;*8,18,0 r 196 78 18 18!gr;*8,18,0 r 196 96 18 18!gr;r 268 24 18 18!hot;*2,18,0 r 250 42 18 18!hot;r 286 42 18 18!hot;*4,18,0 r 232 60 18 18!hot;*5,18,0 r 232 78 18 18!hot;*7,18,0 r 214 96 18 18!hot;t 82 134 三角形 12;t 268 134 變成像素 12",
+"term-raytracing": "340x160;c 36 60 10!ink;l 78 10 78 110;t 78 124 畫面 12;c 196 84 32!dim;c 286 24 14!hot;a 46 60 164 78!red;a 178 58 270 30!red;l 90 134 330 134;t 36 86 眼睛 12;t 290 52 光源 12;t 196 84 物體 13;p M214 134l50 0!red;t 262 120 陰影 12;t 170 152 從眼睛往回追光線 12 !mu",
+"term-bvh": "340x140;r 8 8 160 112!no;r 14 16 70 60!red;r 92 48 70 64!red;c 34 36 9!hot;c 62 58 9!hot;c 114 70 9!hot;c 140 92 9!hot;l 250 24 214 64;l 250 24 288 64;l 214 64 196 104;l 214 64 232 104;l 288 64 272 104;l 288 64 306 104;r 236 12 28 22!ink;*2,74,0 r 200 54 28 22;*2,36,0 c 196 106 9!hot;*2,34,0 c 272 106 9!hot;t 170 134 光線沒碰到外框，裡面全部跳過 12",
+"term-upscale": "340x140;*4,16,0 r 14 30 14 14!hot;*4,16,0 r 14 46 14 14!dim;*4,16,0 r 14 62 14 14!hot;*4,16,0 r 14 78 14 14!dim;t 46 110 內部_1080p 12;a 88 60 128 60!red;r 132 40 62 40!hot;t 163 60 重建 14 !on;a 198 60 228 60!red;*12,8,0 r 236 14 7 7!hot;*12,8,0 r 236 22 7 7!dim;*12,8,0 r 236 30 7 7!hot;*12,8,0 r 236 38 7 7!dim;*12,8,0 r 236 46 7 7!hot;*12,8,0 r 236 54 7 7!dim;*12,8,0 r 236 62 7 7!hot;*12,8,0 r 236 70 7 7!dim;*12,8,0 r 236 78 7 7!hot;t 283 110 輸出_4K 12",
+"term-fg": "340x120;*2,220,0 r 14 20 90 56;r 124 20 90 56!hot;t 59 48 第_1_格 13;t 169 48 AI_補的 13 !on;t 279 48 第_2_格 13;c 40 66 4!ink;c 170 66 4!sf;c 300 66 4!ink;t 170 104 看起來更順，但延遲不會跟著變低 12",
+"term-tearing": "340x130;r 90 8 160 92;r 90 54 160 46!dim;p M150 8v46M162 54v46!red;l 78 54 262 54!red;t 206 30 第_2_格 12;t 212 78 第_1_格 12;t 46 54 撕裂線 12;t 170 118 螢幕更新到一半，換了另一張畫面 12",
+"term-vrr": "340x140;t 24 26 固定 12;*6,50,0 l 54 14 54 40;l 50 27 326 27;t 24 86 VRR 12;l 50 87 326 87;l 54 74 54 100!red;l 92 74 92 100!red;l 158 74 158 100!red;l 196 74 196 100!red;l 262 74 262 100!red;l 304 74 304 100!red;t 190 56 螢幕按固定節拍更新 12 !mu;t 190 122 顯示卡畫好才更新 12",
+"term-oled": "340x150;*2,170,0 r 14 100 140 18!dim;t 84 109 背光一直亮 12;r 16 70 136 20;*3,46,0 r 16 40 44 20!hot;t 84 80 液晶控制透光 12;t 84 24 LCD 14;r 184 100 140 18;t 254 109 沒有背光 12;r 186 60 44 30!hot;r 232 60 44 30!ink;r 278 60 44 30!hot;t 254 24 OLED 14;t 254 46 每個像素自己發光 12;t 254 75 關 12 !inv;t 170 138 OLED_顯示黑色時直接不發光 12 !mu",
+"term-mmu": "340x150;*4,0,30 r 14 14 80 28;*4,0,30 t 54 28 頁_0|頁_1|頁_2|頁_3 13;r 136 40 68 64!hot;t 170 72 頁表 14 !on;*4,0,30 r 246 14 80 28!dim;*4,0,30 t 286 28 框_7|框_2|SSD|框_5 13;a 96 28 134 58;a 96 58 134 66;a 96 88 134 78;a 96 118 134 90;a 206 58 244 58!red;a 206 66 244 28!red;a 206 80 244 118!red;t 54 142 虛擬 12;t 286 142 實體 12",
+"term-numa": "340x140;*2,186,0 r 10 14 134 96!no;*2,186,0 r 20 26 50 72!hot;*2,186,0 t 45 62 CPU_0|CPU_1 13 !on;*2,186,0 r 90 26 44 72!dim;*2,186,0 t 112 62 記憶體 12;*2,186,0 a 72 62 88 62;a 146 46 194 46!red;a 194 78 146 78!red;t 170 62 較慢 12;t 170 130 用自己這邊的記憶體比較快 12",
+"term-hbm": "340x150;r 10 118 320 14!dim;t 170 146 封裝基板 12;r 120 60 100 54!hot;t 170 87 GPU 16 !on;*5,0,-15 r 36 100 60 13!ink;*5,0,-15 r 244 100 60 13!ink;t 66 24 HBM 13;t 274 24 HBM 13;a 98 98 118 98!red;a 242 98 222 98!red;t 170 40 距離短、通道多 12",
+"term-chiplet": "340x140;r 16 14 100 84!dim;t 66 56 一整塊大晶片 13;t 66 116 一處壞就報廢 12;a 128 56 160 56!red;r 176 10 152 92!no;*2,50,0 r 186 20 44 34!hot;*2,50,0 r 186 60 44 34!hot;*2,50,0 t 208 37 運算 12 !on;*2,50,0 t 208 77 運算 12 !on;r 286 20 34 74!ink;t 303 57 I/O 13 !inv;t 252 118 分開做，再組起來 12",
+"term-finfet": "340x140;r 14 86 130 24!dim;r 66 30 26 60!hot;p M40 88v-70h78v70!no;t 79 124 FinFET：三面控制 12;r 196 86 130 24!dim;*3,0,18 r 220 30 82 10!hot;p M208 88v-68h106v68!no;t 261 124 GAA：四面包住 12;t 18 40 閘極 12",
+"term-cpufreq": "340x140;p M40 10v100h290;p M44 90h50l8 -60h40l10 20h60l8 14h110!red;t 120 18 短時間加速 12;t 270 56 長時間維持 12;t 64 80 閒置 12;t 14 20 時脈 12;t 316 126 時間 12",
+"term-frametime": "340x140;p M34 8v104h300;*16,18,0 r 42 82 12 30!dim;r 150 26 12 86!hot;r 258 44 12 68!hot;t 176 16 這裡會感覺卡一下 12;t 16 20 毫秒 12;t 180 130 平均_FPS_高，也可能不順 12",
+"term-latency": "340x150;p M20 26h300M20 46h300;*1,0 r 40 30 20 12!hot;a 66 36 300 36!red;t 170 12 延遲：一台車從頭到尾花多久 12;p M20 82h300M20 126h300;*9,34,0 r 26 88 20 12!hot;*9,34,0 r 26 108 20 12!hot;t 170 142 吞吐量：一小時通過幾台車 12",
+"term-amdahl": "340x130;t 30 24 1_核 12;r 60 12 60 24!hot;r 120 12 200 24!dim;t 30 60 4_核 12;r 60 48 60 24!hot;r 120 48 50 24!dim;t 30 96 無限 12;r 60 84 60 24!hot;t 230 66 可以平行的部分縮短 12;t 226 96 不能平行的部分還在 12;t 90 24 序列 12 !on;t 220 24 可平行 12",
+"term-aperture": "340x130;c 60 54 40!ink;c 60 54 32!sf;c 170 54 40!ink;c 170 54 18!sf;c 280 54 40!ink;c 280 54 7!sf;t 60 110 f/1.8 13;t 170 110 f/4 13;t 280 110 f/16 13;t 62 126 亮、背景模糊 11 !mu;t 280 124 暗、前後都清楚 11 !mu",
+"term-sensor": "340x130;r 14 10 144 96!dim;t 86 94 全片幅 12;r 180 30 88 58!dim;t 224 78 APS-C 12;r 288 56 36 27!hot;t 306 100 手機主鏡頭 11;t 170 122 面積越大，收到的光越多 12",
+"term-pixbin": "340x130;*4,24,0 r 14 10 22 22!hot;*4,24,0 r 14 34 22 22!hot;*4,24,0 r 14 58 22 22!dim;*4,24,0 r 14 82 22 22!dim;a 122 56 172 56!red;*2,50,0 r 186 10 46 46!hot;*2,50,0 r 186 60 46 46!dim;t 62 120 16_個小像素 12;t 234 120 合併成_4_個大像素 12",
+"term-dof": "340x130;c 60 60 26!dim;c 170 60 26!hot;c 280 60 26!dim;*2,220,0 c 60 60 33!gr;*2,220,0 c 60 60 40!gr;t 170 60 對焦 13 !on;t 60 112 模糊 12;t 280 112 模糊 12;t 170 112 清楚 12;l 20 126 320 126",
+"term-aa": "340x130;*5,22,14 r 14 20 22 14!hot;*4,22,14 r 36 20 22 14!no;t 70 118 關：邊緣鋸齒 12;p M200 20l110 70h-110z!hot;p M196 14l120 77!no;t 256 118 開：邊緣平滑 12",
+"term-mesh": "340x130;p M20 60l64 -46l64 46v52h-128z!bx;c 84 90 7!hot;c 84 90 26!no;t 84 40 一台 12;p M190 60l66 -46l66 46v52h-132z!bx;c 214 90 6!hot;c 256 62 6!hot;c 298 90 6!hot;p M214 90L256 62L298 90!red;t 256 36 網狀 12;t 84 124 角落收不到 12;t 256 124 多台互相接力 12",
+"term-wband": "340x140;*3,0,38 t 34 24 2.4_GHz|5_GHz|6_GHz 12;r 70 14 60 20!dim;r 70 52 140 20!hot;r 70 90 256 20!hot;t 226 24 遠、穿牆好、最擁擠 12;t 268 62 快、距離中等 12;t 198 100 最快、最不擁擠、穿牆弱 12 !on;t 190 130 橫條越長，可用頻寬越多 12 !mu",
+"term-lagjit": "340x140;t 30 24 穩定 12;*7,40,0 l 70 12 70 36;t 30 70 抖動 12;l 70 58 70 82!red;l 102 58 102 82!red;l 160 58 160 82!red;l 180 58 180 82!red;l 244 58 244 82!red;l 270 58 270 82!red;l 310 58 310 82!red;t 30 114 丟包 12;*3,40,0 l 70 102 70 126;t 190 114 ✕ 14 !rd;*3,40,0 l 230 102 230 126",
+"term-kvcache": "340x130;*5,46,0 r 14 20 42 32!dim;*5,46,0 t 35 36 今天|天氣|很|好|， 13;r 244 20 60 32!hot;t 274 36 下一個 13 !on;p M16 62v10h226v-10!no;t 129 86 已經算過，存在快取 12;a 230 110 270 58!red;t 210 116 只需要算新的這個字 12",
+"term-int8": "340x140;t 36 24 FP32 13;*32,8,0 r 72 14 7 20!hot;t 36 58 FP16 13;*16,8,0 r 72 48 7 20!hot;t 36 92 INT8 13;*8,8,0 r 72 82 7 20!hot;t 36 124 INT4 13;*4,8,0 r 72 114 7 20!hot;t 250 92 位元越少^檔案越小、越快^精度較低 13",
+"term-ctxlen": "340x120;r 90 14 240 60!no;*10,30,0 r 20 26 27 36!dim;*8,30,0 r 80 26 27 36!hot;r 92 18 236 52!no;t 50 88 忘記了 12;t 210 88 模型看得到的範圍 12;t 170 110 超過長度的內容要捨棄或摘要 12 !mu",
+"term-tokenz": "340x120;r 30 10 280 30;t 170 25 unbelievable_天氣 15;a 170 42 170 62!red;*5,58,0 r 26 68 54 30!hot;*5,58,0 t 53 83 un|believ|able|天|氣 13 !on;t 170 112 模型看到的是一串編號，不是文字 12 !mu",
+"term-ssd": "340x120;*3,112,0 r 6 20 100 50!dim;t 56 45 SATA^約_550_MB/s 13;t 168 45 PCIe_4.0^約_7_GB/s 13;r 230 20 100 50!hot;t 280 45 PCIe_5.0^約_14_GB/s 13 !on;t 170 98 實際速度依產品與工作而不同 12 !mu",
+"term-pcie": "340x140;*4,0,28 t 34 24 x1|x4|x8|x16 13;r 64 18 16 14!hot;r 64 46 64 14!hot;r 64 74 126 14!hot;r 64 102 254 14!hot;t 210 24 通道越多，同時傳的資料越多 12;t 220 53 SSD_常用 12;t 170 132 顯示卡常用_x16 12",
+"term-interrupt": "340x130;r 10 20 120 26!dim;t 70 33 正在執行的程式 12;a 132 8 132 44!red;t 176 12 按下按鍵 12 !rd;r 134 56 72 26!hot;t 170 69 處理中斷 12 !on;p M132 46v22;a 208 68 212 48;r 212 20 118 26!dim;t 271 33 回到原本的程式 12;l 10 100 330 100;t 316 114 時間 12",
+"term-sched": "340x120;t 24 32 核心 12;*9,31,0 r 50 18 29 28!dim;r 50 18 29 28!hot;r 143 18 29 28!hot;r 236 18 29 28!hot;*9,31,0 t 64 32 A|B|C|A|B|C|A|B|C 13;t 190 72 每個程式輪流用一小段時間 12;t 190 96 切換時要保存並還原狀態 12 !mu",
+"term-warp": "340x130;r 10 40 70 40!hot;t 45 60 一個指令 13 !on;*8,28,0 r 104 14 24 40;*8,28,0 r 104 62 24 40;*8,28,0 t 116 34 0|1|2|3|4|5|6|7 12;*8,28,0 t 116 82 24|25|26|27|28|29|30|31 12;l 82 60 102 60!red;t 216 118 32_個執行緒一起走同一步 12",
+"term-cacheline": "340x110;*16,20,0 r 10 30 19 30!dim;r 90 30 19 30!hot;p M10 70v8h318v-8!no;t 100 18 要這一個 12 !rd;t 170 94 整行_64_位元組一起搬進快取 12",
+"term-falseshare": "340x130;*2,220,0 r 14 10 90 32!ink;t 59 26 核心_1 13 !inv;t 279 26 核心_2 13 !inv;*8,40,0 r 10 72 38 30!dim;r 10 72 38 30!hot;r 50 72 38 30!hot;t 29 87 a 13 !on;t 69 87 b 13 !on;a 50 44 32 68!red;a 250 44 90 74!red;t 170 118 改的變數不同，卻在同一行，互相拖慢 12"
+};
+/* 領域、頁面與分類的圖示對應 */
+RM.artMap = {
+  page: { map: "cs", careers: "se", route: "devops", graph: "dsa", paths: "git", skills: "pl", checks: "qa", stds: "qa", claudemd: "linux", langs: "pl", fws: "fe", pats: "sd", repos: "git", oses: "linux", hws: "cpu", terms: "devrel", calc: "perf", cudasetup: "gpu", arch: "sd", cmp: "data", vs: "rel", stack: "supply", mind: "dsa", bps: "sd", agskills: "ai", quiz: "qa", fwquiz: "fe", tmquiz: "devrel", wrong: "rel", assess: "perf", cards: "i18n", dsa: "cp", security: "sec", projects: "product", plan: "rtos", progress: "datasci", analytics: "obs", certs: "cp", proof: "privacy", learn: "devrel", guide: "search", changelog: "git", spec: "devrel", account: "privacy", pics: "fe" },
+  career: { fullstack: "fe", security: "sec", devops: "devops", ai: "ai", iot: "iot", data: "data", architect: "sd", frontend: "fe", backend: "be", android: "mobile", ios: "mobile", qa: "qa", dba: "db", mlops: "ai", analyst: "datasci", bi: "datasci", datascientist: "datasci", gamedev: "game", gameserver: "be", blockchain: "web3", uxdesign: "i18n", productmanager: "product", manager: "se", techwriter: "devrel", advocate: "devrel", network: "net", devsecops: "supply", inference: "gpu", fde: "cloud", productdesign: "product", seo: "search", lowlevel: "cpu", gpu: "gpu", icdesign: "cpu", graphics: "game" },
+  skill: { sql: "db", "system-design": "sd", "api-design": "api", "design-patterns": "sd", "prompt-engineering": "ai", "ai-agents": "ai", "ai-security": "sec", "ai-coding": "ai", dsa: "dsa", "design-system": "i18n", "ai-product": "product", assembly: "cpu" },
+  std: { web: "fe", api: "api", backend: "be", db: "db", app: "mobile", security: "sec", testing: "qa", ops: "devops", ai: "ai", game: "game", seo: "search", a11y: "i18n", perf: "perf", lowlevel: "cpu", cuda: "gpu" },
+  check: { "fe-perf": "perf", "be-perf": "be", "api-sec": "sec", review: "git", cloud: "cloud", launch: "qa", db: "db", a11y: "i18n", test: "qa", app: "mobile", privacy: "privacy", incident: "rel", ai: "ai" },
+  arch: { pc: "hw-mobo", "phone-hw": "d-mobile", cpu: "hw-cpu", gpu: "hw-gpu", memory: "hw-ram", chip: "term-chiplet", mcu: "hw-stm32", devboard: "hw-rpi5", "android-part": "d-mobile", "android-flash": "d-mobile" },
+  term: { cpu: "d-cpu", gpu: "d-gpu", mem: "hw-ram", bus: "hw-nvme", chip: "hw-hbm", disp: "d-fe", os: "d-linux", lang: "d-pl", cuda: "d-hpc", gfx: "d-game", up: "d-game", rt: "d-game", ai: "d-ai", perf: "d-perf", buy: "hw-gpu", pc: "hw-mobo", mob: "d-mobile", net: "hw-router", gset: "d-game", lai: "d-ai" }
+};
+</script>
+<script>/* data/logos.js：標誌檔名（images/logo/）。鍵是頁面代號，例如 lang-go、fw-react；l- 來自 gilbarbara/logos、d- 來自 Devicon、s- 來自 Simple Icons */
+RM.logos = {"lang-javascript":"l-javascript.svg","lang-typescript":"l-typescript.svg","lang-php":"l-php.svg","lang-ruby":"l-ruby.svg","lang-python":"l-python.svg","lang-r":"d-r.svg","lang-julia":"l-julia.svg","lang-c":"l-c.svg","lang-cpp":"l-c-plusplus.svg","lang-rust":"l-rust.svg","lang-go":"l-go.svg","lang-zig":"l-zig.svg","lang-java":"l-java.svg","lang-csharp":"l-c-sharp.svg","lang-kotlin":"l-kotlin.svg","lang-swift":"l-swift.svg","lang-dart":"l-dart.svg","lang-scala":"l-scala.svg","lang-elixir":"l-elixir.svg","lang-haskell":"l-haskell.svg","lang-clojure":"l-clojure.svg","lang-bash":"l-bash.svg","lang-powershell":"d-powershell.svg","lang-lua":"l-lua.svg","lang-solidity":"l-solidity.svg","fw-react":"l-react.svg","fw-vue":"l-vue.svg","fw-angular":"l-angular.svg","fw-svelte":"l-svelte.svg","fw-solid":"l-solid.svg","fw-qwik":"l-qwik.svg","fw-lit":"l-lit.svg","fw-alpine":"l-alpinejs.svg","fw-htmx":"l-htmx.svg","fw-nextjs":"l-nextjs.svg","fw-react-router":"l-react-router.svg","fw-tanstack-start":"s-tanstack.svg","fw-nuxt":"l-nuxt.svg","fw-sveltekit":"l-svelte-kit.svg","fw-astro":"l-astro.svg","fw-docusaurus":"l-docusaurus.svg","fw-vitepress":"s-vitepress.svg","fw-hugo":"l-hugo.webp","fw-tailwind":"l-tailwindcss.svg","fw-shadcn":"d-shadcn.svg","fw-mui":"s-mui.svg","fw-antd":"l-ant-design.svg","fw-radix":"l-radix.svg","fw-bootstrap":"l-bootstrap.svg","fw-tanstack-query":"l-react-query.svg","fw-zustand":"d-zustand.webp","fw-redux-toolkit":"l-redux.svg","fw-pinia":"l-pinia.svg","fw-zod":"l-zod.svg","fw-express":"l-express.svg","fw-nestjs":"l-nestjs.svg","fw-fastify":"l-fastify.svg","fw-hono":"l-hono.svg","fw-trpc":"l-trpc.svg","fw-prisma":"l-prisma.svg","fw-drizzle":"l-drizzle.svg","fw-fastapi":"l-fastapi.svg","fw-django":"l-django.svg","fw-flask":"l-flask.webp","fw-sqlalchemy":"d-sqlalchemy.svg","fw-spring-boot":"s-springboot.svg","fw-quarkus":"l-quarkus.svg","fw-ktor":"l-ktor.svg","fw-aspnet":"l-dotnet.svg","fw-laravel":"l-laravel.svg","fw-symfony":"l-symfony.svg","fw-rails":"l-rails.svg","fw-gin":"l-gin.webp","fw-fiber":"d-fiber.svg","fw-actix":"s-actix.svg","fw-phoenix":"l-phoenix.svg","fw-react-native":"d-reactnative.svg","fw-expo":"l-expo.svg","fw-flutter":"l-flutter.svg","fw-compose":"d-jetpackcompose.svg","fw-swiftui":"l-swift.svg","fw-maui":"l-dotnet.svg","fw-electron":"l-electron.svg","fw-tauri":"l-tauri.svg","fw-pytorch":"l-pytorch.svg","fw-tensorflow":"l-tensorflow.svg","fw-keras":"d-keras.svg","fw-jax":"l-jax.svg","fw-sklearn":"d-scikitlearn.svg","fw-transformers":"l-hugging-face.webp","fw-polars":"s-polars.svg","fw-langgraph":"s-langgraph.svg","fw-llamaindex":"l-llama-index.svg","fw-openai-agents":"l-openai.svg","fw-claude-agent-sdk":"l-claude.svg","fw-google-adk":"l-google.svg","fw-ms-agent":"l-microsoft.svg","fw-crewai":"l-crewai.webp","fw-pydantic-ai":"l-pydantic.svg","fw-ai-sdk":"l-vercel-ai-sdk.svg","fw-mcp":"l-model-context-protocol.svg","fw-spark":"l-apache-spark.svg","fw-flink":"l-apache-flink.webp","fw-kafka":"l-kafka.svg","fw-airflow":"l-airflow.svg","fw-dbt":"l-dbt.svg","fw-vitest":"l-vitest.svg","fw-jest":"l-jest.svg","fw-playwright":"l-playwright.svg","fw-cypress":"l-cypress.svg","fw-testing-library":"l-testing-library.webp","fw-pytest":"d-pytest.svg","fw-junit":"d-junit.svg","fw-k6":"d-k6.svg","fw-unity":"l-unity.svg","fw-unreal":"l-unrealengine.svg","fw-godot":"l-godot.svg","fw-bevy":"s-bevy.svg","fw-threejs":"l-threejs.svg","fw-docker":"l-docker.svg","fw-kubernetes":"l-kubernetes.svg","fw-helm":"l-helm.svg","fw-terraform":"l-terraform.svg","fw-pulumi":"l-pulumi.svg","fw-ansible":"l-ansible.svg","fw-argocd":"d-argocd.svg","fw-prometheus":"l-prometheus.svg","fw-opentelemetry":"l-opentelemetry.svg","os-win11":"d-windows11.svg","os-macos":"l-macos.svg","os-ubuntu":"l-ubuntu.svg","os-debian":"l-debian.svg","os-fedora":"l-fedora.svg","os-arch":"l-archlinux.svg","os-mint":"l-linux-mint.svg","os-nixos":"d-nixos.svg","os-chromeos":"l-chrome.svg","os-rhel":"l-redhat.svg","os-rocky":"l-rocky-linux.svg","os-alpine":"s-alpinelinux.svg","os-winserver":"l-microsoft-windows.svg","os-freebsd":"l-freebsd.svg","os-openbsd":"s-openbsd.svg","os-proxmox":"d-proxmox.svg","os-android":"l-android.svg","os-ios":"l-ios.svg","os-harmony":"s-harmonyos.svg","os-wear":"l-wearos.svg","os-rpios":"l-raspberry-pi.svg","os-kali":"d-kalilinux.svg","os-tails":"s-tails.svg","os-qubes":"s-qubesos.svg","os-steamos":"l-steam.svg","os-fuchsia":"l-fuchsia.svg","os-redox":"s-redox.svg","gh-thealgorithms-python":"d-thealgorithms.svg","gh-trekhleb-javascript-algorithms":"l-javascript.svg","gh-jackfrued-python-100-days":"l-python.svg","gh-getify-you-dont-know-js":"l-javascript.svg","gh-jlevy-the-art-of-command-line":"l-bash.svg","gh-snailclimb-javaguide":"l-java.svg","gh-airbnb-javascript":"l-javascript.svg","gh-sindresorhus-awesome":"l-awesome.svg","gh-vinta-awesome-python":"l-python.svg","gh-avelino-awesome-go":"l-go.svg","gh-openclaw-openclaw":"l-openclaw.svg","gh-deepseek-ai-deepseek-harness":"l-deepseek.svg","gh-nousresearch-hermes-agent":"l-hermes-agent.webp","gh-anomalyco-opencode":"l-opencode.svg","gh-firecrawl-firecrawl":"l-firecrawl.svg","gh-n8n-io-n8n":"l-n8n.svg","gh-anthropics-skills":"l-anthropic.svg","gh-microsoft-markitdown":"l-microsoft.svg","gh-tensorflow-tensorflow":"l-tensorflow.svg","gh-ollama-ollama":"l-ollama.svg","gh-huggingface-transformers":"l-hugging-face.webp","gh-langgenius-dify":"l-dify.svg","gh-anthropics-claude-code":"l-claude-code.svg","gh-langflow-ai-langflow":"s-langflow.svg","gh-github-spec-kit":"l-github.svg","gh-langchain-ai-langchain":"l-langchain.svg","gh-openai-codex":"l-codex.svg","gh-pytorch-pytorch":"l-pytorch.svg","gh-vllm-project-vllm":"s-vllm.svg","gh-modelcontextprotocol-servers":"l-model-context-protocol.svg","gh-cloudflare-security-audit-skill":"l-cloudflare.svg","gh-react-react":"l-react.svg","gh-vuejs-vue":"l-vue.svg","gh-twbs-bootstrap":"l-bootstrap.svg","gh-vercel-next-js":"l-nextjs.svg","gh-shadcn-ui-ui":"s-shadcnui.svg","gh-tailwindlabs-tailwindcss":"l-tailwindcss.svg","gh-sveltejs-svelte":"l-svelte.svg","gh-vitejs-vite":"l-vite.svg","gh-excalidraw-excalidraw":"s-excalidraw.svg","gh-mermaid-js-mermaid":"l-mermaid.svg","gh-supabase-supabase":"l-supabase.svg","gh-fastapi-fastapi":"l-fastapi.svg","gh-django-django":"l-django.svg","gh-gin-gonic-gin":"l-gin.webp","gh-spring-projects-spring-boot":"s-springboot.svg","gh-kubernetes-kubernetes":"l-kubernetes.svg","gh-moby-moby":"l-docker.svg","gh-ansible-ansible":"l-ansible.svg","gh-opentofu-opentofu":"s-opentofu.svg","gh-caddyserver-caddy":"s-caddy.svg","gh-traefik-traefik":"l-traefik-proxy.svg","gh-redis-redis":"l-redis.svg","gh-postgres-postgres":"l-postgresql.svg","gh-duckdb-duckdb":"l-duckdb.svg","gh-elastic-elasticsearch":"l-elasticsearch.svg","gh-meilisearch-meilisearch":"l-meilisearch.svg","gh-apache-kafka":"l-kafka.svg","gh-apache-spark":"l-apache-spark.svg","gh-apache-airflow":"l-airflow.svg","gh-prometheus-prometheus":"l-prometheus.svg","gh-grafana-grafana":"l-grafana.svg","gh-sigstore-cosign":"l-sigstore.svg","gh-torvalds-linux":"d-linux.webp","gh-microsoft-vscode":"l-microsoft.svg","gh-ohmyzsh-ohmyzsh":"d-ohmyzsh.webp","gh-flutter-flutter":"l-flutter.svg","gh-genymobile-scrcpy":"l-android.svg","gh-microsoft-powertoys":"l-microsoft.svg","gh-golang-go":"l-go.svg","gh-rustdesk-rustdesk":"s-rustdesk.svg","gh-facebook-react-native":"d-reactnative.svg","gh-electron-electron":"l-electron.svg","gh-godotengine-godot":"l-godot.svg","gh-rust-lang-rust":"l-rust.svg","gh-immich-app-immich":"s-immich.svg","gh-tauri-apps-tauri":"l-tauri.svg","gh-denoland-deno":"l-deno.svg","gh-neovim-neovim":"l-neovim.svg","gh-microsoft-playwright":"l-playwright.svg","gh-oven-sh-bun":"l-bun.svg","gh-home-assistant-core":"s-homeassistant.svg","gh-bitcoin-bitcoin":"l-bitcoin.svg","gh-syncthing-syncthing":"s-syncthing.svg","gh-python-cpython":"l-python.svg","gh-owasp-cheatsheetseries":"s-owasp.svg","arch-line":"s-line.svg","arch-wechat":"s-wechat.svg","arch-messenger":"l-messenger.svg","arch-discord":"l-discord.svg","arch-facebook":"l-facebook.svg","arch-instagram":"l-instagram.svg","arch-threads":"l-threads.svg","arch-x":"l-x.svg","arch-youtube":"l-youtube.svg","arch-tiktok":"l-tiktok.svg","arch-spotify":"l-spotify.svg","arch-ytmusic":"s-youtubemusic.svg","arch-netease":"s-neteasecloudmusic.svg","arch-alipay":"s-alipay.svg","arch-applepay":"l-apple-pay.svg","arch-googlepay":"l-google-pay.svg","arch-paypal":"l-paypal.svg","arch-stripe":"l-stripe.svg","arch-shopee":"s-shopee.svg","arch-taobao":"s-taobao.svg","arch-shopify":"l-shopify.svg","arch-chatgpt":"l-openai.svg","arch-claude":"l-claude.svg","arch-gemini":"l-google-gemini.svg","arch-gmail":"s-gmail.svg","arch-gdrive":"l-google-drive.svg","arch-gphotos":"l-google.svg","arch-notion":"l-notion.svg","arch-pubg":"s-pubg.svg","arch-google-search":"l-google.svg","arch-cloudflare":"l-cloudflare.svg","arch-strava":"s-strava.svg","skill-html":"l-html-5.svg","skill-css":"l-css.svg","skill-javascript":"l-javascript.svg","skill-typescript":"l-typescript.svg","skill-python":"l-python.svg","skill-java":"l-java.svg","skill-go":"l-go.svg","skill-rust":"l-rust.svg","skill-cpp":"l-c-plusplus.svg","skill-kotlin":"l-kotlin.svg","skill-swift":"l-swift.svg","skill-php":"l-php.svg","skill-bash":"l-bash.svg","skill-react":"l-react.svg","skill-vue":"l-vue.svg","skill-angular":"l-angular.svg","skill-nextjs":"l-nextjs.svg","skill-flutter":"l-flutter.svg","skill-react-native":"d-reactnative.svg","skill-nodejs":"l-nodejs.svg","skill-spring-boot":"s-springboot.svg","skill-laravel":"l-laravel.svg","skill-aspnet":"l-dotnet.svg","skill-graphql":"l-graphql.svg","skill-postgresql":"l-postgresql.svg","skill-mongodb":"l-mongodb.svg","skill-redis":"l-redis.svg","skill-elasticsearch":"l-elasticsearch.svg","skill-docker":"l-docker.svg","skill-kubernetes":"l-kubernetes.svg","skill-terraform":"l-terraform.svg","skill-aws":"l-aws.svg","skill-cloudflare":"l-cloudflare.svg","skill-linux":"d-linux.webp","skill-git":"l-git.svg","skill-c":"l-c.svg","skill-r":"d-r.svg","skill-ruby":"l-ruby.svg","skill-scala":"l-scala.svg","skill-django":"l-django.svg","skill-rails":"l-rails.svg","skill-wordpress":"l-wordpress.svg","skill-swiftui":"l-swift.svg","skill-python-data":"l-python.svg","skill-power-bi":"l-microsoft-power-bi.svg","skill-claude-code":"l-claude-code.svg","skill-codex":"l-codex.svg","skill-grok-build":"l-grok.svg","skill-openclaw":"l-openclaw.svg","skill-verilog":"d-verilog.svg","skill-cuda":"l-nvidia.svg","skill-vulkan":"l-vulkan.svg","skill-embedded-c":"d-embeddedc.svg","skill-reversing":"d-ghidra.webp","skill-linux-driver":"d-linux.webp","skill-python-gpu":"l-nvidia.svg","skill-shaders":"d-webgl.svg","std-git":"l-git.svg","std-firebase":"l-firebase.svg","std-supabase":"l-supabase.svg","std-vercel":"l-vercel.svg","std-cloudflare":"l-cloudflare.svg","std-gcloud":"l-google-cloud.svg","std-gsc":"l-google-search-console.svg","std-gplay":"l-google-play-console.svg","std-appstore":"s-appstore.svg","std-vue":"l-vue.svg","std-pinia":"l-pinia.svg","std-vite":"l-vite.svg","std-react":"l-react.svg","std-next":"l-nextjs.svg","std-nuxt":"l-nuxt.svg","std-typescript":"l-typescript.svg","std-flutter":"l-flutter.svg","std-getx":"s-getx.svg","std-rn":"d-reactnative.svg","std-cuda":"l-nvidia.svg","ag-vercel":"l-vercel.svg","ag-angular":"l-angular.svg","ag-android":"l-android.svg","ag-swiftui":"l-swift.svg","ag-flutter":"l-flutter.svg","ag-dart":"l-dart.svg","ag-expo":"l-expo.svg","ag-dotnet":"l-dotnet.svg","ag-golang":"l-go.svg","ag-fastapi":"l-fastapi.svg","ag-laravel":"l-laravel.svg","ag-nestjs":"l-nestjs.svg","ag-supabase":"l-supabase.svg","ag-pgaiguide":"s-timescale.svg","ag-planetscale":"l-planetscale.svg","ag-redis":"l-redis.svg","ag-mongodb":"l-mongodb.svg","ag-clickhouse":"l-clickhouse.svg","ag-prisma":"l-prisma.svg","ag-sentry":"l-sentry.svg","ag-playwright":"l-playwright.svg","ag-webtest":"l-anthropic.svg","ag-agentscan":"l-snyk.svg","ag-hashicorp":"l-hashicorp.svg","ag-otel":"l-opentelemetry.svg","ag-cloudflare":"l-cloudflare.svg","ag-google":"l-google.svg","ag-microsoft":"l-microsoft.svg","cert-aws-ccp":"l-aws.svg","cert-aws-saa":"l-aws.svg","cert-aws-mla":"l-aws.svg","cert-gcp-ace":"l-google-cloud.svg","cert-az-900":"l-azure.svg","cert-cka":"l-kubernetes.svg","cert-ckad":"l-kubernetes.svg","cert-terraform":"l-terraform.svg","cert-lfcs":"s-linuxfoundation.svg","cert-lpic1":"d-linux.webp","cert-secplus":"s-comptia.svg","cert-netplus":"s-comptia.svg","cert-isc2-cc":"s-isc2.svg","cert-oscp":"d-kalilinux.svg","cert-pcep":"l-python.svg","cert-gh-foundations":"l-github.svg","cert-databricks-de":"l-databricks.svg","cert-unity-user":"l-unity.svg"};
+RM.logoSrc = [["gilbarbara/logos", "https://github.com/gilbarbara/logos", "CC0 1.0", 192], ["Devicon", "https://github.com/devicons/devicon", "MIT", 25], ["Simple Icons", "https://github.com/simple-icons/simple-icons", "CC0 1.0", 41]];
+RM.photos = {};
+</script>
 <script>/* data/version.js */
 /* 版本紀錄：最新的放最上面，頁尾與匯出檔會自動使用第一筆。
    第一碼：通過規則或資料格式改變；第二碼：新增功能或內容；第三碼：修正錯誤 */
@@ -17795,7 +18081,7 @@ setInterval(() => { if (S.timer) renderTimer(); }, 1000);
 /* ---------------- 頂部、側欄 ---------------- */
 const NAV = [
   ["路線", "M4 5h6v5H4zM14 14h6v5h-6zM7 10v6.5h7", [["map", "知識樹"], ["careers", "職涯路線"], ["route", "我的路線"], ["graph", "知識圖譜"], ["paths", "學習路徑"], ["skills", "技能路線"], ["checks", "檢查表"], ["stds", "開發規範"], ["claudemd", "CLAUDE.md 產生器"]]],
-  ["圖鑑", "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", [["langs", "程式語言"], ["fws", "框架與工具"], ["pats", "設計模式"], ["repos", "GitHub 熱門"], ["oses", "作業系統"], ["hws", "硬體"], ["terms", "專有名詞"], ["calc", "計算工具"], ["cudasetup", "安裝 CUDA"], ["arch", "系統架構"], ["cmp", "產品比較"], ["vs", "技術對比"], ["stack", "技術棧總覽"], ["mind", "技術棧心智圖"], ["bps", "架構與檔案樹"], ["agskills", "Agent Skills"]]],
+  ["圖鑑", "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", [["langs", "程式語言"], ["fws", "框架與工具"], ["pats", "設計模式"], ["repos", "GitHub 熱門"], ["oses", "作業系統"], ["hws", "硬體"], ["terms", "專有名詞"], ["calc", "計算工具"], ["cudasetup", "安裝 CUDA"], ["arch", "系統架構"], ["cmp", "產品比較"], ["vs", "技術對比"], ["stack", "技術棧總覽"], ["mind", "技術棧心智圖"], ["bps", "架構與檔案樹"], ["agskills", "Agent Skills"], ["pics", "圖解總覽"]]],
   ["練習", "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16", [["quiz", "測驗"], ["fwquiz", "框架測驗"], ["tmquiz", "名詞測驗"], ["wrong", "錯題本"], ["assess", "能力評估"], ["cards", "知識卡"], ["dsa", "競程"], ["security", "資安"], ["projects", "專案"]]],
   ["進度", "M4 20V11h4v9M10 20V4h4v16M16 20v-6h4v6", [["plan", "本週計畫"], ["progress", "我的進度"], ["analytics", "學習分析"], ["certs", "證照"], ["proof", "學習證明"]]],
   ["資源", "M5 4h14v16H5zM9 8h6M9 12h6", [["learn", "學習資源"], ["guide", "網站導覽"], ["changelog", "更新紀錄"], ["spec", "規格"]]]
@@ -20594,6 +20880,120 @@ document.addEventListener("keydown", e => {
 });
 document.addEventListener("click", e => { if (e.target.closest("[data-gocli]")) { $("#cli").scrollIntoView(); $("#cli-i").focus({ preventScroll: true }); } });
 
+/* ---------------- 圖片與圖解 ---------------- */
+/* 標誌放在 images/logo/，用到才下載；圖解以精簡語法存在 data/art-*.js，顯示時轉成 SVG。整批圖片在畫面更新後補上，不改各頁的樣板。 */
+const artT = (x, y, t, c = "", s = 14) => { const l = t.split("^"); return l.map((v, i) => `<text x="${x}" y="${y + (i - (l.length - 1) / 2) * (s + 2) + s * .36}" font-size="${i ? s - 2 : s}" class="${c}">${esc(v.replace(/_/g, " "))}</text>`).join(""); };
+const artTip = (x, y, a, c) => `<path class="${c}" d="M${x} ${y}L${(x - 9 * Math.cos(a - .42)).toFixed(1)} ${(y - 9 * Math.sin(a - .42)).toFixed(1)}L${(x - 9 * Math.cos(a + .42)).toFixed(1)} ${(y - 9 * Math.sin(a + .42)).toFixed(1)}Z"/>`;
+function artFlow(src) {
+  const [ns, es] = src.split(";;"), N = {}, BW = 104, BH = 44; const m0 = Math.min(...ns.split(";").map(s => +s.trim().split(" ")[2].split(",")[0])); let bx = "", ln = "", tx = "", mc = 0, mr = 0;
+  ns.split(";").forEach(s => { const [id, t, p, c = ""] = s.trim().split(" "), [c0, cy] = p.split(",").map(Number), cx = c0 - m0; N[id] = { x: cx * 158 + 56, y: cy * 68 + 26, t, c }; mc = Math.max(mc, cx); mr = Math.max(mr, cy); });
+  (es || "").split(";").filter(Boolean).forEach(s => {
+    const m = s.trim().match(/^(\w+?)(<>|\.>|>|~|-)(\w+)(?: (.+))?$/); if (!m || !N[m[1]] || !N[m[3]]) return;
+    const a = N[m[1]], b = N[m[3]], back = m[2] === "~", off = back ? 13 : es.includes(m[3] + "~" + m[1]) ? -9 : 0;
+    const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, w = BW / 2 + 1, h = BH / 2 + 1;
+    const k = Math.min(Math.abs(ux) > .01 ? w / Math.abs(ux) : 1e9, Math.abs(uy) > .01 ? h / Math.abs(uy) : 1e9), ox = Math.abs(ux) > .5 ? 0 : off, oy = Math.abs(ux) > .5 ? off : 0;
+    const x1 = a.x + ux * k + ox, y1 = a.y + uy * k + oy, x2 = b.x - ux * (k + 3) + ox, y2 = b.y - uy * (k + 3) + oy, A = Math.atan2(uy, ux), e = m[2] === "-" ? 0 : 6;
+    ln += `<path class="ln${m[2] === ".>" || back || m[2] === "-" ? " da" : ""}" d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${(x2 - ux * e).toFixed(1)} ${(y2 - uy * e).toFixed(1)}"/>` + (e ? artTip(x2, y2, A, "tip") : "") + (m[2] === "<>" ? artTip(x1, y1, A + Math.PI, "tip") : "");
+    if (m[4]) { const flat = Math.abs(uy) < .1, vert = Math.abs(ux) < .1; tx += artT((x1 + x2) / 2 + (vert ? 6 : 0), (y1 + y2) / 2 + (flat ? (back ? 11 : -10) : 0), m[4], "lb" + (vert ? " st" : ""), 12); }
+  });
+  Object.values(N).forEach(n => { bx += `<rect x="${n.x - BW / 2}" y="${n.y - BH / 2}" width="${BW}" height="${BH}" rx="${n.c.includes("o") ? 22 : 0}" class="${n.c.includes("*") ? "hot" : n.c.includes("~") ? "dim" : "bx"}"/>` + artT(n.x, n.y, n.t, n.c.includes("*") ? "on" : "", 14); });
+  return { w: mc * 158 + 112, h: mr * 68 + 52, s: ln + bx + tx };
+}
+/* 圖形語法：「r x y 寬 高 [圓角]!樣式」「c x y 半徑」「l x1 y1 x2 y2 …」「a 箭頭」「p 路徑」「t x y 文字 字級」；*次數,dx,dy 重複 */
+function artDraw(src) {
+  const [size, ...ops] = src.split(";"), [w, h] = size.split("x").map(Number);
+  const one = (o, dx, dy, i) => {
+    const [b, cl = ""] = o.split("!"), k = b[0], rest = b.slice(2), v = rest.split(" "), n = v.map(Number);
+    if (k === "r") return `<rect x="${n[0] + dx}" y="${n[1] + dy}" width="${n[2]}" height="${n[3]}" rx="${n[4] || 0}" class="${cl || "bx"}"/>`;
+    if (k === "c") return `<circle cx="${n[0] + dx}" cy="${n[1] + dy}" r="${n[2]}" class="${cl || "bx"}"/>`;
+    if (k === "l" || k === "a") { const p = n.map((q, j) => q + (j % 2 ? dy : dx)), z = p.length, A = Math.atan2(p[z - 1] - p[z - 3], p[z - 2] - p[z - 4]); const e = k === "a" ? 6 : 0, q = [...p]; q[z - 2] -= Math.cos(A) * e; q[z - 1] -= Math.sin(A) * e; return `<polyline points="${q.map(x => +x.toFixed(1)).join(" ")}" class="ln ${cl}"/>` + (e ? artTip(p[z - 2], p[z - 1], A, "tip " + cl) : ""); }
+    if (k === "p") return `<path d="${rest}" ${dx || dy ? `transform="translate(${dx} ${dy})"` : ""} class="${cl || "ln"}"/>`;
+    if (k === "t") return artT(n[0] + dx, n[1] + dy, v[2].includes("|") ? v[2].split("|")[i] : v[2], cl, n[3] || 14);
+    return "";
+  };
+  return { w, h, s: ops.map(o => { o = o.trim(); const m = o.match(/^\*([\d.,-]+) (.+)$/); if (!m) return one(o, 0, 0, 0); const [c, dx, dy] = m[1].split(",").map(Number); return [...Array(c)].map((_, i) => one(m[2], i * dx, i * (dy || 0), i)).join(""); }).join("") };
+}
+const ART = {};
+const artOf = k => ART[k] || (ART[k] = RM.artF[k] ? artFlow(RM.artF[k]) : RM.artD[k] ? artDraw(RM.artD[k]) : null);
+const hasArt = k => !!(RM.artF[k] || RM.artD[k]);
+const artSVG = (k, alt, cls = "") => { const a = artOf(k); return a ? `<svg class="art ${cls}" viewBox="-2 -2 ${a.w + 4} ${a.h + 4}" ${alt ? `role="img" aria-label="${esc(alt)}"` : 'aria-hidden="true"'}>${a.s}</svg>` : ""; };
+/* 圖解的文字說明：讓報讀器與搜尋引擎也讀得到 */
+const artAlt = (k, name) => { const s = RM.artF[k] || RM.artD[k] || ""; const w = RM.artF[k] ? s.split(";;")[0].split(";").map(x => x.trim().split(" ")[1]) : [...s.matchAll(/t [\d.-]+ [\d.-]+ ([^ ;!]+)/g)].flatMap(m => m[1].split("|")); return `${name}圖解` + (w.length ? "：" + [...new Set(w)].join("、").replace(/[\^_]/g, " ") : ""); };
+const logoURL = k => RM.logos[k] ? "images/logo/" + RM.logos[k] : "";
+const logoIMG = (k, name, cls = "") => logoURL(k) ? `<img class="lg ${cls}" src="${logoURL(k)}" alt="${esc(name)} 標誌" width="40" height="40" loading="lazy" decoding="async">` : "";
+document.addEventListener("error", e => { const t = e.target; if (t.matches && t.matches("img.lg,img.ph")) (t.closest("figure") || t).remove(); }, true);
+const artName = {};
+{ const add = (p, l, f = x => x.t) => l.forEach(x => (artName[p + x.id] = f(x))); add("pat-", RM.pats); add("dsa-", RM.dsa); add("sec-", RM.sec); add("hw-", RM.hws.items); add("term-", RM.terms); add("d-", RM.domains, x => x.zh); }
+/* 卡片用哪一張小圖：先找標誌，再找圖解，最後用所屬領域的圖示 */
+const dOf = n => n && byId[n] ? "d-" + byId[n].d : "";
+const PICD = {
+  career: x => "d-" + (RM.artMap.career[x] || "se"), skill: x => "d-" + (RM.artMap.skill[x] || "pl"), std: x => "d-" + (RM.artMap.std[x] || "se"), check: x => "d-" + (RM.artMap.check[x] || "qa"),
+  bp: x => "d-" + ({ fe: "fe", full: "be", be: "sd", android: "mobile", flutter: "mobile", apple: "mobile", cross: "mobile", game: "game", sys: "cpu" })[(RM.bps.find(b => b.id === x) || {}).g],
+  ag: x => "d-" + ({ flow: "se", web: "fe", app: "mobile", be: "be", db: "db", sec: "sec", ops: "devops" })[(RM.agskills.find(b => b.id === x) || {}).g],
+  tmq: x => RM.artMap.term[x] || "d-pl", hw: x => "d-" + ({ board: "iot", pc: "cpu", srv: "be", net: "net", sense: "iot" }[(CBY["hw-" + x] || {}).c] || "cpu"), fw: x => "d-" + ((RM.fwCats[(FW[x] || {}).c] || [])[2] || "se"), lang: () => "d-pl", os: () => "d-linux", gh: x => dOf((CBY["gh-" + x] || { nodes: [] }).nodes[0]), cert: x => dOf((RM.certs.find(c => c.id === x) || { nodes: [] }).nodes[0]), arch: x => RM.artMap.arch[x] || ""
+};
+const PICA = { fwq: "fw", agskill: "ag" };
+function picFor(id) {
+  let [p, ...r] = id.split("-"); const x = r.join("-"); p = PICA[p] || p; const k = p + "-" + x;
+  if (logoURL(k)) return logoIMG(k, (artName[k] || (FW[x] || LG[x] || {}).t || x));
+  if (/^(pat|hw|dsa|sec|d)$/.test(p) && hasArt(k)) return artSVG(k, "", "th");
+  const d = PICD[p] && PICD[p](x); if (d && hasArt(d)) return artSVG(d, "", "th ic");
+  return p === "arch" && ABY[x] ? `<span class="lg mono" aria-hidden="true">${esc([...ABY[x].t][0])}</span>` : "";
+}
+const figure = (k, name, note = "本站繪製") => `<figure class="fig" data-pic>${artSVG(k, artAlt(k, name))}<figcaption>${esc(name)}${/[!-~]$/.test(name) ? " " : ""}示意圖。${note}</figcaption></figure>`;
+const photoOf = k => (RM.photos || {})[k];
+const photo = k => { const p = photoOf(k); return p ? `<figure class="fig" data-pic><img class="ph" src="images/photo/${p.f}" alt="${esc(p.alt)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"><figcaption>${esc(p.alt)}。攝影：${esc(p.by)}，<a href="${esc(p.lu)}" target="_blank" rel="noopener">${esc(p.lic)}</a>，<a href="${esc(p.url)}" target="_blank" rel="noopener">來源 ↗</a></figcaption></figure>` : ""; };
+/* 一個節點相關的圖解：設計模式、演算法、資安與硬體 */
+const PICSRC = [["dsa-", RM.dsa, x => x.nodes], ["pat-", RM.pats, x => x.nodes], ["sec-", RM.sec, x => x.nodes], ["hw-", RM.hws.items, x => x.nodes], ["term-", RM.terms, x => RM.termNodes[x.c] || []]];
+const nodePics = id => { const f = t => PICSRC.flatMap(([p, l, ns]) => l.filter(x => hasArt(p + x.id) && ns(x).some(t)).map(x => [p, x])).slice(0, 6), l = f(n => n === id); return l.length ? l : f(n => byId[n] && byId[n].d === byId[id].d); };
+const picCard = k => `<a class="pcard" href="#${k}">${artSVG(k, "", "")}<span>${esc(artName[k])}</span></a>`;
+function pics() {
+  const v = S.view, root = $("#view"), [p, ...r] = v.split("-"), id = r.join("-");
+  /* 頁首圖示 */
+  const h = $("h2", root), base = RM.artMap.page[v] ? v : ({ sec: "security", p: "projects", cert: "certs", lang: "langs", fw: "fws", fwq: "fwquiz", pat: "pats", gh: "repos", os: "oses", hw: "hws", term: "terms", tmq: "tmquiz", career: "careers", bp: "bps", skill: "skills", check: "checks", std: "stds", agskill: "agskills" }[p] || p);
+  if (h && !h.closest("[data-pic]") && !$(".pgart", root)) {
+    const s = p === "learn" && id && hasArt("d-" + id) ? "d-" + id : p === "d" ? v : RM.artMap.page[base] ? "d-" + RM.artMap.page[base] : "";
+    const own = !/^(dsa|sec|p|n|hw|os|gh|fw|cert|agskill|cmp|stack|mind|graph)$/.test(p) && id ? picFor(v) : "";
+    const g = own && !own.includes("<svg") ? own.replace("lg ", "lg big ") : s && hasArt(s) ? artSVG(s, "", "") : "";
+    const fx = h.parentElement.parentElement.matches(".ehead,.row") ? h.parentElement : null;                    /* 標題在彈性排版裡：圖放在標題旁邊，不擠壓文字 */
+    if (g) (fx || h).insertAdjacentHTML(fx ? "afterend" : "beforebegin", `<span class="pgart${fx ? " fx" : ""}" data-pic>${g}</span>`);
+  }
+  /* 卡片 */
+  $$(".acard:not([data-pc])", root).forEach(a => { a.dataset.pc = 1; const m = picFor((a.getAttribute("href") || "").slice(1)); if (m) { a.insertAdjacentHTML("afterbegin", m); a.classList.add(m.includes('"art th"') ? "pic" : "pil"); } });
+  $$(".fcard[id]:not([data-pc]),.fcard:not([data-pc])", root).forEach(a => { a.dataset.pc = 1; const m = a.id && picFor(a.id); if (m) { a.insertAdjacentHTML("afterbegin", m); a.classList.add(m.includes('"art th"') ? "pic" : "pil"); } if (a.id && photoOf(a.id)) a.insertAdjacentHTML("beforeend", photo(a.id)); });
+  $$("details.sec[id^='p-']:not([data-pc])", root).forEach(a => { a.dataset.pc = 1; const q = RM.projects.find(x => "p-" + x.id === a.id), k = q && dOf(q.proves[0] || q.needs[0]); if (k && hasArt(k)) $("summary", a).insertAdjacentHTML("afterbegin", artSVG(k, "", "ic sm")); });
+  $$(".vsk span:not([data-pc]),th[class^='c']:not([data-pc])", root).forEach(a => { a.dataset.pc = 1; const n = a.textContent.replace(/^\s*\S\s+/, "").trim(), k = NAMEK[n.toLowerCase()]; if (k && a.closest(".vsk")) a.insertAdjacentHTML("beforeend", logoIMG(k, "", "xs").replace(/alt="[^"]*"/, 'alt=""')); });
+  $$("[id^='cert-']:not([data-pc]),[id^='agskill-']:not([data-pc])", root).forEach(a => { a.dataset.pc = 1; const h3 = $("h3,h4", a), m = picFor(a.id); if (h3 && m && !a.matches(".acard,.fcard")) h3.insertAdjacentHTML("afterbegin", m.replace('"art th ic"', '"art ic sm"')); });
+  /* 內頁大圖 */
+  if (p === "pat" && hasArt(v)) { const d = $(".pdl", root); if (d && !$(".fig", root)) d.insertAdjacentHTML("afterend", figure(v, artName[v])); }
+  if ((p === "term") && !$(".fig", root)) { const k = hasArt(v) ? v : "", d = $(".tdl", root); if (d && k) d.insertAdjacentHTML("beforebegin", figure(k, artName[v])); }
+  if ((p === "dsa" || p === "security" || p === "sec") && !$(".fig", root)) {
+    const k = p === "dsa" ? "dsa-" + ((RM.dsa.find(x => x.id === id) || RM.dsa[0]).id) : "sec-" + ((RM.sec.find(x => x.id === id) || RM.sec[0]).id), d = $("article .dsec", root);
+    if (d && hasArt(k)) d.insertAdjacentHTML("beforebegin", figure(k, artName[k]));
+  }
+  if (p === "arch" && id && !$(".fig", root)) { const k = RM.artMap.arch[id], d = $(".adoc .dsec", root); if (d && k) d.insertAdjacentHTML("beforebegin", (hasArt(k) ? figure(k, ABY[id].t) : "") + photo("arch-" + id)); }
+}
+/* 名稱對標誌：技術對比的選項用 */
+const NAMEK = {}; Object.keys(RM.logos).forEach(k => { const [p, ...r] = k.split("-"), x = r.join("-"), t = p === "fw" ? FW[x] : p === "lang" ? LG[x] : p === "skill" ? RM.skills.find(y => y.id === x) : p === "os" || p === "gh" ? null : p === "std" ? RM.stds.find(y => y.id === x) : null; if (t && !NAMEK[t.t.toLowerCase()]) NAMEK[t.t.toLowerCase()] = k; });
+new MutationObserver(() => pics()).observe($("#view"), { childList: true, subtree: true });
+new MutationObserver(() => { if (S.drawer && byId[S.drawer]) drawerPics(S.drawer); }).observe($("#drawer"), { childList: true });
+function drawerPics(id) {
+  const l = nodePics(id), d = byId[id], k = "d-" + d.d; const b = $("#drawer .dhead h2");
+  if (b && !$("#drawer .pgart") && hasArt(k)) b.insertAdjacentHTML("beforebegin", `<span class="pgart sm" data-pic>${artSVG(k, "", "")}</span>`);
+  const at = $("#dn-sub"); if (at && l.length && !$("#dn-pic")) at.insertAdjacentHTML("beforebegin", `<div class="dsec" id="dn-pic"><h3>相關圖解</h3><div class="pics row1">${l.map(([p, x]) => picCard(p + x.id)).join("")}</div></div>`);
+}
+/* 圖解總覽 */
+const PICG = [["pat-", "設計模式", "pats"], ["dsa-", "演算法與資料結構", "dsa"], ["sec-", "資訊安全", "security"], ["term-", "專有名詞", "terms"], ["hw-", "硬體", "hws"], ["d-", "知識領域", "map"]];
+function viewPics() {
+  const all = [...Object.keys(RM.artF), ...Object.keys(RM.artD)].filter(k => artName[k]), n = Object.keys(RM.logos).length, C = RM.logoSrc;
+  return `<h2>圖解總覽</h2><p class="lead">${all.length} 張圖解，用一張圖看懂一個觀念。點圖可以看完整說明。</p>
+  <nav class="cats stick" aria-label="圖解分類">${PICG.map(g => `<a href="#pics" data-jump="pg-${g[2]}">${g[1]} ${all.filter(k => k.startsWith(g[0])).length}</a>`).join("")}<a href="#pics" data-jump="pg-src">圖片來源</a></nav>
+  ${PICG.map(g => `<div class="sec" id="pg-${g[2]}"><h3>${g[1]}</h3><div class="pics">${all.filter(k => k.startsWith(g[0])).map(picCard).join("")}</div></div>`).join("")}
+  <div class="sec" id="pg-src"><h3>圖片來源與授權</h3><ul><li>圖解與圖示：本站繪製。圖解是簡化的示意，比例與外觀不代表實際產品。</li>${C.map(c => `<li>${c[3]} 個標誌來自 <a href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])} ↗</a>，授權：${esc(c[2])}。</li>`).join("")}${Object.keys(RM.photos || {}).length ? `<li>照片：來自 Wikimedia Commons，每張照片下方都有作者與授權。</li>` : ""}</ul>
+  <p class="muted">標誌與商標屬於各自的所有者，只用來辨識該項技術或產品，不代表合作或推薦。</p>
+  ${Object.keys(RM.photos || {}).length ? `<h4>照片</h4><div class="pics ph">${Object.keys(RM.photos).map(photo).join("")}</div>` : ""}</div>`;
+}
+
 /* ---------------- 深淺色 ---------------- */
 function applyTheme(t) { if (t) document.documentElement.dataset.theme = t; }
 try { applyTheme(localStorage.getItem("rm-theme")); } catch { }
@@ -20629,6 +21029,7 @@ function render() {
   else if (v === "stds" || v.startsWith("std-")) el.innerHTML = viewStd(v.slice(4));
   else if (v === "agskills" || v.startsWith("agskill-")) el.innerHTML = viewAgs();
   else if (v === "cmp" || v.startsWith("cmp-")) { el.innerHTML = viewCmp(v.slice(4)); bindCmp(v.slice(4)); }
+  else if (v === "pics") el.innerHTML = viewPics();
   else if (v === "calc") { el.innerHTML = viewCalc(); bindCalc(); }
   else if (v === "cudasetup") el.innerHTML = viewSetup();
   else if (v === "tmquiz" || v.startsWith("tmq-")) { el.innerHTML = viewTermQuiz(v.slice(4)); bindTermQuiz(v.slice(4)); }
@@ -20716,7 +21117,7 @@ function routeTo() {
   const isStack = h === "stack" || /^stack-[\w-]+$/.test(h);
   if (isStack && (S.view === "stack" || S.view.startsWith("stack-")) && RM.stackHTML && $("#stack-doc")) { S.view = S.lastHash = h; render(); stJump(); return; }
   const isArch = h === "arch" || /^arch-[\w-]+$/.test(h) || h === "learn" || /^learn-\w+$/.test(h) || h === "account";
-  const valid = isStack || isArch || ["map", "paths", "dsa", "security", "projects", "progress", "quiz", "fwquiz", "wrong", "spec", "changelog", "plan", "route", "cards", "certs", "proof", "langs", "fws", "pats", "repos", "oses", "hws", "careers", "graph", "assess", "analytics", "mind", "bps", "skills", "checks", "stds", "agskills", "cmp", "vs", "claudemd", "terms", "calc", "cudasetup", "tmquiz", "guide"].includes(h) || (h.startsWith("term-") && !!TM[h.slice(5)]) || (h.startsWith("tmq-") && !!TMC[h.slice(4)]) || /^mind-[\w.-]+$/.test(h) || /^((?:lang|fws|fwq|fw|pat|repos|gh|oses|os|hws|hw|career|graph|bp|skill|check|std|agskill|cmp|vs|claudemd|guide)-[\w-]+|d-(\w+)|dsa-[\w-]+|sec-[\w-]+|p-[\w-]+|cert-[\w-]+)$/.test(h);
+  const valid = isStack || isArch || ["map", "paths", "dsa", "security", "projects", "progress", "quiz", "fwquiz", "wrong", "spec", "changelog", "plan", "route", "cards", "certs", "proof", "langs", "fws", "pats", "repos", "oses", "hws", "careers", "graph", "assess", "analytics", "mind", "bps", "skills", "checks", "stds", "agskills", "cmp", "vs", "claudemd", "terms", "calc", "cudasetup", "tmquiz", "guide", "pics"].includes(h) || (h.startsWith("term-") && !!TM[h.slice(5)]) || (h.startsWith("tmq-") && !!TMC[h.slice(4)]) || /^mind-[\w.-]+$/.test(h) || /^((?:lang|fws|fwq|fw|pat|repos|gh|oses|os|hws|hw|career|graph|bp|skill|check|std|agskill|cmp|vs|claudemd|guide)-[\w-]+|d-(\w+)|dsa-[\w-]+|sec-[\w-]+|p-[\w-]+|cert-[\w-]+)$/.test(h);
   if (h === "fws") CF.fwc = ""; else if (h.startsWith("fws-")) CF.fwc = RM.fwCats[h.slice(4)] ? h.slice(4) : "";
   else if (h.startsWith("fw-")) Object.assign(CF, { fwc: "", fwl: "", fwt: "", fwq: "" });
   if (h === "graph") GR.d = "";
