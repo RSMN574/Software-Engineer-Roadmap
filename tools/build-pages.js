@@ -13,7 +13,7 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "
 async function grab(list) {
   const out = [];
   for (const { id, page } of list) {
-    if (decodeURIComponent(location.hash.slice(1)) !== id) { const w = new Promise(r => addEventListener("hashchange", () => setTimeout(r, 0), { once: true })); location.hash = id; await w; }
+    if (decodeURIComponent(location.hash.slice(1)) !== id) { const w = new Promise(r => { addEventListener("hashchange", () => setTimeout(r, 0), { once: true }); setTimeout(r, 3000); }); location.hash = id; await w; if (decodeURIComponent(location.hash.slice(1)) !== id) throw Error("無法切換到 " + id); }
     const node = id.startsWith("n-"), src = document.querySelector(node ? "#drawer" : "#view");
     if (!node && id !== page && document.getElementById(id)) { out.push({ id, anchor: true }); continue; }
     const el = document.createElement("main"); el.innerHTML = src.innerHTML; el.id = "view";
@@ -38,7 +38,7 @@ async function grab(list) {
 
 (async () => {
   const browser = await chromium.launch(), app = "file://" + path.join(ROOT, "index.html");
-  const open = async () => { const c = await browser.newContext({ viewport: { width: 1280, height: 800 } }), p = await c.newPage(); await p.route(/^https?:/, r => r.abort()); await p.goto(app); await p.waitForFunction(() => window.RM && RM.site); return p; };
+  const open = async () => { const c = await browser.newContext({ viewport: { width: 1280, height: 800 } }), p = await c.newPage(); await p.route(/^https?:/, r => r.abort()); await p.goto(app, { waitUntil: "domcontentloaded" }); await p.waitForFunction(() => window.RM && RM.site, null, { polling: 100 }); return p; };
   const p0 = await open();
   const { pages, nodes } = await p0.evaluate(() => RM.site());
   const strip = h => h.replace(/^#/, "");
@@ -52,7 +52,10 @@ async function grab(list) {
   const res = (await Promise.all([...Array(WORKERS)].map(async (_, i) => { const p = i ? await open() : p0, mine = jobs.filter((_, k) => k % WORKERS === i), r = []; for (let k = 0; k < mine.length; k += 40) r.push(...await p.evaluate(grab, mine.slice(k, k + 40))); return r; }))).flat();
   const by = Object.fromEntries(res.map(r => [r.id, r])), made = jobs.filter(j => !by[j.id].anchor && by[j.id].text > 60), has = new Set(made.map(j => j.id)); has.add("guide");
   const href = id => id === "guide" ? "index.html" : has.has(id) ? encodeURI(id) + ".html" : by[id] && by[id].anchor && has.has(info[id].page.i) ? info[id].page.i + ".html#" + id : id === "map" ? "../index.html" : "../index.html#" + id;
-  const fix = (html, self) => html.replace(/<a ([^>]*?)href="#([^"]*)"([^>]*)>/g, (m, a, id, b) => { const j = /data-jump="([^"]+)"/.exec(a + b); return j ? `<a href="#${j[1]}">` : `<a ${a}href="${href(id.replace(/&amp;/g, "&"))}"${b}>`; }).replace(/ (?:data-[a-z]+|aria-pressed)="[^"]*"/g, "");
+  const fix = (html, self) => html.replace(/<a ([^>]*?)href="#([^"]*)"([^>]*)>/g, (m, a, id, b) => { const j = /data-jump="([^"]+)"/.exec(a + b); return j ? `<a href="#${j[1]}">` : `<a ${a}href="${href(id.replace(/&amp;/g, "&"))}"${b}>`; }).replace(/ (?:data-[a-z]+|aria-pressed)="[^"]*"/g, "")
+    /* 站內圖片與檔案：index.html 在上一層 */
+    .replace(/(<(?:img|source|video|a|image|use)\b[^>]*?\s(?:src|poster|href)=")(?!https?:|data:|mailto:|#|\/|\.\.\/|[^"]*\.html(?:["#]))([^"]+")/g, "$1../$2")
+    .replace(/(<(?:img|source)\b[^>]*?) srcset="([^"]+)"/g, (m, q, v) => v.includes("data:") ? m : `${q} srcset="${v.split(",").map(u => (/^\s*(https?:|\/|\.\.\/)/.test(u) ? "" : "../") + u.trim()).join(", ")}"`);
 
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8"), first = html.indexOf("<script>/* data/");
   const css = [...html.slice(0, first).matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1].trim()).join("\n") + `
