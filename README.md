@@ -40,7 +40,7 @@
 - DLSS、FSR、CUDA 等版本與支援的硬體會變動，重新查核 `data/terms.js` 與 `data/terms2.js` 後修改 `RM.termDay`；安裝步驟另外修改 `data/setup.js` 的 `day`。
 - GitHub 星數是快照，更新時一併修改 `RM.repoDay`。
 - 導覽列新增頁面時，在 `data/guide.js` 的 `RM.guide` 加上一句說明。
-- 每次更新在 `data/version.js` 的最上面加一筆版本，頁尾與「更新紀錄」會自動更新。
+- 每次更新在 `data/version.js` 的最上面加一筆版本，寫出摘要（`s`）以及新增、改進、修正與注意（`add`、`chg`、`fix`、`note`）的詳細說明，只寫查得到的內容。頁尾、命令列與「更新紀錄」會自動更新。
 
 - 新增有細項的頁面時，除了 `NAV` 與 `RM.guide`，也在 `app.js` 的 `SITE` 加一行，全部選單、目錄、命令列與靜態頁就會自動包含。命令列的指令在 `data/cli.js`。
 
