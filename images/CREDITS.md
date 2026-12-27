@@ -8,6 +8,21 @@
 
 檔案經過壓縮；較大的轉成 WebP。
 
+## 照片
+
+照片放在 `images/photo/`，來自 Wikimedia Commons，縮小並轉成 WebP。標示 CC BY-SA 的照片，縮小後的版本沿用相同授權。
+
+- `uno.webp`：Arduino Uno Rev3 開發板。原檔「Arduino Uno Rev3 with Atmega328P.jpg」，作者 HonCode，CC0（https://creativecommons.org/publicdomain/zero/1.0/deed.en），https://commons.wikimedia.org/wiki/File:Arduino_Uno_Rev3_with_Atmega328P.jpg
+- `esp32.webp`：開發板上的 ESP32 晶片。原檔「ESP32 on Lolin32 Lite clone board cropped.jpg」，作者 Ubahnverleih，CC0（https://creativecommons.org/publicdomain/zero/1.0/deed.en），https://commons.wikimedia.org/wiki/File:ESP32_on_Lolin32_Lite_clone_board_cropped.jpg
+- `stm32.webp`：STM32 Nucleo-F401RE 開發板。原檔「Embedded World 2016, STM Nucleo 401.jpg」，作者 Ordercrazy，CC0（https://creativecommons.org/publicdomain/zero/1.0/deed.en），https://commons.wikimedia.org/wiki/File:Embedded_World_2016,_STM_Nucleo_401.jpg
+- `pico.webp`：Raspberry Pi Pico 正面。原檔「Raspberry pi pico oben (cropped).jpg」，作者 Laserlicht，CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0），https://commons.wikimedia.org/wiki/File:Raspberry_pi_pico_oben_(cropped).jpg
+- `rpi5.webp`：Raspberry Pi 5（8 GB）。原檔「23551-Raspberry-Pi-5-8G.jpg」，作者 SparkFun Electronics，CC BY 2.0（https://creativecommons.org/licenses/by/2.0），https://commons.wikimedia.org/wiki/File:23551-Raspberry-Pi-5-8G.jpg
+- `microbit.webp`：micro:bit V2 背面與包裝盒。原檔「Micro-bit v2.JPG」，作者 Crash48 at English Wikipedia，CC0（https://creativecommons.org/publicdomain/zero/1.0/deed.en），https://commons.wikimedia.org/wiki/File:Micro-bit_v2.JPG
+- `fpga.webp`：Sipeed Tang Nano 9K FPGA 開發板。原檔「Sipeed Tang Nano 9K FPGA.jpg」，作者 Popolon，CC0（https://creativecommons.org/publicdomain/zero/1.0/deed.en），https://commons.wikimedia.org/wiki/File:Sipeed_Tang_Nano_9K_FPGA.jpg
+- `riscv.webp`：MangoPi MQ1PH 開發板。原檔「MangoPI-MQ1PH-1GB.jpg」，作者 Popolon，CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0），https://commons.wikimedia.org/wiki/File:MangoPI-MQ1PH-1GB.jpg
+- `cpu.webp`：處理器底部的針腳（PGA 封裝）。原檔「Pin Grid Array.JPG」，作者 DLKS，Public domain（https://commons.wikimedia.org/wiki/Help:Public_domain），https://commons.wikimedia.org/wiki/File:Pin_Grid_Array.JPG
+- `ram.webp`：DDR5 UDIMM 記憶體模組的兩面。原檔「SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg」，作者 ITEagle Europe - Sebastiaan Broekhoven，CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0），https://commons.wikimedia.org/wiki/File:SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg
+
 ## Devicon 授權全文
 
 The MIT License (MIT)
