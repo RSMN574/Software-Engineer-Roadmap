@@ -21,7 +21,7 @@ async function grab(list) {
     el.querySelectorAll('p a[href^="#graph"]').forEach(x => x.closest("p").remove());
     el.querySelectorAll("script,style.app,button,select,textarea,form,.field,.tool,.seg,.hbar,.pill:not(.opt),[hidden],[data-reset]").forEach(x => x.remove());
         el.querySelectorAll("label.ck").forEach(x => { if (/^\s*(我?已學完|我完成了|我?已學會|我?已完成|勾選)/.test(x.textContent) || !x.textContent.trim()) { x.remove(); return; } const d = document.createElement("p"); d.className = "ckl"; d.innerHTML = x.innerHTML; d.querySelectorAll("input").forEach(y => y.remove()); x.replaceWith(d); });
-    el.querySelectorAll("label").forEach(x => { if (x.querySelector("input")) x.remove(); });
+    el.querySelectorAll("label").forEach(x => { if (x.htmlFor || x.querySelector("input")) x.remove(); });
     el.querySelectorAll("input").forEach(x => x.remove());
     el.querySelectorAll("h3").forEach(x => { x.innerHTML = x.innerHTML.replace(/，0\/\d+(?=）)/, ""); });
     el.querySelectorAll(".hit").forEach(x => x.classList.remove("hit"));
@@ -52,7 +52,7 @@ async function grab(list) {
   const res = (await Promise.all([...Array(WORKERS)].map(async (_, i) => { const p = i ? await open() : p0, mine = jobs.filter((_, k) => k % WORKERS === i), r = []; for (let k = 0; k < mine.length; k += 40) r.push(...await p.evaluate(grab, mine.slice(k, k + 40))); return r; }))).flat();
   const by = Object.fromEntries(res.map(r => [r.id, r])), made = jobs.filter(j => !by[j.id].anchor && by[j.id].text > 60), has = new Set(made.map(j => j.id)); has.add("guide");
   const href = id => id === "guide" ? "index.html" : has.has(id) ? encodeURI(id) + ".html" : by[id] && by[id].anchor && has.has(info[id].page.i) ? info[id].page.i + ".html#" + id : id === "map" ? "../index.html" : "../index.html#" + id;
-  const fix = (html, self) => html.replace(/<a ([^>]*?)href="#([^"]*)"([^>]*)>/g, (m, a, id, b) => { const j = /data-jump="([^"]+)"/.exec(a + b); return j ? `<a href="#${j[1]}">` : `<a ${a}href="${href(id.replace(/&amp;/g, "&"))}"${b}>`; }).replace(/ (?:data-[a-z]+|aria-pressed)="[^"]*"/g, "")
+  const fix = (html, self) => html.replace(/<a ([^>]*?)href="#([^"]*)"([^>]*)>/g, (m, a, id, b) => { const j = /data-jump="([^"]+)"/.exec(a + b); return j ? `<a href="#${j[1]}">` : `<a ${a}href="${href(id.replace(/&amp;/g, "&"))}"${b}>`; }).replace(/ (?:data-(?!l=)[a-z]+|aria-pressed)="[^"]*"/g, "")
     /* 站內圖片與檔案：index.html 在上一層 */
     .replace(/(<(?:img|source|video|a|image|use)\b[^>]*?\s(?:src|poster|href)=")(?!https?:|data:|mailto:|#|\/|\.\.\/|[^"]*\.html(?:["#]))([^"]+")/g, "$1../$2")
     .replace(/(<(?:img|source)\b[^>]*?) srcset="([^"]+)"/g, (m, q, v) => v.includes("data:") ? m : `${q} srcset="${v.split(",").map(u => (/^\s*(https?:|\/|\.\.\/)/.test(u) ? "" : "../") + u.trim()).join(", ")}"`);

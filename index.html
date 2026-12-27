@@ -47,10 +47,6 @@ html{scroll-padding-top:72px}
 .top{position:sticky;top:0;z-index:30;background:var(--bg);border-top:6px solid var(--ink);border-bottom:2px solid var(--ink)}
 .topin{max-width:1480px;margin:0 auto;padding:0 clamp(16px,3vw,32px);display:flex;align-items:center;gap:8px 20px;min-height:60px}
 .logo{font-weight:900;font-size:19px;text-decoration:none;white-space:nowrap}
-.groups{display:flex;gap:2px;align-self:stretch}
-.groups a{display:flex;align-items:center;padding:0 14px;font-weight:700;text-decoration:none;white-space:nowrap}
-.groups a svg{display:none}
-.groups a[aria-current]{background:var(--ink);color:var(--bg)}
 .search{position:relative;flex:1 1 200px;max-width:360px;margin-left:auto}
 .search input{width:100%;font-size:16px;padding:8px 12px;border:2px solid var(--ink);background:var(--bg);min-height:44px;border-radius:0}
 .results{position:absolute;z-index:30;left:0;right:0;top:100%;background:var(--bg);border:2px solid var(--ink);border-top:0;max-height:60vh;overflow:auto;display:none}
@@ -62,10 +58,6 @@ mark{background:var(--soft2);color:inherit}.results a.hl mark{background:none;te
 kbd{font:600 12px var(--f);border:1.5px solid currentColor;padding:0 5px}
 .up{position:fixed;right:20px;bottom:20px;z-index:31;width:48px;height:48px;border:2px solid var(--ink);background:var(--bg);font-size:20px;font-weight:800}.up[hidden]{display:none}.up:hover{background:var(--ink);color:var(--bg)}
 .theme{border:2px solid var(--ink);background:none;min-height:44px;padding:0 12px;white-space:nowrap}
-.tabs{max-width:1480px;margin:0 auto;padding:10px clamp(16px,3vw,32px) 0;display:flex;gap:4px 22px;overflow-x:auto}
-.tabs a{flex:none;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center;color:var(--grey);border-bottom:4px solid transparent}
-.tabs a:hover{color:var(--ink)}
-.tabs a[aria-current=page]{border-color:var(--red);color:var(--ink)}
 .hero{max-width:1480px;margin:0 auto;padding:clamp(20px,3vw,40px) clamp(16px,3vw,32px) 8px;display:none;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end}
 body[data-view=map] .hero{display:grid}
 .hero h1{font-size:clamp(34px,5vw,60px)}
@@ -75,32 +67,34 @@ body[data-view=map] .hero{display:grid}
 .kpi .num.red{color:var(--red)}
 .kpi span{font-size:13px;color:var(--grey)}
 .foot{max-width:1480px;margin:0 auto;padding:20px clamp(16px,3vw,32px) 40px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;color:var(--grey)}
-@media (max-width:1100px){.logo{font-size:17px}.groups a{padding:0 9px}.topin{gap:8px 12px}}
+@media (max-width:1100px){.logo{font-size:17px}.topin{gap:8px 12px}}
 @media (max-width:900px){
   body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
-  .topin{flex-wrap:wrap;padding-block:8px}.logo{flex:1}.search{order:5;flex:1 0 100%;max-width:none;margin:0}
-  .top{position:static}
-  .groups{position:fixed;left:0;right:0;bottom:0;z-index:32;background:var(--bg);border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px);gap:0}
-  .groups a{flex:1 1 0;flex-direction:column;justify-content:center;gap:3px;min-height:60px;padding:4px 2px;font-size:13px}
-  .groups a svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+  html{scroll-padding-top:68px}
+  .top{border-top-width:4px}.topin{min-height:50px;gap:4px;padding:0 8px 0 16px}.logo{flex:1}
   .hero{grid-template-columns:minmax(0,1fr)}
   .up{right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 }
-@media (max-width:420px){.logo{font-size:15px;white-space:normal;line-height:1.25;min-width:0}.topin{column-gap:8px}.topin>.btn,.topin .btn{padding-inline:9px}}
 </style>
 <a class="skip" href="#view" id="skip">跳到主要內容</a>
 <header class="top"><div class="topin">
-  <a class="logo" href="#map">軟體工程師學習地圖</a>
+  <a class="hic" id="hback" href="#map" aria-label="回到首頁"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></a>
+  <a class="logo" id="hlogo" href="#map">軟體工程師學習地圖</a><span id="htitle"></span>
   <nav class="groups" id="groups" aria-label="主要導覽"></nav>
   <div class="search">
+    <button class="hic" id="sx" type="button" aria-label="關閉搜尋"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
     <label class="sr" for="q">搜尋技術與知識點</label>
     <input id="q" type="search" placeholder="搜尋：React、Rust、Saga…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-keyshortcuts="/ Control+K" title="按 / 或 Ctrl+K 開始搜尋">
     <div class="results" id="results" role="listbox" aria-label="搜尋結果"></div>
   </div>
   <a class="theme" id="acct" href="#account">登入／保存</a>
   <button class="theme" id="theme" type="button" aria-label="切換深淺色">深淺色</button>
+  <button class="hic" id="sbtn" type="button" aria-label="搜尋"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+  <button class="hic" id="mbtn" type="button" data-menu aria-haspopup="dialog" aria-label="全部頁面與設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>全部</span></button>
 </div></header>
-<nav class="tabs" id="tabs" aria-label="次要導覽"></nav>
+<div id="shade" hidden></div>
+<dialog id="sheet" aria-labelledby="sh-t"></dialog>
+<nav class="tabs" id="tabs" aria-label="同類頁面"></nav>
 <nav class="crumbs" id="crumbs" aria-label="目前位置" hidden></nav>
 <div class="tourbar" id="tourbar" hidden><div><span><b>第一次來？</b>花一分鐘認識主要功能。</span><span class="row"><button class="btn pri" type="button" data-tour="0">開始導覽</button><button class="btn" type="button" data-tour="no">不用了</button></span></div></div>
 <div class="tour" id="tour" hidden><div id="t-box"></div><div id="t-card" role="dialog" aria-modal="true" aria-labelledby="t-t" aria-describedby="t-d"><span class="muted" id="t-n"></span><h2 id="t-t"></h2><p id="t-d"></p><div class="row"><button class="btn" type="button" data-tour="end">結束導覽</button><span class="row"><button class="btn" type="button" data-tour="prev" id="t-prev">上一步</button><button class="btn pri" type="button" data-tour="next" id="t-next">下一步</button></span></div></div></div>
@@ -115,6 +109,7 @@ body[data-view=map] .hero{display:grid}
     <div class="kpi"><b class="num" id="k-done">0</b><span id="k-done-l">完成節點</span></div>
     <div class="kpi"><b class="num" id="k-hrs">0</b><span>學習時數</span></div>
   </div>
+  <div class="cont" id="cont" hidden></div>
 </section>
 
 <style>
@@ -234,7 +229,7 @@ body.mfull{overflow:hidden}
 .fl:hover{background-color:var(--soft)}.fl[hidden]{display:none}.fl[data-dir]{cursor:pointer}
 .fl button{border:0;background:none;padding:0;font:inherit;font-weight:700;text-align:left;overflow-wrap:anywhere}.fl button::before{content:"▾";display:inline-block;width:1.2em;margin-left:-1.2em;color:var(--red)}.fl button[aria-expanded=false]::before{content:"▸"}
 .cats.stick{position:sticky;top:66px;z-index:5;background:var(--bg);flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:8px 0}.cats.stick~.sec{scroll-margin-top:60px}
-@media (max-width:900px){.cats.stick{top:0}.cats.stick~.sec{scroll-margin-top:0}.fl[data-dir]{min-height:36px;align-items:center}}
+@media (max-width:900px){.fl[data-dir]{min-height:36px;align-items:center}}
 .fl b,.fl span{overflow-wrap:anywhere}.fl span{font-weight:400}.fl em{font-style:normal;font-family:var(--f);color:var(--grey)}
 .flow{list-style:none;margin:10px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 0}
 .flow li{display:flex;align-items:center;font-weight:600;font-size:15px}.flow li span{border:2px solid var(--ink);padding:6px 10px}
@@ -257,7 +252,7 @@ body.mfull{overflow:hidden}
   <main id="view" tabindex="-1"><noscript><p>互動功能需要 JavaScript。沒有開啟時，可以閱讀<a href="pages/index.html">文字版的全部內容</a>。</p></noscript></main>
 </div>
 <nav class="pnav" id="pnav" aria-label="上一項、下一項與相關頁面" hidden></nav>
-<dialog id="menu" aria-labelledby="mn-t"><div class="mnh"><h2 id="mn-t">全部頁面</h2><a class="btn" href="#guide">網站導覽</a><button class="btn" type="button" id="mn-x">關閉</button><input id="mn-q" type="search" placeholder="篩選頁面或尋找內容" aria-label="篩選頁面或尋找內容" autocomplete="off"></div><div class="mnb" id="mn-b"></div></dialog>
+<dialog id="menu" aria-labelledby="mn-t"><div class="mnh"><h2 id="mn-t">全部頁面</h2><a class="btn" href="#guide">網站導覽</a><button class="btn" type="button" id="mn-x">關閉</button><input id="mn-q" type="search" placeholder="篩選頁面或尋找內容" aria-label="篩選頁面或尋找內容" autocomplete="off"><div class="mnt"><a class="btn" href="#map">首頁</a><a class="btn" href="#account">登入／保存</a><button class="btn" type="button" id="mn-th">深淺色</button></div></div><div class="mnb" id="mn-b"></div></dialog>
 <footer class="foot"><span id="sync">載入中…</span><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a><a href="#guide">網站導覽</a><a href="pages/index.html">文字版目錄</a><a href="#spec">規格</a><a href="#changelog" id="ver">版本</a></footer>
 
 <style>
@@ -422,10 +417,44 @@ td.yes{box-shadow:inset 4px 0 var(--ok)}td.nope{box-shadow:inset 4px 0 var(--no)
 #cal-llm summary{display:list-item;cursor:pointer;min-height:44px;padding:10px 0;font-weight:700}
 @media(max-width:700px){.tool .seg:has([data-tk]){display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.tool .seg [data-tk]{grid-column:span 2}.tool .seg [data-tk]:nth-child(-n+2){grid-column:span 3}.tool .seg [data-tk]:nth-child(n+3){border-top:2px solid var(--ink)}.tool .seg [data-tk]:nth-child(3){border-left:0}}
 /* 全站導覽 */
-@media (min-width:901px){.tabs{flex-wrap:wrap;overflow:visible;gap:0 20px}.tabs a{min-height:40px}}
-.groups button{border:0;background:none;display:flex;align-items:center;padding:0 14px;font-weight:700;white-space:nowrap}.groups button:hover{color:var(--red)}.groups button svg{display:none}
-@media (max-width:1100px){.groups button{padding:0 9px}}
-@media (max-width:900px){.groups button{flex:1 1 0;flex-direction:column;justify-content:center;gap:3px;min-height:60px;padding:4px 2px;font-size:13px;line-height:1.6}.groups button svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}}
+.groups{display:flex;gap:2px;align-self:stretch}
+.groups button{border:0;background:none;display:flex;align-items:center;gap:6px;padding:0 13px;font-weight:700;white-space:nowrap}.groups svg,.hic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;flex:none}.groups svg{display:none}
+.groups button::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}.groups button[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+.groups button:hover{color:var(--red)}.groups button[aria-current]{background:var(--ink);color:var(--bg)}.groups button[aria-expanded=true]{background:var(--red);color:var(--on-red)}
+.hic{border:2px solid var(--ink);background:none;min-height:44px;min-width:44px;padding:0 11px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:600}.hic:hover{background:var(--ink);color:var(--bg)}
+#hback,#htitle,#sbtn,#sx{display:none}
+.tabs{max-width:1480px;margin:0 auto;padding:8px clamp(16px,3vw,32px) 0;display:flex;gap:0 22px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs[hidden]{display:none}
+.tabs a,.tabs span,.tabs button{flex:none;min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none;color:var(--grey);border:0;border-bottom:4px solid transparent;background:none;padding:0;white-space:nowrap}
+.tabs span{font-weight:400;font-size:14px;border-right:1px solid var(--soft2);padding-right:16px;margin-right:-4px}.tabs button{margin-left:auto;text-decoration:underline;text-underline-offset:3px;font-size:14px}.tabs a:hover,.tabs button:hover{color:var(--ink)}.tabs a[aria-current=page]{border-color:var(--red);color:var(--ink)}
+#shade{position:fixed;inset:0;z-index:28;background:rgba(0,0,0,.45)}#shade[hidden]{display:none}
+#sheet{position:fixed;z-index:29;inset:var(--hh,68px) 0 auto;width:min(1416px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - var(--hh,68px) - 16px);margin:0 auto;padding:18px 24px 24px;border:2px solid var(--ink);border-top:0;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.shh{display:flex;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin-bottom:10px}.shh h2{font-size:24px}.shh p{margin:0;color:var(--grey);font-size:14px;margin-right:auto}
+.shc{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 32px}.shc h3{font-size:14px;color:var(--grey);padding:6px 0;border-bottom:2px solid var(--ink)}.shc ul{list-style:none;margin:0;padding:0}.shc.one ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:2px solid var(--ink)}
+.shc a{display:block;padding:8px 0 8px 10px;border-left:4px solid transparent;border-bottom:1px solid var(--soft2);text-decoration:none;min-height:44px}.shc a:hover{background:var(--soft)}.shc a[aria-current]{border-left-color:var(--red);background:var(--soft)}.shc b{display:block;line-height:1.4}.shc b small{font-weight:400;color:var(--grey);margin-left:6px}.shc a>small{display:block;color:var(--grey);font-size:13px;line-height:1.4}
+.rh{margin:0;padding:8px 12px 4px;font-size:13px;color:var(--grey);font-weight:700}
+.cats button{flex:none;border:2px solid var(--ink);background:none;padding:0 12px;min-height:44px;font-weight:600}.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.cbt td:first-child{min-width:8em}.cbt small{font-size:12px}.cbt tr.hit td{background:var(--soft)}.cbt tr.hit td:first-child{box-shadow:inset 4px 0 var(--red)}@media (max-width:700px){.tbl.cbt td:first-child{font-size:18px;padding-left:0}.tbl.cbt tr.hit td:first-child{padding-left:12px}.cbt td:first-child::before{display:none}}
+.cont{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.cont[hidden]{display:none}.cont a{border:2px solid var(--ink);padding:6px 12px;min-height:44px;text-decoration:none;display:flex;flex-direction:column;justify-content:center;line-height:1.35;font-weight:700}.cont a:hover{border-color:var(--red)}.cont small{font-weight:400;font-size:12px;color:var(--grey)}
+.mnt{display:none}
+@media (max-width:1240px) and (min-width:901px){.groups button{padding:0 9px}.top .theme{padding:0 8px}#mbtn span{display:none}}
+@media (max-width:1040px) and (min-width:901px){.groups button{padding:0 6px}.groups button::after{display:none}.topin{gap:8px}#theme{display:none}}
+@media (max-width:900px){
+  .top .theme,#mbtn span{display:none}
+  #sbtn{display:inline-flex}.top .hic{border:0;min-width:48px;min-height:48px;padding:0}
+  body:not([data-view=map]) #hlogo{display:none}body:not([data-view=map],[data-view=page]) .topin{padding-left:2px}
+  body:not([data-view=map]) #hback{display:inline-flex}body:not([data-view=map]) #htitle{display:block;flex:1;font-weight:800;font-size:18px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .groups{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px);gap:0}
+  .groups button{flex:1 1 0;flex-direction:column;justify-content:center;gap:3px;min-height:60px;padding:4px 2px;font-size:13px;line-height:1.6}.groups svg{display:block}.groups button::after{display:none}
+  .tabs{gap:0 20px;padding-inline:16px}.tabs span,.tabs button{display:none}.tabs.more{mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent)}
+  body.deep .tabs,body:not([data-view=page]) .crumbs{display:none}
+  #sheet{inset:auto 0 calc(62px + env(safe-area-inset-bottom,0px));width:100%;max-height:calc(100dvh - 130px - env(safe-area-inset-bottom,0px));border:0;border-top:4px solid var(--ink);padding:14px 16px 18px}
+  html:has(#sheet[open]),html:has(body.srch){overflow:hidden}body.sheeton .up{display:none}
+  .shh p,.shc a>small{display:none}.shh h2{margin-right:auto}.shc,.shc.one{grid-template-columns:minmax(0,1fr);gap:12px 0}.shc ul,.shc.one ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.shc a{display:flex;align-items:center;min-height:48px}
+  body.srch .search{display:flex}.search{display:none;position:fixed;inset:0;z-index:50;max-width:none;margin:0;background:var(--bg);padding:8px;flex-wrap:wrap;align-content:flex-start;gap:0 4px}
+  .search input{flex:1;width:auto;min-height:48px}.search #sx{display:inline-flex}.results,.results.on{position:static;flex:1 0 100%;display:block;border:0;border-top:2px solid var(--ink);max-height:calc(100dvh - 66px);margin-top:8px;overscroll-behavior:contain}.results a{padding:11px 8px;min-height:48px}
+  .cats.stick{top:55px}.cats.stick~.sec{scroll-margin-top:56px}
+  .mnt{display:flex;flex-wrap:wrap;gap:8px;order:4;flex:1 0 100%}.mnt .btn{flex:1;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+  #timerbar{bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}
+}
 .crumbs{max-width:1480px;margin:0 auto;padding:12px clamp(16px,3vw,32px) 0;font-size:14px;color:var(--grey)}.crumbs[hidden]{display:none}
 .crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}.crumbs li{display:flex;align-items:center;overflow-wrap:anywhere}.crumbs li+li::before{content:"／";margin:0 4px}.crumbs a{display:inline-flex;align-items:center;min-height:32px}.crumbs [aria-current]{color:var(--ink);font-weight:600}
 .pnav{max-width:1480px;margin:0 auto;padding:0 clamp(16px,3vw,32px) 40px}.pnav[hidden]{display:none}.pnav .pager{margin-top:0}
@@ -7384,16 +7413,61 @@ async function agent(model: Model, question: string, maxSteps = 5) {
 
 </script>
 <script>/* data/combos.js */
-/* 目標 → 建議組合：[目標, [語言], [框架], [模式], 第一個作品] */
+/* 目標 → 建議組合：[目標, [語言], [框架], [模式], 第一個作品, 分類, [接著看的站內網址]]。
+   框架或模式沒有必要時留空陣列。RM.comboG 是分類；hot 的項目也會出現在「熱門」。 */
+RM.comboG = { web: "網站", be: "後端", app: "App 與桌面", ai: "AI", data: "資料", game: "遊戲與圖形", low: "底層與硬體", ops: "維運與安全", etc: "入門與其他" };
+RM.comboHot = 8;                                   /* 前 8 組是熱門 */
 RM.combos = [
-["做網站或 SaaS", ["typescript", "sql"], ["nextjs", "tailwind", "drizzle"], ["layered", "repository", "optimistic"], "有登入的待辦或記帳網站"],
-["寫後端 API", ["python", "go"], ["fastapi", "gin", "sqlalchemy"], ["di", "cache-aside", "idempotency"], "含認證與測試的書店 API"],
-["進企業或金融業", ["java", "sql"], ["spring-boot", "junit", "kafka"], ["layered", "strategy", "outbox"], "訂單與庫存系統"],
-["做手機 App", ["dart", "typescript"], ["flutter", "expo"], ["mvvm", "repository", "state"], "可離線使用的習慣追蹤 App"],
-["做 AI 應用", ["python", "typescript"], ["fastapi", "langgraph", "ai-sdk"], ["rag", "tool-use", "human-loop"], "附出處的文件問答機器人"],
-["訓練模型與資料分析", ["python", "sql"], ["polars", "sklearn", "pytorch"], ["prompt-chain", "worker-pool"], "Kaggle 表格資料預測"],
-["做遊戲", ["csharp", "cpp"], ["unity", "godot", "unreal"], ["state", "object-pool", "command"], "2D 平台跳躍遊戲"],
-["雲端與維運", ["go", "bash"], ["docker", "kubernetes", "terraform"], ["circuit-breaker", "sidecar", "retry"], "一鍵部署並監控的服務"]
+["做網站或 SaaS", ["typescript", "sql"], ["nextjs", "tailwind", "drizzle"], ["layered", "repository", "optimistic"], "有登入的待辦或記帳網站", "web", ["skill-nextjs", "bp-next-fullstack", "std-next"]],
+["寫後端 API", ["python", "go"], ["fastapi", "gin", "sqlalchemy"], ["di", "cache-aside", "idempotency"], "含認證與測試的書店 API", "be", ["skill-api-design", "bp-fastapi-domain", "p-rest-api"]],
+["進企業或金融業", ["java", "sql"], ["spring-boot", "junit", "kafka"], ["layered", "strategy", "outbox"], "訂單與庫存系統", "be", ["skill-spring-boot", "career-backend", "std-backend"]],
+["做手機 App", ["dart", "typescript"], ["flutter", "expo"], ["mvvm", "repository", "state"], "可離線使用的習慣追蹤 App", "app", ["skill-flutter", "bp-flutter-mvvm", "p-habit-app"]],
+["做 AI 應用", ["python", "typescript"], ["fastapi", "langgraph", "ai-sdk"], ["rag", "tool-use", "human-loop"], "附出處的文件問答機器人", "ai", ["p-rag-qa", "std-ai", "skill-prompt-engineering"]],
+["訓練模型與資料分析", ["python", "sql"], ["polars", "sklearn", "pytorch"], ["prompt-chain", "worker-pool"], "Kaggle 表格資料預測", "ai", ["skill-python-data", "career-datascientist"]],
+["做遊戲", ["csharp", "cpp"], ["unity", "godot", "unreal"], ["state", "object-pool", "command"], "2D 平台跳躍遊戲", "game", ["career-gamedev", "bp-unity-game", "p-platformer"]],
+["雲端與維運", ["go", "bash"], ["docker", "kubernetes", "terraform"], ["circuit-breaker", "sidecar", "retry"], "一鍵部署並監控的服務", "ops", ["career-devops", "skill-kubernetes", "p-cicd"]],
+["個人網站或部落格", ["typescript"], ["astro", "tailwind"], ["islands", "render-modes"], "放上作品集並綁定自己的網域", "web", ["p-personal-site", "bp-astro-content", "std-seo"]],
+["技術文件網站", ["typescript"], ["docusaurus", "vitepress"], ["render-modes", "islands"], "替一個開源專案整理使用說明", "web", ["p-docs-site", "career-techwriter"]],
+["公司內部的後台系統", ["typescript", "sql"], ["react", "antd", "tanstack-query", "nestjs"], ["container-presentational", "repository", "di"], "依角色顯示不同功能的訂單後台", "web", ["bp-react-feature", "std-react", "career-fullstack"]],
+["開網路商店", ["typescript", "sql"], ["nextjs", "shadcn", "prisma"], ["idempotency", "saga", "cache-aside"], "有購物車與測試金流的小商店", "web", ["p-auth", "std-security", "world"]],
+["一個人快速做出產品", ["php", "ruby"], ["laravel", "rails"], ["mvc", "observer"], "有會員與付費方案的小工具", "web", ["skill-laravel", "skill-rails", "bp-laravel-mvc"]],
+["少寫 JavaScript 的網站", ["python", "sql"], ["django", "htmx", "alpine"], ["mvc", "render-modes"], "由伺服器產生畫面的書籤管理工具", "web", ["skill-django", "bp-django-apps"]],
+["即時聊天或多人協作", ["typescript", "elixir"], ["fastify", "phoenix"], ["pubsub", "actor", "optimistic"], "多人聊天室，斷線後能補回訊息", "web", ["p-chat", "arch-line", "cmp"]],
+["接案做形象網站", ["php", "javascript"], ["tailwind"], ["mvc", "observer"], "客戶能自己改內容的公司網站", "web", ["skill-wordpress", "std-seo", "std-gsc"]],
+["瀏覽器擴充功能", ["typescript"], ["react", "vitest"], ["observer", "mediator", "adapter"], "整理分頁或隱藏干擾內容的擴充功能", "web", ["mind-ch-43", "std-typescript"]],
+["拆成多個服務的系統", ["go", "java"], ["gin", "spring-boot", "kafka", "kubernetes"], ["api-gateway", "saga", "outbox", "circuit-breaker"], "由三個服務組成的訂票系統", "be", ["bp-microservices", "skill-system-design", "p-chaos-lab"]],
+["高流量、低延遲的服務", ["rust", "go"], ["axum", "fiber", "k6"], ["worker-pool", "bulkhead", "rate-limit"], "短網址服務，並附壓力測試報告", "be", ["skill-rust", "p-perf-lab", "check-be-perf"]],
+["用 .NET 做企業系統", ["csharp", "sql"], ["aspnet"], ["di", "cqrs", "unit-of-work"], "請假與簽核系統", "be", ["skill-aspnet", "std-backend"]],
+["不想管伺服器的後端", ["typescript", "sql"], ["hono", "drizzle"], ["serverless", "event-driven", "idempotency"], "收表單並寄通知的小型 API", "be", ["bp-serverless-edge", "std-cloudflare", "p-serverless-app"]],
+["Android 原生 App", ["kotlin"], ["compose", "ktor"], ["mvvm", "repository", "observer"], "離線也能閱讀的新聞 App", "app", ["career-android", "bp-android-mvvm", "std-gplay"]],
+["iPhone 與 iPad App", ["swift"], ["swiftui"], ["mvvm", "observer", "repository"], "記錄喝水並提醒的 App", "app", ["career-ios", "bp-ios-mvvm", "std-appstore"]],
+["兩個平臺共用邏輯，畫面各自原生", ["kotlin", "swift"], ["compose", "swiftui", "ktor"], ["hexagonal", "repository"], "共用資料層的記帳 App", "app", ["bp-kmp", "skill-kotlin"]],
+["Windows 與 Mac 桌面程式", ["typescript", "rust"], ["tauri", "electron"], ["mvvm", "command", "adapter"], "檔案存在本機的 Markdown 筆記", "app", ["bp-tauri-desktop", "skill-typescript"]],
+["會自己執行工作的 AI Agent", ["python", "typescript"], ["claude-agent-sdk", "openai-agents", "mcp"], ["tool-use", "orchestrator", "human-loop"], "查完資料、經你核准才送出的助理", "ai", ["skill-ai-agents", "std-ai", "agskills"]],
+["在自己的電腦執行 AI", ["python"], ["transformers", "fastapi"], ["rag", "prompt-chain"], "不連網也能用的文件問答工具", "ai", ["calc", "p-local-llm", "cudasetup"]],
+["影像辨識", ["python", "cpp"], ["pytorch", "transformers"], ["producer-consumer", "strategy"], "分辨良品與瑕疵品的分類工具", "ai", ["career-ai", "p-cuda-image", "skill-cuda"]],
+["把模型放上線", ["python", "bash"], ["docker", "fastapi", "kubernetes"], ["adapter", "retry", "rate-limit"], "有版本、監控與回復機制的預測 API", "ai", ["career-mlops", "career-inference", "std-ops"]],
+["資料管線", ["python", "sql"], ["airflow", "dbt", "spark"], ["producer-consumer", "idempotency", "retry"], "每天自動更新的公共運輸資料", "data", ["career-data", "p-transit-pipeline"]],
+["報表與儀表板", ["sql", "python"], ["polars", "dbt"], ["template-method", "facade"], "每週自動更新的營運儀表板", "data", ["career-bi", "skill-power-bi", "p-data-report"]],
+["即時處理大量事件", ["java", "scala"], ["kafka", "flink"], ["pubsub", "event-driven", "event-sourcing"], "即時找出異常交易的偵測器", "data", ["career-data", "skill-java"]],
+["統計與研究分析", ["r", "python", "julia"], ["polars", "sklearn"], ["strategy", "template-method"], "可以重現結果的 A/B 測試報告", "data", ["p-ab-analysis", "skill-r", "career-analyst"]],
+["網頁上的 3D 與小遊戲", ["typescript"], ["threejs", "phaser"], ["object-pool", "state", "flyweight"], "可以旋轉與換色的產品展示", "game", ["skill-shaders", "career-graphics"]],
+["多人連線遊戲", ["csharp", "go"], ["unity", "godot"], ["actor", "state", "command"], "兩人連線的回合制遊戲", "game", ["career-gameserver", "std-game", "bp-unity-game"]],
+["畫面算繪與特效", ["cpp"], ["bevy", "unreal"], ["composite", "visitor", "object-pool"], "光線追蹤器", "game", ["career-graphics", "skill-vulkan", "p-ray-tracer"]],
+["電子電路與物聯網", ["c", "cpp", "python"], [], ["state", "observer", "producer-consumer"], "上傳溫度與溼度的環境監測站", "low", ["career-iot", "p-env-station", "ifs"]],
+["作業系統與驅動程式", ["c", "rust"], [], ["layered", "strategy", "producer-consumer"], "能在模擬器開機的迷你核心", "low", ["career-lowlevel", "skill-linux-driver", "p-mini-kernel"]],
+["GPU 加速運算", ["cpp", "python"], ["pytorch"], ["producer-consumer", "worker-pool"], "CUDA 即時影像處理", "low", ["career-gpu", "skill-cuda", "cudasetup"]],
+["自製程式語言", ["rust", "c"], [], ["visitor", "interpreter", "composite"], "迷你語言與執行它的虛擬機", "low", ["p-tiny-lang", "skill-assembly"]],
+["設計處理器與晶片", ["c", "python"], [], ["state", "producer-consumer"], "RISC-V 模擬器與簡單的處理器", "low", ["career-icdesign", "skill-verilog", "p-riscv-core"]],
+["資訊安全", ["python", "bash", "c"], ["docker"], ["chain", "proxy", "rate-limit"], "在自己的測試環境找出並修補弱點", "ops", ["career-security", "security", "std-security"]],
+["自動化測試", ["typescript", "python"], ["playwright", "vitest", "pytest"], ["builder", "facade", "adapter"], "替開源專案補齊測試", "ops", ["career-qa", "std-testing", "p-test-suite"]],
+["監控與找出故障原因", ["go", "python"], ["opentelemetry", "prometheus", "kubernetes"], ["sidecar", "retry", "circuit-breaker"], "能從告警追到程式碼的監控平臺", "ops", ["p-obs-stack", "std-ops"]],
+["家裡的伺服器", ["bash", "python"], ["docker", "ansible", "prometheus"], ["proxy", "retry"], "自動備份的家用相簿", "ops", ["p-home-server", "skill-linux", "career-network"]],
+["完全沒寫過程式", ["python", "javascript"], [], [], "猜數字遊戲，再做待辦清單", "etc", ["quiz", "skill-python", "p-personal-site"]],
+["省下重複工作的小工具", ["python", "go", "bash"], ["pytest"], ["command", "strategy", "builder"], "整理檔案或報表的命令列工具", "etc", ["p-cli-tool", "skill-bash"]],
+["程式競賽與面試題", ["cpp", "python"], [], [], "完成 100 題並整理自己的模板", "etc", ["dsa", "skill-dsa", "p-judge"]],
+["區塊鏈應用", ["solidity", "typescript"], ["nextjs"], ["proxy", "state", "factory-method"], "測試網上的 NFT 應用", "etc", ["career-blockchain", "p-nft-dapp"]],
+["參與開源專案", ["typescript", "python", "go"], ["vitest", "pytest"], ["adapter", "strategy"], "修好一個標示給新手的 issue", "etc", ["skill-git", "std-git", "repos"]]
 ];
 RM.stackSee = { "ch-01": ["langs", "程式語言圖鑑"], "ch-02": ["fws-ui", "樣式與元件庫"], "ch-04": ["fws-fe", "前端框架"], "ch-05": ["fws-meta", "全端與網站框架"], "ch-06": ["fws-ui", "樣式與元件庫"], "ch-07": ["fws-state", "狀態與資料"], "ch-10": ["fws-app", "行動與桌面 App 框架"], "ch-11": ["fws-app", "行動與桌面 App 框架"], "ch-12": ["fws", "後端框架"], "ch-27": ["fws-test", "測試框架"], "ch-32": ["fws-agent", "LLM 應用與 AI Agent 框架"], "ch-37": ["pats", "設計模式圖鑑"], "ch-39": ["fws-game", "遊戲引擎"], "ch-41": ["fws-data", "資料工程框架"] };
 
@@ -15519,7 +15593,7 @@ RM.stds.forEach(x => { const e = RM.stdX[x.id]; Object.assign(x, e); e.sty.forEa
 RM.guide = {
   world: "火車票、付款、通訊、電商、地圖與 AI 在各國的做法", ifs: "USB、HDMI、藍牙、Matter、I²C 等接口的版本、速度與注意事項", prices: "遊戲機、手錶、音箱、電視、耳機與開發板的各地定價",
   pics: "用一張圖看懂一個觀念，並列出圖片來源",
-  map: "37 個領域的完整知識樹，點節點看教材、先修與測驗", careers: "各種職位要學什麼、依什麼順序學", route: "選一個目標，產生自己的學習順序", graph: "看節點之間的先修與關聯", paths: "依程度與方向整理的學習順序", skills: "單一語言、框架或工具的分階段路線", checks: "上線、審查與資安前的勾選清單", stds: "主題、平臺與框架的規則、檔案樹與不應該的例子", claudemd: "選擇技術，產生給 Claude Code 使用的專案規則",
+  map: "37 個領域的完整知識樹，點節點看教材、先修與測驗", start: "依想做的東西，選一組語言、框架與第一個作品", careers: "各種職位要學什麼、依什麼順序學", route: "選一個目標，產生自己的學習順序", graph: "看節點之間的先修與關聯", paths: "依程度與方向整理的學習順序", skills: "單一語言、框架或工具的分階段路線", checks: "上線、審查與資安前的勾選清單", stds: "主題、平臺與框架的規則、檔案樹與不應該的例子", claudemd: "選擇技術，產生給 Claude Code 使用的專案規則",
   langs: "比較程式語言的用途與特色", fws: "框架與工具的介紹與選擇建議", pats: "常見設計模式與使用時機", repos: "值得閱讀的 GitHub 專案", oses: "各種作業系統的用途與差異", hws: "電腦、手機與開發板的硬體", terms: "硬體、軟體、CUDA、DLSS 與程式開發名詞的白話解釋", calc: "估算模型需要的顯示記憶體、升頻解析度與記憶體頻寬", cudasetup: "Windows、WSL 與 Linux 的安裝步驟和常見錯誤", tmquiz: "32 個名詞分類，每類 5 題", arch: "知名產品、作業系統與硬體如何運作", cmp: "把 2 到 4 個類似產品放在一起比較", vs: "React 與 Vue、Firebase 與 Supabase 等選擇的差異", stack: "一份文件看完各領域的主流技術", mind: "可展開與搜尋的套件和工具地圖", bps: "各種專案架構與可複製的檔案樹", agskills: "GitHub 上給開發 Agent 使用的 skills",
   quiz: "快速診斷程度，或練習各領域的題目", fwquiz: "每個框架 5 題，全對才通過", wrong: "集中重練答錯的題目", assess: "依方向抽題，評估目前能力", cards: "用卡片複習重要觀念", dsa: "演算法與競程題型", security: "合法環境中的資安練習", projects: "可以放進作品集的專案題目",
   plan: "安排這週要學的節點", progress: "查看、匯出與匯入學習進度", analytics: "學習時數、正確率與弱點", certs: "證照和學習節點的對照", proof: "整理可以給別人看的學習成果",
@@ -15530,7 +15604,7 @@ RM.guideGo = [
   ["想應徵某個職位", [["careers", "看職涯路線"], ["assess", "評估能力"], ["projects", "做作品"], ["proof", "整理學習證明"]]],
   ["看不懂顯示卡或處理器的規格", [["terms", "專有名詞"], ["hws", "硬體圖鑑"], ["vs", "技術對比"], ["tmquiz", "名詞測驗"]]],
   ["想開始寫 CUDA 或執行本機 AI", [["cudasetup", "安裝 CUDA"], ["calc", "估算顯示記憶體"], ["projects", "做作品"]]],
-  ["想學一個語言或框架", [["skills", "技能路線"], ["fws", "框架圖鑑"], ["fwquiz", "框架測驗"]]],
+  ["想學一個語言或框架", [["start", "選起步組合"], ["skills", "技能路線"], ["fws", "框架圖鑑"], ["fwquiz", "框架測驗"]]],
   ["準備開始一個新專案", [["vs", "比較技術"], ["stds", "開發規範"], ["bps", "架構與檔案樹"], ["claudemd", "產生 CLAUDE.md"]]],
   ["想知道知名產品怎麼做的", [["arch", "架構拆解"], ["cmp", "產品比較"], ["world", "各國產品"]]],
   ["想做硬體、嵌入式或智慧裝置", [["ifs", "接口與協定"], ["prices", "裝置售價"], ["hws", "硬體圖鑑"], ["cmp-esp32_raspberrypi_jetson_unoq", "比較開發板"]]],
@@ -15538,10 +15612,10 @@ RM.guideGo = [
   ["複習學過的內容", [["wrong", "錯題本"], ["cards", "知識卡"], ["analytics", "找出弱點"]]]
 ];
 RM.tour = [
-  ["map", "#groups", "五個主要分類", "路線、圖鑑、練習、進度與資源。電腦版在上方，手機版在畫面最下面。"],
-  ["map", "#tabs", "分類裡的頁面", "選了分類後，從這一列切換頁面。手機上可以左右滑動。進入內容後，下方的路徑列會顯示目前位置。"],
-  ["map", ".search", "搜尋整個網站", "輸入技術、產品或觀念的名稱。電腦上可以按 / 或 Ctrl＋K。"],
-  ["map", "#groups [data-menu]", "全部頁面", "一次看到所有頁面和最近看過的內容。手機版在畫面右下角。"],
+  ["map", "#groups", "五個主要分類", "點一下就會展開這一類的所有頁面，再點一次關閉。電腦版在上方，手機版在畫面最下面。"],
+  ["map", "#tabs", "同類頁面", "從這一列切換相近的頁面。進入內容後，電腦版會改成路徑列，手機版在左上角顯示返回鍵。"],
+  ["map", ".search,#sbtn", "搜尋整個網站", "輸入技術、產品或觀念的名稱，也會列出最近看過的內容。電腦上可以按 / 或 Ctrl＋K。"],
+  ["map", "#mbtn", "全部頁面", "一次看到所有頁面和最近看過的內容。手機版的登入與深淺色也在這裡。"],
   ["map", "#view .tool", "知識樹", "用領域、等級與狀態篩選節點。點選節點可以看教材、先修與測驗。"],
   ["map", "#cli .term", "命令列", "習慣用鍵盤的話，可以輸入指令瀏覽網站，例如 ls、open rust、search 快取。輸入 help 看全部指令。"],
   ["quiz", "#view h2", "測驗", "還不確定自己的程度時，先做快速診斷。節點題庫的每一題都答對過，才算完成。"],
@@ -15549,7 +15623,7 @@ RM.tour = [
   ["claudemd", "#view .sec", "CLAUDE.md 產生器", "選擇專案使用的技術，就能產生給 Claude Code 使用的規則檔。"],
   ["cmp", "#view .sec", "產品比較", "選一個組合，就能比較類似產品的資料庫、連線與快取。"],
   ["plan", "#view h2", "本週計畫", "把想學的節點排進這一週，完成後會記錄時數。"],
-  ["plan", "#acct", "保存進度", "進度預設只存在這個瀏覽器。到這裡登入或匯出，換裝置時才不會遺失。"],
+  ["plan", "#acct,#mbtn", "保存進度", "進度預設只存在這個瀏覽器。到「登入／保存」登入或匯出，換裝置時才不會遺失。"],
   ["guide", "#view h2", "全站目錄", "忘記功能在哪裡時，回到這一頁就能找到所有頁面，也能重看導覽。"]
 ];
 </script>
@@ -21058,6 +21132,32 @@ RM.photos = {"hw-uno":{"f":"uno.webp","alt":"Arduino Uno Rev3 開發板","w":800
    add 新增、chg 改進、fix 修正、note 使用上的影響與限制；每項是 [標題, 說明, 站內頁面（可省略）]。
    只寫查得到的內容（合併請求、提交紀錄與資料差異），不要推測。 */
 RM.versions = [
+{ v: "3.15.0", day: "2026-12-27", pr: 14, t: "重新設計導覽列、起步組合增加到 50 組",
+ s: "這一版的重點是找東西更快、畫面留給內容。手機頁首固定成一列，分類改成展開選單，頁面依用途分組；「想做什麼，就從這組開始」也從 8 組增加到 50 組，並有自己的頁面。",
+ add: [
+  ["分類展開選單", "點「路線、圖鑑、練習、進度、資源」會展開這一類的所有頁面，依用途分成小組；電腦版另外附上一句說明與內容數量。以前會直接跳到該類的第一頁，想去別頁還要再找一次。"],
+  ["手機頁首固定", "往下捲動時，頁首仍留在畫面上，內容頁會顯示目前頁面的名稱和返回鍵。以前捲動後頁首消失，要回到最上面才能搜尋。"],
+  ["手機全螢幕搜尋", "點放大鏡後，整個畫面都用來顯示搜尋結果。還沒輸入文字時，會列出最近看過的內容和常用頁面；電腦版的搜尋框也一樣。"],
+  ["首頁的接續列", "列出最近看過的 3 項、到期要複習的節點、錯題與本週計畫，回來時可以直接繼續。第一次使用時，會改為連到起步組合。", "map"],
+  ["起步組合頁面", "50 組「想做什麼，就從這組開始」，分成網站、後端、App 與桌面、AI、資料、遊戲與圖形、底層與硬體、維運與安全、入門與其他 9 類，可以選分類，也能輸入目標或技術來尋找。", "start"],
+  ["42 個新的目標", "例如個人網站、網路商店、即時聊天、瀏覽器擴充功能、.NET 企業系統、Android 與 iPhone 原生 App、桌面程式、AI Agent、在自己的電腦執行 AI、資料管線、多人連線遊戲、物聯網、驅動程式、GPU 運算、晶片設計、資訊安全、自動化測試、家用伺服器、程式競賽、區塊鏈，以及完全沒寫過程式的人。", "start"],
+  ["每一組的「接著看」", "列出站內相關的技能路線、職涯、架構、規範或專案，選好組合後可以直接往下學。", "start"]
+ ],
+ chg: [
+  ["頁面依用途分組", "圖鑑的 20 個頁面以前排成一長列。現在分成語言與工具、架構與比較、硬體與規格、總覽，分頁列只顯示同一組的頁面。「全部頁面」選單也用同樣的分組。"],
+  ["手機的內容位置往上移", "原本頁首、分頁列和路徑列加起來，要先占約 215 像素才看到內容。現在內容頁只剩一列頁首。"],
+  ["返回手勢與 Esc", "分類選單或搜尋打開時，按 Esc 會先關閉它，不會離開目前頁面。支援 CloseWatcher 的 Android 瀏覽器，返回手勢也是如此。"],
+  ["搜尋排序", "名稱完全相同的結果排在最前面，其次是開頭相同的結果。搜尋也能找到起步組合。"],
+  ["語言圖鑑的組合表", "先列出常見的 8 組，可以在原地切換分類，或前往完整頁面。", "langs"],
+  ["逐步導覽", "配合新的導覽列更新說明與指示的位置。", "guide"]
+ ],
+ fix: [
+  ["手機計時列擋住導覽列", "計時進行時，計時列改放在底部導覽列上方，兩者可以同時使用。"],
+  ["靜態頁的手機版表格少了欄位名稱", "從搜尋引擎進入的靜態頁，在手機上看組合表與部分對照表時，會顯示每一格的欄位名稱。"]
+ ],
+ note: [
+  ["組合是建議，不是唯一答案", "這些組合由網站整理，用來決定第一步。已經會其中一種語言時，先用它完成作品即可。"]
+ ] },
 { v: "3.14.0", day: "2026-12-27", pr: 13, t: "詳細檢查表、各國產品與裝置、程式名詞、完整導覽與圖解",
  s: "這一版把「知道要檢查什麼」變成「知道怎麼檢查」，並補上寫程式常見的名詞、各國服務與智慧裝置的架構。網站也加入圖解、命令列與更完整的導覽。",
  add: [
@@ -21663,14 +21763,24 @@ setInterval(() => { if (S.timer) renderTimer(); }, 1000);
 
 /* ---------------- 頂部、側欄 ---------------- */
 const NAV = [
-  ["路線", "M4 5h6v5H4zM14 14h6v5h-6zM7 10v6.5h7", [["map", "知識樹"], ["careers", "職涯路線"], ["route", "我的路線"], ["graph", "知識圖譜"], ["paths", "學習路徑"], ["skills", "技能路線"], ["checks", "檢查表"], ["stds", "開發規範"], ["claudemd", "CLAUDE.md 產生器"]]],
+  ["路線", "M4 5h6v5H4zM14 14h6v5h-6zM7 10v6.5h7", [["map", "知識樹"], ["start", "起步組合"], ["careers", "職涯路線"], ["route", "我的路線"], ["graph", "知識圖譜"], ["paths", "學習路徑"], ["skills", "技能路線"], ["checks", "檢查表"], ["stds", "開發規範"], ["claudemd", "CLAUDE.md 產生器"]]],
   ["圖鑑", "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", [["langs", "程式語言"], ["fws", "框架與工具"], ["pats", "設計模式"], ["repos", "GitHub 熱門"], ["oses", "作業系統"], ["hws", "硬體"], ["terms", "專有名詞"], ["calc", "計算工具"], ["cudasetup", "安裝 CUDA"], ["arch", "系統架構"], ["cmp", "產品比較"], ["world", "各國產品"], ["ifs", "接口與協定"], ["prices", "裝置售價"], ["vs", "技術對比"], ["stack", "技術棧總覽"], ["mind", "技術棧心智圖"], ["bps", "架構與檔案樹"], ["agskills", "Agent Skills"], ["pics", "圖解總覽"]]],
   ["練習", "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16", [["quiz", "測驗"], ["fwquiz", "框架測驗"], ["tmquiz", "名詞測驗"], ["wrong", "錯題本"], ["assess", "能力評估"], ["cards", "知識卡"], ["dsa", "競程"], ["security", "資安"], ["projects", "專案"]]],
   ["進度", "M4 20V11h4v9M10 20V4h4v16M16 20v-6h4v6", [["plan", "本週計畫"], ["progress", "我的進度"], ["analytics", "學習分析"], ["certs", "證照"], ["proof", "學習證明"]]],
   ["資源", "M5 4h14v16H5zM9 8h6M9 12h6", [["learn", "學習資源"], ["guide", "網站導覽"], ["changelog", "更新紀錄"], ["spec", "規格"]]]
 ];
-const TABS = { d: "map", sec: "security", p: "projects", cert: "certs", lang: "langs", fw: "fws", fwq: "fwquiz", pat: "pats", gh: "repos", os: "oses", hw: "hws", term: "terms", tmq: "tmquiz", career: "careers", bp: "bps", skill: "skills", check: "checks", std: "stds", agskill: "agskills", if: "ifs" };
+/* 每個分類再分成幾段，選單與頁面列依這裡顯示；沒列到的頁面會放在「其他」 */
+const NSEC = [
+  [["知識與路線", ["map", "start", "careers", "route", "paths", "skills", "graph"]], ["開發實務", ["stds", "checks", "claudemd"]]],
+  [["語言與工具", ["langs", "fws", "pats", "repos", "agskills"]], ["架構與比較", ["arch", "cmp", "vs", "bps", "world"]], ["硬體與規格", ["hws", "oses", "ifs", "prices", "terms", "calc", "cudasetup"]], ["總覽", ["stack", "mind", "pics"]]],
+  [["測驗", ["quiz", "fwquiz", "tmquiz", "assess", "wrong"]], ["練習", ["cards", "dsa", "security", "projects"]]],
+  [["", ["plan", "progress", "analytics", "certs", "proof"]]],
+  [["", ["learn", "guide", "changelog", "spec"]]]
+];
+const secsOf = gi => { const ps = NAV[gi][2], used = NSEC[gi].flatMap(x => x[1]), rest = ps.filter(p => !used.includes(p[0])); return [...NSEC[gi].map(([t, ids]) => [t, ids.map(i => ps.find(p => p[0] === i)).filter(Boolean)]), ...(rest.length ? [["其他", rest]] : [])]; };
+const TABS = { d: "map", sec: "security", p: "projects", cert: "certs", lang: "langs", fw: "fws", fwq: "fwquiz", pat: "pats", gh: "repos", os: "oses", hw: "hws", term: "terms", tmq: "tmquiz", career: "careers", bp: "bps", skill: "skills", check: "checks", std: "stds", agskill: "agskills", if: "ifs", start: "start" };
 const tabOf = v => { const b = v.split("-")[0]; return b === "n" ? "map" : TABS[b] || b; };
+const tabFade = () => { const t = $("#tabs"); t.classList.toggle("more", t.scrollLeft + t.clientWidth < t.scrollWidth - 4); };
 function renderTop() {
   const s = stats();
   $("#k-pct").textContent = s.pct + "%";
@@ -21687,11 +21797,13 @@ function renderTop() {
   const base = S.view.split("-")[0];
   const tab = tabOf(S.view);
   const g = NAV.find(x => x[2].some(y => y[0] === tab));
-  $("#groups").innerHTML = NAV.map(x => `<a href="#${x[2][0][0]}" ${x === g ? 'aria-current="true"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x[1]}"/></svg>${x[0]}</a>`).join("") + `<button type="button" data-menu aria-haspopup="dialog" aria-label="全部頁面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>全部</button>`;
-  const key = g ? g[0] : "";
-  if ($("#tabs").dataset.g !== key) { $("#tabs").dataset.g = key; $("#tabs").innerHTML = g ? g[2].map(y => `<a href="#${y[0]}">${y[1]}</a>`).join("") : ""; }
+  if (!$("#groups").innerHTML) $("#groups").innerHTML = NAV.map((x, i) => `<button type="button" data-g="${i}" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x[1]}"/></svg>${x[0]}</button>`).join("");
+  $$("#groups button").forEach((b, i) => { if (NAV[i] === g) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+  const gi = NAV.indexOf(g), sec = g && secsOf(gi).find(x => x[1].some(y => y[0] === tab)), key = sec ? gi + sec[0] : "", tb = $("#tabs");
+  if (tb.dataset.g !== key) { tb.dataset.g = key; tb.innerHTML = sec ? `${sec[0] ? `<span>${esc(sec[0])}</span>` : ""}${sec[1].map(y => `<a href="#${y[0]}">${y[1]}</a>`).join("")}${sec[0] ? `<button type="button" data-g="${gi}">${esc(g[0])}的全部頁面</button>` : ""}` : ""; }
   let label = "";
-  $$("#tabs a").forEach(a => { if (a.getAttribute("href") === "#" + tab) { a.setAttribute("aria-current", "page"); label = a.textContent; const t = $("#tabs"), l = a.offsetLeft - t.offsetLeft; if (l < t.scrollLeft || l + a.offsetWidth > t.scrollLeft + t.clientWidth) t.scrollLeft = l - 16; } else a.removeAttribute("aria-current"); });
+  $$("a", tb).forEach(a => { if (a.getAttribute("href") === "#" + tab) { a.setAttribute("aria-current", "page"); label = a.textContent; const l = a.offsetLeft - tb.offsetLeft; if (l < tb.scrollLeft + 16 || l + a.offsetWidth > tb.scrollLeft + tb.clientWidth - 44) tb.scrollLeft = l - 60; } else a.removeAttribute("aria-current"); });
+  tabFade();
   document.body.dataset.view = S.view.startsWith("d-") ? "domain" : S.view === "map" ? "map" : "page";
   const id = S.view.slice(base.length + 1), sub = base === "term" && TM[id] ? TM[id].t : base === "tmq" && TMC[id] ? TMC[id][2] + " 測驗" : base === "vs" && VS[id] ? VS[id].t + "對比" : base === "d" && D[id] ? D[id].zh : base === "lang" && LG[id] ? LG[id].t : base === "pat" && PT[id] ? PT[id].t : base === "career" && CAR[id] ? CAR[id].t : base === "bp" && BP[id] ? BP[id].t : base === "skill" && SK[id] ? SK[id].t : base === "check" && CK[id] ? CK[id].t + "檢查表" : base === "std" && SD[id] ? stdT(SD[id]) : base === "if" && IFS[id] ? IFS[id].t : base === "arch" && ABY[id] ? ABY[id].t + "架構" : base === "cmp" && cmpIds(id).length ? cmpIds(id).map(x => ABY[x].t).join("、") + "比較" : S.view === "map" ? "" : label;
   document.title = (sub ? sub + "｜" : "") + "軟體工程師學習地圖";
@@ -22015,13 +22127,29 @@ const pager = (list, i, pre) => `<div class="pager">${i > 0 ? `<a class="btn" hr
 const xCount = (pre, list) => list.filter(x => XK(pre + x.id) === 2).length;
 const CF = { lang: "", fwc: "", fwl: "", fwt: "", fwq: "", pat: "" };
 
+/* 起步組合：語言頁與「起步組合」頁共用 */
+const comboRows = l => l.map(c => `<tr><td data-l="目標"><b>${esc(c[0])}</b></td><td data-l="語言">${c[1].map(langA).join("、")}</td><td data-l="框架與工具">${c[2].map(fwA).join("、") || `<span class="muted">先不用</span>`}</td><td data-l="先懂的模式">${c[3].map(patA).join("、") || `<span class="muted">先不用</span>`}</td><td data-l="第一個作品">${esc(c[4])}</td><td data-l="接著看">${c[6].map(h => LOC["#" + h]).filter(Boolean).map(a => `<a href="${a.x.h}">${esc(a.x.l)}</a>${a.x === a.p ? "" : `<small class="muted">（${esc(a.p.l)}）</small>`}`).join("、")}</td></tr>`).join("");
+const comboTxt = c => [c[0], c[4], ...c[1].map(i => LG[i].t), ...c[2].map(i => FW[i].t), ...c[3].map(i => PT[i].t), RM.comboG[c[5]]].join(" ").toLowerCase();
+const comboPick = (g, q = "") => { const ts = q.toLowerCase().split(/\s+/).filter(Boolean); return (g === "hot" ? RM.combos.slice(0, RM.comboHot) : RM.combos.filter(c => !g || c[5] === g)).filter(c => ts.every(t => comboTxt(c).includes(t))); };
+const comboUI = g => `<div class="cats" role="group" aria-label="想做的事">${[["hot", "熱門"], ["", "全部"], ...Object.entries(RM.comboG)].map(([k, t]) => `<button type="button" data-cb="${k}" aria-pressed="${k === g}">${t}</button>`).join("")}</div>
+  <p class="muted" id="cb-n" role="status" style="margin:0">${comboPick(g).length} 組</p><div class="scroll"><table class="tbl combo cbt"><thead><tr><th>目標</th><th>語言</th><th>框架與工具</th><th>先懂的模式</th><th>第一個作品</th><th>接著看</th></tr></thead><tbody id="cb-t">${comboRows(comboPick(g))}</tbody></table></div>`;
+function bindCombo() {
+  const bs = $$("[data-cb]"), q = $("#cb-q");
+  const draw = () => { const g = bs.find(b => b.getAttribute("aria-pressed") === "true").dataset.cb, l = comboPick(g, q ? q.value : ""); $("#cb-n").textContent = l.length ? l.length + " 組" : "沒有符合的組合，換一個分類或關鍵字試試。"; $("#cb-t").innerHTML = comboRows(l); };
+  bs.forEach(b => { b.onclick = () => { bs.forEach(x => x.setAttribute("aria-pressed", String(x === b))); draw(); }; });
+  if (q) q.oninput = () => { if (q.value.trim()) bs.forEach(x => x.setAttribute("aria-pressed", String(x.dataset.cb === ""))); draw(); };
+}
+/* 從搜尋進來時（#start-編號）捲到那一組並標示 */
+function comboGo(n) { const tr = n && $("#cb-t").children[n - 1]; if (!tr) return; tr.classList.add("hit"); setTimeout(() => tr.scrollIntoView({ block: "center" }), 60); }
+const viewStart = () => `<h2>起步組合</h2><p class="lead">想做什麼，就從這組開始。每一組列出先學的語言、框架與設計模式，再用第一個作品把它們串起來。</p>
+  <div class="note">這些是起點，不是唯一的選擇。已經會其中一種語言時，先用它完成作品，再考慮換工具。</div>
+  <p style="margin:14px 0 0"><label for="cb-q"><b>尋找目標或技術</b></label></p><input class="gfind" id="cb-q" type="search" placeholder="例如：遊戲、Python、儀表板" autocomplete="off">${comboUI("")}`;
 function viewLangs() {
   const T = RM.langTrend, n = RM.langs.length;
   return `<h2>程式語言圖鑑</h2>
   <p class="lead">${n} 種語言，各有適用情境、學習順序與同一題的範例程式，方便互相比較。不知道選哪個，先看下面的組合表。</p>
   ${hbar("已學會", xCount("lang-", RM.langs) / n, `${xCount("lang-", RM.langs)}/${n}`)}
-  <div class="sec"><h3>想做什麼，就從這組開始</h3><div class="scroll"><table class="tbl combo"><thead><tr><th>目標</th><th>語言</th><th>框架與工具</th><th>先懂的模式</th><th>第一個作品</th></tr></thead><tbody>
-  ${RM.combos.map(c => `<tr><td data-l="目標"><b>${esc(c[0])}</b></td><td data-l="語言">${c[1].map(langA).join("、")}</td><td data-l="框架與工具">${c[2].map(fwA).join("、")}</td><td data-l="先懂的模式">${c[3].map(patA).join("、")}</td><td data-l="第一個作品">${esc(c[4])}</td></tr>`).join("")}</tbody></table></div></div>
+  <div class="sec" id="cb-box"><h3>想做什麼，就從這組開始</h3><p style="margin:4px 0 0">共 ${RM.combos.length} 組，先列出常見的 ${RM.comboHot} 組。<a href="#start">看全部並搜尋</a></p>${comboUI("hot")}</div>
   <div class="sec"><h3>2026 年最多人用的語言</h3><div class="trend"><div>${T.bars.map(b => hbar(b[2] ? langA(b[2]) : esc(b[0]), b[1] / 100, b[1] + "%")).join("")}</div>
     <div><p style="margin-top:0">${esc("受訪開發者的使用率。最多人用不等於最適合你，請依目標挑選。")}</p><ul>${T.notes.map(x => `<li>${esc(x[0])} <a class="muted" href="${esc(x[2])}" target="_blank" rel="noopener">${esc(x[1])} ↗</a></li>`).join("")}</ul><p class="muted" style="font-size:14px">左圖來源：<a href="${esc(T.src[1])}" target="_blank" rel="noopener">${esc(T.src[0])} ↗</a></p></div></div></div>
   ${Object.entries(RM.langGroups).map(([g, t]) => `<div class="sec"><h3>${esc(t)}</h3><div class="agrid">${RM.langs.filter(x => x.g === g).map(x => `<a class="acard" href="#lang-${x.id}"><span class="row" style="justify-content:space-between"><b class="xt">${esc(x.t)}</b>${lvDots(x.lv, 5)}</span><span class="cs">${esc(x.s)}</span><span class="muted cs">${x.use.map(esc).join("・")}</span>${xMark("lang-" + x.id)}</a>`).join("")}</div></div>`).join("")}`;
@@ -24037,7 +24165,7 @@ function viewGuide() {
   <div class="sec"><h3>我想…</h3><table class="tbl combo bpc"><thead><tr><th>情況</th><th>建議順序</th></tr></thead><tbody>${RM.guideGo.map(r => `<tr><td data-l="情況"><b>${esc(r[0])}</b></td><td data-l="順序">${r[1].map((p, i) => `<span style="white-space:nowrap">${i + 1}. <a href="#${p[0]}">${esc(p[1])}</a></span>`).join("　")}</td></tr>`).join("")}</tbody></table></div>
   ${NAV.map((g, gi) => `<div class="sec" id="gd-g${gi}"><h3>${esc(g[0])}</h3><dl class="dimt">${PGS.filter(p => p.gi === gi).map(p => `<div><dt><a href="${p.h}">${esc(p.l)}</a></dt><dd>${esc(p.s)}${p.k.length ? `<details class="kids" data-kids="${p.i}"><summary>列出全部 ${p.k.length} 項</summary><div></div></details>` : ""}${p.i === "map" ? `<br><details class="kids" data-kids="nodes"><summary>列出全部 ${NODES.length} 個節點</summary><div></div></details>` : ""}</dd></div>`).join("")}</dl></div>`).join("")}
   </div>
-  <div class="sec"><h3>操作方式</h3><ul><li>電腦按 <kbd>/</kbd> 或 <kbd>Ctrl</kbd>＋<kbd>K</kbd> 可以直接搜尋，按 <kbd>Esc</kbd> 關閉視窗。</li><li>「全部」選單列出所有頁面與最近看過的內容，手機上在畫面右下角。</li><li>電腦按 <kbd>Ctrl</kbd>＋<kbd>\`</kbd> 可以從任何頁面回到首頁的命令列。</li><li>右上角可以切換深淺色。</li><li>返回上一頁時，會回到原本的捲動位置。</li><li>進度存在瀏覽器裡，清除資料前請先到<a href="#progress">我的進度</a>匯出，或在<a href="#account">登入／保存</a>登入。</li></ul></div>`;
+  <div class="sec"><h3>操作方式</h3><ul><li>電腦按 <kbd>/</kbd> 或 <kbd>Ctrl</kbd>＋<kbd>K</kbd> 可以直接搜尋，按 <kbd>Esc</kbd> 關閉視窗。</li><li>頁首的「全部」選單列出所有頁面與最近看過的內容，手機上是右上角的三條線。</li><li>電腦按 <kbd>Ctrl</kbd>＋<kbd>\`</kbd> 可以從任何頁面回到首頁的命令列。</li><li>右上角可以切換深淺色。</li><li>返回上一頁時，會回到原本的捲動位置。</li><li>進度存在瀏覽器裡，清除資料前請先到<a href="#progress">我的進度</a>匯出，或在<a href="#account">登入／保存</a>登入。</li></ul></div>`;
 }
 function tourEnd(goBack) {
   if (TR.i < 0) return;
@@ -24045,9 +24173,10 @@ function tourEnd(goBack) {
   if (goBack && location.hash.slice(1) !== TR.back) location.replace("#" + TR.back);
   $("#view").focus({ preventScroll: true });
 }
+const tourEl = q => $$(q).find(e => e.getBoundingClientRect().width) || null;
 function tourPlace() {
   if (TR.i < 0) return;
-  const t = $(RM.tour[TR.i][1]), r = t && t.getBoundingClientRect(), box = $("#t-box"), card = $("#t-card"), H = innerHeight;
+  const t = tourEl(RM.tour[TR.i][1]), r = t && t.getBoundingClientRect(), box = $("#t-box"), card = $("#t-card"), H = innerHeight;
   if (!r || !r.width) { box.style.cssText = "left:50%;top:0;width:0;height:0"; card.style.cssText = "bottom:80px"; return; }
   const x = Math.max(4, r.left - 6), y = Math.max(4, r.top - 6), b = Math.min(H - 4, r.bottom + 6);
   box.style.cssText = `left:${x}px;top:${y}px;width:${Math.min(innerWidth - 4, r.right + 6) - x}px;height:${Math.max(0, b - y)}px`;
@@ -24067,7 +24196,7 @@ function tourGo(i) {
   clearTimeout(TR.t);
   TR.t = setTimeout(() => {
     if (TR.i !== i) return;
-    const t = $(s[1]); if (t && !t.closest(".top,.groups")) { scrollTo(0, 0); const r = t.getBoundingClientRect(); if (r.top > innerHeight * .5) scrollBy(0, r.top - innerHeight * .25); } else scrollTo(0, 0);
+    const t = tourEl(s[1]); if (t && !t.closest(".top,.groups")) { scrollTo(0, 0); const r = t.getBoundingClientRect(); if (r.top > innerHeight * .5) scrollBy(0, r.top - innerHeight * .25); } else scrollTo(0, 0);
     $("#t-n").textContent = `${i + 1}／${n}`; $("#t-t").textContent = s[2]; $("#t-d").textContent = s[3];
     $("#t-prev").disabled = !i; $("#t-next").textContent = i === n - 1 ? "完成" : "下一步";
     $("#tour").hidden = false; tourPlace(); $("#t-next").focus({ preventScroll: true });
@@ -24220,6 +24349,7 @@ const IDX = [
   ...RM.terms.map(t => ({ l: t.t, sub: "專有名詞・" + TMC[t.c][2], h: "#term-" + t.id, k: (t.t + " " + t.en + " " + t.s + " 名詞").toLowerCase(), w: (t.t + " " + t.en).toLowerCase() })),
   ...RM.vs.map(v => ({ l: v.t, sub: "技術對比", h: "#vs-" + v.id, k: (v.t + " " + v.s + " " + v.opts.map(o => o[0]).join(" vs ") + " 對比 比較 差異").toLowerCase(), w: (v.t + " " + v.opts.map(o => o[0]).join(" ")).toLowerCase() })),
   ...RM.stds.map(x => ({ l: stdT(x), sub: "開發規範", h: "#std-" + x.id, k: (x.t + " " + x.en + " 開發規範 業界規範 標準 反例 " + x.s + " " + x.rules.map(r => r[1]).join(" ") + " " + x.sty.map(s => s[0] + " " + s[1]).join(" ") + " " + x.anti.map(a => a[0]).join(" ") + " " + (x.nt || []).map(n => n[0]).join(" ")).toLowerCase(), w: (x.t + " " + x.en).toLowerCase() })),
+  ...RM.combos.map((c, i) => ({ l: c[0], sub: "起步組合", h: "#start-" + (i + 1), k: (comboTxt(c) + " 組合 目標 開始").toLowerCase(), w: c[0].toLowerCase().replace(/^[做寫開進]/, "") })),
   ...NAV.flatMap(g => g[2]).map(p => ({ l: p[1], sub: "頁面", h: "#" + p[0], k: (p[1] + " " + RM.guide[p[0]] + " 導覽 目錄").toLowerCase(), w: p[1].toLowerCase() })),
   ...RM.agskills.map(x => ({ l: x.r, sub: "Agent Skills", h: "#agskill-" + x.id, k: (x.r + " " + x.by + " " + x.d + " " + x.sk.join(" ") + " agent skills").toLowerCase(), w: x.r.toLowerCase() })),
   ...RM.bps.map(b => ({ l: b.t, sub: "架構與檔案樹", h: "#bp-" + b.id, k: (b.t + " " + b.en + " " + b.s + " 檔案樹 架構").toLowerCase(), w: (b.t + " " + b.en).toLowerCase() })),
@@ -24227,40 +24357,50 @@ const IDX = [
   ...RM.projects.map(p => ({ l: p.t, sub: "專案・" + p.diff, h: "#p-" + p.id, k: (p.t + " " + p.goal + " " + p.stack.join(" ")).toLowerCase(), w: p.t.toLowerCase() })),
   ...MALL.filter(n => n.p && !n.k.length && !/^part-[79]/.test(mPath(n)[0].id)).map(n => ({ l: n.t, sub: "技術棧心智圖・" + mPath(n).slice(-1)[0].t, h: "#mind-" + n.id, k: n.t.toLowerCase(), w: n.t.toLowerCase() }))
 ];
+/* Android 的返回手勢先關閉打開的面板，不離開頁面（瀏覽器支援 CloseWatcher 時） */
+const BACK = {};
+const offBack = k => { const w = BACK[k]; if (w) { delete BACK[k]; w.onclose = null; w.destroy(); } };
+const onBack = (k, f) => { offBack(k); if (!window.CloseWatcher || innerWidth > 900) return; try { const w = new CloseWatcher(); BACK[k] = w; w.onclose = () => { delete BACK[k]; f(); }; } catch { } };
 let hlIndex = -1;
 /* 標出符合的字；可一次標多個關鍵字 */
 const mark = (t, q) => { const w = String(q || "").trim().split(/\s+/).filter(Boolean).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")); return w.length ? String(t).split(new RegExp("(" + w.join("|") + ")", "ig")).map((x, i) => i % 2 ? `<mark>${esc(x)}</mark>` : esc(x)).join("") : esc(t); };
 const copyText = async (t, msg) => { try { await navigator.clipboard.writeText(t); toast(msg); } catch { toast("無法存取剪貼簿"); } };
 document.addEventListener("click", e => { const b = e.target.closest("[data-copytext]"); if (b) copyText(b.dataset.copytext, "已複製安裝指令"); });
-const closeResults = () => { $("#results").classList.remove("on"); $("#q").setAttribute("aria-expanded", "false"); $("#q").removeAttribute("aria-activedescendant"); };
+const srchOpen = () => { if (innerWidth <= 900) { document.body.classList.add("srch"); onBack("srch", closeResults); } $("#q").focus(); $("#q").select(); showResults(); };
+const closeResults = () => { document.body.classList.remove("srch"); offBack("srch"); $("#results").classList.remove("on"); $("#q").setAttribute("aria-expanded", "false"); $("#q").removeAttribute("aria-activedescendant"); };
 function search(q) {
   const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
   if (!terms.length) return [];
-  return IDX.map(e => ({ e, s: terms.every(t => e.k.includes(t)) ? terms.reduce((a, t) => a + (e.w.includes(t) ? 3 : 1), 0) : 0 }))
+  return IDX.map(e => ({ e, s: terms.every(t => e.k.includes(t)) ? terms.reduce((a, t) => a + (e.w === t ? 5 : e.w.startsWith(t) ? 4 : e.w.includes(t) ? 3 : 1), 0) : 0 }))
     .filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 14).map(x => x.e);
 }
 function showResults() {
   const r = search($("#q").value), box = $("#results");
   hlIndex = -1;
-  box.innerHTML = r.length ? r.map((e, i) => `<a href="${esc(e.url || e.h)}" ${e.url ? 'target="_blank" rel="noopener"' : ""} role="option" id="r-${i}" aria-selected="false" data-i="${i}">${mark(e.l, $("#q").value)}${e.url ? " ↗" : ""}<small>${esc(e.sub)}</small></a>`).join("") : ($("#q").value.trim() ? `<a aria-disabled="true">找不到相符結果，試試英文名稱或較短的關鍵字</a>` : "");
-  const on = !!$("#q").value.trim(); box.classList.toggle("on", on); box.scrollTop = 0; $("#q").setAttribute("aria-expanded", String(on)); $("#q").removeAttribute("aria-activedescendant");
+  const q = $("#q").value, blank = !q.trim(), row = (e, i) => `<a href="${esc(e.url || e.h)}" ${e.url ? 'target="_blank" rel="noopener"' : ""} role="option" id="r-${i}" aria-selected="false" data-i="${i}">${mark(e.l, q)}${e.url ? " ↗" : ""}<small>${esc(e.sub)}</small></a>`;
+  if (blank) {
+    const rc = recents().slice(0, 6), pg = ["start", "careers", "langs", "arch", "terms", "mind", "quiz"].map(i => PG[i]).filter(p => p && !rc.includes(p.h));
+    box.innerHTML = (rc.length ? `<p class="rh" role="presentation">最近看過</p>${rc.map((h, i) => row({ l: LOC[h].x.l, sub: LOC[h].x === LOC[h].p ? "頁面" : LOC[h].p.l, h }, i)).join("")}` : "") + `<p class="rh" role="presentation">常用頁面</p>` + pg.map((p, i) => row({ l: p.l, sub: p.g, h: p.h }, rc.length + i)).join("");
+  } else box.innerHTML = r.length ? r.map(row).join("") : `<a aria-disabled="true">找不到相符結果，試試英文名稱或較短的關鍵字</a>`;
+  box.classList.add("on"); box.scrollTop = 0; $("#q").setAttribute("aria-expanded", "true"); $("#q").removeAttribute("aria-activedescendant");
 }
 $("#q").addEventListener("input", () => { showResults(); snapUI(); });
-$("#q").addEventListener("focus", () => { if ($("#q").value.trim()) showResults(); });
+$("#q").addEventListener("focus", showResults);
+$("#sbtn").onclick = srchOpen; $("#sx").onclick = () => { closeResults(); $("#sbtn").focus(); };
 document.addEventListener("keydown", e => {
   const k = (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "k";
   if (!k && (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input,textarea,select,[contenteditable]"))) return;
-  e.preventDefault(); if (S.drawer) closeDrawer(); if (MM.full && $("#mwrap")) mFull(false); $("#q").focus(); $("#q").select();
+  e.preventDefault(); if (S.drawer) closeDrawer(); if (MM.full && $("#mwrap")) mFull(false); if ($("#menu").open) $("#menu").close(); sheetClose(); srchOpen();
 });
 $("#q").addEventListener("keydown", e => {
   if (e.isComposing) return;                                           /* 注音、拼音選字時的 Enter 不算送出 */
   const items = $$("#results a[data-i]");
   if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!items.length) return; hlIndex = (hlIndex + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length; items.forEach((a, i) => { a.classList.toggle("hl", i === hlIndex); a.setAttribute("aria-selected", String(i === hlIndex)); }); items[hlIndex].scrollIntoView({ block: "nearest" }); $("#q").setAttribute("aria-activedescendant", items[hlIndex].id); }
-  if (e.key === "Enter") { const a = items[Math.max(0, hlIndex)]; if (a) { const h = a.getAttribute("href"); if (h.startsWith("#")) location.hash = h.slice(1); else window.open(h, "_blank", "noopener"); closeResults(); $("#q").blur(); } }
+  if (e.key === "Enter" && (hlIndex >= 0 || $("#q").value.trim())) { const a = items[Math.max(0, hlIndex)]; if (a) { const h = a.getAttribute("href"); if (h.startsWith("#")) location.hash = h.slice(1); else window.open(h, "_blank", "noopener"); closeResults(); $("#q").blur(); } }
   if (e.key === "Escape") closeResults();
 });
 $("#results").addEventListener("click", e => { if (e.target.closest("[data-i]")) closeResults(); });
-document.addEventListener("click", e => { if (!e.target.closest(".search")) closeResults(); });
+document.addEventListener("click", e => { if (!e.target.closest(".search,#sbtn")) closeResults(); });
 
 /* ---------------- 全站導覽：頁面與內容登錄表 ---------------- */
 /* SITE[頁面] = [{ i 代號, l 名稱, h 網址, s 摘要, g 分類, url 外部連結 }]。
@@ -24316,12 +24456,23 @@ function markRecent() {
 }
 const siteA = (x, more = "") => `<a href="${esc(x.url || x.h)}" ${x.url ? 'target="_blank" rel="noopener"' : ""}${more}>${esc(x.l)}${x.url ? " ↗" : ""}</a>`;
 
+/* 首頁：接續上次的進度 */
+function contDraw() {
+  const el = $("#cont"); if (S.view !== "map") return;
+  const due = dueNodes().length, w = wrongList().length, pl = plan().nodes.filter(i => byId[i] && !isDone(i)).length;
+  const h = recents().slice(0, 3).map(h => `<a href="${h}"><small>${LOC[h].x === LOC[h].p ? "最近看過" : esc(LOC[h].p.l)}</small>${esc(LOC[h].x.l)}</a>`).join("") + (due ? `<a href="#quiz"><small>間隔複習</small>${due} 個節點到期</a>` : "") + (w ? `<a href="#wrong"><small>錯題本</small>${w} 題待重練</a>` : "") + (pl ? `<a href="#plan"><small>本週計畫</small>還有 ${pl} 個節點</a>` : "");
+  el.innerHTML = h || `<a href="#start"><small>不知道從哪裡開始？</small>想做什麼，選一組開始</a>`; el.hidden = false;
+}
 /* 路徑列與頁尾的上一項、下一項、相關流程 */
 function siteNav() {
   const v = S.view, base = v.split("-")[0], at = LOC["#" + v], tab = tabOf(v), p = PG[tab], c = $("#crumbs"), f = $("#pnav");
-  c.hidden = v === "map"; f.hidden = true; f.innerHTML = "";
-  if (v === "map") return;
+  f.hidden = true; f.innerHTML = ""; contDraw();
+  if (v === "map") { c.hidden = true; $("#tabs").hidden = false; document.body.classList.remove("deep"); return; }
   const last = at && at.x !== p ? at.x.l : base === "cmp" && v !== "cmp" ? document.title.split("｜")[0] : "";
+  /* 列表頁顯示同類頁面，內容頁改顯示路徑列；手機在頁首顯示返回與名稱 */
+  const deep = !!last || !p; c.hidden = !deep; $("#tabs").hidden = deep; document.body.classList.toggle("deep", deep);
+  $("#htitle").textContent = last || (p ? p.l : v === "account" ? "登入與保存" : document.title.split("｜")[0]);
+  const up = last && p ? p : PG.map; $("#hback").href = up.h; $("#hback").setAttribute("aria-label", up === PG.map ? "回到首頁" : "回到" + up.l);
   const parts = p ? [`<a href="#guide-g${p.gi}">${esc(p.g)}</a>`, last ? `<a href="${p.h}">${esc(p.l)}</a>` : `<span aria-current="page">${esc(p.l)}</span>`] : [`<span aria-current="page">${v === "account" ? "登入與保存" : esc(document.title.split("｜")[0])}</span>`];
   if (last) { if (at && at.x.g) parts.push(`<span>${esc(at.x.g)}</span>`); parts.push(`<span aria-current="page">${esc(last)}</span>`); }
   c.innerHTML = `<ol><li><a href="#map">首頁</a></li>${parts.map(x => `<li>${x}</li>`).join("")}</ol>`;
@@ -24340,7 +24491,7 @@ function siteNav() {
 function menuBody(q) {
   const ts = q.trim().toLowerCase().split(/\s+/).filter(Boolean), cur = tabOf(S.view), rc = recents().slice(0, 6);
   const li = p => `<li><a href="${p.h}" ${p.i === cur ? 'aria-current="page"' : ""}><b>${esc(p.l)}${p.k.length ? `<small>${p.k.length}</small>` : ""}</b><small class="ds">${esc(p.s)}</small></a></li>`;
-  const secs = NAV.map((g, gi) => [g[0], PGS.filter(p => p.gi === gi && ts.every(t => (p.l + " " + p.s + " " + p.i + " " + p.g).toLowerCase().includes(t)))]).filter(x => x[1].length);
+  const secs = NAV.flatMap((g, gi) => secsOf(gi).map(([t, ps]) => [t ? g[0] + "・" + t : g[0], ps.map(p => PG[p[0]])])).map(([t, ps]) => [t, ps.filter(p => ts.every(t => (p.l + " " + p.s + " " + p.i + " " + p.g).toLowerCase().includes(t)))]).filter(x => x[1].length);
   const hits = ts.length ? search(q) .filter(e => e.sub !== "頁面") : [];
   return (!ts.length && rc.length ? `<section><h3>最近看過</h3><ul class="mng">${rc.map(h => `<li><a href="${h}"><b>${esc(LOC[h].x.l)}</b><small>${esc(LOC[h].p.l)}</small></a></li>`).join("")}</ul></section>` : "")
     + secs.map(([t, ps]) => `<section><h3>${esc(t)}</h3><ul class="mng">${ps.map(li).join("")}</ul></section>`).join("")
@@ -24349,14 +24500,44 @@ function menuBody(q) {
 }
 function menuOpen() {
   if (S.drawer) closeDrawer();
+  sheetClose();
   const m = $("#menu"); $("#mn-q").value = ""; $("#mn-b").innerHTML = menuBody(""); m.showModal(); m.scrollTop = 0; $("#mn-x").focus();
 }
 $("#mn-q").addEventListener("input", e => { $("#mn-b").innerHTML = menuBody(e.target.value); });
 $("#mn-q").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { const a = $("#mn-b a"); if (a) a.click(); } });
 $("#mn-x").onclick = () => $("#menu").close();
+$("#mn-th").onclick = () => $("#theme").click();
+/* 分類選單：電腦從頁首往下展開，手機從底部導覽列往上展開 */
+const SH = { i: -1 };
+function sheetClose(focus) {
+  if (SH.i < 0) return; const i = SH.i; SH.i = -1; offBack("sheet");
+  $("#sheet").close(); $("#shade").hidden = true; document.body.classList.remove("sheeton");
+  $$("#groups button").forEach(b => b.setAttribute("aria-expanded", "false")); if (focus) $(`#groups button[data-g="${i}"]`).focus();
+}
+function sheetOpen(i) {
+  if (SH.i === i) return sheetClose(true);
+  const again = SH.i >= 0, el = $("#sheet"), g = NAV[i], ss = secsOf(i), cur = tabOf(S.view); if (S.drawer) closeDrawer(); closeResults(); SH.i = i;
+  document.documentElement.style.setProperty("--hh", $(".top").offsetHeight + "px");
+  el.innerHTML = `<div class="shh"><h2 id="sh-t">${esc(g[0])}</h2><p>${g[2].length} 個頁面</p><button class="btn" type="button" data-menu>全部頁面</button></div><div class="shc ${ss.length > 1 ? "" : "one"}" style="--n:${ss.length}">${ss.map(([t, ps]) => `<section>${t ? `<h3>${esc(t)}</h3>` : ""}<ul>${ps.map(([id]) => { const p = PG[id]; return `<li><a href="${p.h}" ${id === cur ? 'aria-current="page"' : ""}><b>${esc(p.l)}${p.k.length ? `<small>${p.k.length}</small>` : ""}</b><small>${esc(p.s)}</small></a></li>`; }).join("")}</ul></section>`).join("")}</div>`;
+  if (!again) el.show(); el.scrollTop = 0; $("#shade").hidden = false; document.body.classList.add("sheeton"); onBack("sheet", () => sheetClose(true));
+  $$("#groups button").forEach((b, k) => b.setAttribute("aria-expanded", String(k === i)));
+  ($("a[aria-current]", el) || $("a", el)).focus({ preventScroll: true });
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-g]"); if (b && b.closest("#groups,#tabs")) { sheetOpen(+b.dataset.g); return; }
+  if (SH.i >= 0 && (!e.target.closest("#sheet") || e.target.closest("a"))) sheetClose();
+});
+document.addEventListener("keydown", e => {
+  if (SH.i < 0) return;
+  if (e.key === "Escape") { e.preventDefault(); sheetClose(true); }
+  else if (/^Arrow(Up|Down)$/.test(e.key) && e.target.closest("#sheet")) { const l = $$("#sheet a"), k = l.indexOf(document.activeElement); e.preventDefault(); l[(k + (e.key === "ArrowDown" ? 1 : -1) + l.length) % l.length].focus(); }
+});
+$("#sheet").addEventListener("focusout", e => { if (e.relatedTarget && !e.relatedTarget.closest("#sheet,.top")) sheetClose(); });
+addEventListener("resize", () => { tabFade(); if (SH.i >= 0) document.documentElement.style.setProperty("--hh", $(".top").offsetHeight + "px"); });
+$("#tabs").addEventListener("scroll", tabFade, { passive: true });
 $("#menu").addEventListener("click", e => { if (e.target === $("#menu") || e.target.closest("a")) $("#menu").close(); });
 document.addEventListener("click", e => { if (e.target.closest("[data-menu]")) menuOpen(); });
-addEventListener("hashchange", () => { if ($("#menu").open) $("#menu").close(); });
+addEventListener("hashchange", () => { if ($("#menu").open) $("#menu").close(); sheetClose(); closeResults(); });
 
 /* 網站導覽頁的完整目錄：展開時才產生清單 */
 const kidList = ks => { const gs = [...new Set(ks.map(x => x.g))]; return gs.map(g => `${g ? `<h5>${esc(g)}</h5>` : ""}<ul class="kidl">${ks.filter(x => x.g === g).map(x => `<li>${siteA(x)}</li>`).join("")}</ul>`).join(""); };
@@ -24661,7 +24842,8 @@ function render() {
   const v = S.view, el = $("#view");
   alDrop();
   if (v === "paths") el.innerHTML = viewPaths();
-  else if (v === "langs") el.innerHTML = viewLangs();
+  else if (v === "langs") { el.innerHTML = viewLangs(); bindCombo(); }
+  else if (v === "start" || v.startsWith("start-")) { el.innerHTML = viewStart(); bindCombo(); comboGo(+v.slice(6)); }
   else if (v.startsWith("lang-")) el.innerHTML = viewLang(v.slice(5));
   else if (v === "fws" || v.startsWith("fws-") || v.startsWith("fw-")) { el.innerHTML = viewFws(); bindFws(); }
   else if (v === "pats") el.innerHTML = viewPats();
@@ -24773,13 +24955,13 @@ function routeTo() {
   const isStack = h === "stack" || /^stack-[\w-]+$/.test(h);
   if (isStack && (S.view === "stack" || S.view.startsWith("stack-")) && RM.stackHTML && $("#stack-doc")) { S.view = S.lastHash = h; render(); stJump(); return; }
   const isArch = h === "arch" || /^arch-[\w-]+$/.test(h) || h === "learn" || /^learn-\w+$/.test(h) || h === "account";
-  const valid = isStack || isArch || ["map", "paths", "dsa", "security", "projects", "progress", "quiz", "fwquiz", "wrong", "spec", "changelog", "plan", "route", "cards", "certs", "proof", "langs", "fws", "pats", "repos", "oses", "hws", "careers", "graph", "assess", "analytics", "mind", "bps", "skills", "checks", "stds", "agskills", "cmp", "vs", "claudemd", "terms", "calc", "cudasetup", "tmquiz", "guide", "pics", "world", "prices", "ifs"].includes(h) || (h.startsWith("if-") && !!IFS[h.slice(3)]) || (h.startsWith("term-") && !!TM[h.slice(5)]) || (h.startsWith("tmq-") && !!TMC[h.slice(4)]) || /^mind-[\w.-]+$/.test(h) || /^((?:lang|fws|fwq|fw|pat|repos|gh|oses|os|hws|hw|career|graph|bp|skill|check|std|agskill|cmp|vs|claudemd|guide)-[\w-]+|d-(\w+)|dsa-[\w-]+|sec-[\w-]+|p-[\w-]+|cert-[\w-]+)$/.test(h);
+  const valid = isStack || isArch || h === "start" || (h.startsWith("start-") && !!RM.combos[+h.slice(6) - 1]) || ["map", "paths", "dsa", "security", "projects", "progress", "quiz", "fwquiz", "wrong", "spec", "changelog", "plan", "route", "cards", "certs", "proof", "langs", "fws", "pats", "repos", "oses", "hws", "careers", "graph", "assess", "analytics", "mind", "bps", "skills", "checks", "stds", "agskills", "cmp", "vs", "claudemd", "terms", "calc", "cudasetup", "tmquiz", "guide", "pics", "world", "prices", "ifs"].includes(h) || (h.startsWith("if-") && !!IFS[h.slice(3)]) || (h.startsWith("term-") && !!TM[h.slice(5)]) || (h.startsWith("tmq-") && !!TMC[h.slice(4)]) || /^mind-[\w.-]+$/.test(h) || /^((?:lang|fws|fwq|fw|pat|repos|gh|oses|os|hws|hw|career|graph|bp|skill|check|std|agskill|cmp|vs|claudemd|guide)-[\w-]+|d-(\w+)|dsa-[\w-]+|sec-[\w-]+|p-[\w-]+|cert-[\w-]+)$/.test(h);
   if (h === "fws") CF.fwc = ""; else if (h.startsWith("fws-")) CF.fwc = RM.fwCats[h.slice(4)] ? h.slice(4) : "";
   else if (h.startsWith("fw-")) Object.assign(CF, { fwc: "", fwl: "", fwt: "", fwq: "" });
   if (h === "graph") GR.d = "";
   const ck = cataKey(h), cb = h.split("-")[0];
   if (ck) { const c = CNAV[cb] ? h.slice(cb.length + 1) : ""; CQ[ck].c = CATA[ck].data.cats.some(x => x[0] === c) ? c : ""; if (CATA[cb]) CQ[ck].q = ""; }
-  if (!valid || (/^(lang|pat|term|bp|skill|check|std|vs|career|d)-/.test(h) && !LOC["#" + h])) toast("找不到這個頁面，可以從「全部」尋找");
+  if (!valid || (/^(lang|pat|term|bp|skill|check|std|vs|career|d)-/.test(h) && !LOC["#" + h])) toast("找不到這個頁面，可以從右上角的「全部」尋找");
   S.view = valid ? h : "map"; S.lastHash = S.view; S.rendered = true;
   render();
   if (S.view === "stack" || S.view.startsWith("stack-")) stJump();
