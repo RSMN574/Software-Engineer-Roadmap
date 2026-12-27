@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>系統呼叫｜專有名詞・系統與底層軟體｜軟體工程師學習地圖</title>
+<meta name="description" content="應用程式請核心代辦事情的入口。系統呼叫的說明、重點與相關主題，收錄在軟體工程師學習地圖的專有名詞。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/term-syscall.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="系統呼叫｜專有名詞・系統與底層軟體｜軟體工程師學習地圖">
+<meta property="og:description" content="應用程式請核心代辦事情的入口。系統呼叫的說明、重點與相關主題，收錄在軟體工程師學習地圖的專有名詞。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/term-syscall.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"專有名詞","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/terms.html"},{"@type":"ListItem","position":4,"name":"系統呼叫"}]},{"@type":"DefinedTerm","name":"系統呼叫","description":"應用程式請核心代辦事情的入口。","inDefinedTermSet":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/terms.html"}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#term-syscall">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="terms.html">專有名詞</a></li><li><span aria-current="page">系統呼叫</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><h1 class="ph1">系統呼叫</h1><p class="muted ten2">System Call <span class="tag ktag c1">軟體</span></p><p class="lead">應用程式請核心代辦事情的入口。</p>
+  <dl class="tdl"><dt>怎麼運作</dt><dd>切換到核心模式，完成後再切回來。</dd><dt>在哪裡會看到</dt><dd>strace 的輸出。</dd><dt>別搞混</dt><dd>函式庫函式不一定是系統呼叫，例如 strlen 完全在使用者空間。</dd></dl>
+  
+  <div class="sec"><h3>相關名詞</h3><ul class="tlist"><li><a href="term-kernel.html"><b>作業系統核心</b><span class="tss">管理處理器、記憶體與裝置的最底層軟體。</span></a></li><li><a href="term-proc.html"><b>行程與執行緒</b><span class="tss">行程是執行中的程式；執行緒是行程內的執行單位。</span></a></li></ul></div>
+  <div class="sec"><h3>繼續學</h3><p>對應知識節點：<a href="n-cs-1.html">電腦科學基礎・程式設計基礎</a>、<a href="n-rtos-4.html">即時系統與核心・裝置驅動程式與核心開發</a></p><p>測驗：<a href="../index.html#tmq-os">系統與底層軟體</a></p><p>延伸閱讀：<a href="https://gitlab.com/x86-psABIs/x86-64-ABI" target="_blank" rel="noopener">x86-64 psABI ↗</a></p></div>
+  <div class="pager"><a class="btn" href="term-kernel.html">← 作業系統核心</a><a class="btn" href="term-driver.html">驅動程式 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#term-syscall">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

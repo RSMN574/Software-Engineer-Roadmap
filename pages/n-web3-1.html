@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>以太坊與 EVM 基礎｜區塊鏈與 Web3｜軟體工程師學習地圖</title>
+<meta name="description" content="以太坊的帳戶模型、交易、Gas、EVM 與智慧合約概念，並用錢包在測試網完成交易。以太坊與 EVM 基礎的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-web3-1.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="以太坊與 EVM 基礎｜區塊鏈與 Web3｜軟體工程師學習地圖">
+<meta property="og:description" content="以太坊的帳戶模型、交易、Gas、EVM 與智慧合約概念，並用錢包在測試網完成交易。以太坊與 EVM 基礎的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-web3-1.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"區塊鏈與 Web3","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-web3.html"},{"@type":"ListItem","position":5,"name":"以太坊與 EVM 基礎"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-web3-1">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-web3.html">區塊鏈與 Web3</a></li><li><span aria-current="page">以太坊與 EVM 基礎</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-web3.html">22 區塊鏈與 Web3</a> · L1 基礎</span></div>
+    <h1 class="ph1">以太坊與 EVM 基礎</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>以太坊的帳戶模型、交易、Gas、EVM 與智慧合約概念，並用錢包在測試網完成交易。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>帳戶與交易</b><p>以太坊的資料模型。</p><ul class="chips"><li>EOA 與合約帳戶</li><li>nonce</li><li>簽章</li></ul><p><span class="muted">練習：</span>在測試網完成一筆轉帳</p></li><li class=""><b>Gas</b><p>運算的價格。</p><ul class="chips"><li>Gas 上限</li><li>基本費與小費</li><li>估算</li></ul><p><span class="muted">練習：</span>估算一筆合約呼叫的手續費</p></li><li class=""><b>EVM</b><p>智慧合約的執行環境。</p><ul class="chips"><li>位元組碼</li><li>狀態</li><li>確定性</li></ul><p><span class="muted">練習：</span>閱讀一個合約的位元組碼摘要</p></li><li class=""><b>工具</b><p>測試網與瀏覽器。</p><ul class="chips"><li>測試網水龍頭</li><li>區塊瀏覽器</li><li>RPC 節點</li></ul><p><span class="muted">練習：</span>在瀏覽器查詢交易細節</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能區分外部帳戶與合約帳戶</li><li>能估算交易 Gas 成本</li><li>能在測試網完成轉帳與查詢交易</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>帳戶模型：EOA 與合約帳戶</li><li>交易、nonce、簽章</li><li>Gas、Gas 上限與手續費</li><li>EVM 與位元組碼</li><li>測試網與水龍頭</li><li>區塊瀏覽器</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-web3-0.html">區塊鏈與 Web3・區塊鏈概念</a> </li><li><a href="n-cs-1.html">電腦科學基礎・程式設計基礎</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>在測試網建立錢包、取得測試幣、完成一筆轉帳並在區塊瀏覽器查詢</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>在測試網送出交易並從瀏覽器解讀每個欄位</span></p><p class="ckl"> <span>計算一筆交易的實際手續費</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://ethereum.org/en/developers/docs/" target="_blank" rel="noopener">Ethereum 開發者文件 ↗</a><a href="https://docs.soliditylang.org/" target="_blank" rel="noopener">Solidity 文件 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明 nonce 在交易中的作用</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並提交測試網交易雜湊。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-web3-2.html">區塊鏈與 Web3・智慧合約開發</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-sec-2.html">資訊安全・安全開發與應用密碼學</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-web3-2.html">區塊鏈與 Web3・智慧合約開發</a></p>
+    <p><b>Cross-domain 跨領域應用：</b>—</p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-nft-dapp">測試網 NFT dApp</a>（Hard） · 本領域的代表作品</li></ul></div>
+  
+  
+  
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-38.html">三十八、Web3 / 區塊鏈開發</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-web3-1">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

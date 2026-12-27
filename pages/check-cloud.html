@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雲端帳號與部署｜檢查表｜軟體工程師學習地圖</title>
+<meta name="description" content="以 AWS 為例，其他雲端也有對應功能。雲端帳號與部署的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-cloud.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="雲端帳號與部署｜檢查表｜軟體工程師學習地圖">
+<meta property="og:description" content="以 AWS 為例，其他雲端也有對應功能。雲端帳號與部署的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-cloud.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"檢查表","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/checks.html"},{"@type":"ListItem","position":4,"name":"雲端帳號與部署"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#check-cloud">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="checks.html">檢查表</a></li><li><span aria-current="page">雲端帳號與部署</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><h1 class="ph1">雲端帳號與部署</h1><p class="lead">以 AWS 為例，其他雲端也有對應功能。</p>
+  
+  <section class="sec"><h3>帳號</h3><p class="ckl"><span><b>根帳號啟用 MFA 且沒有存取金鑰</b><br><span class="muted">平常不使用</span></span></p><p class="ckl"><span><b>人員透過單一登入取得短期憑證</b><br><span class="muted">離職時一處停用</span></span></p><p class="ckl"><span><b>正式與測試環境分開帳號</b><br><span class="muted">限制錯誤影響範圍</span></span></p><p class="ckl"><span><b>設定預算與異常費用警示</b><br><span class="muted">確認通知真的會收到</span></span></p></section><section class="sec"><h3>資源</h3><p class="ckl"><span><b>應用使用角色而非固定金鑰</b><br><span class="muted">包含 CI，改用 OIDC</span></span></p><p class="ckl"><span><b>政策只給需要的動作與資源</b><br><span class="muted">避免萬用字元</span></span></p><p class="ckl"><span><b>資料庫不對公網開放</b><br><span class="muted">檢查子網路與安全群組</span></span></p><p class="ckl"><span><b>物件儲存預設封鎖公開存取</b><br><span class="muted">需要公開時透過 CDN</span></span></p><p class="ckl"><span><b>資源都有負責人與環境標籤</b><br><span class="muted">否則找不到誰能刪</span></span></p></section><section class="sec"><h3>可靠性</h3><p class="ckl"><span><b>跨多個可用區部署</b><br><span class="muted">實際關掉一個驗證</span></span></p><p class="ckl"><span><b>備份有加密並放在另一個帳號</b><br><span class="muted">防止被一起刪除</span></span></p><p class="ckl"><span><b>還原演練過並記錄時間</b><br><span class="muted">對照可接受的停機時間</span></span></p><p class="ckl"><span><b>稽核日誌集中保存且不可竄改</b><br><span class="muted">事故時才查得到</span></span></p><p class="ckl"><span><b>所有資源由程式建立</b><br><span class="muted">能在新環境重建</span></span></p></section>
+  
+  <div class="sec"><h3>延伸</h3><p>相關節點：<a href="n-cloud-2.html">雲端運算・核心雲端服務</a>、<a href="n-cloud-3.html">雲端運算・雲端架構與成本</a>、<a href="n-sec-2.html">資訊安全・安全開發與應用密碼學</a></p><p>延伸閱讀：<a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" target="_blank" rel="noopener">docs.aws.amazon.com ↗</a></p></div>
+  <div class="pager"><a class="btn" href="check-review.html">← Code Review</a><a class="btn" href="check-launch.html">產品上線 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#check-cloud">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

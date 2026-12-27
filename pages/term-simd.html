@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIMD 向量指令｜專有名詞・處理器 CPU｜軟體工程師學習地圖</title>
+<meta name="description" content="一條指令同時處理多筆資料。SIMD 向量指令的說明、重點與相關主題，收錄在軟體工程師學習地圖的專有名詞。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/term-simd.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="SIMD 向量指令｜專有名詞・處理器 CPU｜軟體工程師學習地圖">
+<meta property="og:description" content="一條指令同時處理多筆資料。SIMD 向量指令的說明、重點與相關主題，收錄在軟體工程師學習地圖的專有名詞。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/term-simd.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"專有名詞","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/terms.html"},{"@type":"ListItem","position":4,"name":"SIMD 向量指令"}]},{"@type":"DefinedTerm","name":"SIMD 向量指令","description":"一條指令同時處理多筆資料。","inDefinedTermSet":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/terms.html"}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#term-simd">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="terms.html">專有名詞</a></li><li><span aria-current="page">SIMD 向量指令</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><h1 class="ph1">SIMD 向量指令</h1><p class="muted ten2">Single Instruction, Multiple Data <span class="tag ktag c0">硬體</span></p><p class="lead">一條指令同時處理多筆資料。</p>
+  <dl class="tdl"><dt>怎麼運作</dt><dd>把 8 個或 16 個數字放進一個寬暫存器，一次算完。</dd><dt>在哪裡會看到</dt><dd>影像處理、影片編碼與加密函式庫。</dd><dt>別搞混</dt><dd>SIMD 在一個核心內平行；多執行緒則是使用多個核心。</dd></dl>
+  
+  <div class="sec"><h3>相關名詞</h3><ul class="tlist"><li><a href="term-avx.html"><b>AVX、NEON 與 SVE</b><span class="tss">各指令集的 SIMD 實作。</span></a></li><li><a href="term-simt.html"><b>SIMT</b><span class="tss">每個執行緒寫起來像獨立程式，硬體則成組執行。</span></a></li><li><a href="term-rva23.html"><b>RVA23</b><span class="tss">一份 RISC-V 必備功能清單，讓作業系統與軟體有共同的基準。</span></a></li></ul></div>
+  <div class="sec"><h3>繼續學</h3><p>對應知識節點：<a href="n-cpu-0.html">CPU 底層開發・數位邏輯與指令集</a>、<a href="n-cpu-3.html">CPU 底層開發・微架構：亂序執行與快取一致性</a></p><p>測驗：<a href="../index.html#tmq-cpu">處理器 CPU</a></p><p>延伸閱讀：<a href="https://www.agner.org/optimize/" target="_blank" rel="noopener">Agner Fog 最佳化手冊 ↗</a></p></div>
+  <div class="pager"><a class="btn" href="term-spectre.html">← Spectre 與 Meltdown</a><a class="btn" href="term-avx.html">AVX、NEON 與 SVE →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#term-simd">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

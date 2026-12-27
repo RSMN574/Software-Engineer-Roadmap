@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUDA 效能調校與函式庫｜GPU 開發與 CUDA｜軟體工程師學習地圖</title>
+<meta name="description" content="先用現成函式庫，再用分析工具找出瓶頸：占用率、分歧、記憶體頻寬與張量核心，並認識 CUDA Tile 與多 GPU。CUDA 效能調校與函式庫的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-gpu-3.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="CUDA 效能調校與函式庫｜GPU 開發與 CUDA｜軟體工程師學習地圖">
+<meta property="og:description" content="先用現成函式庫，再用分析工具找出瓶頸：占用率、分歧、記憶體頻寬與張量核心，並認識 CUDA Tile 與多 GPU。CUDA 效能調校與函式庫的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-gpu-3.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"GPU 開發與 CUDA","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-gpu.html"},{"@type":"ListItem","position":5,"name":"CUDA 效能調校與函式庫"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-gpu-3">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-gpu.html">GPU 開發與 CUDA</a></li><li><span aria-current="page">CUDA 效能調校與函式庫</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-gpu.html">37 GPU 開發與 CUDA</a> · L3 進階</span></div>
+    <h1 class="ph1">CUDA 效能調校與函式庫</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>先用現成函式庫，再用分析工具找出瓶頸：占用率、分歧、記憶體頻寬與張量核心，並認識 CUDA Tile 與多 GPU。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>先用函式庫</b><p>大多數工作已經有人調校好。</p><ul class="chips"><li>cuBLAS 與 cuDNN</li><li>Thrust 與 CUB</li><li>CuPy、Numba、PyTorch</li></ul><p><span class="muted">練習：</span>找出專案中可以替換的部分</p></li><li class=""><b>分析工具</b><p>先看整體，再看單一核心函式。</p><ul class="chips"><li>Nsight Systems 時間軸</li><li>Nsight Compute 指標</li><li>NVTX 標記</li></ul><p><span class="muted">練習：</span>為程式加上三個 NVTX 區段</p></li><li class=""><b>運算瓶頸</b><p>讓執行單元保持忙碌。</p><ul class="chips"><li>占用率</li><li>分歧</li><li>指令組合</li></ul><p><span class="muted">練習：</span>改善一個使用率偏低的核心函式</p></li><li class=""><b>精度與張量核心</b><p>較低精度換取速度。</p><ul class="chips"><li>FP32、BF16、FP8</li><li>損失縮放</li><li>誤差檢查</li></ul><p><span class="muted">練習：</span>比較三種精度的速度與誤差</p></li><li class=""><b>多 GPU 與叢集</b><p>一張卡不夠時的做法。</p><ul class="chips"><li>NVLink 與 PCIe</li><li>NCCL 集合通訊</li><li>GPUDirect</li></ul><p><span class="muted">練習：</span>量出兩張 GPU 之間的頻寬</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能用 Nsight 判斷瓶頸在運算、記憶體或傳輸</li><li>能選擇合適的 CUDA 函式庫而不是重寫</li><li>能寫出可重現的 GPU 基準測試</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>Nsight Systems 與 Nsight Compute</li><li>占用率（occupancy）</li><li>執行緒分歧</li><li>cuBLAS、cuDNN、cuFFT、Thrust、CUB</li><li>混合精度與張量核心</li><li>CUDA Tile</li><li>CUDA Graphs</li><li>NVLink 與 NCCL</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-gpu-2.html">GPU 開發與 CUDA・CUDA 記憶體、同步與串流</a> </li><li><a href="n-perf-0.html">效能工程・效能分析與基準測試</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>用 Nsight Compute 分析自己的核心函式，完成兩輪改善並附上數據</span></p><p class="ckl"> <span>把自製的加總、排序與矩陣乘法換成 CUB、Thrust 與 cuBLAS，比較速度與程式碼長度</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>改寫一個因為資料相依分支而分歧的核心函式</span></p><p class="ckl"> <span>由每執行緒的暫存器用量估計占用率</span></p><p class="ckl"> <span>寫出含暖機、同步與中位數的計時程式</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://docs.nvidia.com/nsight-compute/" target="_blank" rel="noopener">Nsight Compute ↗</a><a href="https://nvidia.github.io/cccl/" target="_blank" rel="noopener">CUDA 核心運算函式庫 ↗</a><a href="https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-tile-kernels.html" target="_blank" rel="noopener">CUDA：撰寫 Tile 核心函式 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明占用率高為什麼不代表效能好</li><li>說明什麼情況值得自己寫核心函式</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並交出兩輪改善的分析報告與可重現的測試指令。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-gpu-4.html">GPU 開發與 CUDA・即時算繪、神經渲染與跨平臺</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-hpc-4.html">高效能與並行計算・叢集與異質運算</a>、<a href="n-perf-4.html">效能工程・系統最佳化：延遲、吞吐量與瓶頸</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-gpu-4.html">GPU 開發與 CUDA・即時算繪、神經渲染與跨平臺</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-ai-3.html">AI 與機器學習・深度學習</a>、<a href="n-cpu-3.html">CPU 底層開發・微架構：亂序執行與快取一致性</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-cuda-image">CUDA 即時影像處理</a>（Hard） · 完成可作為本節點的實作驗收</li><li><a href="projects.html#p-local-llm">在自己的電腦執行語言模型</a>（Expert） · 完成可作為本節點的實作驗收</li></ul></div>
+  
+  
+  
+  
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-gpu-3">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

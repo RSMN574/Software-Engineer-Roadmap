@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>監控、儀表板與告警｜可觀測性與監控｜軟體工程師學習地圖</title>
+<meta name="description" content="把資料變成決定：有層次的 Grafana 儀表板，以及只在真的需要人時才響的告警。監控、儀表板與告警的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-obs-3.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="監控、儀表板與告警｜可觀測性與監控｜軟體工程師學習地圖">
+<meta property="og:description" content="把資料變成決定：有層次的 Grafana 儀表板，以及只在真的需要人時才響的告警。監控、儀表板與告警的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-obs-3.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"可觀測性與監控","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-obs.html"},{"@type":"ListItem","position":5,"name":"監控、儀表板與告警"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-obs-3">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-obs.html">可觀測性與監控</a></li><li><span aria-current="page">監控、儀表板與告警</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-obs.html">26 可觀測性與監控</a> · L3 進階</span></div>
+    <h1 class="ph1">監控、儀表板與告警</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>把資料變成決定：有層次的 Grafana 儀表板，以及只在真的需要人時才響的告警。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>儀表板設計</b><p>先回答「使用者有沒有受影響」。</p><ul class="chips"><li>總覽到細節</li><li>一致的時間與單位</li><li>標示部署時間</li></ul><p><span class="muted">練習：</span>重新設計一張放太多圖的儀表板</p></li><li class=""><b>告警原則</b><p>每則告警都要有人做得了的事。</p><ul class="chips"><li>症狀優先</li><li>緊急與可延後</li><li>附處理手冊</li></ul><p><span class="muted">練習：</span>檢查現有告警，刪掉沒人處理的</p></li><li class=""><b>告警路由</b><p>讓對的人在對的時間收到。</p><ul class="chips"><li>分組</li><li>抑制與靜音</li><li>升級規則</li></ul><p><span class="muted">練習：</span>設定白天與夜間不同的通知管道</p></li><li class=""><b>SLO 燃燒率</b><p>用錯誤預算消耗速度決定急迫性。</p><ul class="chips"><li>燃燒率的意義</li><li>快速與慢速視窗</li><li>減少誤報</li></ul><p><span class="muted">練習：</span>算出 99.9% SLO 在 14.4 倍燃燒率下多久用完</p></li><li class=""><b>合成與真實監控</b><p>從外部確認服務真的可用。</p><ul class="chips"><li>定期探測</li><li>真實使用者監控 RUM</li><li>憑證到期</li></ul><p><span class="muted">練習：</span>從外部每分鐘檢查登入流程</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能設計一眼看出服務是否健康的儀表板</li><li>能寫出以症狀為主、附處理手冊的告警</li><li>能用燃燒率告警取代固定門檻</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>儀表板層級</li><li>症狀與原因</li><li>Alertmanager：分組、抑制、靜音</li><li>告警疲勞</li><li>多視窗燃燒率</li><li>處理手冊 Runbook</li><li>儀表板即程式碼</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-obs-2.html">可觀測性與監控・分散式追蹤與 OpenTelemetry</a> </li><li><a href="n-devops-2.html">DevOps 與 CI/CD・CI/CD 管線</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>為自己的服務建立一頁式儀表板與三條告警</span></p><p class="ckl"> <span>讓告警真的響一次：注入故障並記錄從發生到通知的時間</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>把「CPU &gt; 80%」改寫成與使用者有關的告警</span></p><p class="ckl"> <span>為 99.9% SLO 寫出一小時視窗、14.4 倍燃燒率的規則</span></p><p class="ckl"> <span>設定分組，讓 50 台同時失聯只送一則通知</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://grafana.com/docs/grafana/latest/" target="_blank" rel="noopener">Grafana 文件 ↗</a><a href="https://prometheus.io/docs/alerting/latest/alertmanager/" target="_blank" rel="noopener">Alertmanager 文件 ↗</a><a href="https://sre.google/workbook/alerting-on-slos/" target="_blank" rel="noopener">SRE Workbook：SLO 告警 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說出好告警的四個條件</li><li>說明儀表板最上方應該放什麼</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並交出儀表板截圖、三條告警規則與對應處理手冊。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-obs-4.html">可觀測性與監控・事故管理與事後檢討</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-rel-4.html">可靠性工程・可靠性指標：SLI、SLO 與錯誤預算</a>、<a href="n-devops-4.html">DevOps 與 CI/CD・SRE 與平台工程</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-obs-4.html">可觀測性與監控・事故管理與事後檢討</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-qa-4.html">軟體測試與 QA・品質領導與可靠性</a>、<a href="n-cloud-3.html">雲端運算・雲端架構與成本</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-obs-stack">可觀測性平台</a>（Hard） · 完成可作為本節點的實作驗收</li></ul></div>
+  
+  
+  
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-28.html">二十八、可觀測性 / 監控 / 分析</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-obs-3">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

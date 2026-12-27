@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>伺服器與 HTTP 概念｜後端開發｜軟體工程師學習地圖</title>
+<meta name="description" content="後端的基本心智模型：用戶端送出請求、伺服器處理並回應，資料以 JSON 交換，設定以環境變數管理。伺服器與 HTTP 概念的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-be-0.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="伺服器與 HTTP 概念｜後端開發｜軟體工程師學習地圖">
+<meta property="og:description" content="後端的基本心智模型：用戶端送出請求、伺服器處理並回應，資料以 JSON 交換，設定以環境變數管理。伺服器與 HTTP 概念的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-be-0.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"後端開發","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-be.html"},{"@type":"ListItem","position":5,"name":"伺服器與 HTTP 概念"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-be-0">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-be.html">後端開發</a></li><li><span aria-current="page">伺服器與 HTTP 概念</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-be.html">03 後端開發</a> · L0 先備知識</span></div>
+    <h1 class="ph1">伺服器與 HTTP 概念</h1>
+    
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>後端的基本心智模型：用戶端送出請求、伺服器處理並回應，資料以 JSON 交換，設定以環境變數管理。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>用戶端與伺服器</b><p>後端的角色。</p><ul class="chips"><li>請求、處理、回應</li><li>無狀態</li><li>連接埠</li></ul><p><span class="muted">練習：</span>畫出登入流程的請求與回應</p></li><li class=""><b>HTTP 方法與狀態碼</b><p>HTTP 的語意。</p><ul class="chips"><li>GET、POST、PUT、PATCH、DELETE</li><li>2xx、4xx、5xx</li><li>標頭</li></ul><p><span class="muted">練習：</span>用 curl 送出五種方法</p></li><li class=""><b>JSON 與 API</b><p>資料交換格式。</p><ul class="chips"><li>JSON 結構</li><li>序列化</li><li>Content-Type</li></ul><p><span class="muted">練習：</span>寫一個回傳 JSON 的端點</p></li><li class=""><b>設定與環境變數</b><p>設定與程式碼分離。</p><ul class="chips"><li>環境變數</li><li>.env 與 .gitignore</li><li>開發與正式環境</li></ul><p><span class="muted">練習：</span>以環境變數設定連接埠與 API 金鑰</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能說明請求與回應的組成</li><li>能用 curl 呼叫 API 並解讀狀態碼</li><li>能用 Node.js 寫出回傳 JSON 的最小伺服器</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>用戶端與伺服器</li><li>HTTP 方法與狀態碼概觀</li><li>JSON 格式</li><li>連接埠與 localhost</li><li>環境變數與設定</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-cs-1.html">電腦科學基礎・程式設計基礎</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>用 Node.js 內建 http 模組寫出 /hello 與 /time 兩個端點</span></p><p class="ckl"> <span>用 curl 測試並記錄各種狀態碼</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>不用框架，用標準函式庫寫一個回傳 JSON 的 HTTP 伺服器</span></p><p class="ckl"> <span>用 curl 送出 GET、POST、PUT、DELETE 並觀察標頭</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://nodejs.org/en/learn" target="_blank" rel="noopener">Node.js Learn ↗</a><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview" target="_blank" rel="noopener">MDN HTTP 概觀 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明 404 與 500 的差別</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並提交最小伺服器程式。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-be-1.html">後端開發・REST API 開發</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-net-1.html">網路・HTTP 與網頁協定</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-be-1.html">後端開發・REST API 開發</a></p>
+    <p><b>Cross-domain 跨領域應用：</b>—</p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-rest-api">REST API</a>（Medium） · 本領域的代表作品</li><li><a href="projects.html#p-auth">認證系統</a>（Medium） · 本領域的代表作品</li><li><a href="projects.html#p-chat">即時聊天系統</a>（Hard） · 本領域的代表作品</li></ul></div>
+  
+  
+  
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-12.html">十二、後端框架</a>、<a href="stack-ch-13.html">十三、API 風格與 API 工具</a>、<a href="stack-ch-19.html">十九、認證與授權</a>、<a href="stack-ch-20.html">二十、訊息佇列 / 事件流 / 背景任務</a>、<a href="../index.html#stack-deep-django">⭐ Django（Python）</a>、<a href="../index.html#stack-deep-laravel">⭐ Laravel（PHP）</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-be-0">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

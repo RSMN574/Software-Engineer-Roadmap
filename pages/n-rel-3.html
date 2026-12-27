@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>災難復原：備份與還原｜可靠性工程｜軟體工程師學習地圖</title>
+<meta name="description" content="誤刪、勒索軟體、機房失火時還有路可走。重點不是有沒有備份，而是有沒有還原成功過。災難復原：備份與還原的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-rel-3.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="災難復原：備份與還原｜可靠性工程｜軟體工程師學習地圖">
+<meta property="og:description" content="誤刪、勒索軟體、機房失火時還有路可走。重點不是有沒有備份，而是有沒有還原成功過。災難復原：備份與還原的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-rel-3.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"可靠性工程","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-rel.html"},{"@type":"ListItem","position":5,"name":"災難復原：備份與還原"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-rel-3">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-rel.html">可靠性工程</a></li><li><span aria-current="page">災難復原：備份與還原</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-rel.html">29 可靠性工程</a> · L3 進階</span></div>
+    <h1 class="ph1">災難復原：備份與還原</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>誤刪、勒索軟體、機房失火時還有路可走。重點不是有沒有備份，而是有沒有還原成功過。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>RPO 與 RTO</b><p>能丟多少資料、能停多久。</p><ul class="chips"><li>由業務決定</li><li>越小越貴</li><li>依資料分級</li></ul><p><span class="muted">練習：</span>為三種資料訂出不同目標</p></li><li class=""><b>備份策略</b><p>完整、增量與保存。</p><ul class="chips"><li>3-2-1</li><li>保存週期</li><li>加密與金鑰保管</li></ul><p><span class="muted">練習：</span>設計保留 7 日、4 週、12 月的策略</p></li><li class=""><b>防勒索</b><p>攻擊者會先刪備份。</p><ul class="chips"><li>不可變儲存</li><li>獨立帳號</li><li>離線副本</li></ul><p><span class="muted">練習：</span>檢查目前誰有權刪除備份</p></li><li class=""><b>還原演練</b><p>沒還原過的備份只是希望。</p><ul class="chips"><li>自動驗證</li><li>計時</li><li>在隔離環境進行</li></ul><p><span class="muted">練習：</span>每月自動還原一次並回報結果</p></li><li class=""><b>復原策略</b><p>整個區域消失時怎麼辦。</p><ul class="chips"><li>備份還原</li><li>Pilot Light</li><li>溫備援</li><li>多活</li></ul><p><span class="muted">練習：</span>為自己的服務選一種並估成本</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能依 RPO 與 RTO 選擇備份與復原策略</li><li>能設計符合 3-2-1 原則且防勒索的備份</li><li>能實際演練還原並量測時間</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>RPO 與 RTO</li><li>完整、增量、差異備份</li><li>3-2-1 原則</li><li>不可變備份</li><li>時間點復原</li><li>備援區策略</li><li>復原手冊與演練</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-rel-2.html">可靠性工程・高可用：冗餘與故障轉移</a> </li><li><a href="n-db-2.html">資料庫工程・資料庫設計與交易</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>為自己的資料庫設定自動備份，並在全新環境還原、驗證筆數</span></p><p class="ckl"> <span>撰寫並演練一份「誤刪正式資料表」的復原手冊</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>每晚 2 點備份，下午 5 點毀損：算出最多遺失幾小時</span></p><p class="ckl"> <span>寫腳本比對還原後各表筆數與抽樣雜湊</span></p><p class="ckl"> <span>設計無法被攻擊者刪除的備份權限</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://www.postgresql.org/docs/current/backup.html" target="_blank" rel="noopener">PostgreSQL：備份與還原 ↗</a><a href="https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html" target="_blank" rel="noopener">AWS：災難復原白皮書 ↗</a><a href="https://restic.readthedocs.io/" target="_blank" rel="noopener">restic 文件 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明為什麼複寫不能取代備份</li><li>由便宜到昂貴排出四種災備策略</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並交出一次完整還原的紀錄，含實際 RPO 與 RTO。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-rel-4.html">可靠性工程・可靠性指標：SLI、SLO 與錯誤預算</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-cloud-4.html">雲端運算・多區域與雲端原生平台</a>、<a href="n-db-4.html">資料庫工程・資料庫擴展與可靠性</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-rel-4.html">可靠性工程・可靠性指標：SLI、SLO 與錯誤預算</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-sec-4.html">資訊安全・事件應變、數位鑑識與安全架構</a>、<a href="n-linux-2.html">Linux 與系統管理・系統管理</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-chaos-lab">容錯與災難演練</a>（Hard） · 完成可作為本節點的實作驗收</li></ul></div>
+  
+  
+  
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-28.html">二十八、可觀測性 / 監控 / 分析</a>、<a href="stack-ch-37.html">三十七、架構模式與選型方法</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-rel-3">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

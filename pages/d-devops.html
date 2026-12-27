@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevOps 與 CI/CD｜知識樹・核心領域｜軟體工程師學習地圖</title>
+<meta name="description" content="容器化、持續整合與部署、Kubernetes、基礎設施即程式碼與 SRE。DevOps 與 CI/CD的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-devops.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="DevOps 與 CI/CD｜知識樹・核心領域｜軟體工程師學習地圖">
+<meta property="og:description" content="容器化、持續整合與部署、Kubernetes、基礎設施即程式碼與 SRE。DevOps 與 CI/CD的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-devops.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"DevOps 與 CI/CD"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#d-devops">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><span aria-current="page">DevOps 與 CI/CD</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="row" style="align-items:flex-end;gap:20px"><span class="big">09</span><div><h1 class="ph1">DevOps 與 CI/CD</h1><p class="muted" style="margin:4px 0 0">DevOps &amp; CI/CD</p></div></div>
+  <p class="lead">容器化、持續整合與部署、Kubernetes、基礎設施即程式碼與 SRE。</p>
+  <p class="muted">技術棧總覽相關章節：<a href="stack-ch-22.html">二十二、容器、編排與基礎設施即程式碼</a>、<a href="stack-ch-23.html">二十三、CI/CD</a>、<a href="stack-ch-21.html">二十一、部署 / 託管 / 雲端平台</a></p>
+  <p class="muted"><a href="../index.html#learn-devops">去哪裡學「DevOps 與 CI/CD」：課程、練習平台與中文資源 →</a></p>
+  <p><b>框架：</b><a href="../index.html#fws-ops">DevOps 與雲原生</a></p><p><b>語言：</b><a href="lang-go.html">Go</a>、<a href="lang-bash.html">Bash</a></p><p><b>設計模式：</b><a href="pat-sidecar.html">邊車</a></p>
+  
+  <div class="sec"><h3>完整知識樹（L0 → L4）</h3>
+  <article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L0 先備知識 · Prerequisites · 必修 · 約 6 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-devops-0.html">DevOps 文化與概念</a></h3>
+    <p style="margin:4px 0">DevOps 是縮短從程式碼到使用者回饋的時間：持續整合、持續交付、環境分離與衡量指標。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. DevOps 文化</span> → <span style="">2. CI 與 CD</span> → <span style="">3. 環境與設定</span> → <span style="">4. 衡量指標</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>CI、CD 定義</li><li>DORA 指標</li><li>dev、staging、production 環境</li><li>12-Factor App</li><li>自動化優先</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能說明 CI、持續交付、持續部署的差別</li><li>能說明 DORA 四項指標</li><li>能依 12-Factor 檢查專案設定</li></ul>
+      <p><b>必備先修</b>：<a href="n-git-1.html">Git 與版本控制・Git 基本操作</a></p>
+      <p><b>完成標準</b>：通過測驗，並提交 12-Factor 檢查表。</p>
+      <p><b>下一階段</b>：<a href="n-devops-1.html">DevOps 與 CI/CD・Docker 容器化</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L1 基礎 · Beginner · 必修 · 約 25 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-devops-1.html">Docker 容器化</a></h3>
+    <p style="margin:4px 0">知識鏈 Linux → Shell → Docker：把應用與相依套件封裝成可重現的映像檔，並以 Compose 管理多服務。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 容器概念</span> → <span style="">2. Dockerfile</span> → <span style="">3. 多階段建置與安全</span> → <span style="">4. Compose</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>映像檔與容器</li><li>Dockerfile 指令與分層快取</li><li>多階段建置</li><li>volume 與 network</li><li>Docker Compose</li><li>容器安全：非 root、最小映像、掃描</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能為 Node.js 應用寫出多階段 Dockerfile</li><li>能以 Compose 啟動 App、PostgreSQL、Redis</li><li>能縮小映像並以非 root 執行</li></ul>
+      <p><b>必備先修</b>：<a href="n-devops-0.html">DevOps 與 CI/CD・DevOps 文化與概念</a>、<a href="n-linux-1.html">Linux 與系統管理・Shell 與檔案權限</a></p>
+      <p><b>完成標準</b>：通過測驗，並提交可一鍵啟動的 Compose 專案。</p>
+      <p><b>下一階段</b>：<a href="n-devops-2.html">DevOps 與 CI/CD・CI/CD 管線</a>、<a href="n-obs-1.html">可觀測性與監控・指標與 Prometheus</a>、<a href="n-supply-2.html">軟體供應鏈・軟體物料清單 SBOM</a>、<a href="n-search-3.html">搜尋與資訊檢索・Elasticsearch 實戰</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L2 中階 · Intermediate · 必修 · 約 30 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-devops-2.html">CI/CD 管線</a></h3>
+    <p style="margin:4px 0">知識鏈 Docker → CI/CD：自動測試、建置映像、部署到環境，並具備回滾與漸進式發布能力。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 管線設計</span> → <span style="">2. 建置與標籤</span> → <span style="">3. 部署與遷移</span> → <span style="">4. 回滾與漸進發布</span> → <span style="">5. Ansible 設定管理</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>管線階段：lint、test、build、deploy</li><li>建置產物與映像標籤</li><li>環境與核准</li><li>資料庫遷移在部署中的位置</li><li>回滾策略</li><li>藍綠、金絲雀、功能開關</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能建立從 PR 到正式環境的完整管線</li><li>能在部署失敗時自動或一鍵回滾</li><li>能說明藍綠與金絲雀部署</li></ul>
+      <p><b>必備先修</b>：<a href="n-devops-1.html">DevOps 與 CI/CD・Docker 容器化</a>、<a href="n-git-3.html">Git 與版本控制・GitHub Actions 與自動化</a>、<a href="n-qa-1.html">軟體測試與 QA・單元測試與 TDD</a></p>
+      <p><b>完成標準</b>：通過測驗，並完成含回滾的 CI/CD 專案。</p>
+      <p><b>下一階段</b>：<a href="n-devops-3.html">DevOps 與 CI/CD・Kubernetes 與基礎設施即程式碼</a>、<a href="n-cloud-3.html">雲端運算・雲端架構與成本</a>、<a href="n-qa-3.html">軟體測試與 QA・品質工程</a>、<a href="n-obs-3.html">可觀測性與監控・監控、儀表板與告警</a>、<a href="n-supply-3.html">軟體供應鏈・產物管理與套件登錄庫</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L3 進階 · Advanced · 選修 · 約 60 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-devops-3.html">Kubernetes 與基礎設施即程式碼</a></h3>
+    <p style="margin:4px 0">知識鏈 CI/CD → Kubernetes：以宣告式設定管理容器編排，並用 Terraform 與 GitOps 管理基礎設施。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. Kubernetes 核心物件</span> → <span style="">2. 可靠性設定</span> → <span style="">3. Helm</span> → <span style="">4. Terraform</span> → <span style="">5. GitOps</span> → <span style="">6. Terraform 模組與狀態</span> → <span style="">7. GitOps 實務</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>Pod、Deployment、Service、Ingress</li><li>ConfigMap 與 Secret</li><li>探針、資源限制、自動擴展</li><li>Helm</li><li>Terraform：provider、resource、state、module</li><li>GitOps：Argo CD、Flux</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能部署含 Deployment、Service、Ingress 的應用</li><li>能用 Terraform 建立雲端資源並管理 state</li><li>能以 Argo CD 實作 GitOps</li></ul>
+      <p><b>必備先修</b>：<a href="n-devops-2.html">DevOps 與 CI/CD・CI/CD 管線</a>、<a href="n-cloud-2.html">雲端運算・核心雲端服務</a></p>
+      <p><b>完成標準</b>：通過測驗，並提交可重建的 IaC 與 K8s 設定。</p>
+      <p><b>下一階段</b>：<a href="n-devops-4.html">DevOps 與 CI/CD・SRE 與平台工程</a>、<a href="n-cloud-4.html">雲端運算・多區域與雲端原生平台</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L4 專業 · Professional · 選修 · 約 60 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-devops-4.html">SRE 與平台工程</a></h3>
+    <p style="margin:4px 0">以工程方法經營可靠性：SLO 與錯誤預算、可觀測性、事故管理、混沌工程與內部開發者平台。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. SLO 與錯誤預算</span> → <span style="">2. 可觀測性</span> → <span style="">3. 事故管理</span> → <span style="">4. 混沌工程與平台</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>SLI、SLO、SLA、錯誤預算</li><li>可觀測性三支柱</li><li>Prometheus 與 Grafana</li><li>告警設計與值班</li><li>事故管理與無責檢討</li><li>混沌工程</li><li>內部開發者平台</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能為服務定義 SLI、SLO 與告警</li><li>能以 OpenTelemetry 串起日誌、指標與追蹤</li><li>能主持無責檢討會議</li></ul>
+      <p><b>必備先修</b>：<a href="n-devops-3.html">DevOps 與 CI/CD・Kubernetes 與基礎設施即程式碼</a>、<a href="n-sd-3.html">系統設計與架構・分散式系統設計</a></p>
+      <p><b>完成標準</b>：通過測驗，並提交 SLO 文件與事故檢討報告。</p>
+      <p><b>下一階段</b>：此為最高等級</p>
+    </details></article></div>
+  <div class="sec grid2">
+    <div><h3>跨領域先修（Prerequisite）</h3><ul><li><a href="n-git-1.html">Git 與版本控制・Git 基本操作</a> </li><li><a href="n-linux-1.html">Linux 與系統管理・Shell 與檔案權限</a> </li><li><a href="n-git-3.html">Git 與版本控制・GitHub Actions 與自動化</a> </li><li><a href="n-qa-1.html">軟體測試與 QA・單元測試與 TDD</a> </li><li><a href="n-cloud-2.html">雲端運算・核心雲端服務</a> </li><li><a href="n-sd-3.html">系統設計與架構・分散式系統設計</a> </li></ul></div>
+    <div><h3>以此領域為先修的其他領域</h3><ul><li><a href="n-obs-1.html">可觀測性與監控・指標與 Prometheus</a></li><li><a href="n-supply-2.html">軟體供應鏈・軟體物料清單 SBOM</a></li><li><a href="n-search-3.html">搜尋與資訊檢索・Elasticsearch 實戰</a></li><li><a href="n-cloud-3.html">雲端運算・雲端架構與成本</a></li><li><a href="n-qa-3.html">軟體測試與 QA・品質工程</a></li><li><a href="n-obs-3.html">可觀測性與監控・監控、儀表板與告警</a></li><li><a href="n-supply-3.html">軟體供應鏈・產物管理與套件登錄庫</a></li><li><a href="n-cloud-4.html">雲端運算・多區域與雲端原生平台</a></li></ul></div>
+    <div><h3>跨領域應用（Cross-domain）</h3><ul><li><a href="n-qa-2.html">軟體測試與 QA・整合與 E2E 測試</a></li><li><a href="n-sec-2.html">資訊安全・安全開發與應用密碼學</a></li><li><a href="n-fe-4.html">前端開發・前端架構與設計系統</a></li><li><a href="n-be-4.html">後端開發・分散式服務與平台工程</a></li><li><a href="n-qa-4.html">軟體測試與 QA・品質領導與可靠性</a></li></ul></div>
+  </div>
+  <div class="sec"><h3>相關專案</h3><ul><li><a href="projects.html#p-cicd">CI/CD 自動部署系統</a> </li><li><a href="projects.html#p-fullstack">全端大型專案（學習地圖平台）</a> </li><li><a href="projects.html#p-obs-stack">可觀測性平台</a> </li><li><a href="projects.html#p-secure-pipeline">可信任的發布流程</a> </li></ul></div>
+  
+  <div class="sec"><h3>資安模組</h3><p><a href="sec-ir.html">事件應變</a></p></div><div class="pager"><a class="btn" href="d-git.html">← Git 與版本控制</a><a class="btn" href="d-linux.html">Linux 與系統管理 →</a></div></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#d-devops">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

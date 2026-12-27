@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker 容器化｜DevOps 與 CI/CD｜軟體工程師學習地圖</title>
+<meta name="description" content="知識鏈 Linux → Shell → Docker：把應用與相依套件封裝成可重現的映像檔，並以 Compose 管理多服務。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-devops-1.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Docker 容器化｜DevOps 與 CI/CD｜軟體工程師學習地圖">
+<meta property="og:description" content="知識鏈 Linux → Shell → Docker：把應用與相依套件封裝成可重現的映像檔，並以 Compose 管理多服務。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-devops-1.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"DevOps 與 CI/CD","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-devops.html"},{"@type":"ListItem","position":5,"name":"Docker 容器化"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-devops-1">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-devops.html">DevOps 與 CI/CD</a></li><li><span aria-current="page">Docker 容器化</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-devops.html">09 DevOps 與 CI/CD</a> · L1 基礎</span></div>
+    <h1 class="ph1">Docker 容器化</h1>
+    
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>知識鏈 Linux → Shell → Docker：把應用與相依套件封裝成可重現的映像檔，並以 Compose 管理多服務。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>容器概念</b><p>可重現的執行環境。</p><ul class="chips"><li>映像與容器</li><li>與虛擬機差異</li><li>登錄（registry）</li></ul><p><span class="muted">練習：</span>執行 nginx 與 postgres 容器</p></li><li class=""><b>Dockerfile</b><p>打包自己的應用。</p><ul class="chips"><li>指令與分層</li><li>快取順序</li><li>.dockerignore</li></ul><p><span class="muted">練習：</span>為 Node.js 應用寫 Dockerfile</p></li><li class=""><b>多階段建置與安全</b><p>小而安全的映像。</p><ul class="chips"><li>多階段建置</li><li>非 root 使用者</li><li>映像掃描</li></ul><p><span class="muted">練習：</span>把映像縮小 50% 以上</p></li><li class=""><b>Compose</b><p>多服務開發環境。</p><ul class="chips"><li>服務與網路</li><li>volume</li><li>健康檢查與相依</li></ul><p><span class="muted">練習：</span>一個指令啟動 App、DB、Redis</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能為 Node.js 應用寫出多階段 Dockerfile</li><li>能以 Compose 啟動 App、PostgreSQL、Redis</li><li>能縮小映像並以非 root 執行</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>映像檔與容器</li><li>Dockerfile 指令與分層快取</li><li>多階段建置</li><li>volume 與 network</li><li>Docker Compose</li><li>容器安全：非 root、最小映像、掃描</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-devops-0.html">DevOps 與 CI/CD・DevOps 文化與概念</a> </li><li><a href="n-linux-1.html">Linux 與系統管理・Shell 與檔案權限</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>把全端專案容器化，一個指令啟動整套開發環境</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>把 1 GB 的映像縮到 200 MB 以下</span></p><p class="ckl"> <span>用 Compose 啟動網站、資料庫與快取，並加上健康檢查</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://docs.docker.com/get-started/" target="_blank" rel="noopener">Docker 入門 ↗</a><a href="https://docs.docker.com/build/building/best-practices/" target="_blank" rel="noopener">Dockerfile 最佳實踐 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明為什麼先 COPY package.json 再 COPY 原始碼</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並提交可一鍵啟動的 Compose 專案。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-devops-2.html">DevOps 與 CI/CD・CI/CD 管線</a></li><li><a href="n-obs-1.html">可觀測性與監控・指標與 Prometheus</a></li><li><a href="n-supply-2.html">軟體供應鏈・軟體物料清單 SBOM</a></li><li><a href="n-search-3.html">搜尋與資訊檢索・Elasticsearch 實戰</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-linux-4.html">Linux 與系統管理・核心與效能工程</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-devops-2.html">DevOps 與 CI/CD・CI/CD 管線</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-qa-2.html">軟體測試與 QA・整合與 E2E 測試</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-cicd">CI/CD 自動部署系統</a>（Medium） · 建議先完成本節點</li><li><a href="projects.html#p-obs-stack">可觀測性平台</a>（Hard） · 建議先完成本節點</li></ul></div>
+  <div class="dsec"><h3>相關證照與檢定</h3><p><a href="certs.html#cert-cka">Certified Kubernetes Administrator（CKA）</a>、<a href="certs.html#cert-ckad">Certified Kubernetes Application Developer（CKAD）</a></p></div>
+  
+  <div class="dsec"><h3>實例拆解</h3><p><a href="arch-linux.html">Linux 系統架構</a></p></div>
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-22.html">二十二、容器、編排與基礎設施即程式碼</a>、<a href="stack-ch-23.html">二十三、CI/CD</a>、<a href="stack-ch-21.html">二十一、部署 / 託管 / 雲端平台</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-devops-1">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

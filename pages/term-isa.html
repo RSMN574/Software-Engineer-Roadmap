@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>指令集｜專有名詞・處理器 CPU｜軟體工程師學習地圖</title>
+<meta name="description" content="軟體與處理器之間的約定：有哪些指令、暫存器與行為。指令集的說明、重點與相關主題，收錄在軟體工程師學習地圖的專有名詞。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/term-isa.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="指令集｜專有名詞・處理器 CPU｜軟體工程師學習地圖">
+<meta property="og:description" content="軟體與處理器之間的約定：有哪些指令、暫存器與行為。指令集的說明、重點與相關主題，收錄在軟體工程師學習地圖的專有名詞。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/term-isa.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"專有名詞","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/terms.html"},{"@type":"ListItem","position":4,"name":"指令集"}]},{"@type":"DefinedTerm","name":"指令集","description":"軟體與處理器之間的約定：有哪些指令、暫存器與行為。","inDefinedTermSet":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/terms.html"}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#term-isa">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="terms.html">專有名詞</a></li><li><span aria-current="page">指令集</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><h1 class="ph1">指令集</h1><p class="muted ten2">Instruction Set Architecture <span class="tag ktag c0">硬體</span></p><p class="lead">軟體與處理器之間的約定：有哪些指令、暫存器與行為。</p>
+  <dl class="tdl"><dt>怎麼運作</dt><dd>編譯器只要照約定產生指令，不需要知道晶片內部怎麼做。</dd><dt>在哪裡會看到</dt><dd>下載軟體時選擇 x64 或 Arm64。</dd><dt>別搞混</dt><dd>指令集不等於微架構：Intel 與 AMD 指令集相同，內部設計不同。</dd></dl>
+  
+  <div class="sec"><h3>相關名詞</h3><ul class="tlist"><li><a href="term-uarch.html"><b>微架構</b><span class="tss">同一套指令集的具體實作方式。</span></a></li><li><a href="term-x86.html"><b>x86-64</b><span class="tss">多數 Windows 電腦與伺服器使用的 64 位元指令集。</span></a></li><li><a href="term-arm.html"><b>Arm64</b><span class="tss">手機幾乎都用的指令集，也用在 Mac 與雲端伺服器。</span></a></li><li><a href="term-riscv.html"><b>RISC-V</b><span class="tss">開放規格的指令集，任何人都能設計相容的處理器。</span></a></li><li><a href="term-asm.html"><b>組合語言與機器碼</b><span class="tss">機器碼是處理器執行的數字；組合語言是它的文字寫法。</span></a></li></ul></div>
+  <div class="sec"><h3>繼續學</h3><p>對應知識節點：<a href="n-cpu-0.html">CPU 底層開發・數位邏輯與指令集</a>、<a href="n-cpu-3.html">CPU 底層開發・微架構：亂序執行與快取一致性</a></p><p>測驗：<a href="../index.html#tmq-cpu">處理器 CPU</a></p><p>技術對比：<a href="vs-isas.html">x86-64、Arm64 與 RISC-V</a></p><p>延伸閱讀：<a href="https://docs.riscv.org/reference/isa/" target="_blank" rel="noopener">RISC-V 規格 ↗</a></p></div>
+  <div class="pager"><span></span><a class="btn" href="term-uarch.html">微架構 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#term-isa">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

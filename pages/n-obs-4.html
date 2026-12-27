@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>事故管理與事後檢討｜可觀測性與監控｜軟體工程師學習地圖</title>
+<meta name="description" content="系統一定會出事。學會分級、指揮、溝通、先緩解再找根因，並把每次事故變成改善。事故管理與事後檢討的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-obs-4.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="事故管理與事後檢討｜可觀測性與監控｜軟體工程師學習地圖">
+<meta property="og:description" content="系統一定會出事。學會分級、指揮、溝通、先緩解再找根因，並把每次事故變成改善。事故管理與事後檢討的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-obs-4.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"可觀測性與監控","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-obs.html"},{"@type":"ListItem","position":5,"name":"事故管理與事後檢討"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-obs-4">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-obs.html">可觀測性與監控</a></li><li><span aria-current="page">事故管理與事後檢討</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-obs.html">26 可觀測性與監控</a> · L4 專業</span></div>
+    <h1 class="ph1">事故管理與事後檢討</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>系統一定會出事。學會分級、指揮、溝通、先緩解再找根因，並把每次事故變成改善。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>分級與啟動</b><p>用影響決定要動員多少人。</p><ul class="chips"><li>SEV 分級</li><li>明確的宣告門檻</li><li>寧可先宣告</li></ul><p><span class="muted">練習：</span>為自己的專案寫出 SEV1 到 SEV3 定義</p></li><li class=""><b>角色分工</b><p>指揮、處理、溝通分開。</p><ul class="chips"><li>指揮官不親自修</li><li>單一溝通頻道</li><li>交接</li></ul><p><span class="muted">練習：</span>演練時輪流擔任指揮官</p></li><li class=""><b>緩解優先</b><p>先讓使用者恢復，再找原因。</p><ul class="chips"><li>回滾</li><li>關閉功能</li><li>導流與降級</li></ul><p><span class="muted">練習：</span>列出專案可用的五個緩解手段</p></li><li class=""><b>溝通</b><p>固定節奏更新，即使沒有進展。</p><ul class="chips"><li>狀態頁</li><li>內外部訊息不同</li><li>承諾下次更新時間</li></ul><p><span class="muted">練習：</span>寫出事故開始、進行中、結束三則訊息</p></li><li class=""><b>無責檢討</b><p>問系統為什麼允許錯誤發生。</p><ul class="chips"><li>時間軸</li><li>促成因素不只一個</li><li>行動項目要追蹤</li></ul><p><span class="muted">練習：</span>為一次真實小事故寫檢討</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能在模擬事故中擔任指揮官並維持溝通節奏</li><li>能寫出無責、有可追蹤行動項目的檢討報告</li><li>能用時間軸重建事故經過</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>嚴重度分級</li><li>事故指揮官與角色分工</li><li>先緩解後根因</li><li>狀態頁與溝通</li><li>時間軸</li><li>無責檢討</li><li>行動項目追蹤</li><li>MTTD 與 MTTR</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-obs-3.html">可觀測性與監控・監控、儀表板與告警</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>和同學做一次桌上演練：資料庫磁碟滿了</span></p><p class="ckl"> <span>為一則公開事故報告寫摘要：影響、根因、你會加入的防護</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>寫一則給使用者看的狀態更新，不超過 60 字</span></p><p class="ckl"> <span>把「某人操作失誤」改寫成系統層面的成因</span></p><p class="ckl"> <span>為 5 個行動項目標出負責人、期限與可驗證的完成條件</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://sre.google/sre-book/managing-incidents/" target="_blank" rel="noopener">Google SRE：管理事故 ↗</a><a href="https://sre.google/sre-book/postmortem-culture/" target="_blank" rel="noopener">Google SRE：檢討文化 ↗</a><a href="https://response.pagerduty.com/" target="_blank" rel="noopener">PagerDuty 事故應變文件 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說出事故指揮官不該做的事</li><li>分辨緩解與修復</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並交出一份演練檢討報告，至少三個可驗證的行動項目。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><p>這是本路線最高等級。</p></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-devops-4.html">DevOps 與 CI/CD・SRE 與平台工程</a>、<a href="n-sec-4.html">資訊安全・事件應變、數位鑑識與安全架構</a></p>
+    <p><b>Advanced 進階延伸：</b>—</p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-se-4.html">軟體工程實務・工程領導</a>、<a href="n-rel-3.html">可靠性工程・災難復原：備份與還原</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-obs-stack">可觀測性平台</a>（Hard） · 完成可作為本節點的實作驗收</li></ul></div>
+  
+  
+  
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-28.html">二十八、可觀測性 / 監控 / 分析</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-obs-4">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

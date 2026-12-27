@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>裝飾器｜設計模式・結構型（GoF）｜軟體工程師學習地圖</title>
+<meta name="description" content="想加上額外行為，又不想改原本的程式或無限繼承。用相同介面包住原物件，在呼叫前後加上功能。裝飾器的說明、重點與相關主題，收錄在軟體工程師學習地圖的設計模式。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/pat-decorator.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="裝飾器｜設計模式・結構型（GoF）｜軟體工程師學習地圖">
+<meta property="og:description" content="想加上額外行為，又不想改原本的程式或無限繼承。用相同介面包住原物件，在呼叫前後加上功能。裝飾器的說明、重點與相關主題，收錄在軟體工程師學習地圖的設計模式。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/pat-decorator.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"設計模式","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/pats.html"},{"@type":"ListItem","position":4,"name":"裝飾器"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#pat-decorator">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="pats.html">設計模式</a></li><li><span aria-current="page">裝飾器</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry">
+  <div class="ehead"><div><h1 class="ph1">裝飾器</h1><p class="muted">Decorator · 難度 <span class="dots" role="img" aria-label="難度 2／3"><i class="on"></i><i class="on"></i><i class=""></i></span></p></div></div>
+  <dl class="pdl"><dt>問題</dt><dd>想加上額外行為，又不想改原本的程式或無限繼承。</dd><dt>做法</dt><dd>用相同介面包住原物件，在呼叫前後加上功能。</dd></dl>
+  <div class="two"><div class="card"><h3>適用</h3><p>日誌、快取、重試、權限檢查。</p></div><div class="card"><h3>避免</h3><p>包太多層時難以除錯，也要留意順序。</p></div></div>
+  <div class="sec"><h3>TypeScript 範例</h3><div class="cb"><pre class="code "><code>type Fn&lt;A extends unknown[], R&gt; = (...args: A) =&gt; R;
+function withLog&lt;A extends unknown[], R&gt;(name: string, fn: Fn&lt;A, R&gt;): Fn&lt;A, R&gt; {
+  return (...args) =&gt; {
+    console.log("呼叫", name, args);
+    return fn(...args);
+  };
+}
+const add = withLog("add", (a: number, b: number) =&gt; a + b);
+console.log(add(1, 2));</code></pre></div></div>
+  <div class="sec"><h3>延伸</h3><p>實際例子：Python 的 @lru_cache、Express 中介層</p><p>相關模式：<a href="pat-proxy.html">代理</a>、<a href="pat-chain.html">責任鏈</a></p><p>對應知識節點：<a href="n-se-3.html">軟體工程實務・設計模式、重構與技術債</a></p></div>
+  <div class="pager"><a class="btn" href="pat-composite.html">← 組合</a><a class="btn" href="pat-facade.html">外觀 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#pat-decorator">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

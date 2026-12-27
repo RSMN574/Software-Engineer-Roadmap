@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>叢集與異質運算｜高效能與並行計算｜軟體工程師學習地圖</title>
+<meta name="description" content="一台機器不夠時：MPI 訊息傳遞、作業排程、分散式訓練、平行檔案系統與效能可攜性。叢集與異質運算的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-hpc-4.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="叢集與異質運算｜高效能與並行計算｜軟體工程師學習地圖">
+<meta property="og:description" content="一台機器不夠時：MPI 訊息傳遞、作業排程、分散式訓練、平行檔案系統與效能可攜性。叢集與異質運算的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-hpc-4.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"高效能與並行計算","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-hpc.html"},{"@type":"ListItem","position":5,"name":"叢集與異質運算"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-hpc-4">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-hpc.html">高效能與並行計算</a></li><li><span aria-current="page">叢集與異質運算</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-hpc.html">32 高效能與並行計算</a> · L4 專業</span></div>
+    <h1 class="ph1">叢集與異質運算</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>一台機器不夠時：MPI 訊息傳遞、作業排程、分散式訓練、平行檔案系統與效能可攜性。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>MPI</b><p>行程之間以訊息合作。</p><ul class="chips"><li>rank 與 size</li><li>Send 與 Recv</li><li>Bcast、Reduce、Allreduce</li></ul><p><span class="muted">練習：</span>寫出環狀傳遞訊息</p></li><li class=""><b>領域分解</b><p>把空間切給不同行程。</p><ul class="chips"><li>邊界交換</li><li>表面積與體積比</li><li>負載平衡</li></ul><p><span class="muted">練習：</span>平行化生命遊戲</p></li><li class=""><b>作業排程</b><p>大家共用一座叢集。</p><ul class="chips"><li>Slurm 指令</li><li>資源申請</li><li>佇列與公平性</li></ul><p><span class="muted">練習：</span>提交、查詢並取消一個作業</p></li><li class=""><b>分散式訓練</b><p>用多張 GPU 訓練大模型。</p><ul class="chips"><li>資料平行</li><li>模型與管線平行</li><li>梯度同步</li></ul><p><span class="muted">練習：</span>比較 1 與 2 張 GPU 的吞吐</p></li><li class=""><b>容錯與可重現</b><p>跑三天的作業不能重來。</p><ul class="chips"><li>檢查點間隔</li><li>環境容器化</li><li>記錄隨機種子</li></ul><p><span class="muted">練習：</span>中途終止作業後續跑</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能用 MPI 寫出跨節點程式</li><li>能提交並管理 Slurm 作業</li><li>能說明資料平行與模型平行訓練的差別</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>MPI 點對點與集體通訊</li><li>領域分解與 halo 交換</li><li>Slurm</li><li>InfiniBand 與 RDMA</li><li>資料、模型、管線平行</li><li>檢查點</li><li>效能可攜性</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-hpc-3.html">高效能與並行計算・GPU 運算：CUDA 與 OpenCL</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>用 MPI 實作二維熱傳導模擬，量測 1 到 8 行程的擴展性</span></p><p class="ckl"> <span>用兩個以上行程執行 PyTorch DDP，並支援從檢查點繼續</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>用 MPI_Reduce 計算圓周率</span></p><p class="ckl"> <span>寫一份要求 2 節點、每節點 4 行程的 Slurm 腳本</span></p><p class="ckl"> <span>計算通訊時間佔比</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://mpitutorial.com/" target="_blank" rel="noopener">MPI 教學 ↗</a><a href="https://slurm.schedmd.com/documentation.html" target="_blank" rel="noopener">Slurm 文件 ↗</a><a href="https://docs.pytorch.org/tutorials/beginner/dist_overview.html" target="_blank" rel="noopener">PyTorch 分散式 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明 Allreduce 在分散式訓練中的角色</li><li>說明為什麼長時間作業一定要有檢查點</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並交出多行程模擬的擴展性報告與可續跑示範。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><p>這是本路線最高等級。</p></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-supply-4.html">軟體供應鏈・建置安全：可重現建置與簽章</a>、<a href="n-ai-4.html">AI 與機器學習・LLM 與 AI 工程</a></p>
+    <p><b>Advanced 進階延伸：</b>—</p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-cloud-3.html">雲端運算・雲端架構與成本</a>、<a href="n-data-4.html">資料工程・資料平台與治理</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-parallel-render">平行運算加速器</a>（Expert） · 本領域的代表作品</li></ul></div>
+  
+  
+  
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-32.html">三十二、AI / LLM 應用開發</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-hpc-4">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

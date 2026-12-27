@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU 運算：CUDA 與 OpenCL｜高效能與並行計算｜軟體工程師學習地圖</title>
+<meta name="description" content="用上千個執行緒處理大量相同運算：GPU 架構、核心函式、記憶體階層，以及 CUDA、OpenCL 等程式模型。GPU 運算：CUDA 與 OpenCL的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-hpc-3.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="GPU 運算：CUDA 與 OpenCL｜高效能與並行計算｜軟體工程師學習地圖">
+<meta property="og:description" content="用上千個執行緒處理大量相同運算：GPU 架構、核心函式、記憶體階層，以及 CUDA、OpenCL 等程式模型。GPU 運算：CUDA 與 OpenCL的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-hpc-3.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"高效能與並行計算","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-hpc.html"},{"@type":"ListItem","position":5,"name":"GPU 運算：CUDA 與 OpenCL"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-hpc-3">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-hpc.html">高效能與並行計算</a></li><li><span aria-current="page">GPU 運算：CUDA 與 OpenCL</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-hpc.html">32 高效能與並行計算</a> · L3 進階</span></div>
+    <h1 class="ph1">GPU 運算：CUDA 與 OpenCL</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>用上千個執行緒處理大量相同運算：GPU 架構、核心函式、記憶體階層，以及 CUDA、OpenCL 等程式模型。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>GPU 架構</b><p>為吞吐量設計，不為單執行緒延遲。</p><ul class="chips"><li>大量簡單核心</li><li>SIMT</li><li>硬體執行緒切換</li></ul><p><span class="muted">練習：</span>比較 CPU 與 GPU 的規格表</p></li><li class=""><b>CUDA</b><p>NVIDIA 專用的平行平台。</p><ul class="chips"><li>kernel 與 grid</li><li>block</li><li>CuPy、Numba 較易上手</li></ul><p><span class="muted">練習：</span>用 CuPy 改寫一段 NumPy</p></li><li class=""><b>OpenCL 與其他</b><p>跨廠商的選擇。</p><ul class="chips"><li>OpenCL 平台與佇列</li><li>HIP、SYCL</li><li>瀏覽器中的 WebGPU</li></ul><p><span class="muted">練習：</span>用 OpenCL 列出可用裝置</p></li><li class=""><b>記憶體與傳輸</b><p>大多數效能問題在搬資料。</p><ul class="chips"><li>PCIe 傳輸</li><li>共享記憶體</li><li>批次與固定記憶體</li></ul><p><span class="muted">練習：</span>比較每次傳輸與一次傳輸</p></li><li class=""><b>適用性判斷</b><p>大量、規律、少分支。</p><ul class="chips"><li>運算密度</li><li>分歧代價</li><li>先用現成函式庫</li></ul><p><span class="muted">練習：</span>評估五個問題適不適合 GPU</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能寫出並執行一個 CUDA 或 OpenCL 核心函式</li><li>能說明 CPU 與 GPU 資料傳輸的成本</li><li>能判斷問題適不適合 GPU</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>SIMT 執行模型</li><li>執行緒、區塊、網格</li><li>全域、共享、暫存器記憶體</li><li>主機與裝置傳輸</li><li>分歧（divergence）</li><li>CUDA、OpenCL、HIP、SYCL、WebGPU</li><li>佔用率與剖析</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-hpc-2.html">高效能與並行計算・SIMD 向量化</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>以 CUDA、OpenCL 或 WebGPU 實作矩陣乘法，與 CPU 版本比較含傳輸的總時間</span></p><p class="ckl"> <span>用 GPU 計算曼德博集合並即時縮放</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>寫出向量相加的核心函式</span></p><p class="ckl"> <span>量測 1 KB 到 1 GB 的傳輸時間，算出頻寬</span></p><p class="ckl"> <span>找出一段會造成分歧的程式並改寫</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://docs.nvidia.com/cuda/" target="_blank" rel="noopener">NVIDIA CUDA 文件 ↗</a><a href="https://github.com/KhronosGroup/OpenCL-Guide" target="_blank" rel="noopener">OpenCL 指南 ↗</a><a href="https://webgpufundamentals.org/" target="_blank" rel="noopener">WebGPU 基礎 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明為什麼小資料放到 GPU 反而慢</li><li>比較 CUDA 與 OpenCL 的可攜性</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並交出含傳輸時間的 CPU 與 GPU 公平比較。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-hpc-4.html">高效能與並行計算・叢集與異質運算</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-ai-3.html">AI 與機器學習・深度學習</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-hpc-4.html">高效能與並行計算・叢集與異質運算</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-game-3.html">遊戲開發・圖形、效能與遊戲 AI</a>、<a href="n-iot-3.html">嵌入式與 IoT・邊緣運算與電腦視覺</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-parallel-render">平行運算加速器</a>（Expert） · 完成可作為本節點的實作驗收</li></ul></div>
+  
+  
+  <div class="dsec"><h3>實例拆解</h3><p><a href="arch-gemini.html">Gemini</a></p></div>
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-32.html">三十二、AI / LLM 應用開發</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-hpc-3">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

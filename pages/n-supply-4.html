@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>建置安全：可重現建置與簽章｜軟體供應鏈｜軟體工程師學習地圖</title>
+<meta name="description" content="證明「這個執行檔真的是由這份原始碼、在這個環境建出來的」：可重現建置、來源證明、簽章與部署時驗證。建置安全：可重現建置與簽章的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-supply-4.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="建置安全：可重現建置與簽章｜軟體供應鏈｜軟體工程師學習地圖">
+<meta property="og:description" content="證明「這個執行檔真的是由這份原始碼、在這個環境建出來的」：可重現建置、來源證明、簽章與部署時驗證。建置安全：可重現建置與簽章的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-supply-4.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"軟體供應鏈","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-supply.html"},{"@type":"ListItem","position":5,"name":"建置安全：可重現建置與簽章"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-supply-4">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-supply.html">軟體供應鏈</a></li><li><span aria-current="page">建置安全：可重現建置與簽章</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-supply.html">28 軟體供應鏈</a> · L4 專業</span></div>
+    <h1 class="ph1">建置安全：可重現建置與簽章</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>證明「這個執行檔真的是由這份原始碼、在這個環境建出來的」：可重現建置、來源證明、簽章與部署時驗證。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>建置攻擊面</b><p>攻擊者改建置機，比改原始碼更難被發現。</p><ul class="chips"><li>建置腳本注入</li><li>快取汙染</li><li>過大的 CI 權限</li></ul><p><span class="muted">練習：</span>為自己的 CI 畫威脅模型</p></li><li class=""><b>可重現建置</b><p>相同輸入得到位元相同的輸出。</p><ul class="chips"><li>時間戳記</li><li>檔案順序</li><li>固定工具鏈版本</li></ul><p><span class="muted">練習：</span>用 diffoscope 比較兩次建置</p></li><li class=""><b>簽章</b><p>證明產物來自誰、沒被改過。</p><ul class="chips"><li>金鑰式與無金鑰簽章</li><li>透明日誌</li><li>驗證身分</li></ul><p><span class="muted">練習：</span>用 cosign 簽署並驗證映像</p></li><li class=""><b>來源證明</b><p>記錄由哪個原始碼、哪個流程建出來。</p><ul class="chips"><li>in-toto 格式</li><li>SLSA 等級</li><li>CI 自動產生</li></ul><p><span class="muted">練習：</span>為發布流程加上 attestation</p></li><li class=""><b>部署驗證</b><p>沒人檢查的簽章沒有意義。</p><ul class="chips"><li>准入控制</li><li>政策即程式碼</li><li>例外流程</li></ul><p><span class="muted">練習：</span>設定政策只允許自家 CI 簽署的映像</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能說明 SLSA 各等級要防範的攻擊</li><li>能為產物簽章並在部署前驗證</li><li>能找出並消除建置中的不確定性</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>建置系統攻擊面</li><li>可重現建置</li><li>來源證明（provenance）</li><li>SLSA</li><li>Sigstore 與 cosign</li><li>短命與隔離的建置環境</li><li>部署准入驗證</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-supply-3.html">軟體供應鏈・產物管理與套件登錄庫</a> </li><li><a href="n-sec-2.html">資訊安全・安全開發與應用密碼學</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>用 cosign 對映像簽章，並讓 Kubernetes 拒絕未簽章的映像</span></p><p class="ckl"> <span>讓同一份原始碼在兩台機器上建出雜湊相同的產物</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>找出讓產物每次不同的三個來源並修正</span></p><p class="ckl"> <span>為 GitHub Actions 的第三方 action 固定到完整 commit SHA</span></p><p class="ckl"> <span>產生並驗證一份來源證明</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://slsa.dev/" target="_blank" rel="noopener">SLSA ↗</a><a href="https://docs.sigstore.dev/" target="_blank" rel="noopener">Sigstore 文件 ↗</a><a href="https://reproducible-builds.org/" target="_blank" rel="noopener">Reproducible Builds ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明簽章與來源證明各證明什麼</li><li>說明為什麼單靠簽章擋不住被入侵的建置機</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並示範：未簽章或被竄改的產物無法部署。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><p>這是本路線最高等級。</p></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-git-4.html">Git 與版本控制・進階 Git 與軟體供應鏈</a>、<a href="n-devops-3.html">DevOps 與 CI/CD・Kubernetes 與基礎設施即程式碼</a></p>
+    <p><b>Advanced 進階延伸：</b>—</p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-sec-4.html">資訊安全・事件應變、數位鑑識與安全架構</a>、<a href="n-hpc-4.html">高效能與並行計算・叢集與異質運算</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-secure-pipeline">可信任的發布流程</a>（Hard） · 完成可作為本節點的實作驗收</li></ul></div>
+  
+  
+  
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-25.html">二十五、建置工具 / 套件管理 / Monorepo</a>、<a href="stack-ch-29.html">二十九、安全 / DevSecOps</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-supply-4">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firebase 後端與 FCM 推播｜架構與檔案樹・遊戲與雲端後端｜軟體工程師學習地圖</title>
+<meta name="description" content="App 直接讀寫 Firestore，由安全規則控管權限；推播、付款驗證與定時工作放 Cloud Functions。Firebase 後端與 FCM 推播的說明、重點與相關主題，收錄在軟體工程師學習地圖的架構與檔案樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bp-firebase-backend.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Firebase 後端與 FCM 推播｜架構與檔案樹・遊戲與雲端後端｜軟體工程師學習地圖">
+<meta property="og:description" content="App 直接讀寫 Firestore，由安全規則控管權限；推播、付款驗證與定時工作放 Cloud Functions。Firebase 後端與 FCM 推播的說明、重點與相關主題，收錄在軟體工程師學習地圖的架構與檔案樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bp-firebase-backend.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"架構與檔案樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bps.html"},{"@type":"ListItem","position":4,"name":"Firebase 後端與 FCM 推播"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#bp-firebase-backend">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="bps.html">架構與檔案樹</a></li><li><span aria-current="page">Firebase 後端與 FCM 推播</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry">
+  <div class="ehead"><div><h1 class="ph1">Firebase 後端與 FCM 推播</h1><p class="muted">BaaS + Cloud Functions · 難度 <span class="dots" role="img" aria-label="難度 2／3"><i class="on"></i><i class="on"></i><i class=""></i></span></p></div></div>
+  <p class="lead">App 直接讀寫 Firestore，由安全規則控管權限；推播、付款驗證與定時工作放 Cloud Functions。</p>
+  <div class="two"><div class="card"><h3>適用</h3><p>MVP、沒有專職後端的團隊、即時同步。</p></div><div class="card"><h3>避免</h3><p>大量關聯查詢或報表，改用 PostgreSQL 或 Firebase SQL Connect。</p></div></div>
+  <div class="sec"><h3>資料流</h3><ol class="flow"><li><span>App SDK</span></li><li><span>App Check 與 Auth</span></li><li><span>Firestore 規則</span></li><li><span>Cloud Functions 觸發</span></li><li><span>FCM 推播到裝置</span></li></ol></div>
+  <div class="sec"><div class="row" style="justify-content:space-between"><h3>檔案樹</h3></div><div class="ftree" id="ftree"><div class="fl" style="--i:0"><em></em></div><div class="fl" style="--i:1"><span>firebase.json</span><em>部署與模擬器設定</em></div><div class="fl" style="--i:1"><span>.firebaserc</span><em>dev、prod 專案別名</em></div><div class="fl" style="--i:1"><span>firestore.rules</span><em>權限規則，預設拒絕</em></div><div class="fl" style="--i:1"><span>firestore.indexes.json</span><em></em></div><div class="fl" style="--i:1"><span>storage.rules</span><em></em></div><div class="fl" style="--i:1"><span>remoteconfig.template.json</span><em></em></div><div class="fl" style="--i:1"><em></em></div><div class="fl" style="--i:2"><em></em></div><div class="fl" style="--i:3"><span>index.ts</span><em>只負責匯出</em></div><div class="fl" style="--i:3"><em></em></div><div class="fl" style="--i:4"><span>onMessageCreated.ts</span><em>新訊息觸發推播</em></div><div class="fl" style="--i:4"><span>send.ts</span><em>Admin SDK 送 FCM，清掉失效裝置</em></div><div class="fl" style="--i:3"><span>billing/verifyPurchase.ts</span><em>驗證商店收據</em></div><div class="fl" style="--i:3"><span>scheduled/cleanup.ts</span><em></em></div><div class="fl" style="--i:3"><span>shared/admin.ts</span><em></em></div><div class="fl" style="--i:2"><b>test/</b><em></em></div><div class="fl" style="--i:2"><span>package.json</span><em></em></div><div class="fl" style="--i:1"><span>tests/rules.test.ts</span><em>用模擬器測試安全規則</em></div><div class="fl" style="--i:1"><span>.github/workflows/deploy.yml</span><em></em></div></div><p class="muted">名稱是範例，請換成自己的功能。</p></div>
+  <div class="sec"><h3>放檔案的規則</h3><ul><li>安全規則等於後端授權，每條規則都要有測試。</li><li>FCM 正從 registration token 改為 Firebase Installation ID，新專案直接用 FID。</li><li>推播內容不放敏感資料，App 收到後再向後端取詳情。</li></ul></div>
+  <div class="sec"><h3>延伸</h3><p>常搭配：<a href="../index.html#mind-sec-10-3.2.0">Firebase</a>、<a href="../index.html#mind-x-firebase.1.0">FCM（Cloud Messaging）</a>、<a href="../index.html#mind-x-firebase.0.1">Cloud Firestore</a>、<a href="../index.html#mind-x-firebase.0.5">Cloud Functions for Firebase</a>、<a href="../index.html#mind-x-firebase.2.3">App Check</a></p><p>相關設計模式：<a href="pat-serverless.html">無伺服器</a>、<a href="pat-pubsub.html">發布與訂閱</a>、<a href="pat-event-driven.html">事件驅動</a>、<a href="pat-idempotency.html">冪等鍵</a></p><p>參考：<a href="https://firebase.google.com/docs/cloud-messaging/migrate/tokens-to-fids" target="_blank" rel="noopener">FCM：從 token 改用 FID ↗</a>、<a href="https://firebase.google.com/docs/functions" target="_blank" rel="noopener">Cloud Functions for Firebase ↗</a></p></div>
+  <div class="pager"><a class="btn" href="bp-unity-game.html">← Unity 遊戲專案</a><a class="btn" href="bp-bare-metal.html">裸機韌體 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#bp-firebase-backend">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

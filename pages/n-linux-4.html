@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>核心與效能工程｜Linux 與系統管理｜軟體工程師學習地圖</title>
+<meta name="description" content="系統呼叫、cgroups 與 namespaces（容器的底層原理）、eBPF 與效能剖析。核心與效能工程的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-linux-4.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="核心與效能工程｜Linux 與系統管理｜軟體工程師學習地圖">
+<meta property="og:description" content="系統呼叫、cgroups 與 namespaces（容器的底層原理）、eBPF 與效能剖析。核心與效能工程的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-linux-4.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"Linux 與系統管理","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-linux.html"},{"@type":"ListItem","position":5,"name":"核心與效能工程"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-linux-4">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-linux.html">Linux 與系統管理</a></li><li><span aria-current="page">核心與效能工程</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-linux.html">10 Linux 與系統管理</a> · L4 專業</span></div>
+    <h1 class="ph1">核心與效能工程</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>系統呼叫、cgroups 與 namespaces（容器的底層原理）、eBPF 與效能剖析。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>核心與系統呼叫</b><p>使用者空間與核心的邊界。</p><ul class="chips"><li>系統呼叫</li><li>strace</li><li>/proc</li></ul><p><span class="muted">練習：</span>用 strace 追蹤一個程式開檔</p></li><li class=""><b>容器底層</b><p>容器不是魔法。</p><ul class="chips"><li>namespaces</li><li>cgroups</li><li>overlay 檔案系統</li></ul><p><span class="muted">練習：</span>用 unshare 建立隔離環境</p></li><li class=""><b>效能剖析</b><p>找出 CPU 熱點。</p><ul class="chips"><li>perf</li><li>火焰圖</li><li>eBPF 工具</li></ul><p><span class="muted">練習：</span>為慢程式產生火焰圖</p></li><li class=""><b>核心調校</b><p>依工作負載調整。</p><ul class="chips"><li>sysctl</li><li>檔案描述符上限</li><li>網路參數</li></ul><p><span class="muted">練習：</span>調整連線上限並壓測驗證</p></li><li class=""><b>核心模組與 /proc</b><p>查看與擴充執行中的核心。</p><ul class="chips"><li>lsmod、modprobe</li><li>proc 與 sysfs</li><li>sysctl 參數</li></ul><p><span class="muted">練習：</span>從 /proc 直接讀出行程的記憶體配置</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能用 strace 追蹤系統呼叫</li><li>能說明容器隔離如何以 namespaces 與 cgroups 實現</li><li>能用 perf 找出 CPU 熱點</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>核心與使用者空間</li><li>系統呼叫與 strace</li><li>namespaces 與 cgroups</li><li>eBPF 觀測</li><li>perf 與火焰圖</li><li>核心參數調校 sysctl</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-linux-3.html">Linux 與系統管理・伺服器維運與強化</a> </li><li><a href="n-cs-2.html">電腦科學基礎・計算機組織與作業系統</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>不用 Docker，以 unshare 與 cgroups 手動建立隔離環境</span></p><p class="ckl"> <span>為一個慢程式產生火焰圖並優化</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>用 unshare 與 cgroups 手工做出最小容器</span></p><p class="ckl"> <span>用 bpftrace 統計每個行程開啟檔案的次數</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://www.brendangregg.com/linuxperf.html" target="_blank" rel="noopener">Brendan Gregg 效能資源 ↗</a><a href="https://man7.org/linux/man-pages/" target="_blank" rel="noopener">Linux man-pages ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明容器與虛擬機的隔離差異</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並提交火焰圖分析報告。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-rtos-4.html">即時系統與核心・裝置驅動程式與核心開發</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-cs-4.html">電腦科學基礎・編譯器、並行與分散式基礎</a></p>
+    <p><b>Advanced 進階延伸：</b>—</p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-devops-4.html">DevOps 與 CI/CD・SRE 與平台工程</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-mini-kernel">迷你作業系統核心</a>（Expert） · 建議先完成本節點</li></ul></div>
+  
+  <div class="dsec"><h3>相關語言與設計模式</h3><p><b>語言：</b><a href="lang-c.html">C</a>、<a href="lang-rust.html">Rust</a></p></div>
+  <div class="dsec"><h3>實例拆解</h3><p><a href="arch-android-sys.html">Android 系統架構</a>、<a href="arch-linux.html">Linux 系統架構</a>、<a href="arch-cpu.html">CPU 處理器</a>、<a href="arch-memory.html">記憶體與儲存</a></p></div>
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-35.html">三十五、開發環境與編輯器</a>、<a href="stack-ch-22.html">二十二、容器、編排與基礎設施即程式碼</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-linux-4">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

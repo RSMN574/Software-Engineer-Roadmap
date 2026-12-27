@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go 服務｜架構與檔案樹・後端與系統｜軟體工程師學習地圖</title>
+<meta name="description" content="cmd 放可執行檔的進入點，internal 放不給外部匯入的程式碼。介面由使用它的一方定義。Go 服務的說明、重點與相關主題，收錄在軟體工程師學習地圖的架構與檔案樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bp-go-service.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Go 服務｜架構與檔案樹・後端與系統｜軟體工程師學習地圖">
+<meta property="og:description" content="cmd 放可執行檔的進入點，internal 放不給外部匯入的程式碼。介面由使用它的一方定義。Go 服務的說明、重點與相關主題，收錄在軟體工程師學習地圖的架構與檔案樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bp-go-service.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"架構與檔案樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bps.html"},{"@type":"ListItem","position":4,"name":"Go 服務"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#bp-go-service">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="bps.html">架構與檔案樹</a></li><li><span aria-current="page">Go 服務</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry">
+  <div class="ehead"><div><h1 class="ph1">Go 服務</h1><p class="muted">cmd / internal layout · 難度 <span class="dots" role="img" aria-label="難度 2／3"><i class="on"></i><i class="on"></i><i class=""></i></span></p></div></div>
+  <p class="lead">cmd 放可執行檔的進入點，internal 放不給外部匯入的程式碼。介面由使用它的一方定義。</p>
+  <div class="two"><div class="card"><h3>適用</h3><p>高併發 API、雲原生工具。</p></div><div class="card"><h3>避免</h3><p>小工具只要一個 main.go，不必套用整套目錄。</p></div></div>
+  <div class="sec"><h3>資料流</h3><ol class="flow"><li><span>cmd/api</span></li><li><span>HTTP handler</span></li><li><span>service</span></li><li><span>store 介面</span></li><li><span>PostgreSQL</span></li></ol></div>
+  <div class="sec"><div class="row" style="justify-content:space-between"><h3>檔案樹</h3></div><div class="ftree" id="ftree"><div class="fl" style="--i:0"><em></em></div><div class="fl" style="--i:1"><em></em></div><div class="fl" style="--i:2"><span>api/main.go</span><em>讀設定、組裝相依、優雅關閉</em></div><div class="fl" style="--i:2"><span>worker/main.go</span><em></em></div><div class="fl" style="--i:1"><em>Go 編譯器禁止外部模組匯入</em></div><div class="fl" style="--i:2"><em></em></div><div class="fl" style="--i:3"><span>order.go</span><em>領域型別與規則</em></div><div class="fl" style="--i:3"><span>service.go</span><em></em></div><div class="fl" style="--i:3"><span>service_test.go</span><em></em></div><div class="fl" style="--i:3"><span>store.go</span><em>介面由使用方定義</em></div><div class="fl" style="--i:2"><em></em></div><div class="fl" style="--i:3"><span>order_store.go</span><em>實作 store 介面</em></div><div class="fl" style="--i:3"><span>queries.sql</span><em>sqlc 產生程式碼</em></div><div class="fl" style="--i:2"><em></em></div><div class="fl" style="--i:3"><span>router.go</span><em></em></div><div class="fl" style="--i:3"><span>order_handler.go</span><em></em></div><div class="fl" style="--i:3"><span>middleware.go</span><em></em></div><div class="fl" style="--i:2"><span>config/config.go</span><em></em></div><div class="fl" style="--i:1"><span>migrations/0001_init.sql</span><em></em></div><div class="fl" style="--i:1"><span>go.mod</span><em></em></div><div class="fl" style="--i:1"><span>Dockerfile</span><em></em></div></div><p class="muted">名稱是範例，請換成自己的功能。</p></div>
+  <div class="sec"><h3>放檔案的規則</h3><ul><li>套件依業務命名，不要建立 utils 或 common。</li><li>每個會等待的函式第一個參數都是 context.Context。</li><li>相依在 main.go 手動組裝，通常不需要 DI 框架。</li></ul></div>
+  <div class="sec"><h3>延伸</h3><p>常搭配：<a href="../index.html#mind-sec-12-5.1">Gin</a>、<a href="../index.html#mind-sec-12-5.0">net/http（標準庫）</a>、<a href="../index.html#mind-sec-16-2.3.1">sqlc</a></p><p>相關設計模式：<a href="pat-hexagonal.html">六角架構</a>、<a href="pat-di.html">相依注入</a>、<a href="pat-repository.html">儲存庫</a></p><p>參考：<a href="https://go.dev/doc/modules/layout" target="_blank" rel="noopener">Go 模組的組織方式 ↗</a></p></div>
+  <div class="pager"><a class="btn" href="bp-fastapi-domain.html">← FastAPI：依領域分資料夾</a><a class="btn" href="bp-hexagonal.html">六角架構（Clean Architecture） →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#bp-go-service">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

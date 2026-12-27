@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可擴展後端｜後端開發｜軟體工程師學習地圖</title>
+<meta name="description" content="讓服務在流量成長時仍穩定：快取、佇列與背景任務、速率限制、即時通訊與可觀測性。可擴展後端的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-be-3.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="可擴展後端｜後端開發｜軟體工程師學習地圖">
+<meta property="og:description" content="讓服務在流量成長時仍穩定：快取、佇列與背景任務、速率限制、即時通訊與可觀測性。可擴展後端的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-be-3.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"後端開發","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-be.html"},{"@type":"ListItem","position":5,"name":"可擴展後端"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-be-3">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-be.html">後端開發</a></li><li><span aria-current="page">可擴展後端</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-be.html">03 後端開發</a> · L3 進階</span></div>
+    <h1 class="ph1">可擴展後端</h1>
+    
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>讓服務在流量成長時仍穩定：快取、佇列與背景任務、速率限制、即時通訊與可觀測性。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>快取</b><p>降低延遲與資料庫負載。</p><ul class="chips"><li>cache-aside</li><li>TTL 與失效</li><li>快取擊穿與雪崩</li></ul><p><span class="muted">練習：</span>為熱門列表加 Redis 快取並壓測</p></li><li class=""><b>佇列與背景工作</b><p>把慢工作移出請求。</p><ul class="chips"><li>佇列與 worker</li><li>重試與退避</li><li>冪等鍵</li></ul><p><span class="muted">練習：</span>把寄信改為背景工作</p></li><li class=""><b>速率限制</b><p>保護服務不被濫用。</p><ul class="chips"><li>Token bucket</li><li>滑動視窗</li><li>依使用者與 IP</li></ul><p><span class="muted">練習：</span>為登入端點加入速率限制</p></li><li class=""><b>即時通訊</b><p>伺服器主動推送。</p><ul class="chips"><li>WebSocket</li><li>SSE</li><li>多實例 Pub/Sub</li></ul><p><span class="muted">練習：</span>做出多實例即時聊天</p></li><li class=""><b>可觀測性</b><p>看見系統在做什麼。</p><ul class="chips"><li>日誌、指標、追蹤</li><li>OpenTelemetry</li><li>健康檢查與優雅關閉</li></ul><p><span class="muted">練習：</span>用追蹤找出最慢的一段</p></li><li class=""><b>背景工作進階</b><p>把耗時、可延後、需排程的工作移出請求。</p><ul class="chips"><li>重試與退避</li><li>排程與防止重複執行</li><li>工作流引擎如 Temporal</li></ul><p><span class="muted">練習：</span>為每日結算寫出可中斷續跑的工作</p></li><li class=""><b>多層快取</b><p>瀏覽器、CDN、應用、資料庫各有一層。</p><ul class="chips"><li>快取鍵設計</li><li>主動失效與過期</li><li>穿透、擊穿、雪崩</li></ul><p><span class="muted">練習：</span>為商品頁畫出四層快取與各自的失效方式</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能用 Redis 實作快取並處理失效策略</li><li>能把耗時工作移到佇列並保證冪等</li><li>能以日誌、指標與追蹤定位效能瓶頸</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>快取模式：cache-aside、TTL、失效</li><li>訊息佇列與背景 worker</li><li>冪等鍵與重試退避</li><li>速率限制演算法</li><li>WebSocket 與 SSE</li><li>結構化日誌、指標、分散式追蹤</li><li>健康檢查與優雅關閉</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-be-2.html">後端開發・資料庫整合與認證授權</a> </li><li><a href="n-sd-1.html">系統設計與架構・應用程式架構</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>即時聊天系統：WebSocket、房間、離線訊息、Redis Pub/Sub</span></p><p class="ckl"> <span>為 API 加上 Redis 快取並以 k6 比較前後延遲</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>為熱門查詢加上 cache-aside，並防止快取擊穿</span></p><p class="ckl"> <span>寫一個可重試、可查進度的匯出報表背景工作</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://redis.io/docs/latest/" target="_blank" rel="noopener">Redis 文件 ↗</a><a href="https://opentelemetry.io/docs/" target="_blank" rel="noopener">OpenTelemetry 文件 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明快取擊穿、穿透、雪崩與對策</li><li>設計付款 API 的冪等機制</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並完成即時聊天系統與壓測報告。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-be-4.html">後端開發・分散式服務與平台工程</a></li><li><a href="n-sd-3.html">系統設計與架構・分散式系統設計</a></li><li><a href="n-api-3.html">API 工程與整合・API 管理：速率限制與閘道</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-devops-4.html">DevOps 與 CI/CD・SRE 與平台工程</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-be-4.html">後端開發・分散式服務與平台工程</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-sd-2.html">系統設計與架構・可擴展系統基礎</a>、<a href="n-net-3.html">網路・TLS 與網路安全</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-chat">即時聊天系統</a>（Hard） · 完成可作為本節點的實作驗收</li><li><a href="projects.html#p-fullstack">全端大型專案（學習地圖平台）</a>（Expert） · 建議先完成本節點</li></ul></div>
+  
+  <div class="dsec"><h3>相關語言與設計模式</h3><p><b>語言：</b><a href="lang-go.html">Go</a>、<a href="lang-java.html">Java</a>、<a href="lang-elixir.html">Elixir</a></p><p><b>設計模式：</b><a href="pat-event-driven.html">事件驅動</a>、<a href="pat-retry.html">重試與指數退避</a>、<a href="pat-rate-limit.html">限流</a>、<a href="pat-idempotency.html">冪等鍵</a>、<a href="pat-producer-consumer.html">生產者與消費者</a>、<a href="pat-pubsub.html">發布與訂閱</a>、<a href="pat-cache-aside.html">旁路快取</a></p></div>
+  <div class="dsec"><h3>實例拆解</h3><p><a href="arch-line.html">LINE</a>、<a href="arch-facebook.html">Facebook</a>、<a href="arch-instagram.html">Instagram</a>、<a href="arch-x.html">X（Twitter）</a>、<a href="arch-netease.html">網易雲音樂</a>、<a href="arch-paypal.html">PayPal</a>、<a href="arch-shopee.html">蝦皮購物</a>、<a href="arch-taobao.html">淘寶（雙 11）</a>、<a href="arch-pdd.html">拼多多</a>、<a href="arch-gdrive.html">Google Drive</a></p></div>
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-12.html">十二、後端框架</a>、<a href="stack-ch-13.html">十三、API 風格與 API 工具</a>、<a href="stack-ch-19.html">十九、認證與授權</a>、<a href="stack-ch-20.html">二十、訊息佇列 / 事件流 / 背景任務</a>、<a href="../index.html#stack-deep-django">⭐ Django（Python）</a>、<a href="../index.html#stack-deep-laravel">⭐ Laravel（PHP）</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-be-3">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

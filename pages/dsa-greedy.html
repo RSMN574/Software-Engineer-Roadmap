@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>貪心演算法｜競程｜軟體工程師學習地圖</title>
+<meta name="description" content="貪心每一步都做局部最佳選擇，並期望得到全域最佳。必須以「交換論證」或「保持領先」證明，否則容易錯。經典：活動選擇依結束時間排序、區間覆蓋、霍夫曼編碼、找零（僅在特定幣值成立）。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/dsa-greedy.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="貪心演算法｜競程｜軟體工程師學習地圖">
+<meta property="og:description" content="貪心每一步都做局部最佳選擇，並期望得到全域最佳。必須以「交換論證」或「保持領先」證明，否則容易錯。經典：活動選擇依結束時間排序、區間覆蓋、霍夫曼編碼、找零（僅在特定幣值成立）。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/dsa-greedy.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"練習","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g2"},{"@type":"ListItem","position":3,"name":"競程","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/dsa.html"},{"@type":"ListItem","position":4,"name":"貪心演算法"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#dsa-greedy">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g2">練習</a></li><li><a href="dsa.html">競程</a></li><li><span aria-current="page">貪心演算法</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><h1 class="ph1">貪心演算法</h1><p class="muted">競程與資料結構演算法</p>
+  <p class="lead">27 個主題，每個都有理論、圖解、偽程式碼、可編譯的 C++ 範例、常見錯誤、練習題與複雜度分析。範例以 g++ -std=c++17 編譯。標 <span style="color:var(--red)">▶</span> 的 18 個主題可直接在頁內操作 <a href="https://claude.ai/artifact/TWrdsGBK49UbvhHuRYcadS" target="_blank" rel="noopener">AlgoLab</a> 的互動視覺化。</p>
+  <div style="display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:24px" class="dsa">
+  <nav aria-label="主題"><ol style="list-style:none;padding:0;margin:0"><li><a href="dsa-complexity.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">01</b><span style="flex:1">時間與空間複雜度</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-array.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">02</b><span style="flex:1">陣列與字串</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-linked-list.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">03</b><span style="flex:1">鏈結串列</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-stack-queue.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">04</b><span style="flex:1">堆疊與佇列</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-hash.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">05</b><span style="flex:1">雜湊表</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-sorting.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">06</b><span style="flex:1">排序與搜尋</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-binary-search.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">07</b><span style="flex:1">二分搜尋</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-tree.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">08</b><span style="flex:1">樹、二元搜尋樹與堆積</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-graph.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">09</b><span style="flex:1">圖的表示</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-bfs-dfs.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">10</b><span style="flex:1">BFS 與 DFS</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-shortest-path.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">11</b><span style="flex:1">最短路徑：Dijkstra 與 Bellman-Ford</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-mst.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">12</b><span style="flex:1">最小生成樹</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-union-find.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">13</b><span style="flex:1">並查集</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-greedy.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;background:var(--ink);color:var(--bg)"><b style="width:26px">14</b><span style="flex:1">貪心演算法</span></a></li><li><a href="dsa-dp.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">15</b><span style="flex:1">動態規劃</span></a></li><li><a href="dsa-backtracking.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">16</b><span style="flex:1">回溯法</span></a></li><li><a href="dsa-segment-tree.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">17</b><span style="flex:1">線段樹</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-fenwick.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">18</b><span style="flex:1">Fenwick Tree（樹狀陣列）</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-trie.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">19</b><span style="flex:1">Trie（字典樹）</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-topo.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">20</b><span style="flex:1">拓撲排序</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-adv-graph.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">21</b><span style="flex:1">進階圖論</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-number-theory.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">22</b><span style="flex:1">數論與模運算</span></a></li><li><a href="dsa-string-algo.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">23</b><span style="flex:1">字串演算法</span></a></li><li><a href="dsa-bitmask-dp.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">24</b><span style="flex:1">位元運算與狀態壓縮 DP</span></a></li><li><a href="dsa-lca.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">25</b><span style="flex:1">最低共同祖先（倍增 LCA）</span></a></li><li><a href="dsa-sparse-table.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">26</b><span style="flex:1">稀疏表（Sparse Table）</span></a></li><li><a href="dsa-geometry.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">27</b><span style="flex:1">計算幾何</span></a></li></ol></nav>
+  <article>
+    <div class="row" style="justify-content:space-between"><h2 style="font-size:30px">貪心演算法</h2></div>
+    <p class="muted">先修主題：<a href="dsa-sorting.html">排序與搜尋</a>　·　對應節點：<a href="n-dsa-3.html">資料結構與演算法・圖論與動態規劃</a>、<a href="n-cp-2.html">競技程式設計・中階演算法與比賽策略</a>（已完成 0/2）</p>
+    <div class="dsec"><h3>理論</h3><p>貪心每一步都做局部最佳選擇，並期望得到全域最佳。必須以「交換論證」或「保持領先」證明，否則容易錯。經典：活動選擇依結束時間排序、區間覆蓋、霍夫曼編碼、找零（僅在特定幣值成立）。</p></div>
+    <div class="dsec"><h3>圖解</h3><pre class="code" aria-label="圖解">活動選擇：依結束時間排序，能選就選
+活動  [1,3] [2,5] [4,6] [6,8] [5,9]
+時間  ▓▓▓
+         ▓▓▓▓
+            ▓▓▓
+                 ▓▓▓
+               ▓▓▓▓▓
+選：[1,3] → [4,6] → [6,8]   共 3 個</pre></div>
+    
+    <div class="dsec"><h3>偽程式碼</h3><div class="cb"><pre class="code "><code>function maxActivities(intervals):
+    依結束時間遞增排序
+    count = 0; lastEnd = -∞
+    for (s, e) in intervals:
+        if s &gt;= lastEnd:
+            count += 1; lastEnd = e
+    return count</code></pre></div></div>
+    <div class="dsec"><h3>C++ 範例</h3><div class="cb"><pre class="code "><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+// CSES Movie Festival
+int main() {
+    int n; cin &gt;&gt; n;
+    vector&lt;pair&lt;int,int&gt;&gt; v(n);                       // (end, start)
+    for (auto&amp; [e, s] : v) cin &gt;&gt; s &gt;&gt; e;
+    sort(v.begin(), v.end());
+    int cnt = 0, last = 0;
+    for (auto [e, s] : v) if (s &gt;= last) { cnt++; last = e; }
+    cout &lt;&lt; cnt &lt;&lt; "\n";
+}</code></pre></div></div>
+    <div class="dsec"><h3>常見錯誤</h3><ul><li>未證明就使用貪心，找零問題在幣值 {1,3,4} 湊 6 時失敗</li><li>排序依據選錯（依開始時間或長度）</li><li>相等時的處理（s &gt;= last 或 s &gt; last）與題意不符</li></ul></div>
+    <div class="dsec"><h3>複雜度分析</h3><div class="scroll"><table class="tbl"><thead><tr><th>操作</th><th>時間</th><th>空間</th></tr></thead><tbody><tr><td>排序 + 線性掃描</td><td>O(n log n)</td><td>O(1)</td></tr></tbody></table></div></div>
+    <div class="dsec"><h3>練習題</h3><div class="scroll"><table class="tbl"><thead><tr><th>題目</th><th>來源</th><th>難度</th></tr></thead><tbody><tr><td><a href="https://cses.fi/problemset/task/1629" target="_blank" rel="noopener">Movie Festival ↗</a></td><td>CSES</td><td>基礎</td></tr><tr><td><a href="https://leetcode.com/problems/jump-game/" target="_blank" rel="noopener">Jump Game ↗</a></td><td>LeetCode</td><td>基礎</td></tr><tr><td><a href="https://leetcode.com/problems/non-overlapping-intervals/" target="_blank" rel="noopener">Non-overlapping Intervals ↗</a></td><td>LeetCode</td><td>中階</td></tr><tr><td><a href="https://cses.fi/problemset/task/1074" target="_blank" rel="noopener">Stick Lengths ↗</a></td><td>CSES</td><td>基礎</td></tr></tbody></table></div></div>
+    <div class="row" style="justify-content:space-between;margin-top:20px"><a class="btn" href="dsa-union-find.html" style="text-decoration:none">← 並查集</a><a class="btn" href="dsa-dp.html" style="text-decoration:none">動態規劃 →</a></div>
+  </article></div>
+  <style>@media(max-width:760px){.dsa{grid-template-columns:minmax(0,1fr)!important}.dsa nav ol{display:flex;overflow-x:auto;gap:4px}.dsa nav li{flex:none}}</style></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#dsa-greedy">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

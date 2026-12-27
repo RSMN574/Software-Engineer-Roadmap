@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laravel 網站（MVC）｜架構與檔案樹・全端與內容網站｜軟體工程師學習地圖</title>
+<meta name="description" content="請求進入路由，由 Controller 呼叫 Model，再交給 View 顯示。控制器變肥時，把業務邏輯抽到 Action 或 Service。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bp-laravel-mvc.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Laravel 網站（MVC）｜架構與檔案樹・全端與內容網站｜軟體工程師學習地圖">
+<meta property="og:description" content="請求進入路由，由 Controller 呼叫 Model，再交給 View 顯示。控制器變肥時，把業務邏輯抽到 Action 或 Service。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bp-laravel-mvc.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"架構與檔案樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bps.html"},{"@type":"ListItem","position":4,"name":"Laravel 網站（MVC）"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#bp-laravel-mvc">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="bps.html">架構與檔案樹</a></li><li><span aria-current="page">Laravel 網站（MVC）</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry">
+  <div class="ehead"><div><h1 class="ph1">Laravel 網站（MVC）</h1><p class="muted">Model–View–Controller · 難度 <span class="dots" role="img" aria-label="難度 1／3"><i class="on"></i><i class=""></i><i class=""></i></span></p></div></div>
+  <p class="lead">請求進入路由，由 Controller 呼叫 Model，再交給 View 顯示。控制器變肥時，把業務邏輯抽到 Action 或 Service。</p>
+  <div class="two"><div class="card"><h3>適用</h3><p>CRUD 網站、電商、內容後台。</p></div><div class="card"><h3>避免</h3><p>前端互動非常多時，搭配 Inertia 或分離前端。</p></div></div>
+  <div class="sec"><h3>資料流</h3><ol class="flow"><li><span>routes</span></li><li><span>Middleware</span></li><li><span>FormRequest 驗證</span></li><li><span>Controller</span></li><li><span>Action／Service</span></li><li><span>Eloquent Model</span></li><li><span>Blade View</span></li></ol></div>
+  <div class="sec"><div class="row" style="justify-content:space-between"><h3>檔案樹</h3></div><div class="ftree" id="ftree"><div class="fl" style="--i:0"><em></em></div><div class="fl" style="--i:1"><em></em></div><div class="fl" style="--i:2"><em></em></div><div class="fl" style="--i:3"><span>Controllers/OrderController.php</span><em>每個方法只做一件事</em></div><div class="fl" style="--i:3"><span>Requests/StoreOrderRequest.php</span><em>驗證與授權</em></div><div class="fl" style="--i:3"><span>Resources/OrderResource.php</span><em>API 輸出格式</em></div><div class="fl" style="--i:2"><span>Actions/PlaceOrder.php</span><em>自己加的業務邏輯層</em></div><div class="fl" style="--i:2"><span>Models/Order.php</span><em></em></div><div class="fl" style="--i:2"><span>Policies/OrderPolicy.php</span><em>誰可以做什麼</em></div><div class="fl" style="--i:2"><span>Jobs/SendInvoice.php</span><em>背景工作</em></div><div class="fl" style="--i:2"><span>Events/OrderPlaced.php</span><em></em></div><div class="fl" style="--i:2"><span>Listeners/NotifyWarehouse.php</span><em></em></div><div class="fl" style="--i:2"><span>Providers/AppServiceProvider.php</span><em></em></div><div class="fl" style="--i:1"><span>bootstrap/app.php</span><em>中介層與例外設定</em></div><div class="fl" style="--i:1"><b>config/</b><em></em></div><div class="fl" style="--i:1"><em></em></div><div class="fl" style="--i:2"><b>migrations/</b><em></em></div><div class="fl" style="--i:2"><b>factories/</b><em></em></div><div class="fl" style="--i:2"><b>seeders/</b><em></em></div><div class="fl" style="--i:1"><span>resources/views/orders/index.blade.php</span><em></em></div><div class="fl" style="--i:1"><em></em></div><div class="fl" style="--i:2"><span>web.php</span><em></em></div><div class="fl" style="--i:2"><span>console.php</span><em>排程</em></div><div class="fl" style="--i:1"><em></em></div><div class="fl" style="--i:2"><span>Feature/PlaceOrderTest.php</span><em></em></div><div class="fl" style="--i:2"><b>Unit/</b><em></em></div><div class="fl" style="--i:1"><span>.env.example</span><em></em></div></div><p class="muted">名稱是範例，請換成自己的功能。</p></div>
+  <div class="sec"><h3>放檔案的規則</h3><ul><li>驗證寫在 FormRequest，不寫在 Controller。</li><li>寄信、開發票這類慢工作放進 Job。</li><li>同一段邏輯被兩個地方用到，就抽成 Action。</li></ul></div>
+  <div class="sec"><h3>延伸</h3><p>常搭配：<a href="../index.html#mind-sec-12-3.0">Laravel</a>、<a href="../index.html#mind-sec-17-3.0">Filament</a>、<a href="../index.html#mind-sec-20-2.3">Laravel Queue + Horizon</a></p><p>相關設計模式：<a href="pat-mvc.html">MVC</a>、<a href="pat-observer.html">觀察者</a>、<a href="pat-command.html">命令</a></p><p>參考：<a href="https://laravel.com/docs/structure" target="_blank" rel="noopener">Laravel 目錄結構 ↗</a></p></div>
+  <div class="pager"><a class="btn" href="bp-astro-content.html">← Astro 內容網站（Jamstack）</a><a class="btn" href="bp-django-apps.html">Django 專案（MTV） →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#bp-laravel-mvc">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

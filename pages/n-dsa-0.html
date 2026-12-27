@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>複雜度分析與數學基礎｜資料結構與演算法｜軟體工程師學習地圖</title>
+<meta name="description" content="用 Big-O 描述演算法隨輸入成長的時間與空間，並複習對數、級數與遞迴的基本數學。複雜度分析與數學基礎的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-dsa-0.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="複雜度分析與數學基礎｜資料結構與演算法｜軟體工程師學習地圖">
+<meta property="og:description" content="用 Big-O 描述演算法隨輸入成長的時間與空間，並複習對數、級數與遞迴的基本數學。複雜度分析與數學基礎的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-dsa-0.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"資料結構與演算法","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-dsa.html"},{"@type":"ListItem","position":5,"name":"複雜度分析與數學基礎"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-dsa-0">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-dsa.html">資料結構與演算法</a></li><li><span aria-current="page">複雜度分析與數學基礎</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-dsa.html">05 資料結構與演算法</a> · L0 先備知識</span></div>
+    <h1 class="ph1">複雜度分析與數學基礎</h1>
+    
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>用 Big-O 描述演算法隨輸入成長的時間與空間，並複習對數、級數與遞迴的基本數學。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>Big-O 記號</b><p>描述成長速度。</p><ul class="chips"><li>上界、下界、緊界</li><li>忽略常數與低次項</li><li>常見複雜度排序</li></ul><p><span class="muted">練習：</span>排序 10 個函數的成長速度</p></li><li class=""><b>分析迴圈</b><p>數一數執行次數。</p><ul class="chips"><li>巢狀迴圈</li><li>對數迴圈</li><li>調和級數</li></ul><p><span class="muted">練習：</span>分析 10 段程式碼</p></li><li class=""><b>分析遞迴</b><p>遞迴樹與主定理。</p><ul class="chips"><li>遞迴樹</li><li>主定理</li><li>遞迴深度與空間</li></ul><p><span class="muted">練習：</span>分析費氏數列遞迴與記憶化版本</p></li><li class=""><b>攤銷與實測</b><p>理論與實際。</p><ul class="chips"><li>攤銷分析</li><li>常數因子</li><li>實測與作圖</li></ul><p><span class="muted">練習：</span>實測三種演算法並畫圖</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能分析巢狀迴圈與遞迴的時間複雜度</li><li>能比較 O(1)、O(log n)、O(n)、O(n log n)、O(n²)、O(2ⁿ)</li><li>能區分最壞、平均與攤銷複雜度</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>Big-O、Big-Ω、Big-Θ</li><li>對數與等比級數</li><li>迴圈與遞迴分析</li><li>空間複雜度</li><li>攤銷分析概念</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-cs-1.html">電腦科學基礎・程式設計基礎</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>為 10 段程式碼標出時間複雜度並寫出理由</span></p><p class="ckl"> <span>實測 n = 10³ 到 10⁶ 時三種演算法的執行時間並畫圖</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>分析五段程式的複雜度，並用計時驗證成長倍率</span></p><p class="ckl"> <span>證明動態陣列倍增策略的攤銷成本為 O(1)</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://cses.fi/book/book.pdf" target="_blank" rel="noopener">CSES Handbook 第 2 章 ↗</a><a href="https://www.bigocheatsheet.com/" target="_blank" rel="noopener">Big-O Cheat Sheet ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>分析 for i=1..n: for j=i..n 的複雜度</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並提交實測圖表與分析。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-dsa-1.html">資料結構與演算法・線性資料結構</a></li><li><a href="n-perf-0.html">效能工程・效能分析與基準測試</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-cp-0.html">競技程式設計・競程環境與輸入輸出</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-dsa-1.html">資料結構與演算法・線性資料結構</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-db-3.html">資料庫工程・索引與查詢最佳化</a>、<a href="n-sd-2.html">系統設計與架構・可擴展系統基礎</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-ds-kit">資料結構實作套件</a>（Easy） · 本領域的代表作品</li><li><a href="projects.html#p-algo-viz">演算法視覺化平台</a>（Medium） · 本領域的代表作品</li><li><a href="projects.html#p-route-planner">路線規劃器</a>（Medium） · 本領域的代表作品</li></ul></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>延伸模組</h3><p><a href="dsa-complexity.html">時間與空間複雜度</a>（含 AlgoLab 互動視覺化）</p></div></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-dsa-0">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

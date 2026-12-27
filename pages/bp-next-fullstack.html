@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next.js 全端網站｜架構與檔案樹・全端與內容網站｜軟體工程師學習地圖</title>
+<meta name="description" content="app 只負責路由與組頁面，業務邏輯放在 features 與 server。讀取用伺服器元件，寫入用 Server Action。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bp-next-fullstack.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Next.js 全端網站｜架構與檔案樹・全端與內容網站｜軟體工程師學習地圖">
+<meta property="og:description" content="app 只負責路由與組頁面，業務邏輯放在 features 與 server。讀取用伺服器元件，寫入用 Server Action。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bp-next-fullstack.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"架構與檔案樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bps.html"},{"@type":"ListItem","position":4,"name":"Next.js 全端網站"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#bp-next-fullstack">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="bps.html">架構與檔案樹</a></li><li><span aria-current="page">Next.js 全端網站</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry">
+  <div class="ehead"><div><h1 class="ph1">Next.js 全端網站</h1><p class="muted">Next.js App Router · 難度 <span class="dots" role="img" aria-label="難度 2／3"><i class="on"></i><i class="on"></i><i class=""></i></span></p></div></div>
+  <p class="lead">app 只負責路由與組頁面，業務邏輯放在 features 與 server。讀取用伺服器元件，寫入用 Server Action。</p>
+  <div class="two"><div class="card"><h3>適用</h3><p>SaaS、電商、需要 SEO 又有登入的網站。</p></div><div class="card"><h3>避免</h3><p>後端要同時服務多個 App 時，另外拆 API 專案。</p></div></div>
+  <div class="sec"><h3>資料流</h3><ol class="flow"><li><span>瀏覽器</span></li><li><span>proxy.ts</span></li><li><span>伺服器元件／Server Action</span></li><li><span>server 服務層</span></li><li><span>ORM</span></li><li><span>PostgreSQL</span></li></ol></div>
+  <div class="sec"><div class="row" style="justify-content:space-between"><h3>檔案樹</h3></div><div class="ftree" id="ftree"><div class="fl" style="--i:0"><em></em></div><div class="fl" style="--i:1"><em></em></div><div class="fl" style="--i:2"><em></em></div><div class="fl" style="--i:3"><span>(marketing)/page.tsx</span><em>括號資料夾不會出現在網址</em></div><div class="fl" style="--i:3"><em></em></div><div class="fl" style="--i:4"><span>layout.tsx</span><em>登入後的共用版面</em></div><div class="fl" style="--i:4"><em></em></div><div class="fl" style="--i:5"><span>page.tsx</span><em></em></div><div class="fl" style="--i:5"><span>loading.tsx</span><em></em></div><div class="fl" style="--i:5"><span>error.tsx</span><em></em></div><div class="fl" style="--i:5"><span>_components/Chart.tsx</span><em>底線資料夾不會變成路由</em></div><div class="fl" style="--i:3"><span>api/webhooks/stripe/route.ts</span><em>只給外部服務呼叫</em></div><div class="fl" style="--i:3"><span>layout.tsx</span><em></em></div><div class="fl" style="--i:3"><span>globals.css</span><em></em></div><div class="fl" style="--i:2"><em></em></div><div class="fl" style="--i:3"><em></em></div><div class="fl" style="--i:4"><span>actions.ts</span><em>"use server"，先驗證權限與輸入</em></div><div class="fl" style="--i:4"><span>queries.ts</span><em></em></div><div class="fl" style="--i:4"><span>schema.ts</span><em>Zod</em></div><div class="fl" style="--i:4"><span>components/PlanPicker.tsx</span><em></em></div><div class="fl" style="--i:2"><em></em></div><div class="fl" style="--i:3"><span>db.ts</span><em>ORM 單例</em></div><div class="fl" style="--i:3"><span>auth.ts</span><em></em></div><div class="fl" style="--i:3"><span>services/billing.ts</span><em>不依賴 Next.js，方便測試</em></div><div class="fl" style="--i:2"><b>components/ui/</b><em></em></div><div class="fl" style="--i:2"><span>lib/utils.ts</span><em></em></div><div class="fl" style="--i:2"><span>proxy.ts</span><em>Next.js 16 起取代 middleware.ts</em></div><div class="fl" style="--i:1"><em></em></div><div class="fl" style="--i:2"><span>schema.prisma</span><em></em></div><div class="fl" style="--i:2"><b>migrations/</b><em></em></div><div class="fl" style="--i:1"><b>tests/</b><em></em></div><div class="fl" style="--i:1"><span>next.config.ts</span><em></em></div><div class="fl" style="--i:1"><span>.env.example</span><em></em></div></div><p class="muted">名稱是範例，請換成自己的功能。</p></div>
+  <div class="sec"><h3>放檔案的規則</h3><ul><li>page.tsx 只組合畫面，不直接寫資料庫查詢細節。</li><li>每個 Server Action 都要自己檢查權限，不能只靠 proxy.ts。</li><li>server 資料夾加上 server-only，避免被打包到瀏覽器。</li></ul></div>
+  <div class="sec"><h3>延伸</h3><p>常搭配：<a href="../index.html#mind-sec-5-1.0">Next.js</a>、<a href="../index.html#mind-sec-16-1.0">Prisma</a>、<a href="../index.html#mind-sec-16-1.1">Drizzle ORM</a>、<a href="../index.html#mind-ch-08.5">Zod</a>、<a href="../index.html#mind-ch-06.0">shadcn/ui</a>、<a href="../index.html#mind-ch-02.0">Tailwind CSS</a></p><p>相關設計模式：<a href="pat-render-modes.html">渲染模式選擇</a>、<a href="pat-layered.html">分層架構</a>、<a href="pat-optimistic.html">樂觀更新</a></p><p>參考：<a href="https://nextjs.org/docs/app/getting-started/project-structure" target="_blank" rel="noopener">Next.js 專案結構 ↗</a>、<a href="https://nextjs.org/docs/app/getting-started/proxy" target="_blank" rel="noopener">Next.js proxy ↗</a></p></div>
+  <div class="pager"><a class="btn" href="bp-nuxt-app.html">← Nuxt 全端網站</a><a class="btn" href="bp-astro-content.html">Astro 內容網站（Jamstack） →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#bp-next-fullstack">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

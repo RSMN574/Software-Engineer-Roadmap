@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資料庫工程師｜職涯路線・平台、維運與安全｜軟體工程師學習地圖</title>
+<meta name="description" content="設計資料模型、調校查詢、規劃備份與升級，讓資料不遺失也不拖慢服務。資料庫工程師的說明、重點與相關主題，收錄在軟體工程師學習地圖的職涯路線。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/career-dba.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="資料庫工程師｜職涯路線・平台、維運與安全｜軟體工程師學習地圖">
+<meta property="og:description" content="設計資料模型、調校查詢、規劃備份與升級，讓資料不遺失也不拖慢服務。資料庫工程師的說明、重點與相關主題，收錄在軟體工程師學習地圖的職涯路線。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/career-dba.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"職涯路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/careers.html"},{"@type":"ListItem","position":4,"name":"資料庫工程師"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#career-dba">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="careers.html">職涯路線</a></li><li><span aria-current="page">資料庫工程師</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><h1 class="ph1">資料庫工程師</h1><p class="muted">Database Engineer (PostgreSQL)</p><p class="lead">設計資料模型、調校查詢、規劃備份與升級，讓資料不遺失也不拖慢服務。</p>
+  
+  <div class="row" style="margin:12px 0"><a class="btn" href="../index.html#assess" style="text-decoration:none">測驗目前能力</a></div>
+  <p><b>現在可以開始：</b><a href="n-cs-0.html">電腦科學基礎・電腦操作與數學先備</a></p>
+  <section class="sec" style="border-top-color:var(--red)"><div class="row" style="justify-content:space-between"><h3 style="font-size:22px"><span style="color:var(--red)">1</span>　SQL 與資料建模</h3></div>
+    <p>多數效能問題，在設計資料表時就已經決定。</p>
+    <ol><li><a href="n-db-0.html">資料庫工程・資料與表格思維</a>  <span class="muted">約 8 小時</span></li><li><a href="n-db-1.html">資料庫工程・SQL 基礎</a>  <span class="muted">約 40 小時</span></li><li><a href="n-db-2.html">資料庫工程・資料庫設計與交易</a>  <span class="muted">約 50 小時</span></li></ol>
+    <p><b>階段作品：</b><a href="projects.html#p-mini-db">資料庫管理系統</a></p>
+    <p><b>完成後：</b>能設計正規化的資料表，並用約束擋下錯誤資料。<span class="muted">本階段節點約 98 小時。</span></p></section><section class="sec"><div class="row" style="justify-content:space-between"><h3 style="font-size:22px"><span style="color:var(--red)">2</span>　索引與查詢計畫</h3></div>
+    <p>先學會讀執行計畫，再談調參數。</p>
+    <ol><li><a href="n-db-3.html">資料庫工程・索引與查詢最佳化</a>  <span class="muted">約 50 小時</span></li><li><a href="n-dsa-2.html">資料結構與演算法・排序、搜尋、遞迴與樹</a>  <span class="muted">約 80 小時</span></li></ol>
+    <p><b>階段作品：</b><a href="projects.html#p-perf-lab">效能急診室</a></p>
+    <p><b>完成後：</b>能從 EXPLAIN 找出慢的原因並驗證改善。<span class="muted">本階段節點約 130 小時。</span></p></section><section class="sec"><div class="row" style="justify-content:space-between"><h3 style="font-size:22px"><span style="color:var(--red)">3</span>　交易與鎖</h3></div>
+    <p>並行時的錯誤最難重現，要懂隔離層級與鎖等待。</p>
+    <ol><li><a href="n-cs-2.html">電腦科學基礎・計算機組織與作業系統</a>  <span class="muted">約 60 小時</span></li><li><a href="n-be-2.html">後端開發・資料庫整合與認證授權</a>  <span class="muted">約 100 小時</span></li></ol>
+    <p><b>階段作品：</b><a href="projects.html#p-rest-api">REST API</a></p>
+    <p><b>完成後：</b>能重現並修正更新遺失與死結。<span class="muted">本階段節點約 160 小時。</span></p></section><section class="sec"><div class="row" style="justify-content:space-between"><h3 style="font-size:22px"><span style="color:var(--red)">4</span>　維運與復原</h3></div>
+    <p>沒有演練過還原的備份，不能算備份。</p>
+    <ol><li><a href="n-linux-2.html">Linux 與系統管理・系統管理</a>  <span class="muted">約 35 小時</span></li><li><a href="n-linux-3.html">Linux 與系統管理・伺服器維運與強化</a>  <span class="muted">約 40 小時</span></li><li><a href="n-rel-3.html">可靠性工程・災難復原：備份與還原</a>  <span class="muted">約 26 小時</span></li><li><a href="n-obs-1.html">可觀測性與監控・指標與 Prometheus</a>  <span class="muted">約 20 小時</span></li></ol>
+    <p><b>階段作品：</b><a href="projects.html#p-home-server">自架強化伺服器</a></p>
+    <p><b>完成後：</b>能做時間點還原，並記錄實際花費時間。<span class="muted">本階段節點約 121 小時。</span></p></section><section class="sec"><div class="row" style="justify-content:space-between"><h3 style="font-size:22px"><span style="color:var(--red)">5</span>　複寫與擴展</h3></div>
+    <p>單機調好之後，才考慮讀取副本、分區與分片。</p>
+    <ol><li><a href="n-db-4.html">資料庫工程・資料庫擴展與可靠性</a>  <span class="muted">約 80 小時</span></li><li><a href="n-rel-2.html">可靠性工程・高可用：冗餘與故障轉移</a>  <span class="muted">約 28 小時</span></li><li><a href="n-privacy-3.html">隱私與資料治理・存取控制與稽核</a>  <span class="muted">約 26 小時</span></li></ol>
+    <p><b>階段作品：</b><a href="projects.html#p-chaos-lab">容錯與災難演練</a></p>
+    <p><b>完成後：</b>能規劃故障轉移與低停機的結構變更。<span class="muted">本階段節點約 134 小時。</span></p></section>
+  <p class="muted">階段只列出主要節點。加上所有先修，整條路線共 45 個節點、約 1563 小時，設為我的路線後可看到完整順序與預計完成日。</p>
+  <p><b>建議通過的框架測驗：</b><a href="../index.html#fwq-prisma">Prisma</a>、<a href="../index.html#fwq-drizzle">Drizzle ORM</a>、<a href="../index.html#fwq-dbt">dbt</a>、<a href="../index.html#fwq-docker">Docker</a>。<span class="muted">依團隊實際使用的技術挑選即可。</span></p>
+  <p><b>可以搭配的證照：</b><a href="certs.html#cert-ipas-sec">iPAS 資訊安全工程師能力鑑定</a>、<a href="certs.html#cert-lfcs">Linux Foundation Certified System Administrator（LFCS）</a>、<a href="certs.html#cert-lpic1">LPIC-1</a>、<a href="certs.html#cert-isc2-cc">ISC2 Certified in Cybersecurity（CC）</a>、<a href="certs.html#cert-pcep">PCEP – Certified Entry-Level Python Programmer</a></p><div class="pager"><a class="btn" href="career-qa.html">← 測試與品質工程師</a><a class="btn" href="career-mlops.html">MLOps 工程師 →</a></div></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#career-dba">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

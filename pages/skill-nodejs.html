@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node.js｜技能路線・後端與 API｜軟體工程師學習地圖</title>
+<meta name="description" content="用 JavaScript 寫伺服器，擅長大量 I/O 的服務。Node.js的說明、重點與相關主題，收錄在軟體工程師學習地圖的技能路線。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skill-nodejs.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Node.js｜技能路線・後端與 API｜軟體工程師學習地圖">
+<meta property="og:description" content="用 JavaScript 寫伺服器，擅長大量 I/O 的服務。Node.js的說明、重點與相關主題，收錄在軟體工程師學習地圖的技能路線。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skill-nodejs.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"技能路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skills.html"},{"@type":"ListItem","position":4,"name":"Node.js"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#skill-nodejs">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="skills.html">技能路線</a></li><li><span aria-current="page">Node.js</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><h1 class="ph1">Node.js</h1><p class="lead">用 JavaScript 寫伺服器，擅長大量 I/O 的服務。</p>
+  
+  <p><b>先具備：</b><a href="n-fe-1.html">前端開發・HTML、CSS 與 JavaScript 基礎</a>、<a href="n-be-0.html">後端開發・伺服器與 HTTP 概念</a></p>
+  <section class="sec" style="border-top-color:var(--red)"><h3 style="font-size:22px"><span style="color:var(--red)">1</span>　執行環境</h3>
+    <ul><li>事件迴圈階段</li><li>模組系統</li><li>環境變數</li><li>套件管理</li></ul><p><b>練習：</b>用同步迴圈卡住伺服器並量測影響。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">2</span>　HTTP 服務</h3>
+    <ul><li>路由與中介層</li><li>驗證</li><li>集中錯誤處理</li><li>日誌</li></ul><p><b>練習：</b>做一個輸入錯誤會回 400 的 API。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">3</span>　資料與串流</h3>
+    <ul><li>連線池</li><li>交易</li><li>Stream 與背壓</li></ul><p><b>練習：</b>以固定記憶體匯出百萬筆 CSV。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">4</span>　正式環境</h3>
+    <ul><li>優雅關閉</li><li>工作執行緒</li><li>記憶體分析</li><li>相依稽核</li></ul><p><b>練習：</b>找出一個刻意製造的記憶體洩漏。</p>
+    </section>
+  <div class="note"><b>學會的標準：</b>能說明哪些程式會阻塞事件迴圈，以及如何移走。</div>
+  <div class="sec"><h3>延伸</h3><p>主要參考：<a href="https://nodejs.org/docs/latest/api/" target="_blank" rel="noopener">nodejs.org ↗</a></p><p>相關圖鑑：<a href="fws.html#fw-express">Express</a>、<a href="fws.html#fw-nestjs">NestJS</a>（<a href="../index.html#fwq-nestjs">測驗</a>）、<a href="fws.html#fw-fastify">Fastify</a>、<a href="fws.html#fw-hono">Hono</a>（<a href="../index.html#fwq-hono">測驗</a>）</p><p>同類技能：<a href="skill-spring-boot.html">Spring Boot</a>、<a href="skill-laravel.html">Laravel</a>、<a href="skill-aspnet.html">ASP.NET Core</a>、<a href="skill-graphql.html">GraphQL</a>、<a href="skill-django.html">Django</a>、<a href="skill-rails.html">Ruby on Rails</a>、<a href="skill-wordpress.html">WordPress</a></p></div>
+  <div class="pager"><a class="btn" href="skill-react-native.html">← React Native</a><a class="btn" href="skill-spring-boot.html">Spring Boot →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#skill-nodejs">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>
