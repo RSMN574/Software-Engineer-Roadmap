@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>嵌入式 C 與 RTOS｜技能路線・底層與 GPU｜軟體工程師學習地圖</title>
+<meta name="description" content="在微控制器上用 C 控制硬體，並用 Zephyr 等即時系統管理多個工作。嵌入式 C 與 RTOS的說明、重點與相關主題，收錄在軟體工程師學習地圖的技能路線。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skill-embedded-c.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="嵌入式 C 與 RTOS｜技能路線・底層與 GPU｜軟體工程師學習地圖">
+<meta property="og:description" content="在微控制器上用 C 控制硬體，並用 Zephyr 等即時系統管理多個工作。嵌入式 C 與 RTOS的說明、重點與相關主題，收錄在軟體工程師學習地圖的技能路線。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skill-embedded-c.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"技能路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skills.html"},{"@type":"ListItem","position":4,"name":"嵌入式 C 與 RTOS"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#skill-embedded-c">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="skills.html">技能路線</a></li><li><span aria-current="page">嵌入式 C 與 RTOS</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><img class="lg big " src="../images/logo/d-embeddedc.svg" alt="embedded-c 標誌" width="40" height="40" loading="lazy" decoding="async"></span><h1 class="ph1">嵌入式 C 與 RTOS</h1><p class="lead">在微控制器上用 C 控制硬體，並用 Zephyr 等即時系統管理多個工作。</p>
+  
+  <p><b>先具備：</b><a href="n-iot-1.html">嵌入式與 IoT・微控制器程式設計</a>、<a href="n-rtos-2.html">即時系統與核心・即時作業系統與中斷處理</a></p>
+  <section class="sec" style="border-top-color:var(--red)"><h3 style="font-size:22px"><span style="color:var(--red)">1</span>　暫存器與週邊</h3>
+    <ul><li>volatile</li><li>位元操作</li><li>GPIO</li><li>時脈與重設</li></ul><p><b>練習：</b>不用函式庫，直接寫暫存器讓 LED 閃爍。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">2</span>　中斷與 DMA</h3>
+    <ul><li>中斷優先權</li><li>環形緩衝區</li><li>DMA 傳輸</li><li>臨界區段</li></ul><p><b>練習：</b>用 UART 中斷接收資料，連續一小時不掉字。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">3</span>　RTOS 任務</h3>
+    <ul><li>任務與優先權</li><li>佇列與號誌</li><li>互斥鎖與優先權繼承</li><li>堆疊大小</li></ul><p><b>練習：</b>用 Zephyr 拆出感測、通訊與顯示三個執行緒。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">4</span>　裝置樹與設定</h3>
+    <ul><li>devicetree</li><li>Kconfig</li><li>west</li><li>板級支援</li></ul><p><b>練習：</b>同一份程式在兩塊不同的開發板上執行。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">5</span>　除錯與省電</h3>
+    <ul><li>SWD 與 GDB</li><li>HardFault 分析</li><li>睡眠模式</li><li>邏輯分析儀</li></ul><p><b>練習：</b>量測平均電流，並讓電池壽命達到自己訂的目標。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">6</span>　上線準備</h3>
+    <ul><li>看門狗</li><li>韌體更新與回復</li><li>單元測試</li><li>靜態分析</li></ul><p><b>練習：</b>做一次中途斷電的更新測試，裝置仍能開機。</p>
+    </section>
+  <div class="note"><b>學會的標準：</b>能從規格書寫出驅動程式，並用量測數據說明時序、堆疊與耗電都在預算內。</div>
+  <div class="sec"><h3>延伸</h3><p>主要參考：<a href="https://docs.zephyrproject.org/latest/develop/getting_started/index.html" target="_blank" rel="noopener">docs.zephyrproject.org ↗</a></p><p>相關圖鑑：<a href="lang-c.html">C</a>、</p><p>同類技能：<a href="skill-assembly.html">組合語言</a>、<a href="skill-verilog.html">Verilog 與 SystemVerilog</a>、<a href="skill-cuda.html">CUDA</a>、<a href="skill-vulkan.html">Vulkan</a>、<a href="skill-reversing.html">除錯與逆向工程</a>、<a href="skill-linux-driver.html">Linux 驅動程式與 eBPF</a>、<a href="skill-python-gpu.html">用 Python 寫 GPU 程式</a>、<a href="skill-shaders.html">著色器與 WebGPU</a></p></div>
+  <div class="pager"><a class="btn" href="skill-vulkan.html">← Vulkan</a><a class="btn" href="skill-reversing.html">除錯與逆向工程 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#skill-embedded-c">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

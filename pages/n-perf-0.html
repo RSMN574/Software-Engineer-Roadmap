@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>效能分析與基準測試｜效能工程｜軟體工程師學習地圖</title>
+<meta name="description" content="先量測再最佳化：用剖析工具找出真正的瓶頸，用可重現的基準測試證明改善。效能分析與基準測試的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-perf-0.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="效能分析與基準測試｜效能工程｜軟體工程師學習地圖">
+<meta property="og:description" content="先量測再最佳化：用剖析工具找出真正的瓶頸，用可重現的基準測試證明改善。效能分析與基準測試的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-perf-0.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"效能工程","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-perf.html"},{"@type":"ListItem","position":5,"name":"效能分析與基準測試"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-perf-0">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-perf.html">效能工程</a></li><li><span aria-current="page">效能分析與基準測試</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-perf.html">25 效能工程</a> · L0 先備知識</span></div>
+    <span class="pgart sm"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><path d="M20 62a42 42 0 1 1 80 0" class="no"></path><path d="M78 18a42 42 0 0 1 22 44" class="red"></path><polyline points="60 52 84 28" class="ln red"></polyline><circle cx="60" cy="52" r="6" class="hot"></circle></svg></span><h1 class="ph1">效能分析與基準測試</h1>
+    
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>先量測再最佳化：用剖析工具找出真正的瓶頸，用可重現的基準測試證明改善。</p></div>
+  <div class="dsec" id="dn-pic"><h3>相關圖解</h3><div class="pics row1"><a class="pcard" href="hws.html#hw-cool"><svg class="art " viewBox="-2 -2 204 124" aria-hidden="true"><rect x="34" y="14" width="4" height="72" rx="0" class="dim"></rect><rect x="42" y="14" width="4" height="72" rx="0" class="dim"></rect><rect x="50" y="14" width="4" height="72" rx="0" class="dim"></rect><rect x="58" y="14" width="4" height="72" rx="0" class="dim"></rect><rect x="66" y="14" width="4" height="72" rx="0" class="dim"></rect><rect x="74" y="14" width="4" height="72" rx="0" class="dim"></rect><rect x="82" y="14" width="4" height="72" rx="0" class="dim"></rect><rect x="90" y="14" width="4" height="72" rx="0" class="dim"></rect><rect x="98" y="14" width="4" height="72" rx="0" class="dim"></rect><rect x="106" y="14" width="4" height="72" rx="0" class="dim"></rect><rect x="114" y="14" width="4" height="72" rx="0" class="dim"></rect><path d="M50 86v14h60v-14M66 14v86M94 14v86" class="red"></path><rect x="54" y="98" width="56" height="12" rx="0" class="hot"></rect><circle cx="154" cy="52" r="34" class="bx"></circle><circle cx="154" cy="52" r="8" class="ink"></circle><path d="M154 44c-4 -16 12 -22 14 -12c0 8 -6 10 -10 14M161 56c16 4 14 20 4 18c-6 -4 -6 -10 -8 -14M147 56c-16 4 -20 -12 -10 -14c6 0 8 6 12 8" class="no"></path></svg><span>散熱系統</span></a><a class="pcard" href="term-frametime.html"><svg class="art " viewBox="-2 -2 344 144" aria-hidden="true"><path d="M34 8v104h300" class="ln"></path><rect x="42" y="82" width="12" height="30" rx="0" class="dim"></rect><rect x="60" y="82" width="12" height="30" rx="0" class="dim"></rect><rect x="78" y="82" width="12" height="30" rx="0" class="dim"></rect><rect x="96" y="82" width="12" height="30" rx="0" class="dim"></rect><rect x="114" y="82" width="12" height="30" rx="0" class="dim"></rect><rect x="132" y="82" width="12" height="30" rx="0" class="dim"></rect><rect x="150" y="82" width="12" height="30" rx="0" class="dim"></rect><rect x="168" y="82" width="12" height="30" rx="0" class="dim"></rect><rect x="186" y="82" width="12" height="30" rx="0" class="dim"></rect><rect x="204" y="82" width="12" height="30" rx="0" class="dim"></rect><rect x="222" y="82" width="12" height="30" rx="0" class="dim"></rect><rect x="240" y="82" width="12" height="30" rx="0" class="dim"></rect><rect x="258" y="82" width="12" height="30" rx="0" class="dim"></rect><rect x="276" y="82" width="12" height="30" rx="0" class="dim"></rect><rect x="294" y="82" width="12" height="30" rx="0" class="dim"></rect><rect x="312" y="82" width="12" height="30" rx="0" class="dim"></rect><rect x="150" y="26" width="12" height="86" rx="0" class="hot"></rect><rect x="258" y="44" width="12" height="68" rx="0" class="hot"></rect><text x="176" y="20.32" font-size="12" class="">這裡會感覺卡一下</text><text x="16" y="24.32" font-size="12" class="">毫秒</text><text x="180" y="134.32" font-size="12" class="">平均 FPS 高，也可能不順</text></svg><span>幀時間</span></a><a class="pcard" href="term-latency.html"><svg class="art " viewBox="-2 -2 344 154" aria-hidden="true"><path d="M20 26h300M20 46h300" class="ln"></path><rect x="40" y="30" width="20" height="12" rx="0" class="hot"></rect><polyline points="66 36 294 36" class="ln red"></polyline><path class="tip red" d="M300 36L291.8 39.7L291.8 32.3Z"></path><text x="170" y="16.32" font-size="12" class="">延遲：一台車從頭到尾花多久</text><path d="M20 82h300M20 126h300" class="ln"></path><rect x="26" y="88" width="20" height="12" rx="0" class="hot"></rect><rect x="60" y="88" width="20" height="12" rx="0" class="hot"></rect><rect x="94" y="88" width="20" height="12" rx="0" class="hot"></rect><rect x="128" y="88" width="20" height="12" rx="0" class="hot"></rect><rect x="162" y="88" width="20" height="12" rx="0" class="hot"></rect><rect x="196" y="88" width="20" height="12" rx="0" class="hot"></rect><rect x="230" y="88" width="20" height="12" rx="0" class="hot"></rect><rect x="264" y="88" width="20" height="12" rx="0" class="hot"></rect><rect x="298" y="88" width="20" height="12" rx="0" class="hot"></rect><rect x="26" y="108" width="20" height="12" rx="0" class="hot"></rect><rect x="60" y="108" width="20" height="12" rx="0" class="hot"></rect><rect x="94" y="108" width="20" height="12" rx="0" class="hot"></rect><rect x="128" y="108" width="20" height="12" rx="0" class="hot"></rect><rect x="162" y="108" width="20" height="12" rx="0" class="hot"></rect><rect x="196" y="108" width="20" height="12" rx="0" class="hot"></rect><rect x="230" y="108" width="20" height="12" rx="0" class="hot"></rect><rect x="264" y="108" width="20" height="12" rx="0" class="hot"></rect><rect x="298" y="108" width="20" height="12" rx="0" class="hot"></rect><text x="170" y="146.32" font-size="12" class="">吞吐量：一小時通過幾台車</text></svg><span>延遲</span></a><a class="pcard" href="term-amdahl.html"><svg class="art " viewBox="-2 -2 344 134" aria-hidden="true"><text x="30" y="28.32" font-size="12" class="">1 核</text><rect x="60" y="12" width="60" height="24" rx="0" class="hot"></rect><rect x="120" y="12" width="200" height="24" rx="0" class="dim"></rect><text x="30" y="64.32" font-size="12" class="">4 核</text><rect x="60" y="48" width="60" height="24" rx="0" class="hot"></rect><rect x="120" y="48" width="50" height="24" rx="0" class="dim"></rect><text x="30" y="100.32" font-size="12" class="">無限</text><rect x="60" y="84" width="60" height="24" rx="0" class="hot"></rect><text x="230" y="70.32" font-size="12" class="">可以平行的部分縮短</text><text x="226" y="100.32" font-size="12" class="">不能平行的部分還在</text><text x="90" y="28.32" font-size="12" class="on">序列</text><text x="220" y="28.32" font-size="12" class="">可平行</text></svg><span>阿姆達爾定律</span></a></div></div><div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>效能目標</b><p>先決定要多快，才知道何時該停。</p><ul class="chips"><li>使用者可感受的延遲</li><li>效能預算</li><li>何時不該最佳化</li></ul><p><span class="muted">練習：</span>為一個 API 訂出 p95 目標並說明理由</p></li><li class=""><b>剖析 Profiling</b><p>找出時間與記憶體花在哪裡。</p><ul class="chips"><li>CPU 與 wall time</li><li>取樣與插樁</li><li>火焰圖</li></ul><p><span class="muted">練習：</span>為自己的程式產生火焰圖並圈出熱點</p></li><li class=""><b>基準測試 Benchmark</b><p>在控制條件下重複量測。</p><ul class="chips"><li>暖機與重複次數</li><li>避免死碼消除</li><li>變異與離群值</li></ul><p><span class="muted">練習：</span>用同一台機器比較兩種排序，跑 30 次</p></li><li class=""><b>解讀數據</b><p>用百分位數與定律判斷值不值得改。</p><ul class="chips"><li>平均值的陷阱</li><li>p95 與 p99</li><li>Amdahl 定律</li></ul><p><span class="muted">練習：</span>用 100 筆延遲資料算出平均與 p99</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能用剖析工具指出最耗時的三個函式</li><li>能寫出可重現、有統計意義的基準測試</li><li>能用 Amdahl 定律估計改善上限</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>量測、假設、修改、再量測</li><li>取樣式與插樁式剖析</li><li>火焰圖</li><li>微基準與巨集基準</li><li>平均、p50、p95、p99</li><li>Amdahl 定律</li><li>量測誤差與暖機</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-cs-2.html">電腦科學基礎・計算機組織與作業系統</a> </li><li><a href="n-dsa-0.html">資料結構與演算法・複雜度分析與數學基礎</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>剖析自己的一個專案，把最慢的操作加速兩倍以上並附前後數據</span></p><p class="ckl"> <span>為一個函式庫寫基準測試，放進 CI 偵測退化</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>用 cProfile 找出一支 Python 腳本最耗時的函式</span></p><p class="ckl"> <span>用 hyperfine 比較兩種指令的執行時間並附標準差</span></p><p class="ckl"> <span>某步驟佔 40% 時間，無限加速後整體最多快幾倍？寫出算式</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://www.brendangregg.com/flamegraphs.html" target="_blank" rel="noopener">Brendan Gregg：火焰圖 ↗</a><a href="https://docs.python.org/3/library/profile.html" target="_blank" rel="noopener">Python 剖析器文件 ↗</a><a href="https://developer.chrome.com/docs/devtools/performance" target="_blank" rel="noopener">Chrome DevTools Performance ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>解釋火焰圖的寬度與高度各代表什麼</li><li>說出三個會讓基準測試失真的因素</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並交出一份含剖析圖與前後數據的最佳化報告。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-perf-1.html">效能工程・CPU 效能：快取與分支預測</a></li><li><a href="n-gpu-3.html">GPU 開發與 CUDA・CUDA 效能調校與函式庫</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-qa-3.html">軟體測試與 QA・品質工程</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-perf-1.html">效能工程・CPU 效能：快取與分支預測</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-fe-3.html">前端開發・Next.js 全端、效能與無障礙</a>、<a href="n-linux-4.html">Linux 與系統管理・核心與效能工程</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-perf-lab">效能急診室</a>（Hard） · 本領域的代表作品</li><li><a href="projects.html#p-simd-image">用 SIMD 加速影像處理</a>（Advanced） · 本領域的代表作品</li></ul></div>
+  
+  
+  <div class="dsec"><h3>實例拆解</h3><p><a href="arch-flipkart.html">Flipkart</a></p></div>
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-36.html">三十六、SEO / 效能 / 無障礙 / 國際化</a>、<a href="stack-ch-28.html">二十八、可觀測性 / 監控 / 分析</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-perf-0">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

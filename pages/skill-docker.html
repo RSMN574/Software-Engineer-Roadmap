@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker｜技能路線・雲端與維運｜軟體工程師學習地圖</title>
+<meta name="description" content="把程式與環境包在一起，讓每台機器跑出相同結果。Docker的說明、重點與相關主題，收錄在軟體工程師學習地圖的技能路線。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skill-docker.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Docker｜技能路線・雲端與維運｜軟體工程師學習地圖">
+<meta property="og:description" content="把程式與環境包在一起，讓每台機器跑出相同結果。Docker的說明、重點與相關主題，收錄在軟體工程師學習地圖的技能路線。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skill-docker.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"技能路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skills.html"},{"@type":"ListItem","position":4,"name":"Docker"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#skill-docker">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="skills.html">技能路線</a></li><li><span aria-current="page">Docker</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><img class="lg big " src="../images/logo/l-docker.svg" alt="Docker 標誌" width="40" height="40" loading="lazy" decoding="async"></span><h1 class="ph1">Docker</h1><p class="lead">把程式與環境包在一起，讓每台機器跑出相同結果。</p>
+  
+  <p><b>先具備：</b><a href="n-linux-1.html">Linux 與系統管理・Shell 與檔案權限</a></p>
+  <section class="sec" style="border-top-color:var(--red)"><h3 style="font-size:22px"><span style="color:var(--red)">1</span>　映像與容器</h3>
+    <ul><li>映像層</li><li>容器生命週期</li><li>連接埠</li><li>資料卷</li></ul><p><b>練習：</b>啟動資料庫，刪除容器後資料還在。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">2</span>　Dockerfile</h3>
+    <ul><li>快取順序</li><li>多階段建置</li><li>非 root 使用者</li><li>.dockerignore</li></ul><p><b>練習：</b>把映像縮小到原本的三分之一以下。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">3</span>　多容器</h3>
+    <ul><li>Compose</li><li>網路與名稱解析</li><li>健康檢查</li></ul><p><b>練習：</b>一個指令啟動前端、後端與資料庫。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">4</span>　安全與發布</h3>
+    <ul><li>固定摘要</li><li>弱點掃描</li><li>建置機密</li><li>多架構</li></ul><p><b>練習：</b>確認映像歷史裡沒有任何機密。</p>
+    </section>
+  <div class="note"><b>學會的標準：</b>能說明容器與虛擬機的差別，以及容器為何會立刻結束。</div>
+  <div class="sec"><h3>延伸</h3><p>主要參考：<a href="https://docs.docker.com/" target="_blank" rel="noopener">docs.docker.com ↗</a></p><p>相關圖鑑：<a href="fws.html#fw-docker">Docker</a>（<a href="../index.html#fwq-docker">測驗</a>）、<a href="fws.html#fw-kubernetes">Kubernetes</a>（<a href="../index.html#fwq-kubernetes">測驗</a>）</p><p>同類技能：<a href="skill-kubernetes.html">Kubernetes</a>、<a href="skill-terraform.html">Terraform</a>、<a href="skill-aws.html">AWS</a>、<a href="skill-cloudflare.html">Cloudflare</a>、<a href="skill-linux.html">Linux</a>、<a href="skill-git.html">Git 與 GitHub</a></p></div>
+  <div class="pager"><a class="btn" href="skill-elasticsearch.html">← Elasticsearch</a><a class="btn" href="skill-kubernetes.html">Kubernetes →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#skill-docker">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

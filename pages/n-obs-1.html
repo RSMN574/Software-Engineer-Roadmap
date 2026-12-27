@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>指標與 Prometheus｜可觀測性與監控｜軟體工程師學習地圖</title>
+<meta name="description" content="用數字描述系統健康：計數器、量規與直方圖、標籤基數、PromQL，以及該量哪些東西。指標與 Prometheus的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-obs-1.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="指標與 Prometheus｜可觀測性與監控｜軟體工程師學習地圖">
+<meta property="og:description" content="用數字描述系統健康：計數器、量規與直方圖、標籤基數、PromQL，以及該量哪些東西。指標與 Prometheus的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-obs-1.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"可觀測性與監控","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-obs.html"},{"@type":"ListItem","position":5,"name":"指標與 Prometheus"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-obs-1">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-obs.html">可觀測性與監控</a></li><li><span aria-current="page">指標與 Prometheus</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-obs.html">26 可觀測性與監控</a> · L1 基礎</span></div>
+    <span class="pgart sm"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="10" y="8" width="100" height="64" rx="3" class="bx"></rect><path d="M18 50h16l8 -24l12 36l10 -22l6 10h32" class="red"></path><polyline points="10 20 10 20" class="ln "></polyline></svg></span><h1 class="ph1">指標與 Prometheus</h1>
+    
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>用數字描述系統健康：計數器、量規與直方圖、標籤基數、PromQL，以及該量哪些東西。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>指標類型</b><p>不同資料用不同型別。</p><ul class="chips"><li>counter 只增</li><li>gauge 可增減</li><li>histogram 看分布</li></ul><p><span class="muted">練習：</span>為佇列長度、請求數、延遲各選一種</p></li><li class=""><b>標籤與基數</b><p>標籤組合數決定成本。</p><ul class="chips"><li>每組標籤一條時序</li><li>不可放 user_id</li><li>用路由樣板</li></ul><p><span class="muted">練習：</span>算出 10 路由 × 5 狀態 × 20 台的時序數</p></li><li class=""><b>PromQL</b><p>查詢與彙總時序資料。</p><ul class="chips"><li>rate 與 increase</li><li>sum by</li><li>histogram_quantile</li></ul><p><span class="muted">練習：</span>寫出全站錯誤率查詢</p></li><li class=""><b>該量什麼</b><p>從使用者感受出發。</p><ul class="chips"><li>延遲、流量、錯誤、飽和度</li><li>RED</li><li>USE</li></ul><p><span class="muted">練習：</span>為登入服務列出五個指標</p></li><li class=""><b>匯出與抓取</b><p>讓 Prometheus 拿得到資料。</p><ul class="chips"><li>/metrics 端點</li><li>exporter</li><li>服務探索</li></ul><p><span class="muted">練習：</span>讓 Prometheus 抓取 PostgreSQL exporter</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能為服務加上 RED 三類指標</li><li>能依情境選擇 counter、gauge、histogram</li><li>能寫出計算錯誤率與 p95 的 PromQL</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>時序資料與標籤</li><li>Counter、Gauge、Histogram、Summary</li><li>拉取與推送模型</li><li>PromQL：rate、sum by、histogram_quantile</li><li>標籤基數</li><li>RED 與四個黃金訊號</li><li>記錄規則</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-obs-0.html">可觀測性與監控・日誌：結構化日誌與等級</a> </li><li><a href="n-devops-1.html">DevOps 與 CI/CD・Docker 容器化</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>用 Docker Compose 架起 Prometheus，抓取自己的服務與 node_exporter</span></p><p class="ckl"> <span>寫出服務的請求率、錯誤率、p95 三條查詢</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>為 HTTP 處理函式加上 histogram，並選擇合理的分桶</span></p><p class="ckl"> <span>寫 PromQL：過去 5 分鐘每個路由的 5xx 比例</span></p><p class="ckl"> <span>找出一個基數過高的標籤並改掉</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://prometheus.io/docs/introduction/overview/" target="_blank" rel="noopener">Prometheus 文件 ↗</a><a href="https://prometheus.io/docs/practices/naming/" target="_blank" rel="noopener">Prometheus 指標命名 ↗</a><a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener">Google SRE：監控分散式系統 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明為什麼 counter 要搭配 rate 使用</li><li>說明為什麼不能平均各台機器的 p95</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並讓服務的三項 RED 指標出現在 Prometheus。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-obs-2.html">可觀測性與監控・分散式追蹤與 OpenTelemetry</a></li><li><a href="n-rel-4.html">可靠性工程・可靠性指標：SLI、SLO 與錯誤預算</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-devops-4.html">DevOps 與 CI/CD・SRE 與平台工程</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-obs-2.html">可觀測性與監控・分散式追蹤與 OpenTelemetry</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-be-3.html">後端開發・可擴展後端</a>、<a href="n-db-3.html">資料庫工程・索引與查詢最佳化</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-obs-stack">可觀測性平台</a>（Hard） · 建議先完成本節點</li></ul></div>
+  
+  
+  
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-28.html">二十八、可觀測性 / 監控 / 分析</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-obs-1">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

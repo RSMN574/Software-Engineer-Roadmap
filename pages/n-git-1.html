@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git 基本操作｜Git 與版本控制｜軟體工程師學習地圖</title>
+<meta name="description" content="提交、查看歷史、比較差異、分支與合併，以及安全地復原錯誤。Git 基本操作的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-git-1.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Git 基本操作｜Git 與版本控制｜軟體工程師學習地圖">
+<meta property="og:description" content="提交、查看歷史、比較差異、分支與合併，以及安全地復原錯誤。Git 基本操作的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-git-1.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"Git 與版本控制","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-git.html"},{"@type":"ListItem","position":5,"name":"Git 基本操作"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-git-1">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-git.html">Git 與版本控制</a></li><li><span aria-current="page">Git 基本操作</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-git.html">08 Git 與版本控制</a> · L1 基礎</span></div>
+    <span class="pgart sm"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><polyline points="16 56 104 56" class="ln "></polyline><path d="M34 56c16 0 12 -32 28 -32h12c14 0 12 32 24 32" class="red"></path><circle cx="34" cy="56" r="7" class="ink"></circle><circle cx="68" cy="24" r="7" class="hot"></circle><circle cx="98" cy="56" r="7" class="ink"></circle><circle cx="66" cy="56" r="6" class="bx"></circle></svg></span><h1 class="ph1">Git 基本操作</h1>
+    
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>提交、查看歷史、比較差異、分支與合併，以及安全地復原錯誤。</p></div>
+  <div class="dsec" id="dn-pic"><h3>相關圖解</h3><div class="pics row1"><a class="pcard" href="sec-supply-chain.html"><svg class="art " viewBox="-2 -2 432 124" aria-hidden="true"><path class="ln" d="M109.0 37.4L152.2 46.7"></path><path class="tip" d="M158.06713714386012 47.96381432209648L149.3 49.8L150.8 42.6Z"></path><path class="ln" d="M109.0 82.6L152.2 73.3"></path><path class="tip" d="M158.06713714386012 72.03618567790352L150.8 77.4L149.3 70.2Z"></path><path class="ln" d="M267.0 48.6L310.2 39.3"></path><path class="tip" d="M316.0671371438601 38.03618567790352L308.8 43.4L307.3 36.2Z"></path><path class="ln" d="M372.0 49.0L372.0 62.0"></path><path class="tip" d="M372 68L368.3 59.8L375.7 59.8Z"></path><rect x="4" y="4" width="104" height="44" rx="0" class="bx"></rect><text x="56" y="31.04" font-size="14" class="">原始碼</text><rect x="4" y="72" width="104" height="44" rx="0" class="bx"></rect><text x="56" y="91.04" font-size="14" class="">相依套件</text><text x="56" y="107.04" font-size="12" class="">鎖定版本</text><rect x="162" y="38" width="104" height="44" rx="0" class="hot"></rect><text x="214" y="65.04" font-size="14" class="on">建置環境</text><rect x="320" y="4" width="104" height="44" rx="0" class="bx"></rect><text x="372" y="31.04" font-size="14" class="">簽章與 SBOM</text><rect x="320" y="72" width="104" height="44" rx="0" class="bx"></rect><text x="372" y="99.04" font-size="14" class="">部署前驗證</text></svg><span>軟體供應鏈安全</span></a></div></div><div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>提交</b><p>記錄有意義的變更。</p><ul class="chips"><li>add 與 commit</li><li>好的提交訊息</li><li>小步提交</li></ul><p><span class="muted">練習：</span>完成 10 個清楚的提交</p></li><li class=""><b>查看歷史</b><p>了解發生了什麼。</p><ul class="chips"><li>log 與 diff</li><li>show</li><li>blame</li></ul><p><span class="muted">練習：</span>找出某行程式碼是誰在何時修改</p></li><li class=""><b>分支與合併</b><p>平行開發。</p><ul class="chips"><li>branch 與 switch</li><li>merge</li><li>衝突解決</li></ul><p><span class="muted">練習：</span>製造並解決一次合併衝突</p></li><li class=""><b>復原</b><p>安全地回到過去。</p><ul class="chips"><li>restore</li><li>reset</li><li>revert</li></ul><p><span class="muted">練習：</span>練習三種復原並說明差異</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能寫出有意義的 commit 訊息</li><li>能建立分支並合併、解決簡單衝突</li><li>能選擇 restore、reset、revert 復原</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>init、add、commit</li><li>status、log、diff</li><li>.gitignore</li><li>branch、switch、merge</li><li>合併衝突</li><li>restore、reset、revert</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-git-0.html">Git 與版本控制・版本控制概念</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>Learn Git Branching 完成主要關卡</span></p><p class="ckl"> <span>在個人專案以分支開發三個功能並合併</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>製造並解決一次合併衝突</span></p><p class="ckl"> <span>用 git commit --amend 修正最後一次提交訊息</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://learngitbranching.js.org/" target="_blank" rel="noopener">Learn Git Branching ↗</a><a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener">Pro Git ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明 reset --hard 與 revert 的差別與風險</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並在公開倉庫保有 20 個以上清楚的提交。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-git-2.html">Git 與版本控制・GitHub 協作</a></li><li><a href="n-devops-0.html">DevOps 與 CI/CD・DevOps 文化與概念</a></li><li><a href="n-se-1.html">軟體工程實務・程式碼品質與 Code Review</a></li><li><a href="n-devrel-1.html">技術寫作與 DevRel・技術寫作</a></li><li><a href="n-supply-0.html">軟體供應鏈・相依管理：npm、Pub、Maven</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-se-1.html">軟體工程實務・程式碼品質與 Code Review</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-git-2.html">Git 與版本控制・GitHub 協作</a></p>
+    <p><b>Cross-domain 跨領域應用：</b>—</p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-personal-site">個人網站</a>（Easy） · 建議先完成本節點</li></ul></div>
+  <div class="dsec"><h3>相關證照與檢定</h3><p><a href="certs.html#cert-gh-foundations">GitHub Foundations</a></p></div>
+  
+  
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-24.html">二十四、版本控制與程式碼託管</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-git-1">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

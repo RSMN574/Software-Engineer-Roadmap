@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kotlin Multiplatform｜架構與檔案樹・跨平台與桌面｜軟體工程師學習地圖</title>
+<meta name="description" content="2026 年的新預設結構：shared 是純函式庫，每個平台各有一個應用模組。介面可以共用，也可以各自用原生。Kotlin Multiplatform的說明、重點與相關主題，收錄在軟體工程師學習地圖的架構與檔案樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bp-kmp.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Kotlin Multiplatform｜架構與檔案樹・跨平台與桌面｜軟體工程師學習地圖">
+<meta property="og:description" content="2026 年的新預設結構：shared 是純函式庫，每個平台各有一個應用模組。介面可以共用，也可以各自用原生。Kotlin Multiplatform的說明、重點與相關主題，收錄在軟體工程師學習地圖的架構與檔案樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bp-kmp.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"架構與檔案樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bps.html"},{"@type":"ListItem","position":4,"name":"Kotlin Multiplatform"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#bp-kmp">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="bps.html">架構與檔案樹</a></li><li><span aria-current="page">Kotlin Multiplatform</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry">
+  <div class="ehead"><div><h1 class="ph1">Kotlin Multiplatform</h1><p class="muted">KMP shared module · 難度 <span class="dots" role="img" aria-label="難度 3／3"><i class="on"></i><i class="on"></i><i class="on"></i></span></p></div><span class="pgart fx"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="46" y="6" width="28" height="16" rx="0" class="hot"></rect><rect x="10" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="46" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="82" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="30" y="62" width="60" height="12" rx="0" class="dim"></rect><path d="M60 22v12M60 28h-36v6M60 28h36v6M24 50v18h6M96 50v18h-6M60 50v12" class="ln"></path></svg></span></div>
+  <p class="lead">2026 年的新預設結構：shared 是純函式庫，每個平台各有一個應用模組。介面可以共用，也可以各自用原生。</p>
+  <div class="two"><div class="card"><h3>適用</h3><p>Android 團隊要共用邏輯到 iOS，又想保留原生體驗。</p></div><div class="card"><h3>避免</h3><p>團隊沒有 Kotlin 經驗。</p></div></div>
+  <div class="sec"><h3>資料流</h3><ol class="flow"><li><span>androidApp／iosApp</span></li><li><span>shared（ViewModel、Repository）</span></li><li><span>expect／actual 平台差異</span></li><li><span>Ktor／SQLDelight</span></li></ol></div>
+  <div class="sec"><div class="row" style="justify-content:space-between"><h3>檔案樹</h3></div><div class="ftree" id="ftree"><div class="fl" style="--i:0"><em></em></div><div class="fl" style="--i:1"><em></em></div><div class="fl" style="--i:2"><em></em></div><div class="fl" style="--i:3"><em></em></div><div class="fl" style="--i:4"><em></em></div><div class="fl" style="--i:5"><span>NoteRepository.kt</span><em></em></div><div class="fl" style="--i:5"><span>NoteApi.kt</span><em>Ktor</em></div><div class="fl" style="--i:4"><span>domain/Note.kt</span><em></em></div><div class="fl" style="--i:4"><b>ui/</b><em>使用 Compose Multiplatform 時才有</em></div><div class="fl" style="--i:4"><span>Platform.kt</span><em>expect 宣告</em></div><div class="fl" style="--i:3"><span>androidMain/kotlin/Platform.android.kt</span><em>actual</em></div><div class="fl" style="--i:3"><span>iosMain/kotlin/Platform.ios.kt</span><em></em></div><div class="fl" style="--i:3"><b>commonTest/kotlin/</b><em></em></div><div class="fl" style="--i:2"><span>build.gradle.kts</span><em></em></div><div class="fl" style="--i:1"><em></em></div><div class="fl" style="--i:2"><span>src/main/kotlin/MainActivity.kt</span><em></em></div><div class="fl" style="--i:1"><em></em></div><div class="fl" style="--i:2"><span>iosApp.xcodeproj</span><em></em></div><div class="fl" style="--i:2"><span>iosApp/ContentView.swift</span><em></em></div><div class="fl" style="--i:1"><b>desktopApp/</b><em>選用</em></div><div class="fl" style="--i:1"><b>webApp/</b><em>選用</em></div><div class="fl" style="--i:1"><span>gradle/libs.versions.toml</span><em></em></div><div class="fl" style="--i:1"><span>settings.gradle.kts</span><em></em></div></div><p class="muted">名稱是範例，請換成自己的功能。</p></div>
+  <div class="sec"><h3>放檔案的規則</h3><ul><li>iOS 用原生 SwiftUI 時，把 shared 拆成 sharedLogic 與 sharedUI。</li><li>平台差異優先用介面注入，少用 expect／actual。</li><li>有後端時，新增 server 與 core 模組共用模型與驗證。</li></ul></div>
+  <div class="sec"><h3>延伸</h3><p>常搭配：<a href="../index.html#mind-sec-10-1.3">Kotlin Multiplatform（KMP）</a>、<a href="../index.html#mind-sec-12-4.3">Ktor</a>、<a href="../index.html#mind-x-jetpack.2.0">Room</a>、<a href="../index.html#mind-x-android.8">Koin</a></p><p>相關設計模式：<a href="pat-adapter.html">轉接器</a>、<a href="pat-repository.html">儲存庫</a>、<a href="pat-mvvm.html">MVVM</a></p><p>參考：<a href="https://blog.jetbrains.com/kotlin/2026/05/new-kmp-default-structure/" target="_blank" rel="noopener">JetBrains：KMP 新預設結構 ↗</a></p></div>
+  <div class="pager"><a class="btn" href="bp-expo-feature.html">← React Native 加 Expo Router</a><a class="btn" href="bp-tauri-desktop.html">Tauri 桌面 App →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#bp-kmp">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安全程式設計｜資安｜軟體工程師學習地圖</title>
+<meta name="description" content="把安全當作程式碼品質的一部分：預設拒絕、最小權限、失敗時安全、深度防禦、不信任輸入，並讓安全檢查自動化。安全程式設計的說明、重點與相關主題，收錄在軟體工程師學習地圖的資安。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/sec-secure-coding.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="安全程式設計｜資安｜軟體工程師學習地圖">
+<meta property="og:description" content="把安全當作程式碼品質的一部分：預設拒絕、最小權限、失敗時安全、深度防禦、不信任輸入，並讓安全檢查自動化。安全程式設計的說明、重點與相關主題，收錄在軟體工程師學習地圖的資安。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/sec-secure-coding.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"練習","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g2"},{"@type":"ListItem","position":3,"name":"資安","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/security.html"},{"@type":"ListItem","position":4,"name":"安全程式設計"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#sec-secure-coding">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g2">練習</a></li><li><a href="security.html">資安</a></li><li><span aria-current="page">安全程式設計</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><h1 class="ph1">安全程式設計</h1><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><path d="M60 6l30 10v20c0 18 -14 30 -30 38c-16 -8 -30 -20 -30 -38v-20z" class="bx"></path><path d="M46 40l10 10l20 -22" class="red"></path></svg></span><p class="muted">資安模組</p>
+  <div class="note"><b>實作範圍：</b>只在自己擁有的系統、本機虛擬機、合法靶場（如 OWASP Juice Shop、DVWA、PortSwigger Academy、picoCTF）或取得書面授權的範圍內練習。未經授權存取他人系統違反刑法妨害電腦使用罪章。</div>
+  <div style="display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:24px" class="dsa">
+  <nav aria-label="主題"><ol style="list-style:none;padding:0;margin:0"><li><a href="sec-web.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">01</b><span>Web 安全</span></a></li><li><a href="sec-network.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">02</b><span>網路安全</span></a></li><li><a href="sec-appsec.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">03</b><span>應用程式安全</span></a></li><li><a href="sec-os.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">04</b><span>作業系統安全</span></a></li><li><a href="sec-crypto.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">05</b><span>密碼學</span></a></li><li><a href="sec-vuln.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">06</b><span>弱點分析</span></a></li><li><a href="sec-forensics.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">07</b><span>數位鑑識</span></a></li><li><a href="sec-secure-coding.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;background:var(--ink);color:var(--bg)"><b style="width:26px">08</b><span>安全程式設計</span></a></li><li><a href="sec-pentest.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">09</b><span>滲透測試（授權範圍）</span></a></li><li><a href="sec-threat-model.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">10</b><span>威脅建模</span></a></li><li><a href="sec-ir.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">11</b><span>事件應變</span></a></li><li><a href="sec-identity.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">12</b><span>身分與認證安全</span></a></li><li><a href="sec-cloud-sec.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">13</b><span>雲端安全</span></a></li><li><a href="sec-supply-chain.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">14</b><span>軟體供應鏈安全</span></a></li><li><a href="sec-ai-sec.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">15</b><span>AI 與 LLM 應用安全</span></a></li></ol></nav>
+  <article>
+    <div class="row" style="justify-content:space-between"><h2 style="font-size:30px">安全程式設計</h2></div>
+    <p class="muted">對應節點：<a href="n-sec-2.html">資訊安全・安全開發與應用密碼學</a>、<a href="n-se-1.html">軟體工程實務・程式碼品質與 Code Review</a></p>
+    <figure class="fig"><svg class="art " viewBox="-2 -2 432 124" role="img" aria-label="安全程式設計圖解：寫程式、靜態掃描、審查、測試、發布"><path class="ln" d="M109.0 17.0L152.0 17.0"></path><path class="tip" d="M158 17L149.8 20.7L149.8 13.3Z"></path><path class="ln" d="M267.0 26.0L310.0 26.0"></path><path class="tip" d="M316 26L307.8 29.7L307.8 22.3Z"></path><path class="ln" d="M372.0 49.0L372.0 62.0"></path><path class="tip" d="M372 68L368.3 59.8L375.7 59.8Z"></path><path class="ln" d="M319.0 94.0L276.0 94.0"></path><path class="tip" d="M270 94L278.2 90.3L278.2 97.7Z"></path><path class="ln da" d="M161.0 39.0L118.0 39.0"></path><path class="tip" d="M112 39L120.2 35.3L120.2 42.7Z"></path><rect x="4" y="4" width="104" height="44" rx="0" class="bx"></rect><text x="56" y="31.04" font-size="14" class="">寫程式</text><rect x="162" y="4" width="104" height="44" rx="0" class="hot"></rect><text x="214" y="31.04" font-size="14" class="on">靜態掃描</text><rect x="320" y="4" width="104" height="44" rx="0" class="bx"></rect><text x="372" y="31.04" font-size="14" class="">審查</text><rect x="320" y="72" width="104" height="44" rx="0" class="bx"></rect><text x="372" y="99.04" font-size="14" class="">測試</text><rect x="162" y="72" width="104" height="44" rx="22" class="bx"></rect><text x="214" y="99.04" font-size="14" class="">發布</text><text x="136.5" y="54.32" font-size="12" class="lb">有問題</text></svg><figcaption>安全程式設計示意圖。本站繪製</figcaption></figure><div class="dsec"><h3>安全原理</h3><p>把安全當作程式碼品質的一部分：預設拒絕、最小權限、失敗時安全、深度防禦、不信任輸入，並讓安全檢查自動化。</p></div>
+    <div class="dsec"><h3>漏洞成因</h3><p>錯誤訊息洩漏內部細節、例外時預設放行、在日誌中記錄密碼或權杖、比較權杖時使用一般字串比較、路徑拼接造成路徑穿越。</p></div>
+    <div class="dsec"><h3>風險評估</h3><p>單一疏忽可能讓攻擊者取得堆疊追蹤、檔案系統內容或憑證。</p></div>
+    <div class="dsec"><h3>防禦方法</h3><ul><li>驗證失敗時預設拒絕</li><li>對外錯誤訊息通用化，細節只寫入內部日誌</li><li>日誌遮蔽敏感欄位</li><li>權杖比較使用常數時間函式</li><li>檔案路徑先正規化並限制在允許目錄內</li></ul></div>
+    <div class="dsec"><h3>安全程式碼</h3><div class="grid2"><div><p class="muted">不安全寫法</p><div class="cb"><pre class="code bad"><code>// 不安全：路徑穿越 + 洩漏錯誤
+app.get("/files", (req, res) =&gt; {
+  try { res.sendFile("/srv/uploads/" + req.query.name); }
+  catch (e) { res.status(500).send(e.stack); }
+});</code></pre></div></div><div><p class="muted">安全寫法</p><div class="cb"><pre class="code "><code>import path from "node:path";
+import { timingSafeEqual } from "node:crypto";
+const ROOT = "/srv/uploads";
+app.get("/files", (req, res) =&gt; {
+  const name = String(req.query.name ?? "");
+  const full = path.resolve(ROOT, name);
+  if (!full.startsWith(ROOT + path.sep)) return res.status(400).json({ error: "bad_path" });
+  res.sendFile(full, err =&gt; {
+    if (err) { logger.warn({ err: err.code }, "file not served"); res.status(404).end(); }
+  });
+});
+const safeEqual = (a, b) =&gt; a.length === b.length &amp;&amp; timingSafeEqual(Buffer.from(a), Buffer.from(b));</code></pre></div></div></div></div>
+    <div class="dsec"><h3>實驗環境</h3><p>在自己的專案以 Semgrep 預設規則集掃描，並針對每個發現寫一個會失敗的測試再修正。</p></div>
+    <div class="dsec"><h3>測試案例</h3><ol><li>請求 name=../../etc/passwd，預期 400</li><li>觸發例外，確認回應不含堆疊追蹤</li><li>搜尋日誌確認沒有密碼或權杖明文</li></ol></div>
+    <div class="dsec"><h3>修補驗證</h3><ol><li>所有修正都附回歸測試</li><li>Semgrep 在 CI 中無新增發現</li><li>安全檢查清單納入 PR 模板</li></ol></div>
+    <div class="dsec"><h3>參考資源</h3><div class="links"><a href="https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/" target="_blank" rel="noopener">OWASP Secure Coding Practices ↗</a><a href="https://semgrep.dev/docs/" target="_blank" rel="noopener">Semgrep 文件 ↗</a></div></div>
+  </article></div>
+  <style>@media(max-width:760px){.dsa{grid-template-columns:minmax(0,1fr)!important}.dsa nav ol{display:flex;overflow-x:auto;gap:4px}.dsa nav li{flex:none}}</style><div class="pager"><a class="btn" href="sec-forensics.html">← 數位鑑識</a><a class="btn" href="sec-pentest.html">滲透測試（授權範圍） →</a></div></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#sec-secure-coding">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

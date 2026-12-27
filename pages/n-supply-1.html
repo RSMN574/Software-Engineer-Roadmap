@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>相依安全：CVE 與稽核｜軟體供應鏈｜軟體工程師學習地圖</title>
+<meta name="description" content="知道套件有漏洞時怎麼辦：看懂 CVE 與 CVSS、判斷是否真的受影響、訂出修補優先序，並防範惡意套件。相依安全：CVE 與稽核的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-supply-1.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="相依安全：CVE 與稽核｜軟體供應鏈｜軟體工程師學習地圖">
+<meta property="og:description" content="知道套件有漏洞時怎麼辦：看懂 CVE 與 CVSS、判斷是否真的受影響、訂出修補優先序，並防範惡意套件。相依安全：CVE 與稽核的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-supply-1.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"軟體供應鏈","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-supply.html"},{"@type":"ListItem","position":5,"name":"相依安全：CVE 與稽核"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-supply-1">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-supply.html">軟體供應鏈</a></li><li><span aria-current="page">相依安全：CVE 與稽核</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-supply.html">28 軟體供應鏈</a> · L1 基礎</span></div>
+    <span class="pgart sm"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><path d="M60 8l30 14v32l-30 16l-30 -16v-32z" class="bx"></path><path d="M30 22l30 15l30 -15M60 37v33" class="no"></path><path d="M74 46l6 6l12 -14" class="red"></path></svg></span><h1 class="ph1">相依安全：CVE 與稽核</h1>
+    
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>知道套件有漏洞時怎麼辦：看懂 CVE 與 CVSS、判斷是否真的受影響、訂出修補優先序，並防範惡意套件。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>弱點識別</b><p>公開漏洞的編號與評分。</p><ul class="chips"><li>CVE 編號</li><li>CVSS 嚴重度</li><li>EPSS 被利用機率</li></ul><p><span class="muted">練習：</span>查一個知名漏洞並摘要</p></li><li class=""><b>稽核工具</b><p>拿相依清單比對弱點資料庫。</p><ul class="chips"><li>npm audit、osv-scanner</li><li>Dependabot 告警</li><li>誤報處理</li></ul><p><span class="muted">練習：</span>比較兩個工具的掃描結果</p></li><li class=""><b>判斷與排序</b><p>不是每筆都要立刻修。</p><ul class="chips"><li>可達性</li><li>是否對外暴露</li><li>是否已遭利用</li></ul><p><span class="muted">練習：</span>為十筆結果排出優先序</p></li><li class=""><b>惡意套件</b><p>攻擊者直接把壞東西放進套件。</p><ul class="chips"><li>仿冒名稱</li><li>維護者帳號被盜</li><li>安裝腳本</li></ul><p><span class="muted">練習：</span>設定只從核准的登錄庫安裝內部套件</p></li><li class=""><b>修補流程</b><p>從得知到上線的路徑。</p><ul class="chips"><li>自動更新 PR</li><li>冷卻期</li><li>無修補版本時的緩解</li></ul><p><span class="muted">練習：</span>為團隊寫一頁修補流程</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能讀懂一則安全公告並判斷專案是否受影響</li><li>能依可利用性排定修補順序</li><li>能說明仿冒套件與相依混淆攻擊的防法</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>CVE、CVSS、GHSA</li><li>EPSS 與已知遭利用清單</li><li>可達性分析</li><li>仿冒名稱（typosquatting）</li><li>相依混淆</li><li>安裝腳本風險</li><li>修補 SLA</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-supply-0.html">軟體供應鏈・相依管理：npm、Pub、Maven</a> </li><li><a href="n-sec-1.html">資訊安全・Web 與應用程式安全基礎</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>對一個舊專案執行稽核，分類為：需修、可延後、不受影響，並寫理由</span></p><p class="ckl"> <span>在 CI 加入稽核，只擋高風險且可修補的項目</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>用 npm audit 或 osv-scanner 掃描並解讀三筆結果</span></p><p class="ckl"> <span>用 overrides 強制升級一個間接相依</span></p><p class="ckl"> <span>讀一則 CVE，用三句話說明攻擊條件與影響</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://osv.dev/" target="_blank" rel="noopener">OSV 弱點資料庫 ↗</a><a href="https://github.com/advisories" target="_blank" rel="noopener">GitHub Advisory Database ↗</a><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA 已知遭利用弱點 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明為什麼 CVSS 高分不一定最優先</li><li>說出收到漏洞通報後的前三步</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並交出一份含處置理由的稽核報告。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-supply-2.html">軟體供應鏈・軟體物料清單 SBOM</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-sec-2.html">資訊安全・安全開發與應用密碼學</a>、<a href="n-git-4.html">Git 與版本控制・進階 Git 與軟體供應鏈</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-supply-2.html">軟體供應鏈・軟體物料清單 SBOM</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-devops-2.html">DevOps 與 CI/CD・CI/CD 管線</a>、<a href="n-qa-3.html">軟體測試與 QA・品質工程</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-secure-pipeline">可信任的發布流程</a>（Hard） · 建議先完成本節點</li></ul></div>
+  
+  
+  
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-25.html">二十五、建置工具 / 套件管理 / Monorepo</a>、<a href="stack-ch-29.html">二十九、安全 / DevSecOps</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-supply-1">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

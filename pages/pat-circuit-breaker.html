@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>斷路器｜設計模式・分散式與微服務模式｜軟體工程師學習地圖</title>
+<meta name="description" content="下游故障時持續呼叫，拖垮整個系統。失敗達門檻就暫時停止呼叫並快速失敗，一段時間後試探恢復。斷路器的說明、重點與相關主題，收錄在軟體工程師學習地圖的設計模式。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/pat-circuit-breaker.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="斷路器｜設計模式・分散式與微服務模式｜軟體工程師學習地圖">
+<meta property="og:description" content="下游故障時持續呼叫，拖垮整個系統。失敗達門檻就暫時停止呼叫並快速失敗，一段時間後試探恢復。斷路器的說明、重點與相關主題，收錄在軟體工程師學習地圖的設計模式。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/pat-circuit-breaker.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"設計模式","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/pats.html"},{"@type":"ListItem","position":4,"name":"斷路器"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#pat-circuit-breaker">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="pats.html">設計模式</a></li><li><span aria-current="page">斷路器</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry">
+  <div class="ehead"><div><h1 class="ph1">斷路器</h1><p class="muted">Circuit Breaker · 難度 <span class="dots" role="img" aria-label="難度 2／3"><i class="on"></i><i class="on"></i><i class=""></i></span></p></div><span class="pgart fx"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="46" y="6" width="28" height="16" rx="0" class="hot"></rect><rect x="10" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="46" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="82" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="30" y="62" width="60" height="12" rx="0" class="dim"></rect><path d="M60 22v12M60 28h-36v6M60 28h36v6M24 50v18h6M96 50v18h-6M60 50v12" class="ln"></path></svg></span></div>
+  <dl class="pdl"><dt>問題</dt><dd>下游故障時持續呼叫，拖垮整個系統。</dd><dt>做法</dt><dd>失敗達門檻就暫時停止呼叫並快速失敗，一段時間後試探恢復。</dd></dl><figure class="fig"><svg class="art " viewBox="-2 -2 432 124" role="img" aria-label="斷路器圖解：關閉 正常放行、開啟 直接失敗、半開 放行少量"><path class="ln" d="M109.0 26.0L310.0 26.0"></path><path class="tip" d="M316 26L307.8 29.7L307.8 22.3Z"></path><path class="ln" d="M319.0 39.8L275.3 58.6"></path><path class="tip" d="M269.75562766802807 61.003907079582845L275.9 54.4L278.8 61.1Z"></path><path class="ln" d="M161.0 71.2L117.3 52.4"></path><path class="tip" d="M111.7556276680281 49.996092920417155L120.8 49.9L117.9 56.6Z"></path><path class="ln da" d="M267.0 84.2L310.7 65.4"></path><path class="tip" d="M316.24437233197193 62.996092920417155L310.1 69.6L307.2 62.9Z"></path><rect x="4" y="4" width="104" height="44" rx="22" class="bx"></rect><text x="56" y="23.04" font-size="14" class="">關閉</text><text x="56" y="39.04" font-size="12" class="">正常放行</text><rect x="320" y="4" width="104" height="44" rx="22" class="hot"></rect><text x="372" y="23.04" font-size="14" class="on">開啟</text><text x="372" y="39.04" font-size="12" class="on">直接失敗</text><rect x="162" y="72" width="104" height="44" rx="22" class="bx"></rect><text x="214" y="91.04" font-size="14" class="">半開</text><text x="214" y="107.04" font-size="12" class="">放行少量</text><text x="212.5" y="20.32" font-size="12" class="lb">失敗太多</text><text x="294.37781383401403" y="54.72701683093066" font-size="12" class="lb">等待後</text><text x="136.37781383401403" y="64.91298316906934" font-size="12" class="lb">成功</text></svg><figcaption>斷路器示意圖。本站繪製</figcaption></figure>
+  <div class="two"><div class="card"><h3>適用</h3><p>呼叫外部 API 與其他服務。</p></div><div class="card"><h3>避免</h3><p>行程內的函式呼叫。</p></div></div>
+  <div class="sec"><h3>TypeScript 範例</h3><div class="cb"><pre class="code "><code>function breaker&lt;T&gt;(fn: () =&gt; Promise&lt;T&gt;, max = 3, coolMs = 5000) {
+  let fails = 0, openedAt = 0;
+  return async (): Promise&lt;T&gt; =&gt; {
+    if (fails &gt;= max &amp;&amp; Date.now() - openedAt &lt; coolMs) throw new Error("斷路中，快速失敗");
+    try { const r = await fn(); fails = 0; return r; }
+    catch (e) { if (++fails &gt;= max) openedAt = Date.now(); throw e; }
+  };
+}</code></pre></div></div>
+  <div class="sec"><h3>延伸</h3><p>實際例子：Resilience4j、Polly、Istio</p><p>相關模式：<a href="pat-retry.html">重試與指數退避</a>、<a href="pat-bulkhead.html">艙壁隔離</a></p><p>對應知識節點：<a href="n-be-4.html">後端開發・分散式服務與平台工程</a>、<a href="n-sd-3.html">系統設計與架構・分散式系統設計</a></p><p>專案檔案樹：<a href="bp-microservices.html">微服務與 BFF</a></p></div>
+  <div class="pager"><a class="btn" href="pat-serverless.html">← 無伺服器</a><a class="btn" href="pat-retry.html">重試與指數退避 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#pat-circuit-breaker">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flutter 搭配 GetX｜架構與檔案樹・Flutter｜軟體工程師學習地圖</title>
+<meta name="description" content="GetX 一個套件包辦狀態、路由與相依注入。每個模組固定三個檔案：binding、controller、view，可用 get_cli 產生。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bp-flutter-getx.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Flutter 搭配 GetX｜架構與檔案樹・Flutter｜軟體工程師學習地圖">
+<meta property="og:description" content="GetX 一個套件包辦狀態、路由與相依注入。每個模組固定三個檔案：binding、controller、view，可用 get_cli 產生。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bp-flutter-getx.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"架構與檔案樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bps.html"},{"@type":"ListItem","position":4,"name":"Flutter 搭配 GetX"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#bp-flutter-getx">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="bps.html">架構與檔案樹</a></li><li><span aria-current="page">Flutter 搭配 GetX</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry">
+  <div class="ehead"><div><h1 class="ph1">Flutter 搭配 GetX</h1><p class="muted">GetX pattern · 難度 <span class="dots" role="img" aria-label="難度 1／3"><i class="on"></i><i class=""></i><i class=""></i></span></p></div><span class="pgart fx"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="46" y="6" width="28" height="16" rx="0" class="hot"></rect><rect x="10" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="46" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="82" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="30" y="62" width="60" height="12" rx="0" class="dim"></rect><path d="M60 22v12M60 28h-36v6M60 28h36v6M24 50v18h6M96 50v18h-6M60 50v12" class="ln"></path></svg></span></div>
+  <p class="lead">GetX 一個套件包辦狀態、路由與相依注入。每個模組固定三個檔案：binding、controller、view，可用 get_cli 產生。</p>
+  <div class="two"><div class="card"><h3>適用</h3><p>小型專案、快速原型、維護既有 GetX 專案。</p></div><div class="card"><h3>避免</h3><p>長期維護的新專案：穩定版停在 4.x，5.0 仍是預覽版，且程式會緊密依賴單一套件。</p></div></div>
+  <div class="sec"><h3>資料流</h3><ol class="flow"><li><span>GetView</span></li><li><span>Obx 訂閱 .obs</span></li><li><span>GetxController</span></li><li><span>Repository</span></li><li><span>Provider（GetConnect／Dio）</span></li></ol></div>
+  <div class="sec"><div class="row" style="justify-content:space-between"><h3>檔案樹</h3></div><div class="ftree" id="ftree"><div class="fl" style="--i:0"><em></em></div><div class="fl" style="--i:1"><em></em></div><div class="fl" style="--i:2"><span>main.dart</span><em>GetMaterialApp</em></div><div class="fl" style="--i:2"><em></em></div><div class="fl" style="--i:3"><em></em></div><div class="fl" style="--i:4"><span>app_pages.dart</span><em>GetPage 清單，綁定 binding</em></div><div class="fl" style="--i:4"><span>app_routes.dart</span><em>路由名稱常數</em></div><div class="fl" style="--i:3"><em></em></div><div class="fl" style="--i:4"><em></em></div><div class="fl" style="--i:5"><span>bindings/home_binding.dart</span><em>Get.lazyPut 註冊</em></div><div class="fl" style="--i:5"><span>controllers/home_controller.dart</span><em>final items = &lt;Item&gt;[].obs</em></div><div class="fl" style="--i:5"><span>views/home_view.dart</span><em>extends GetView&lt;HomeController&gt;</em></div><div class="fl" style="--i:4"><em></em></div><div class="fl" style="--i:5"><span>bindings/login_binding.dart</span><em></em></div><div class="fl" style="--i:5"><span>controllers/login_controller.dart</span><em></em></div><div class="fl" style="--i:5"><span>views/login_view.dart</span><em></em></div><div class="fl" style="--i:3"><em></em></div><div class="fl" style="--i:4"><span>models/item_model.dart</span><em></em></div><div class="fl" style="--i:4"><span>providers/item_provider.dart</span><em>呼叫 API</em></div><div class="fl" style="--i:4"><span>repositories/item_repository.dart</span><em></em></div><div class="fl" style="--i:4"><span>services/auth_service.dart</span><em>GetxService，整個 App 存活</em></div><div class="fl" style="--i:3"><em></em></div><div class="fl" style="--i:4"><span>middlewares/auth_middleware.dart</span><em>未登入導回登入頁</em></div><div class="fl" style="--i:4"><span>theme/app_theme.dart</span><em></em></div><div class="fl" style="--i:4"><span>translations/app_translations.dart</span><em></em></div><div class="fl" style="--i:3"><b>widgets/</b><em>共用元件</em></div><div class="fl" style="--i:1"><b>test/</b><em></em></div><div class="fl" style="--i:1"><span>pubspec.yaml</span><em></em></div></div><p class="muted">名稱是範例，請換成自己的功能。</p></div>
+  <div class="sec"><h3>放檔案的規則</h3><ul><li>相依都寫在 binding，不要在 View 裡 Get.put。</li><li>Controller 不直接呼叫 API，一律經過 Repository，之後才換得掉 GetX。</li><li>Obx 只包住會變動的最小範圍。</li></ul></div>
+  <div class="sec"><h3>延伸</h3><p>常搭配：<a href="../index.html#mind-x-flutter.0.0">GetX</a>、<a href="../index.html#mind-sec-10-1.0">Flutter</a>、<a href="../index.html#mind-x-flutter.0.4">get_cli</a>、<a href="../index.html#mind-x-flutter.1.2">Dio</a></p><p>相關設計模式：<a href="pat-mvvm.html">MVVM</a>、<a href="pat-di.html">相依注入</a>、<a href="pat-observer.html">觀察者</a>、<a href="pat-repository.html">儲存庫</a></p><p>參考：<a href="https://pub.dev/packages/get" target="_blank" rel="noopener">pub.dev：get ↗</a>、<a href="https://pub.dev/packages/get_cli" target="_blank" rel="noopener">pub.dev：get_cli ↗</a></p></div>
+  <div class="pager"><a class="btn" href="bp-flutter-mvvm.html">← Flutter 官方建議架構</a><a class="btn" href="bp-flutter-bloc.html">Flutter Bloc 加 Clean Architecture →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#bp-flutter-getx">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

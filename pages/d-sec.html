@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資訊安全｜知識樹・核心領域｜軟體工程師學習地圖</title>
+<meta name="description" content="Web 與應用程式安全、密碼學、威脅建模、授權範圍內的滲透測試、事件應變與鑑識。資訊安全的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-sec.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="資訊安全｜知識樹・核心領域｜軟體工程師學習地圖">
+<meta property="og:description" content="Web 與應用程式安全、密碼學、威脅建模、授權範圍內的滲透測試、事件應變與鑑識。資訊安全的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-sec.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"資訊安全"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#d-sec">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><span aria-current="page">資訊安全</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="row" style="align-items:flex-end;gap:20px"><span class="big">06</span><div><h1 class="ph1">資訊安全</h1><p class="muted" style="margin:4px 0 0">Cybersecurity</p></div><span class="pgart fx"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><path d="M60 6l30 10v20c0 18 -14 30 -30 38c-16 -8 -30 -20 -30 -38v-20z" class="bx"></path><path d="M46 40l10 10l20 -22" class="red"></path></svg></span></div>
+  <p class="lead">Web 與應用程式安全、密碼學、威脅建模、授權範圍內的滲透測試、事件應變與鑑識。</p>
+  <p class="muted">技術棧總覽相關章節：<a href="stack-ch-29.html">二十九、安全 / DevSecOps</a>、<a href="stack-ch-19.html">十九、認證與授權</a></p>
+  <p class="muted"><a href="../index.html#learn-sec">去哪裡學「資訊安全」：課程、練習平台與中文資源 →</a></p>
+  <p><b>設計模式：</b><a href="pat-human-loop.html">人工審核</a></p>
+  
+  <div class="sec"><h3>完整知識樹（L0 → L4）</h3>
+  <article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L0 先備知識 · Prerequisites · 必修 · 約 10 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-sec-0.html">資安意識與倫理</a></h3>
+    <p style="margin:4px 0">安全的基本目標與日常防護，以及最重要的界線：只在自己擁有或取得書面授權的系統上測試。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. CIA 三要素</span> → <span style="">2. 帳號防護</span> → <span style="">3. 社交工程</span> → <span style="">4. 法律與倫理</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>CIA 三要素</li><li>密碼管理器與 MFA</li><li>社交工程與釣魚辨識</li><li>最小權限原則</li><li>法律與倫理：授權、負責任揭露</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能說明機密性、完整性、可用性</li><li>能為自己的帳號設定密碼管理器與 MFA</li><li>能說明未經授權測試的法律風險</li></ul>
+      <p><b>必備先修</b>：<a href="n-cs-0.html">電腦科學基礎・電腦操作與數學先備</a></p>
+      <p><b>完成標準</b>：通過測驗，並完成個人帳號安全盤點。</p>
+      <p><b>下一階段</b>：<a href="n-sec-1.html">資訊安全・Web 與應用程式安全基礎</a>、<a href="n-privacy-0.html">隱私與資料治理・資料隱私基礎</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L1 基礎 · Beginner · 必修 · 約 60 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-sec-1.html">Web 與應用程式安全基礎</a></h3>
+    <p style="margin:4px 0">知識鏈 HTTP → Authentication → Backend Security：理解 OWASP Top 10，在自建實驗室中重現並修補常見漏洞。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. OWASP Top 10</span> → <span style="">2. 注入攻擊</span> → <span style="">3. XSS</span> → <span style="">4. CSRF 與 Session</span> → <span style="">5. 安全標頭與 HTTPS</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>OWASP Top 10</li><li>注入攻擊與參數化查詢</li><li>XSS 三類與輸出編碼</li><li>CSRF 與 SameSite</li><li>認證與 Session 弱點</li><li>安全標頭：CSP、HSTS、X-Content-Type-Options</li><li>存取控制失效（IDOR）</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能說明 XSS、SQL Injection、CSRF 的成因與防禦</li><li>能設定 CSP、HSTS 等安全標頭</li><li>能在 Juice Shop 等合法靶場找出並解釋漏洞</li></ul>
+      <p><b>必備先修</b>：<a href="n-sec-0.html">資訊安全・資安意識與倫理</a>、<a href="n-fe-1.html">前端開發・HTML、CSS 與 JavaScript 基礎</a>、<a href="n-net-1.html">網路・HTTP 與網頁協定</a></p>
+      <p><b>完成標準</b>：通過測驗，並提交靶場挑戰報告（含成因、風險、修補）。</p>
+      <p><b>下一階段</b>：<a href="n-be-2.html">後端開發・資料庫整合與認證授權</a>、<a href="n-sec-2.html">資訊安全・安全開發與應用密碼學</a>、<a href="n-net-3.html">網路・TLS 與網路安全</a>、<a href="n-supply-1.html">軟體供應鏈・相依安全：CVE 與稽核</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L2 中階 · Intermediate · 必修 · 約 80 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-sec-2.html">安全開發與應用密碼學</a></h3>
+    <p style="margin:4px 0">把安全放進開發流程：安全程式碼、正確使用密碼學、秘密管理與自動化掃描。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 安全程式設計原則</span> → <span style="">2. 雜湊與密碼儲存</span> → <span style="">3. 加密與簽章</span> → <span style="">4. 秘密管理</span> → <span style="">5. 自動化安全掃描</span> → <span style="">6. 安全開發流程 Secure SDLC</span> → <span style="">7. 身分與存取管理 IAM</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>輸入驗證與輸出編碼</li><li>雜湊、HMAC、加鹽與密碼雜湊</li><li>對稱（AES-GCM）與非對稱（RSA、ECC）</li><li>數位簽章與憑證</li><li>隨機數與金鑰管理</li><li>秘密管理與輪替</li><li>SAST、SCA、秘密掃描</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能正確選擇雜湊、對稱、非對稱加密的用途</li><li>能在 CI 中加入 SAST、相依掃描與秘密掃描</li><li>能為程式碼審查列出安全檢查清單</li></ul>
+      <p><b>必備先修</b>：<a href="n-sec-1.html">資訊安全・Web 與應用程式安全基礎</a>、<a href="n-be-1.html">後端開發・REST API 開發</a></p>
+      <p><b>完成標準</b>：通過測驗，並讓專案 CI 的安全掃描無高風險項目。</p>
+      <p><b>下一階段</b>：<a href="n-sec-3.html">資訊安全・威脅建模與授權滲透測試</a>、<a href="n-iot-4.html">嵌入式與 IoT・IoT 安全與量產</a>、<a href="n-web3-4.html">區塊鏈與 Web3・合約安全與審計</a>、<a href="n-supply-4.html">軟體供應鏈・建置安全：可重現建置與簽章</a>、<a href="n-privacy-3.html">隱私與資料治理・存取控制與稽核</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L3 進階 · Advanced · 選修 · 約 100 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-sec-3.html">威脅建模與授權滲透測試</a></h3>
+    <p style="margin:4px 0">以攻擊者角度系統化找出風險：威脅建模、弱點評估與在授權範圍內的滲透測試流程與報告。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 威脅建模</span> → <span style="">2. 授權與範圍</span> → <span style="">3. 偵察與弱點驗證</span> → <span style="">4. 權限提升概念</span> → <span style="">5. 風險評分與報告</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>STRIDE 與資料流圖</li><li>攻擊面分析</li><li>授權範圍與交戰規則</li><li>偵察、掃描、弱點驗證</li><li>Burp Suite／OWASP ZAP</li><li>權限提升概念（Linux／Windows）</li><li>CVSS 與報告撰寫</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能用 STRIDE 對系統架構圖做威脅建模</li><li>能依 PTES／WSTG 流程在自建靶機上測試</li><li>能以 CVSS 評分並寫出可執行的修補建議</li></ul>
+      <p><b>必備先修</b>：<a href="n-sec-2.html">資訊安全・安全開發與應用密碼學</a>、<a href="n-linux-2.html">Linux 與系統管理・系統管理</a>、<a href="n-net-2.html">網路・TCP/IP 與網路分層</a></p>
+      <p><b>完成標準</b>：通過測驗，並提交一份完整的授權測試報告（範圍、發現、風險、修補、驗證）。</p>
+      <p><b>下一階段</b>：<a href="n-sec-4.html">資訊安全・事件應變、數位鑑識與安全架構</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L4 專業 · Professional · 選修 · 約 120 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-sec-4.html">事件應變、數位鑑識與安全架構</a></h3>
+    <p style="margin:4px 0">從偵測到復原：事件應變流程、日誌分析、數位鑑識，以及零信任與雲端安全架構。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 事件應變流程</span> → <span style="">2. 日誌與偵測</span> → <span style="">3. 數位鑑識</span> → <span style="">4. 安全架構</span> → <span style="">5. 威脅情報 Threat Intelligence</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>事件應變生命週期</li><li>日誌集中化與 SIEM</li><li>偵測規則（Sigma）</li><li>磁碟與記憶體鑑識、證據保全</li><li>零信任架構</li><li>雲端安全態勢管理</li><li>紅隊／藍隊／紫隊演練</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能依 NIST 流程主導一次事件應變演練</li><li>能用 Autopsy／Volatility 分析練習用映像檔</li><li>能設計零信任存取架構</li></ul>
+      <p><b>必備先修</b>：<a href="n-sec-3.html">資訊安全・威脅建模與授權滲透測試</a>、<a href="n-cloud-2.html">雲端運算・核心雲端服務</a></p>
+      <p><b>完成標準</b>：通過測驗，並提交事件應變演練報告。</p>
+      <p><b>下一階段</b>：此為最高等級</p>
+    </details></article></div>
+  <div class="sec grid2">
+    <div><h3>跨領域先修（Prerequisite）</h3><ul><li><a href="n-cs-0.html">電腦科學基礎・電腦操作與數學先備</a> </li><li><a href="n-fe-1.html">前端開發・HTML、CSS 與 JavaScript 基礎</a> </li><li><a href="n-net-1.html">網路・HTTP 與網頁協定</a> </li><li><a href="n-be-1.html">後端開發・REST API 開發</a> </li><li><a href="n-linux-2.html">Linux 與系統管理・系統管理</a> </li><li><a href="n-net-2.html">網路・TCP/IP 與網路分層</a> </li><li><a href="n-cloud-2.html">雲端運算・核心雲端服務</a> </li></ul></div>
+    <div><h3>以此領域為先修的其他領域</h3><ul><li><a href="n-privacy-0.html">隱私與資料治理・資料隱私基礎</a></li><li><a href="n-be-2.html">後端開發・資料庫整合與認證授權</a></li><li><a href="n-net-3.html">網路・TLS 與網路安全</a></li><li><a href="n-supply-1.html">軟體供應鏈・相依安全：CVE 與稽核</a></li><li><a href="n-iot-4.html">嵌入式與 IoT・IoT 安全與量產</a></li><li><a href="n-web3-4.html">區塊鏈與 Web3・合約安全與審計</a></li><li><a href="n-supply-4.html">軟體供應鏈・建置安全：可重現建置與簽章</a></li><li><a href="n-privacy-3.html">隱私與資料治理・存取控制與稽核</a></li></ul></div>
+    <div><h3>跨領域應用（Cross-domain）</h3><ul><li><a href="n-se-0.html">軟體工程實務・軟體開發流程概念</a></li><li><a href="n-qa-3.html">軟體測試與 QA・品質工程</a></li><li><a href="n-devops-2.html">DevOps 與 CI/CD・CI/CD 管線</a></li><li><a href="n-git-4.html">Git 與版本控制・進階 Git 與軟體供應鏈</a></li><li><a href="n-sd-3.html">系統設計與架構・分散式系統設計</a></li><li><a href="n-cloud-4.html">雲端運算・多區域與雲端原生平台</a></li></ul></div>
+  </div>
+  <div class="sec"><h3>相關專案</h3><ul><li><a href="projects.html#p-auth">認證系統</a> </li><li><a href="projects.html#p-sec-platform">資安分析平台</a> </li></ul></div>
+  
+  <div class="sec"><h3>資安模組</h3><p><a href="sec-web.html">Web 安全</a>、<a href="sec-network.html">網路安全</a>、<a href="sec-appsec.html">應用程式安全</a>、<a href="sec-os.html">作業系統安全</a>、<a href="sec-crypto.html">密碼學</a>、<a href="sec-vuln.html">弱點分析</a>、<a href="sec-forensics.html">數位鑑識</a>、<a href="sec-secure-coding.html">安全程式設計</a>、<a href="sec-pentest.html">滲透測試（授權範圍）</a>、<a href="sec-threat-model.html">威脅建模</a>、<a href="sec-ir.html">事件應變</a>、<a href="sec-identity.html">身分與認證安全</a>、<a href="sec-cloud-sec.html">雲端安全</a>、<a href="sec-supply-chain.html">軟體供應鏈安全</a>、<a href="sec-ai-sec.html">AI 與 LLM 應用安全</a></p></div><div class="pager"><a class="btn" href="d-dsa.html">← 資料結構與演算法</a><a class="btn" href="d-db.html">資料庫工程 →</a></div></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#d-sec">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

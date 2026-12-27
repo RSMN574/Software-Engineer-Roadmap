@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>單向資料流｜設計模式・前端與介面模式｜軟體工程師學習地圖</title>
+<meta name="description" content="狀態被到處修改，不知道畫面為什麼變了。畫面發出 action，reducer 算出新狀態，畫面再依狀態重畫。單向資料流的說明、重點與相關主題，收錄在軟體工程師學習地圖的設計模式。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/pat-flux.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="單向資料流｜設計模式・前端與介面模式｜軟體工程師學習地圖">
+<meta property="og:description" content="狀態被到處修改，不知道畫面為什麼變了。畫面發出 action，reducer 算出新狀態，畫面再依狀態重畫。單向資料流的說明、重點與相關主題，收錄在軟體工程師學習地圖的設計模式。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/pat-flux.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"設計模式","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/pats.html"},{"@type":"ListItem","position":4,"name":"單向資料流"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#pat-flux">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="pats.html">設計模式</a></li><li><span aria-current="page">單向資料流</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry">
+  <div class="ehead"><div><h1 class="ph1">單向資料流</h1><p class="muted">Flux / Redux · 難度 <span class="dots" role="img" aria-label="難度 2／3"><i class="on"></i><i class="on"></i><i class=""></i></span></p></div><span class="pgart fx"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="46" y="6" width="28" height="16" rx="0" class="hot"></rect><rect x="10" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="46" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="82" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="30" y="62" width="60" height="12" rx="0" class="dim"></rect><path d="M60 22v12M60 28h-36v6M60 28h36v6M24 50v18h6M96 50v18h-6M60 50v12" class="ln"></path></svg></span></div>
+  <dl class="pdl"><dt>問題</dt><dd>狀態被到處修改，不知道畫面為什麼變了。</dd><dt>做法</dt><dd>畫面發出 action，reducer 算出新狀態，畫面再依狀態重畫。</dd></dl><figure class="fig"><svg class="art " viewBox="-2 -2 432 124" role="img" aria-label="單向資料流圖解：畫面、動作、狀態庫"><path class="ln" d="M109.0 71.2L152.7 52.4"></path><path class="tip" d="M158.2443723319719 49.996092920417155L152.1 56.6L149.2 49.9Z"></path><path class="ln" d="M267.0 48.8L310.7 67.6"></path><path class="tip" d="M316.24437233197193 70.00390707958285L307.2 70.1L310.1 63.4Z"></path><path class="ln" d="M319.0 94.0L118.0 94.0"></path><path class="tip" d="M112 94L120.2 90.3L120.2 97.7Z"></path><rect x="4" y="72" width="104" height="44" rx="0" class="bx"></rect><text x="56" y="99.04" font-size="14" class="">畫面</text><rect x="162" y="4" width="104" height="44" rx="0" class="bx"></rect><text x="214" y="31.04" font-size="14" class="">動作</text><rect x="320" y="72" width="104" height="44" rx="0" class="hot"></rect><text x="372" y="99.04" font-size="14" class="on">狀態庫</text><text x="133.62218616598597" y="64.91298316906934" font-size="12" class="lb">點擊</text><text x="291.62218616598597" y="63.72701683093066" font-size="12" class="lb">送出</text><text x="215.5" y="88.32" font-size="12" class="lb">更新後重畫</text></svg><figcaption>單向資料流示意圖。本站繪製</figcaption></figure>
+  <div class="two"><div class="card"><h3>適用</h3><p>複雜共用狀態、需要時光回溯除錯。</p></div><div class="card"><h3>避免</h3><p>多數只是伺服器快取的狀態，改用 TanStack Query。</p></div></div>
+  <div class="sec"><h3>TypeScript 範例</h3><div class="cb"><pre class="code "><code>type State = { count: number };
+type Action = { type: "add"; by: number } | { type: "reset" };
+function reducer(s: State, a: Action): State {
+  switch (a.type) {
+    case "add": return { count: s.count + a.by };
+    case "reset": return { count: 0 };
+  }
+}
+const actions: Action[] = [{ type: "add", by: 2 }, { type: "add", by: 3 }];
+console.log(actions.reduce(reducer, { count: 0 })); // { count: 5 }</code></pre></div></div>
+  <div class="sec"><h3>延伸</h3><p>實際例子：Redux、React 的 useReducer</p><p>相關模式：<a href="pat-command.html">命令</a>、<a href="pat-event-sourcing.html">事件溯源</a></p><p>對應知識節點：<a href="n-fe-4.html">前端開發・前端架構與設計系統</a></p><p>專案檔案樹：<a href="bp-react-feature.html">React SPA：依功能分資料夾</a>、<a href="bp-android-mvi.html">Android MVI</a>、<a href="bp-ios-tca.html">iOS TCA</a></p></div>
+  <div class="pager"><a class="btn" href="pat-compound.html">← 複合元件</a><a class="btn" href="pat-signals.html">訊號 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#pat-flux">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

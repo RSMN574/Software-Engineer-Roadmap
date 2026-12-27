@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>索引與查詢最佳化｜資料庫工程｜軟體工程師學習地圖</title>
+<meta name="description" content="知識鏈 Database Design → Index → Query Optimization：理解 B-tree 索引、讀懂執行計畫並解決慢查詢。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-db-3.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="索引與查詢最佳化｜資料庫工程｜軟體工程師學習地圖">
+<meta property="og:description" content="知識鏈 Database Design → Index → Query Optimization：理解 B-tree 索引、讀懂執行計畫並解決慢查詢。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-db-3.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"資料庫工程","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-db.html"},{"@type":"ListItem","position":5,"name":"索引與查詢最佳化"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-db-3">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-db.html">資料庫工程</a></li><li><span aria-current="page">索引與查詢最佳化</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-db.html">07 資料庫工程</a> · L3 進階</span></div>
+    <span class="pgart sm"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><path d="M30 18v44c0 14 60 14 60 0v-44" class="bx"></path><path d="M30 18c0 -13 60 -13 60 0s-60 13 -60 0" class="hot"></path><path d="M30 34c0 13 60 13 60 0M30 48c0 13 60 13 60 0" class="ln"></path></svg></span><h1 class="ph1">索引與查詢最佳化</h1>
+    
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>知識鏈 Database Design → Index → Query Optimization：理解 B-tree 索引、讀懂執行計畫並解決慢查詢。</p></div>
+  <div class="dsec" id="dn-pic"><h3>相關圖解</h3><div class="pics row1"><a class="pcard" href="hws.html#hw-nvme"><svg class="art " viewBox="-2 -2 204 124" aria-hidden="true"><rect x="14" y="42" width="172" height="38" rx="2" class="bx"></rect><rect x="34" y="48" width="26" height="26" rx="0" class="ink"></rect><rect x="72" y="48" width="36" height="26" rx="0" class="dim"></rect><rect x="118" y="48" width="36" height="26" rx="0" class="dim"></rect><rect x="14" y="46" width="7" height="30" rx="0" class="hot"></rect><path d="M186 55a6 6 0 0 0 0 12" class="no"></path><text x="47" y="64.6" font-size="10" class="inv">主控</text><text x="90" y="64.96" font-size="11" class="">快閃</text><text x="136" y="64.96" font-size="11" class="">快閃</text></svg><span>NVMe 固態硬碟</span></a></div></div><div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>索引原理</b><p>B-tree 如何加速查詢。</p><ul class="chips"><li>B-tree</li><li>選擇性</li><li>寫入代價</li></ul><p><span class="muted">練習：</span>比較有無索引的查詢時間</p></li><li class=""><b>複合與特殊索引</b><p>設計符合查詢的索引。</p><ul class="chips"><li>最左前綴</li><li>覆蓋索引</li><li>部分與表達式索引</li></ul><p><span class="muted">練習：</span>為三個查詢設計索引</p></li><li class=""><b>執行計畫</b><p>讀懂資料庫的決策。</p><ul class="chips"><li>EXPLAIN ANALYZE</li><li>Seq Scan 與 Index Scan</li><li>Join 演算法</li></ul><p><span class="muted">練習：</span>解讀 3 個執行計畫</p></li><li class=""><b>常見效能問題</b><p>應用程式端的陷阱。</p><ul class="chips"><li>N+1</li><li>大 OFFSET 分頁</li><li>SELECT *</li></ul><p><span class="muted">練習：</span>修正一個 N+1 問題</p></li><li class=""><b>鎖與連線</b><p>並行與資源。</p><ul class="chips"><li>列鎖與死結</li><li>連線池</li><li>長交易的危害</li></ul><p><span class="muted">練習：</span>重現並解決一次死結</p></li><li class=""><b>Redis 實務</b><p>記憶體中的資料結構伺服器。</p><ul class="chips"><li>字串、雜湊、有序集合、串流</li><li>過期與淘汰策略</li><li>RDB 與 AOF 持久化</li></ul><p><span class="muted">練習：</span>用有序集合做即時排行榜，支援查詢名次</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能用 EXPLAIN ANALYZE 判斷查詢是否使用索引</li><li>能設計符合查詢模式的複合索引</li><li>能找出並修正 N+1 與分頁效能問題</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>B-tree 與雜湊索引</li><li>複合索引與最左前綴</li><li>覆蓋索引與部分索引</li><li>執行計畫：Seq Scan、Index Scan、Join 演算法</li><li>N+1 問題</li><li>Keyset 分頁</li><li>鎖、死結與連線池</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-db-2.html">資料庫工程・資料庫設計與交易</a> </li><li><a href="n-dsa-2.html">資料結構與演算法・排序、搜尋、遞迴與樹</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>產生 100 萬筆資料，把三個慢查詢優化 10 倍以上並寫報告</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>對 100 萬筆資料的慢查詢加索引，附前後執行計畫</span></p><p class="ckl"> <span>把 OFFSET 分頁改成 keyset 並量測第 1 萬頁</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://use-the-index-luke.com/" target="_blank" rel="noopener">Use The Index, Luke ↗</a><a href="https://www.postgresql.org/docs/current/indexes.html" target="_blank" rel="noopener">PostgreSQL：索引 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明索引 (a, b) 能否加速 WHERE b = 1</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並提交含前後執行計畫的優化報告。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-db-4.html">資料庫工程・資料庫擴展與可靠性</a></li><li><a href="n-data-3.html">資料工程・資料倉儲、串流與編排</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-be-3.html">後端開發・可擴展後端</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-db-4.html">資料庫工程・資料庫擴展與可靠性</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-sd-2.html">系統設計與架構・可擴展系統基礎</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-search-engine">搜尋引擎</a>（Hard） · 建議先完成本節點</li><li><a href="projects.html#p-mini-db">資料庫管理系統</a>（Expert） · 完成可作為本節點的實作驗收</li></ul></div>
+  
+  <div class="dsec"><h3>相關語言與設計模式</h3><p><b>語言：</b><a href="lang-sql.html">SQL</a></p></div>
+  <div class="dsec"><h3>實例拆解</h3><p><a href="arch-instagram.html">Instagram</a>、<a href="arch-coupang.html">Coupang 酷澎</a>、<a href="arch-gmail.html">Gmail</a></p></div>
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-14.html">十四、SQL 資料庫</a>、<a href="stack-ch-15.html">十五、NoSQL / 快取 / 搜尋 / 向量資料庫</a>、<a href="stack-ch-16.html">十六、ORM / 資料庫存取層</a>、<a href="../index.html#stack-deep-postgresql">⭐ PostgreSQL</a>、<a href="../index.html#stack-deep-prisma">⭐ Prisma</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-db-3">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

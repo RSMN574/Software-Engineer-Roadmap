@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vulkan｜技能路線・底層與 GPU｜軟體工程師學習地圖</title>
+<meta name="description" content="跨平臺的低階圖形與運算 API，資源與同步都由自己控制。Vulkan的說明、重點與相關主題，收錄在軟體工程師學習地圖的技能路線。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skill-vulkan.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Vulkan｜技能路線・底層與 GPU｜軟體工程師學習地圖">
+<meta property="og:description" content="跨平臺的低階圖形與運算 API，資源與同步都由自己控制。Vulkan的說明、重點與相關主題，收錄在軟體工程師學習地圖的技能路線。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skill-vulkan.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"技能路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skills.html"},{"@type":"ListItem","position":4,"name":"Vulkan"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#skill-vulkan">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="skills.html">技能路線</a></li><li><span aria-current="page">Vulkan</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><img class="lg big " src="../images/logo/l-vulkan.svg" alt="vulkan 標誌" width="40" height="40" loading="lazy" decoding="async"></span><h1 class="ph1">Vulkan</h1><p class="lead">跨平臺的低階圖形與運算 API，資源與同步都由自己控制。</p>
+  
+  <p><b>先具備：</b><a href="n-gpu-0.html">GPU 開發與 CUDA・GPU 架構與圖形管線</a>、<a href="n-game-0.html">遊戲開發・遊戲設計與數學基礎</a></p>
+  <section class="sec" style="border-top-color:var(--red)"><h3 style="font-size:22px"><span style="color:var(--red)">1</span>　初始化</h3>
+    <ul><li>instance 與 device</li><li>佇列</li><li>交換鏈</li><li>驗證層</li></ul><p><b>練習：</b>開啟驗證層並清除畫面顏色。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">2</span>　第一個三角形</h3>
+    <ul><li>SPIR-V 著色器</li><li>圖形管線</li><li>指令緩衝區</li><li>動態算繪</li></ul><p><b>練習：</b>畫出三角形並可調整視窗大小。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">3</span>　資源與同步</h3>
+    <ul><li>緩衝區與影像</li><li>描述子</li><li>屏障</li><li>timeline semaphore</li></ul><p><b>練習：</b>載入有材質的模型，且驗證層沒有警告。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">4</span>　運算與光線追蹤</h3>
+    <ul><li>運算著色器</li><li>加速結構</li><li>光線查詢</li></ul><p><b>練習：</b>用運算著色器更新一百萬個粒子。</p>
+    </section>
+  <div class="note"><b>學會的標準：</b>驗證層開啟時沒有任何錯誤，並能說明每個屏障在保護什麼。</div>
+  <div class="sec"><h3>延伸</h3><p>主要參考：<a href="https://docs.vulkan.org/tutorial/latest/00_Introduction.html" target="_blank" rel="noopener">docs.vulkan.org ↗</a></p><p>相關圖鑑：<a href="lang-cpp.html">C++</a>、<a href="lang-rust.html">Rust</a></p><p>同類技能：<a href="skill-assembly.html">組合語言</a>、<a href="skill-verilog.html">Verilog 與 SystemVerilog</a>、<a href="skill-cuda.html">CUDA</a>、<a href="skill-embedded-c.html">嵌入式 C 與 RTOS</a>、<a href="skill-reversing.html">除錯與逆向工程</a>、<a href="skill-linux-driver.html">Linux 驅動程式與 eBPF</a>、<a href="skill-python-gpu.html">用 Python 寫 GPU 程式</a>、<a href="skill-shaders.html">著色器與 WebGPU</a></p></div>
+  <div class="pager"><a class="btn" href="skill-cuda.html">← CUDA</a><a class="btn" href="skill-embedded-c.html">嵌入式 C 與 RTOS →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#skill-vulkan">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

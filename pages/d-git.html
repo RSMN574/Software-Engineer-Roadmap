@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git 與版本控制｜知識樹・核心領域｜軟體工程師學習地圖</title>
+<meta name="description" content="Git 操作、GitHub 協作、Pull Request、GitHub Actions 與大型倉庫管理。Git 與版本控制的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-git.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Git 與版本控制｜知識樹・核心領域｜軟體工程師學習地圖">
+<meta property="og:description" content="Git 操作、GitHub 協作、Pull Request、GitHub Actions 與大型倉庫管理。Git 與版本控制的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-git.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"Git 與版本控制"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#d-git">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><span aria-current="page">Git 與版本控制</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="row" style="align-items:flex-end;gap:20px"><span class="big">08</span><div><h1 class="ph1">Git 與版本控制</h1><p class="muted" style="margin:4px 0 0">Git &amp; Version Control</p></div><span class="pgart fx"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><polyline points="16 56 104 56" class="ln "></polyline><path d="M34 56c16 0 12 -32 28 -32h12c14 0 12 32 24 32" class="red"></path><circle cx="34" cy="56" r="7" class="ink"></circle><circle cx="68" cy="24" r="7" class="hot"></circle><circle cx="98" cy="56" r="7" class="ink"></circle><circle cx="66" cy="56" r="6" class="bx"></circle></svg></span></div>
+  <p class="lead">Git 操作、GitHub 協作、Pull Request、GitHub Actions 與大型倉庫管理。</p>
+  <p class="muted">技術棧總覽相關章節：<a href="stack-ch-24.html">二十四、版本控制與程式碼託管</a></p>
+  <p class="muted"><a href="../index.html#learn-git">去哪裡學「Git 與版本控制」：課程、練習平台與中文資源 →</a></p>
+  
+  
+  <div class="sec"><h3>完整知識樹（L0 → L4）</h3>
+  <article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L0 先備知識 · Prerequisites · 必修 · 約 3 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-git-0.html">版本控制概念</a></h3>
+    <p style="margin:4px 0">為什麼需要版本控制，以及快照、提交、本地與遠端倉庫的基本心智模型。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 為什麼要版本控制</span> → <span style="">2. 三個區域</span> → <span style="">3. 安裝與設定</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>快照與歷史</li><li>工作目錄、暫存區、倉庫</li><li>本地與遠端</li><li>命令列基本操作</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能說明版本控制解決的問題</li><li>能區分工作目錄、暫存區、倉庫</li></ul>
+      <p><b>必備先修</b>：<a href="n-cs-0.html">電腦科學基礎・電腦操作與數學先備</a></p>
+      <p><b>完成標準</b>：通過測驗。</p>
+      <p><b>下一階段</b>：<a href="n-git-1.html">Git 與版本控制・Git 基本操作</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L1 基礎 · Beginner · 必修 · 約 15 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-git-1.html">Git 基本操作</a></h3>
+    <p style="margin:4px 0">提交、查看歷史、比較差異、分支與合併，以及安全地復原錯誤。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 提交</span> → <span style="">2. 查看歷史</span> → <span style="">3. 分支與合併</span> → <span style="">4. 復原</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>init、add、commit</li><li>status、log、diff</li><li>.gitignore</li><li>branch、switch、merge</li><li>合併衝突</li><li>restore、reset、revert</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能寫出有意義的 commit 訊息</li><li>能建立分支並合併、解決簡單衝突</li><li>能選擇 restore、reset、revert 復原</li></ul>
+      <p><b>必備先修</b>：<a href="n-git-0.html">Git 與版本控制・版本控制概念</a></p>
+      <p><b>完成標準</b>：通過測驗，並在公開倉庫保有 20 個以上清楚的提交。</p>
+      <p><b>下一階段</b>：<a href="n-git-2.html">Git 與版本控制・GitHub 協作</a>、<a href="n-devops-0.html">DevOps 與 CI/CD・DevOps 文化與概念</a>、<a href="n-se-1.html">軟體工程實務・程式碼品質與 Code Review</a>、<a href="n-devrel-1.html">技術寫作與 DevRel・技術寫作</a>、<a href="n-supply-0.html">軟體供應鏈・相依管理：npm、Pub、Maven</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L2 中階 · Intermediate · 必修 · 約 20 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-git-2.html">GitHub 協作</a></h3>
+    <p style="margin:4px 0">知識鏈 Git → GitHub：遠端協作、Pull Request、Code Review、rebase 與分支策略。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 遠端倉庫</span> → <span style="">2. Pull Request</span> → <span style="">3. Code Review</span> → <span style="">4. 整理歷史</span> → <span style="">5. 開源參與</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>remote、fetch、pull、push</li><li>Fork 與 Pull Request</li><li>Code Review 禮節</li><li>rebase 與互動式整理</li><li>GitHub Flow／Trunk-based</li><li>Issues、Projects、模板</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能用 PR 流程提交並回應審查意見</li><li>能解決衝突並保持乾淨歷史</li><li>能參與開源專案提交第一個 PR</li></ul>
+      <p><b>必備先修</b>：<a href="n-git-1.html">Git 與版本控制・Git 基本操作</a></p>
+      <p><b>完成標準</b>：通過測驗，並有至少一個被合併的 PR。</p>
+      <p><b>下一階段</b>：<a href="n-git-3.html">Git 與版本控制・GitHub Actions 與自動化</a>、<a href="n-cloud-1.html">雲端運算・PaaS 與 Serverless 部署</a>、<a href="n-se-2.html">軟體工程實務・協作與敏捷</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L3 進階 · Advanced · 必修 · 約 20 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-git-3.html">GitHub Actions 與自動化</a></h3>
+    <p style="margin:4px 0">知識鏈 GitHub → GitHub Actions → CI/CD：用 workflow 自動執行檢查、測試、發版，並以分支保護規則把關。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. Workflow 基礎</span> → <span style="">2. 矩陣與快取</span> → <span style="">3. 秘密與權限</span> → <span style="">4. 分支保護與發版</span> → <span style="">5. Git Hooks</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>workflow、job、step、runner</li><li>觸發事件與篩選</li><li>matrix 與快取</li><li>secrets 與 permissions</li><li>branch protection／rulesets</li><li>Conventional Commits 與自動版本</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能撰寫在 PR 時執行 lint 與測試的 workflow</li><li>能安全使用 secrets 與最小權限 GITHUB_TOKEN</li><li>能設定分支保護與必要檢查</li></ul>
+      <p><b>必備先修</b>：<a href="n-git-2.html">Git 與版本控制・GitHub 協作</a>、<a href="n-linux-1.html">Linux 與系統管理・Shell 與檔案權限</a></p>
+      <p><b>完成標準</b>：通過測驗，並讓專案的每個 PR 自動執行 CI。</p>
+      <p><b>下一階段</b>：<a href="n-git-4.html">Git 與版本控制・進階 Git 與軟體供應鏈</a>、<a href="n-devops-2.html">DevOps 與 CI/CD・CI/CD 管線</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L4 專業 · Professional · 選修 · 約 25 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-git-4.html">進階 Git 與軟體供應鏈</a></h3>
+    <p style="margin:4px 0">Git 內部物件模型、救援與除錯技巧、大型倉庫管理與提交簽章。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. Git 內部</span> → <span style="">2. 救援與除錯</span> → <span style="">3. 大型倉庫</span> → <span style="">4. 供應鏈安全</span> → <span style="">5. Git Bisect 實戰</span> → <span style="">6. Submodule 與 Subtree</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>blob、tree、commit 物件</li><li>reflog 與救援</li><li>bisect 自動二分</li><li>submodule 與 monorepo</li><li>簽章提交</li><li>供應鏈安全：SBOM、相依鎖定</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能用 reflog 救回遺失的提交</li><li>能用 bisect 找出引入 bug 的提交</li><li>能設定簽章提交並理解供應鏈風險</li></ul>
+      <p><b>必備先修</b>：<a href="n-git-3.html">Git 與版本控制・GitHub Actions 與自動化</a></p>
+      <p><b>完成標準</b>：通過測驗，並提交 bisect 實作紀錄。</p>
+      <p><b>下一階段</b>：此為最高等級</p>
+    </details></article></div>
+  <div class="sec grid2">
+    <div><h3>跨領域先修（Prerequisite）</h3><ul><li><a href="n-cs-0.html">電腦科學基礎・電腦操作與數學先備</a> </li><li><a href="n-linux-1.html">Linux 與系統管理・Shell 與檔案權限</a> </li></ul></div>
+    <div><h3>以此領域為先修的其他領域</h3><ul><li><a href="n-devops-0.html">DevOps 與 CI/CD・DevOps 文化與概念</a></li><li><a href="n-se-1.html">軟體工程實務・程式碼品質與 Code Review</a></li><li><a href="n-devrel-1.html">技術寫作與 DevRel・技術寫作</a></li><li><a href="n-supply-0.html">軟體供應鏈・相依管理：npm、Pub、Maven</a></li><li><a href="n-cloud-1.html">雲端運算・PaaS 與 Serverless 部署</a></li><li><a href="n-se-2.html">軟體工程實務・協作與敏捷</a></li><li><a href="n-devops-2.html">DevOps 與 CI/CD・CI/CD 管線</a></li></ul></div>
+    <div><h3>跨領域應用（Cross-domain）</h3><ul><li><a href="n-devops-0.html">DevOps 與 CI/CD・DevOps 文化與概念</a></li><li><a href="n-qa-3.html">軟體測試與 QA・品質工程</a></li><li><a href="n-devops-4.html">DevOps 與 CI/CD・SRE 與平台工程</a></li></ul></div>
+  </div>
+  <div class="sec"><h3>相關專案</h3><ul><li><a href="projects.html#p-personal-site">個人網站</a> </li><li><a href="projects.html#p-cicd">CI/CD 自動部署系統</a> </li><li><a href="projects.html#p-mini-git">自製迷你 Git</a> </li><li><a href="projects.html#p-test-suite">替開源專案補齊測試</a> </li></ul></div>
+  
+  <div class="sec"><h3>資安模組</h3><p><a href="sec-supply-chain.html">軟體供應鏈安全</a></p></div><div class="pager"><a class="btn" href="d-db.html">← 資料庫工程</a><a class="btn" href="d-devops.html">DevOps 與 CI/CD →</a></div></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#d-git">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

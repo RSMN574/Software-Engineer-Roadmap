@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>前端效能｜檢查表｜軟體工程師學習地圖</title>
+<meta name="description" content="上線前與每次改版後，用真實手機與慢速網路檢查。前端效能的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-fe-perf.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="前端效能｜檢查表｜軟體工程師學習地圖">
+<meta property="og:description" content="上線前與每次改版後，用真實手機與慢速網路檢查。前端效能的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-fe-perf.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"檢查表","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/checks.html"},{"@type":"ListItem","position":4,"name":"前端效能"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#check-fe-perf">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="checks.html">檢查表</a></li><li><span aria-current="page">前端效能</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="26" y="6" width="56" height="68" rx="3" class="bx"></rect><path d="M34 20l5 5l9 -10" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 20)" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 40)" class="red"></path><polyline points="54 21 74 21" class="ln "></polyline><polyline points="54 41 74 41" class="ln "></polyline><polyline points="54 61 74 61" class="ln "></polyline><circle cx="90" cy="54" r="12" class="bx"></circle><polyline points="98 64 108 74" class="ln "></polyline></svg></span><h1 class="ph1">前端效能</h1><p class="lead">上線前與每次改版後，用真實手機與慢速網路檢查。</p>
+  <div id="ckbar"></div>
+  <dl class="ckm"><div><dt>什麼時候用</dt><dd>上線前、改版後，以及使用者反映頁面很慢時</dd></div><div><dt>大約時間</dt><dd>1 到 2 小時</dd></div><div><dt>需要準備</dt><dd>Chrome DevTools、Lighthouse、PageSpeed Insights、一支中階手機</dd></div></dl>
+  
+  <p id="ckempty" role="status" class="muted"></p>
+  <section class="sec"><h3>先量測</h3><div class="cki"><p class="ckl"><span><b>記錄 LCP、INP、CLS 的實際使用者數據</b> <b class="tag bad">必須</b><br><span class="muted">目標為第 75 百分位：LCP 2.5 秒內、INP 200 毫秒內、CLS 0.1 以下</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：記錄 LCP、INP、CLS 的實際使用者數據</span></summary><ol><li>在頁面加入 web-vitals 套件，把三項指標送到分析工具</li><li>依裝置類型與頁面分開統計</li><li>每週看第 75 百分位，不看平均</li></ol>
+    <div class="cb"><pre class="code "><code>npm install web-vitals
+
+import { onLCP, onINP, onCLS } from 'web-vitals';
+const send = m =&gt; navigator.sendBeacon('/vitals', JSON.stringify({ n: m.name, v: m.value, id: m.id }));
+onLCP(send); onINP(send); onCLS(send);</code></pre></div>
+    <p class="ckok"><b>通過標準</b>手機與桌面的第 75 百分位都在建議範圍內</p><p class="ckno"><b>常見錯誤</b>只看 Lighthouse 分數。那是單次模擬，沒有真實操作，也量不到完整的 INP</p>
+    <p class="muted">資料來源：<a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">web.dev：Web Vitals ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>用中階手機與慢速網路測試</b> <b class="tag bad">必須</b><br><span class="muted">開發電腦的結果會太樂觀</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：用中階手機與慢速網路測試</span></summary><ol><li>在 DevTools 的 Performance 面板開啟 CPU 降速與慢速 4G</li><li>再用真的中階 Android 手機走一次主要流程</li><li>記錄每一步等待多久</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>在降速條件下，主要內容 2.5 秒內出現，按鈕按下後立刻有反應</p><p class="ckno"><b>常見錯誤</b>只在公司網路與高階筆電上測試，得到的數字和使用者的感受差好幾倍</p>
+    <p class="muted">資料來源：<a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">web.dev：Web Vitals ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>替 JavaScript 與圖片總量設上限</b> <b class="tag info">建議</b><br><span class="muted">在 CI 超過就提醒</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：替 JavaScript 與圖片總量設上限</span></summary><ol><li>先量目前的 JavaScript、圖片與字型總量</li><li>設定略低於現況的上限</li><li>在 CI 比對，超過就讓檢查失敗</li></ol>
+    <div class="cb"><pre class="code "><code>npm install -D size-limit @size-limit/file
+npx size-limit</code></pre></div>
+    <p class="ckok"><b>通過標準</b>每次合併都會自動比對大小，超標的變更有人說明原因</p><p class="ckno"><b>常見錯誤</b>預算訂得太理想，每次都失敗，最後大家直接忽略</p>
+    <p class="muted">資料來源：<a href="https://web.dev/articles/performance-budgets-101" target="_blank" rel="noopener">web.dev：效能預算 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>把實驗室與真實數據分開看</b> <b class="tag info">建議</b><br><span class="muted">實驗室用來找原因，真實數據用來判斷好壞</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：把實驗室與真實數據分開看</span></summary><ol><li>用 PageSpeed Insights 同時看兩種資料</li><li>真實數據不佳時，用實驗室工具重現</li><li>修正後等 28 天的統計視窗更新再下結論</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>報告中清楚標示數字來自哪一種資料</p><p class="ckno"><b>常見錯誤</b>改完隔天就看 CrUX，認為沒有改善。它是滾動 28 天的統計</p>
+    <p class="muted">資料來源：<a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">web.dev：Web Vitals ↗</a></p></details></div></section><section class="sec"><h3>載入</h3><div class="cki"><p class="ckl"><span><b>首屏主圖沒有延遲載入</b> <b class="tag bad">必須</b><br><span class="muted">並標示高優先順序</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：首屏主圖沒有延遲載入</span></summary><ol><li>用 DevTools 找出 LCP 元素</li><li>確認它沒有 loading="lazy"</li><li>加上 fetchpriority="high"，並讓圖片網址直接寫在 HTML 中</li></ol>
+    <div class="cb"><pre class="code "><code>&lt;img src="/hero.avif" width="1200" height="630" fetchpriority="high" alt="…"&gt;</code></pre></div>
+    <p class="ckok"><b>通過標準</b>LCP 圖片在 HTML 解析後立刻開始下載</p><p class="ckno"><b>常見錯誤</b>替所有圖片一次套用延遲載入，連首屏主圖也包含在內</p>
+    <p class="muted">資料來源：<a href="https://web.dev/articles/optimize-lcp" target="_blank" rel="noopener">web.dev：改善 LCP ↗</a>、<a href="https://web.dev/articles/fetch-priority" target="_blank" rel="noopener">web.dev：Fetch Priority ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>圖片依尺寸輸出並使用 AVIF 或 WebP</b> <b class="tag bad">必須</b><br><span class="muted">手機不該下載桌面尺寸</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：圖片依尺寸輸出並使用 AVIF 或 WebP</span></summary><ol><li>輸出三到四種寬度</li><li>用 srcset 與 sizes 讓瀏覽器選擇</li><li>在手機檢視下查看實際下載的檔案尺寸</li></ol>
+    <div class="cb"><pre class="code "><code>&lt;img srcset="a-480.avif 480w, a-960.avif 960w" sizes="(max-width: 600px) 100vw, 50vw" src="a-960.avif" alt="…"&gt;</code></pre></div>
+    <p class="ckok"><b>通過標準</b>下載尺寸不超過顯示尺寸乘上螢幕像素比太多</p><p class="ckno"><b>常見錯誤</b>只轉了格式，沒有縮小尺寸，手機仍下載 2000 像素寬的圖</p>
+    <p class="muted">資料來源：<a href="https://web.dev/articles/optimize-lcp" target="_blank" rel="noopener">web.dev：改善 LCP ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>圖片與廣告位都有預留寬高</b> <b class="tag bad">必須</b><br><span class="muted">避免內容跳動</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：圖片與廣告位都有預留寬高</span></summary><ol><li>替圖片、影片與 iframe 寫上 width 與 height，或用 aspect-ratio</li><li>廣告與推薦區塊先保留最小高度</li><li>在 DevTools 開啟 Layout Shift Regions 檢查</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>載入過程中文字與按鈕不會移動，CLS 在 0.1 以下</p><p class="ckno"><b>常見錯誤</b>公告列在載入後才從上方插入，把整頁往下推</p>
+    <p class="muted">資料來源：<a href="https://web.dev/articles/optimize-cls" target="_blank" rel="noopener">web.dev：改善 CLS ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>字型只載入需要的字重與子集</b> <b class="tag info">建議</b><br><span class="muted">中文字型特別大</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：字型只載入需要的字重與子集</span></summary><ol><li>列出實際用到的字重</li><li>中文字型使用依 Unicode 範圍切割的子集，或直接用系統字型</li><li>加上 font-display: swap 並選擇相近的備用字型</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>首頁字型總量有上限，字型載入前仍看得到文字</p><p class="ckno"><b>常見錯誤</b>一次載入五種字重的完整中文字型，單一檔案就有數 MB</p>
+    <p class="muted">資料來源：<a href="https://web.dev/articles/optimize-lcp" target="_blank" rel="noopener">web.dev：改善 LCP ↗</a>、<a href="https://web.dev/articles/optimize-cls" target="_blank" rel="noopener">web.dev：改善 CLS ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>依路由拆分程式</b> <b class="tag bad">必須</b><br><span class="muted">首頁不載入後台的程式</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：依路由拆分程式</span></summary><ol><li>用打包分析工具看每個路由載入哪些模組</li><li>把後台、圖表與編輯器改成動態載入</li><li>確認首頁沒有只在其他頁使用的套件</li></ol>
+    <div class="cb"><pre class="code "><code>const Chart = lazy(() =&gt; import('./Chart'));</code></pre></div>
+    <p class="ckok"><b>通過標準</b>新增一個後台功能時，首頁的 JavaScript 大小不變</p><p class="ckno"><b>常見錯誤</b>共用的 index 檔把所有元件重新匯出，造成拆分失效</p>
+    <p class="muted">資料來源：<a href="https://web.dev/articles/optimize-inp" target="_blank" rel="noopener">web.dev：改善 INP ↗</a>、<a href="https://web.dev/articles/performance-budgets-101" target="_blank" rel="noopener">web.dev：效能預算 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>靜態檔案使用雜湊檔名並長期快取</b> <b class="tag bad">必須</b><br><span class="muted">HTML 則保持可重新驗證</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：靜態檔案使用雜湊檔名並長期快取</span></summary><ol><li>檢查回應標頭：雜湊檔名的檔案用一年加 immutable</li><li>HTML 用 no-cache，讓瀏覽器每次重新驗證</li><li>部署後確認使用者拿到新版</li></ol>
+    <div class="cb"><pre class="code "><code>curl -sI https://你的網址/assets/app.3f2a.js | grep -i cache-control</code></pre></div>
+    <p class="ckok"><b>通過標準</b>重複造訪時靜態檔案由快取提供，部署後不需要清快取</p><p class="ckno"><b>常見錯誤</b>HTML 也設定長期快取，部署後使用者一直看到舊版</p>
+    <p class="muted">資料來源：<a href="https://web.dev/articles/http-cache" target="_blank" rel="noopener">web.dev：HTTP 快取 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>第三方網域先建立連線，但只限關鍵的一兩個</b> <b class="tag info">建議</b><br><span class="muted">preconnect 太多會互相搶頻寬</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：第三方網域先建立連線，但只限關鍵的一兩個</span></summary><ol><li>找出首屏需要的第三方來源</li><li>只替它們加 preconnect</li><li>其餘用 dns-prefetch 或不加</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>首屏資源的連線等待時間縮短，沒有未使用的 preconnect 警告</p><p class="ckno"><b>常見錯誤</b>把十個網域都加上 preconnect，反而延後主要資源</p>
+    <p class="muted">資料來源：<a href="https://web.dev/articles/optimize-lcp" target="_blank" rel="noopener">web.dev：改善 LCP ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>返回上一頁可以立即顯示</b> <b class="tag info">建議</b><br><span class="muted">確認頁面符合上一頁快取條件</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：返回上一頁可以立即顯示</span></summary><ol><li>在 DevTools 的 Application 面板執行 Back/forward cache 測試</li><li>移除 unload 事件</li><li>需要時在 pageshow 重新整理資料</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>測試顯示可以使用上一頁快取</p><p class="ckno"><b>常見錯誤</b>監聽 unload 事件傳送統計，導致整頁失去資格</p>
+    <p class="muted">資料來源：<a href="https://web.dev/articles/bfcache" target="_blank" rel="noopener">web.dev：上一頁快取 ↗</a></p></details></div></section><section class="sec"><h3>執行</h3><div class="cki"><p class="ckl"><span><b>長任務已拆開</b> <b class="tag bad">必須</b><br><span class="muted">超過 50 毫秒會影響操作反應</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：長任務已拆開</span></summary><ol><li>錄製 Performance，找出標記紅色的長任務</li><li>把大量計算分段，段落之間讓出主執行緒</li><li>可以移走的計算改用 Web Worker</li></ol>
+    <div class="cb"><pre class="code "><code>for (const part of chunks) {
+  work(part);
+  await (globalThis.scheduler?.yield?.() ?? new Promise(r =&gt; setTimeout(r)));
+}</code></pre></div>
+    <p class="ckok"><b>通過標準</b>主要操作期間沒有超過 200 毫秒的任務，INP 在 200 毫秒內</p><p class="ckno"><b>常見錯誤</b>用 setTimeout 延後整個大任務，只是把卡頓移到後面</p>
+    <p class="muted">資料來源：<a href="https://web.dev/articles/optimize-inp" target="_blank" rel="noopener">web.dev：改善 INP ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>長清單使用虛擬化或分頁</b> <b class="tag info">建議</b><br><span class="muted">只渲染看得到的部分</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：長清單使用虛擬化或分頁</span></summary><ol><li>找出超過一兩百列的清單</li><li>採用分頁或虛擬化</li><li>檢查鍵盤操作、頁內搜尋與螢幕報讀仍然可用</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>一萬筆資料捲動時維持順暢，DOM 節點數量穩定</p><p class="ckno"><b>常見錯誤</b>採用虛擬化後，使用者無法用瀏覽器搜尋文字，也沒有提供站內搜尋</p>
+    <p class="muted">資料來源：<a href="https://web.dev/articles/optimize-inp" target="_blank" rel="noopener">web.dev：改善 INP ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>第三方腳本逐一確認用途</b> <b class="tag bad">必須</b><br><span class="muted">移除沒人負責的追蹤碼</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：第三方腳本逐一確認用途</span></summary><ol><li>列出所有第三方腳本、負責人與用途</li><li>在 DevTools 封鎖每一個，比較差異</li><li>移除沒有人認領的，其餘用 async 或延後載入</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>清單中的每個腳本都有負責人與檢討日期</p><p class="ckno"><b>常見錯誤</b>行銷工具經由代碼管理工具持續加入，工程團隊不知情</p>
+    <p class="muted">資料來源：<a href="https://web.dev/articles/optimize-inp" target="_blank" rel="noopener">web.dev：改善 INP ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>動畫只改 transform 與 opacity</b> <b class="tag info">建議</b><br><span class="muted">減少重新排版</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：動畫只改 transform 與 opacity</span></summary><ol><li>檢查動畫使用的 CSS 屬性</li><li>改用 transform 與 opacity</li><li>尊重 prefers-reduced-motion 設定</li></ol>
+    <div class="cb"><pre class="code "><code>@media (prefers-reduced-motion: reduce) { * { animation: none; transition: none } }</code></pre></div>
+    <p class="ckok"><b>通過標準</b>動畫期間沒有連續的 Layout 事件</p><p class="ckno"><b>常見錯誤</b>用 top、left 或 height 做動畫，每一格都重新排版</p>
+    <p class="muted">資料來源：<a href="https://web.dev/articles/optimize-inp" target="_blank" rel="noopener">web.dev：改善 INP ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>輸入時的搜尋與篩選不會卡住文字</b> <b class="tag info">建議</b><br><span class="muted">輸入框先更新，結果可以晚一點</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：輸入時的搜尋與篩選不會卡住文字</span></summary><ol><li>快速輸入十個字並觀察延遲</li><li>把結果更新標成低優先或加上短暫延遲</li><li>取消過期的請求</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>輸入的字立即出現，結果不會顯示成較早那次查詢的內容</p><p class="ckno"><b>常見錯誤</b>只加延遲而沒有取消舊請求，慢的回應蓋掉新的結果</p>
+    <p class="muted">資料來源：<a href="https://web.dev/articles/optimize-inp" target="_blank" rel="noopener">web.dev：改善 INP ↗</a></p></details></div></section>
+  
+  <div class="sec"><h3>延伸</h3><p>相關節點：<a href="n-fe-3.html">前端開發・Next.js 全端、效能與無障礙</a>、<a href="n-perf-0.html">效能工程・效能分析與基準測試</a></p><p>開發規範：<a href="std-web.html">網站前端</a>、<a href="std-seo.html">SEO 搜尋最佳化</a>、<a href="std-perf.html">網頁效能</a>、<a href="std-vue.html">Vue</a>、<a href="std-vite.html">Vite</a>、<a href="std-react.html">React</a>、<a href="std-next.html">Next.js</a>、<a href="std-nuxt.html">Nuxt</a></p><p>延伸閱讀：<a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">web.dev ↗</a></p><p class="muted">指令中的網址、主機與代號請換成自己的，並且只在自己擁有或獲授權的系統執行。版本與商店規定整理於 2026-12-27，使用前請再確認官方頁面。</p></div>
+  <div class="pager"><span></span><a class="btn" href="check-be-perf.html">後端效能 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#check-fe-perf">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

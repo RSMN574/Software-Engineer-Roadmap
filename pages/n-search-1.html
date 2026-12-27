@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全文搜尋與文字分析｜搜尋與資訊檢索｜軟體工程師學習地圖</title>
+<meta name="description" content="決定什麼算「同一個詞」：斷詞、正規化、同義詞、錯字容忍，以及中文搜尋特有的問題。全文搜尋與文字分析的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-search-1.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="全文搜尋與文字分析｜搜尋與資訊檢索｜軟體工程師學習地圖">
+<meta property="og:description" content="決定什麼算「同一個詞」：斷詞、正規化、同義詞、錯字容忍，以及中文搜尋特有的問題。全文搜尋與文字分析的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-search-1.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"搜尋與資訊檢索","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-search.html"},{"@type":"ListItem","position":5,"name":"全文搜尋與文字分析"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-search-1">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-search.html">搜尋與資訊檢索</a></li><li><span aria-current="page">全文搜尋與文字分析</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-search.html">34 搜尋與資訊檢索</a> · L1 基礎</span></div>
+    <span class="pgart sm"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><circle cx="52" cy="34" r="24" class="bx"></circle><polyline points="70 52 92 72" class="ln "></polyline><polyline points="40 25 62 25" class="ln "></polyline><polyline points="40 35 62 35" class="ln "></polyline><polyline points="40 45 62 45" class="ln "></polyline><polyline points="40 35 64 35" class="ln red"></polyline></svg></span><h1 class="ph1">全文搜尋與文字分析</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>決定什麼算「同一個詞」：斷詞、正規化、同義詞、錯字容忍，以及中文搜尋特有的問題。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>分析流程</b><p>文字進索引前的加工。</p><ul class="chips"><li>字元過濾</li><li>斷詞器</li><li>詞過濾器</li></ul><p><span class="muted">練習：</span>列出一句話經過分析器的結果</p></li><li class=""><b>正規化</b><p>讓寫法不同的詞相遇。</p><ul class="chips"><li>大小寫與全半形</li><li>詞幹還原</li><li>停用詞取捨</li></ul><p><span class="muted">練習：</span>處理全形英數與繁簡</p></li><li class=""><b>中文斷詞</b><p>中文沒有空格。</p><ul class="chips"><li>詞典法</li><li>n-gram</li><li>新詞與歧義</li></ul><p><span class="muted">練習：</span>比較「研究生命起源」的斷詞結果</p></li><li class=""><b>錯字與同義詞</b><p>使用者不會打得剛剛好。</p><ul class="chips"><li>編輯距離</li><li>同義詞表</li><li>避免過度放寬</li></ul><p><span class="muted">練習：</span>建立 30 組商品同義詞</p></li><li class=""><b>自動完成</b><p>在打完之前就猜到。</p><ul class="chips"><li>前綴索引</li><li>依熱門度排序</li><li>延遲要求</li></ul><p><span class="muted">練習：</span>做一個 100 毫秒內回應的建議框</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能設計索引與查詢兩端的分析流程</li><li>能比較中文斷詞與 n-gram</li><li>能實作自動完成與錯字容忍</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>分析器：字元過濾、斷詞、詞過濾</li><li>大小寫、詞幹、停用詞</li><li>中文斷詞與 n-gram</li><li>同義詞</li><li>編輯距離與模糊查詢</li><li>自動完成</li><li>繁簡轉換</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-search-0.html">搜尋與資訊檢索・倒排索引與布林檢索</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>為中文文章建立搜尋，比較斷詞與 bigram 的結果差異</span></p><p class="ckl"> <span>做一個支援錯字與同義詞的商品搜尋框</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>用 PostgreSQL tsvector 建立英文全文搜尋</span></p><p class="ckl"> <span>實作編輯距離並找出最接近的三個詞</span></p><p class="ckl"> <span>用前綴樹實作自動完成</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://www.postgresql.org/docs/current/textsearch.html" target="_blank" rel="noopener">PostgreSQL 全文搜尋 ↗</a><a href="https://www.elastic.co/docs/manage-data/data-store/text-analysis" target="_blank" rel="noopener">Elastic：文字分析 ↗</a><a href="https://github.com/fxsjy/jieba" target="_blank" rel="noopener">jieba 中文斷詞 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明為什麼索引端與查詢端要用相容的分析器</li><li>說出 bigram 的優缺點</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並讓「台灣」「臺灣」「taiwan」都找得到相同文件。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-search-2.html">搜尋與資訊檢索・排序演算法與檢索評估</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-db-3.html">資料庫工程・索引與查詢最佳化</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-search-2.html">搜尋與資訊檢索・排序演算法與檢索評估</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-i18n-0.html">國際化與無障礙・國際化與在地化：i18n 與 l10n</a>、<a href="n-dsa-3.html">資料結構與演算法・圖論與動態規劃</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-hybrid-search">混合式文件搜尋引擎</a>（Expert） · 建議先完成本節點</li></ul></div>
+  
+  
+  <div class="dsec"><h3>實例拆解</h3><p><a href="arch-gmail.html">Gmail</a></p></div>
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-15.html">十五、NoSQL / 快取 / 搜尋 / 向量資料庫</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-search-1">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

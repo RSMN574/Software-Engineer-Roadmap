@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>應用程式安全｜資安｜軟體工程師學習地圖</title>
+<meta name="description" content="應用程式必須在伺服器端強制執行認證、授權與輸入驗證，每一個 API 都要回答「你是誰」與「你能不能對這個物件做這件事」。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/sec-appsec.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="應用程式安全｜資安｜軟體工程師學習地圖">
+<meta property="og:description" content="應用程式必須在伺服器端強制執行認證、授權與輸入驗證，每一個 API 都要回答「你是誰」與「你能不能對這個物件做這件事」。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/sec-appsec.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"練習","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g2"},{"@type":"ListItem","position":3,"name":"資安","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/security.html"},{"@type":"ListItem","position":4,"name":"應用程式安全"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#sec-appsec">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g2">練習</a></li><li><a href="security.html">資安</a></li><li><span aria-current="page">應用程式安全</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><h1 class="ph1">應用程式安全</h1><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><path d="M60 6l30 10v20c0 18 -14 30 -30 38c-16 -8 -30 -20 -30 -38v-20z" class="bx"></path><path d="M46 40l10 10l20 -22" class="red"></path></svg></span><p class="muted">資安模組</p>
+  <div class="note"><b>實作範圍：</b>只在自己擁有的系統、本機虛擬機、合法靶場（如 OWASP Juice Shop、DVWA、PortSwigger Academy、picoCTF）或取得書面授權的範圍內練習。未經授權存取他人系統違反刑法妨害電腦使用罪章。</div>
+  <div style="display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:24px" class="dsa">
+  <nav aria-label="主題"><ol style="list-style:none;padding:0;margin:0"><li><a href="sec-web.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">01</b><span>Web 安全</span></a></li><li><a href="sec-network.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">02</b><span>網路安全</span></a></li><li><a href="sec-appsec.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;background:var(--ink);color:var(--bg)"><b style="width:26px">03</b><span>應用程式安全</span></a></li><li><a href="sec-os.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">04</b><span>作業系統安全</span></a></li><li><a href="sec-crypto.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">05</b><span>密碼學</span></a></li><li><a href="sec-vuln.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">06</b><span>弱點分析</span></a></li><li><a href="sec-forensics.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">07</b><span>數位鑑識</span></a></li><li><a href="sec-secure-coding.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">08</b><span>安全程式設計</span></a></li><li><a href="sec-pentest.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">09</b><span>滲透測試（授權範圍）</span></a></li><li><a href="sec-threat-model.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">10</b><span>威脅建模</span></a></li><li><a href="sec-ir.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">11</b><span>事件應變</span></a></li><li><a href="sec-identity.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">12</b><span>身分與認證安全</span></a></li><li><a href="sec-cloud-sec.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">13</b><span>雲端安全</span></a></li><li><a href="sec-supply-chain.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">14</b><span>軟體供應鏈安全</span></a></li><li><a href="sec-ai-sec.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">15</b><span>AI 與 LLM 應用安全</span></a></li></ol></nav>
+  <article>
+    <div class="row" style="justify-content:space-between"><h2 style="font-size:30px">應用程式安全</h2></div>
+    <p class="muted">對應節點：<a href="n-sec-1.html">資訊安全・Web 與應用程式安全基礎</a>、<a href="n-be-2.html">後端開發・資料庫整合與認證授權</a></p>
+    <figure class="fig"><svg class="art " viewBox="-2 -2 432 124" role="img" aria-label="應用程式安全圖解：輸入、驗證格式、檢查權限、參數化查詢、記錄"><path class="ln" d="M109.0 26.0L152.0 26.0"></path><path class="tip" d="M158 26L149.8 29.7L149.8 22.3Z"></path><path class="ln" d="M267.0 26.0L310.0 26.0"></path><path class="tip" d="M316 26L307.8 29.7L307.8 22.3Z"></path><path class="ln" d="M372.0 49.0L372.0 62.0"></path><path class="tip" d="M372 68L368.3 59.8L375.7 59.8Z"></path><path class="ln" d="M319.0 94.0L276.0 94.0"></path><path class="tip" d="M270 94L278.2 90.3L278.2 97.7Z"></path><rect x="4" y="4" width="104" height="44" rx="0" class="bx"></rect><text x="56" y="31.04" font-size="14" class="">輸入</text><rect x="162" y="4" width="104" height="44" rx="0" class="hot"></rect><text x="214" y="31.04" font-size="14" class="on">驗證格式</text><rect x="320" y="4" width="104" height="44" rx="0" class="hot"></rect><text x="372" y="31.04" font-size="14" class="on">檢查權限</text><rect x="320" y="72" width="104" height="44" rx="0" class="hot"></rect><text x="372" y="99.04" font-size="14" class="on">參數化查詢</text><rect x="162" y="72" width="104" height="44" rx="0" class="bx"></rect><text x="214" y="99.04" font-size="14" class="">記錄</text></svg><figcaption>應用程式安全示意圖。本站繪製</figcaption></figure><div class="dsec"><h3>安全原理</h3><p>應用程式必須在伺服器端強制執行認證、授權與輸入驗證，每一個 API 都要回答「你是誰」與「你能不能對這個物件做這件事」。</p></div>
+    <div class="dsec"><h3>漏洞成因</h3><p>缺少物件層級授權（IDOR）、注入（SQL、命令、模板）、不安全的反序列化、大量賦值（mass assignment）、把機密寫在程式碼中。</p></div>
+    <div class="dsec"><h3>風險評估</h3><p>授權失效是 OWASP Top 10 第一名，可造成大量資料外洩；注入可能導致資料庫完全被讀取或修改。</p></div>
+    <div class="dsec"><h3>防禦方法</h3><ul><li>每個端點都檢查資源擁有者或角色</li><li>參數化查詢與 ORM，禁止字串拼接 SQL</li><li>以 schema（Zod、Pydantic）白名單驗證輸入</li><li>明確列出可寫入欄位，避免 mass assignment</li><li>機密放環境變數或秘密管理服務</li></ul></div>
+    <div class="dsec"><h3>安全程式碼</h3><div class="grid2"><div><p class="muted">不安全寫法</p><div class="cb"><pre class="code bad"><code>// 不安全：字串拼接 SQL，且沒有檢查訂單擁有者
+app.get("/orders/:id", async (req, res) =&gt; {
+  const rows = await db.query("SELECT * FROM orders WHERE id = " + req.params.id);
+  res.json(rows[0]);
+});</code></pre></div></div><div><p class="muted">安全寫法</p><div class="cb"><pre class="code "><code>// 安全：參數化查詢 + 物件層級授權 + 輸入驗證
+const Params = z.object({ id: z.coerce.number().int().positive() });
+app.get("/orders/:id", requireAuth, async (req, res) =&gt; {
+  const { id } = Params.parse(req.params);
+  const order = await prisma.order.findFirst({ where: { id, userId: req.user.id } });
+  if (!order) return res.status(404).json({ error: "not_found" });   // 不透露是否存在
+  res.json(order);
+});</code></pre></div></div></div></div>
+    <div class="dsec"><h3>實驗環境</h3><p>在自己的 Node.js 專案建立兩個測試帳號，或使用本機的 OWASP Juice Shop／DVWA。</p></div>
+    <div class="dsec"><h3>測試案例</h3><ol><li>以使用者 A 的 token 存取使用者 B 的資源，預期 404 或 403</li><li>在 id 參數輸入 1 OR 1=1，預期驗證錯誤</li><li>送出含 role=admin 的更新請求，確認角色未被修改</li></ol></div>
+    <div class="dsec"><h3>修補驗證</h3><ol><li>為每個受保護端點撰寫授權測試並納入 CI</li><li>以 Semgrep 規則掃描字串拼接 SQL</li><li>Code Review 清單加入授權檢查項目</li></ol></div>
+    <div class="dsec"><h3>參考資源</h3><div class="links"><a href="https://owasp.org/www-project-api-security/" target="_blank" rel="noopener">OWASP API Security Top 10 ↗</a><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Authorization Cheat Sheet ↗</a></div></div>
+  </article></div>
+  <style>@media(max-width:760px){.dsa{grid-template-columns:minmax(0,1fr)!important}.dsa nav ol{display:flex;overflow-x:auto;gap:4px}.dsa nav li{flex:none}}</style><div class="pager"><a class="btn" href="sec-network.html">← 網路安全</a><a class="btn" href="sec-os.html">作業系統安全 →</a></div></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#sec-appsec">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

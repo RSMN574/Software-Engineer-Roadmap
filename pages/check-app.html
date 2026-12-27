@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App 上架｜檢查表｜軟體工程師學習地圖</title>
+<meta name="description" content="送審 Google Play 與 App Store 前逐項確認。商店規定常常變動，送審前請再看一次官方頁面。App 上架的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-app.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="App 上架｜檢查表｜軟體工程師學習地圖">
+<meta property="og:description" content="送審 Google Play 與 App Store 前逐項確認。商店規定常常變動，送審前請再看一次官方頁面。App 上架的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-app.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"檢查表","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/checks.html"},{"@type":"ListItem","position":4,"name":"App 上架"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#check-app">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="checks.html">檢查表</a></li><li><span aria-current="page">App 上架</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="26" y="6" width="56" height="68" rx="3" class="bx"></rect><path d="M34 20l5 5l9 -10" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 20)" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 40)" class="red"></path><polyline points="54 21 74 21" class="ln "></polyline><polyline points="54 41 74 41" class="ln "></polyline><polyline points="54 61 74 61" class="ln "></polyline><circle cx="90" cy="54" r="12" class="bx"></circle><polyline points="98 64 108 74" class="ln "></polyline></svg></span><h1 class="ph1">App 上架</h1><p class="lead">送審 Google Play 與 App Store 前逐項確認。商店規定常常變動，送審前請再看一次官方頁面。</p>
+  <div id="ckbar"></div>
+  <dl class="ckm"><div><dt>什麼時候用</dt><dd>第一次送審前兩週，以及每次大改版前</dd></div><div><dt>大約時間</dt><dd>一天</dd></div><div><dt>需要準備</dt><dd>實機、Play Console、App Store Connect</dd></div></dl>
+  
+  <p id="ckempty" role="status" class="muted"></p>
+  <section class="sec"><h3>建置與版本</h3><div class="cki"><p class="ckl"><span><b>目標版本符合商店要求</b> <b class="tag bad">必須</b><br><span class="muted">以 2026 年 12 月的規定為準</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：目標版本符合商店要求</span></summary><ol><li>Android 的目標 API 設為 36 以上</li><li>iOS 使用 Xcode 26 與 iOS 26 SDK 以上建置</li><li>升級後測試權限、通知與返回手勢</li></ol>
+    <div class="cb"><pre class="code "><code>android { defaultConfig { targetSdk = 36 } }</code></pre></div>
+    <p class="ckok"><b>通過標準</b>上傳後沒有版本相關的錯誤</p><p class="ckno"><b>常見錯誤</b>只改版本數字而沒有測試新版系統的行為變更</p>
+    <p class="muted">資料來源：<a href="https://support.google.com/googleplay/android-developer/answer/11926878?hl=en" target="_blank" rel="noopener">Google Play：目標 API 等級 ↗</a>、<a href="https://developer.apple.com/news/upcoming-requirements/" target="_blank" rel="noopener">Apple：即將生效的要求 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>Android 支援 16 KB 記憶體分頁</b> <b class="tag bad">必須</b><br><span class="muted">2027 年 2 月 1 日起，不支援的更新無法發布</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：Android 支援 16 KB 記憶體分頁</span></summary><ol><li>列出含有原生函式庫的套件</li><li>更新 Android Gradle Plugin 到 8.5.1 以上</li><li>用 16 KB 模擬器測試啟動與主要功能</li></ol>
+    <div class="cb"><pre class="code "><code>unzip -l app-release.apk | grep '\.so'</code></pre></div>
+    <p class="ckok"><b>通過標準</b>Play Console 沒有 16 KB 警告，模擬器上不會閃退</p><p class="ckno"><b>常見錯誤</b>自己的程式沒有 C++ 就以為不受影響，但第三方套件帶有 .so 檔</p>
+    <p class="muted">資料來源：<a href="https://developer.android.com/guide/practices/page-sizes" target="_blank" rel="noopener">Android：16 KB 分頁大小 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>簽章金鑰已安全保存</b> <b class="tag bad">必須</b><br><span class="muted">遺失會影響後續更新</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：簽章金鑰已安全保存</span></summary><ol><li>啟用 Play App Signing</li><li>上傳金鑰放在密鑰管理服務並另存備份</li><li>記錄誰有權限</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>換一台電腦仍能建置並簽署可上傳的版本</p><p class="ckno"><b>常見錯誤</b>金鑰只在一台筆電中，或直接提交到儲存庫</p>
+    <p class="muted">資料來源：<a href="https://mas.owasp.org/MASVS/" target="_blank" rel="noopener">OWASP MASVS ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>正式版已關閉除錯並經過實機測試</b> <b class="tag bad">必須</b><br><span class="muted">正式建置的行為可能不同</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：正式版已關閉除錯並經過實機測試</span></summary><ol><li>安裝正式版到低階與高階實機</li><li>確認混淆後的功能與當機報告</li><li>檢查 API 指向正式環境</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>正式版在三台不同的實機完成主要流程</p><p class="ckno"><b>常見錯誤</b>只測除錯版，混淆後反射與序列化才壞掉</p>
+    <p class="muted">資料來源：<a href="https://mas.owasp.org/MASVS/" target="_blank" rel="noopener">OWASP MASVS ↗</a></p></details></div></section><section class="sec"><h3>隱私與帳號</h3><div class="cki"><p class="ckl"><span><b>App 內可以刪除帳號</b> <b class="tag bad">必須</b><br><span class="muted">有建立帳號功能就必須提供</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：App 內可以刪除帳號</span></summary><ol><li>在設定中放刪除入口</li><li>說明會刪除與保留什麼</li><li>Google Play 另外需要網頁版的刪除連結</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>不聯絡客服就能完成刪除申請，伺服器資料也會處理</p><p class="ckno"><b>常見錯誤</b>只提供停用或登出，資料仍然保留</p>
+    <p class="muted">資料來源：<a href="https://developer.apple.com/support/offering-account-deletion-in-your-app/" target="_blank" rel="noopener">Apple：提供刪除帳號 ↗</a>、<a href="https://support.google.com/googleplay/android-developer/answer/13327111?hl=en" target="_blank" rel="noopener">Google Play：刪除帳號 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>商店的資料申報與實際行為一致</b> <b class="tag bad">必須</b><br><span class="muted">包含第三方 SDK 蒐集的資料</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：商店的資料申報與實際行為一致</span></summary><ol><li>列出所有 SDK 與它們蒐集的資料</li><li>填寫 Google 的資料安全性與 Apple 的隱私標示</li><li>更新 SDK 時重新檢查</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>抓取網路流量後，沒有發現未申報的資料</p><p class="ckno"><b>常見錯誤</b>只填自己寫的程式，忽略廣告與分析 SDK</p>
+    <p class="muted">資料來源：<a href="https://support.google.com/googleplay/android-developer/answer/10787469?hl=en" target="_blank" rel="noopener">Google Play：資料安全性 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>只在需要時要求權限</b> <b class="tag bad">必須</b><br><span class="muted">先說明用途，被拒絕也能使用</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：只在需要時要求權限</span></summary><ol><li>移除沒有用到的權限</li><li>在使用者操作時才詢問</li><li>測試拒絕、只允許一次與稍後關閉</li></ol>
+    <div class="cb"><pre class="code "><code>aapt2 dump permissions app-release.apk</code></pre></div>
+    <p class="ckok"><b>通過標準</b>拒絕所有權限時，App 仍能使用基本功能</p><p class="ckno"><b>常見錯誤</b>第一次開啟就連續跳出四個權限視窗</p>
+    <p class="muted">資料來源：<a href="https://mas.owasp.org/MASVS/" target="_blank" rel="noopener">OWASP MASVS ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>敏感資料存在系統提供的安全區</b> <b class="tag bad">必須</b><br><span class="muted">權杖不放在一般設定檔</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：敏感資料存在系統提供的安全區</span></summary><ol><li>iOS 用 Keychain，Android 用 Keystore 保護的儲存</li><li>檢查日誌與備份內容</li><li>確認安裝檔中沒有伺服器密鑰</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>解開安裝檔與備份後找不到可用的密鑰</p><p class="ckno"><b>常見錯誤</b>把第三方服務的私密金鑰寫在 App 中，任何人都能取出</p>
+    <p class="muted">資料來源：<a href="https://mas.owasp.org/MASVS/" target="_blank" rel="noopener">OWASP MASVS ↗</a></p></details></div></section><section class="sec"><h3>送審與發布</h3><div class="cki"><p class="ckl"><span><b>審查人員能使用所有功能</b> <b class="tag bad">必須</b><br><span class="muted">提供測試帳號與操作說明</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：審查人員能使用所有功能</span></summary><ol><li>建立不會過期的測試帳號</li><li>說明需要硬體或地區限制的功能</li><li>確認審查期間後端正常</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>沒看過產品的人只靠說明就能進入每個功能</p><p class="ckno"><b>常見錯誤</b>測試帳號需要簡訊驗證碼，審查人員收不到</p>
+    <p class="muted">資料來源：<a href="https://developer.apple.com/news/upcoming-requirements/" target="_blank" rel="noopener">Apple：即將生效的要求 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>新的個人開發者帳號已完成測試</b> <b class="tag bad">必須</b><br><span class="muted">Google Play 對 2023 年 11 月 13 日後建立的個人帳號的要求</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：新的個人開發者帳號已完成測試</span></summary><ol><li>招募至少 12 位測試者</li><li>連續加入封閉測試 14 天</li><li>收集回饋並記錄修改</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>Play Console 顯示可以申請正式版權限</p><p class="ckno"><b>常見錯誤</b>發布前一天才發現，至少要再等兩週</p>
+    <p class="muted">資料來源：<a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en" target="_blank" rel="noopener">Google Play：新個人帳號測試要求 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>數位內容付款符合商店規則</b> <b class="tag bad">必須</b><br><span class="muted">依地區與內容類型不同</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：數位內容付款符合商店規則</span></summary><ol><li>列出販售的項目是數位或實體</li><li>確認各市場目前的規定</li><li>提供恢復購買與管理訂閱</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>購買、恢復、退款與取消都在測試環境走過</p><p class="ckno"><b>常見錯誤</b>沒有恢復購買的按鈕，換手機後付費內容消失</p>
+    <p class="muted">資料來源：<a href="https://developer.apple.com/news/upcoming-requirements/" target="_blank" rel="noopener">Apple：即將生效的要求 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>分階段發布並監控當機率</b> <b class="tag bad">必須</b><br><span class="muted">發現問題時可以暫停</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：分階段發布並監控當機率</span></summary><ol><li>從小比例開始</li><li>觀察當機率、評分與主要流程</li><li>準備伺服器端開關與強制更新機制</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>能在一小時內停止擴大，並關閉有問題的功能</p><p class="ckno"><b>常見錯誤</b>一次發布給所有人。已安裝的版本無法收回，只能等下一版審查</p>
+    <p class="muted">資料來源：<a href="https://support.google.com/googleplay/android-developer/answer/6346149?hl=en" target="_blank" rel="noopener">Google Play：分階段發布 ↗</a></p></details></div></section>
+  
+  <div class="sec"><h3>延伸</h3><p>相關節點：<a href="n-mobile-3.html">行動 App 開發・裝置能力、效能與上架</a>、<a href="n-mobile-4.html">行動 App 開發・行動架構與規模化</a></p><p>開發規範：<a href="std-app.html">手機 App</a>、<a href="std-gplay.html">Google Play Console</a>、<a href="std-appstore.html">App Store Connect</a>、<a href="std-flutter.html">Flutter</a>、<a href="std-rn.html">React Native 與 Expo</a></p><p>延伸閱讀：<a href="https://developer.apple.com/news/upcoming-requirements/" target="_blank" rel="noopener">developer.apple.com ↗</a></p><p class="muted">指令中的網址、主機與代號請換成自己的，並且只在自己擁有或獲授權的系統執行。版本與商店規定整理於 2026-12-27，使用前請再確認官方頁面。</p></div>
+  <div class="pager"><a class="btn" href="check-test.html">← 自動化測試</a><a class="btn" href="check-privacy.html">隱私與個資 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#check-app">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

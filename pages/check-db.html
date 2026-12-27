@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資料庫設計與變更｜檢查表｜軟體工程師學習地圖</title>
+<meta name="description" content="建立資料表、修改結構與確認備份時逐項檢查。範例以 PostgreSQL 為主。資料庫設計與變更的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-db.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="資料庫設計與變更｜檢查表｜軟體工程師學習地圖">
+<meta property="og:description" content="建立資料表、修改結構與確認備份時逐項檢查。範例以 PostgreSQL 為主。資料庫設計與變更的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-db.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"檢查表","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/checks.html"},{"@type":"ListItem","position":4,"name":"資料庫設計與變更"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#check-db">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="checks.html">檢查表</a></li><li><span aria-current="page">資料庫設計與變更</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="26" y="6" width="56" height="68" rx="3" class="bx"></rect><path d="M34 20l5 5l9 -10" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 20)" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 40)" class="red"></path><polyline points="54 21 74 21" class="ln "></polyline><polyline points="54 41 74 41" class="ln "></polyline><polyline points="54 61 74 61" class="ln "></polyline><circle cx="90" cy="54" r="12" class="bx"></circle><polyline points="98 64 108 74" class="ln "></polyline></svg></span><h1 class="ph1">資料庫設計與變更</h1><p class="lead">建立資料表、修改結構與確認備份時逐項檢查。範例以 PostgreSQL 為主。</p>
+  <div id="ckbar"></div>
+  <dl class="ckm"><div><dt>什麼時候用</dt><dd>設計新資料表、上線結構變更，以及資料量成長十倍前</dd></div><div><dt>大約時間</dt><dd>2 到 4 小時</dd></div><div><dt>需要準備</dt><dd>psql 或資料庫工具、接近正式環境的資料量</dd></div></dl>
+  
+  <p id="ckempty" role="status" class="muted"></p>
+  <section class="sec"><h3>結構</h3><div class="cki"><p class="ckl"><span><b>每張表都有主鍵，關聯都有外鍵</b> <b class="tag bad">必須</b><br><span class="muted">由資料庫保證資料不會變成孤兒</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：每張表都有主鍵，關聯都有外鍵</span></summary><ol><li>列出沒有主鍵的表</li><li>替關聯欄位加上外鍵，並決定刪除時的行為</li><li>在外鍵欄位建立索引</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>嘗試刪除被引用的資料時，會依設計擋下或一起處理</p><p class="ckno"><b>常見錯誤</b>只在程式中檢查關聯，一次手動修正就留下孤兒資料</p>
+    <p class="muted">資料來源：<a href="https://www.postgresql.org/docs/current/ddl-constraints.html" target="_blank" rel="noopener">PostgreSQL：限制條件 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>必填、唯一與範圍寫成限制條件</b> <b class="tag bad">必須</b><br><span class="muted">程式會有多個入口，資料庫只有一個</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：必填、唯一與範圍寫成限制條件</span></summary><ol><li>替必填欄位加 NOT NULL</li><li>商業上不能重複的組合加唯一限制</li><li>數量與金額加 CHECK</li></ol>
+    <div class="cb"><pre class="code "><code>ALTER TABLE orders ADD CONSTRAINT qty_pos CHECK (qty &gt; 0);</code></pre></div>
+    <p class="ckok"><b>通過標準</b>直接用 SQL 寫入錯誤資料時會被拒絕</p><p class="ckno"><b>常見錯誤</b>先查詢再新增來避免重複，兩個同時的請求都會成功</p>
+    <p class="muted">資料來源：<a href="https://www.postgresql.org/docs/current/ddl-constraints.html" target="_blank" rel="noopener">PostgreSQL：限制條件 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>金額不用浮點數</b> <b class="tag bad">必須</b><br><span class="muted">0.1 加 0.2 不等於 0.3</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：金額不用浮點數</span></summary><ol><li>用整數最小單位或 numeric 儲存</li><li>同時保存幣別</li><li>測試加總與四捨五入</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>一萬筆金額加總與會計結果完全相同</p><p class="ckno"><b>常見錯誤</b>用 float 儲存，月結時差幾塊錢而找不到原因</p>
+    <p class="muted">資料來源：<a href="https://wiki.postgresql.org/wiki/Don%27t_Do_This" target="_blank" rel="noopener">PostgreSQL Wiki：不要這樣做 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>時間使用含時區的型別</b> <b class="tag bad">必須</b><br><span class="muted">儲存同一個時間點，顯示時才轉換</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：時間使用含時區的型別</span></summary><ol><li>欄位改用 timestamptz</li><li>排程與報表寫明使用的時區</li><li>測試跨日與夏令時間地區</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>不同時區的使用者看到的是同一個時間點</p><p class="ckno"><b>常見錯誤</b>儲存沒有時區的當地時間，伺服器搬遷後全部偏移</p>
+    <p class="muted">資料來源：<a href="https://wiki.postgresql.org/wiki/Don%27t_Do_This" target="_blank" rel="noopener">PostgreSQL Wiki：不要這樣做 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>欄位與表的用途有說明</b> <b class="tag info">建議</b><br><span class="muted">半年後的人才看得懂狀態代碼</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：欄位與表的用途有說明</span></summary><ol><li>替不明顯的欄位寫註解</li><li>列出狀態的所有值與轉換</li><li>標示哪些欄位含個資</li></ol>
+    <div class="cb"><pre class="code "><code>COMMENT ON COLUMN orders.status IS 'pending、paid、shipped、cancelled';</code></pre></div>
+    <p class="ckok"><b>通過標準</b>新成員不用問人就能寫出正確的查詢</p><p class="ckno"><b>常見錯誤</b>狀態用 1、2、3 表示，意思只在某位同事的記憶裡</p>
+    </details></div></section><section class="sec"><h3>變更</h3><div class="cki"><p class="ckl"><span><b>變更以檔案保存並依序執行</b> <b class="tag bad">必須</b><br><span class="muted">每個環境都能重建同樣的結構</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：變更以檔案保存並依序執行</span></summary><ol><li>使用遷移工具</li><li>檔案合併後不再修改</li><li>CI 從空資料庫執行全部遷移</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>新環境只靠遷移檔就能建立，並與正式環境相同</p><p class="ckno"><b>常見錯誤</b>直接在正式環境改結構，之後沒有人知道差異</p>
+    <p class="muted">資料來源：<a href="https://martinfowler.com/bliki/ParallelChange.html" target="_blank" rel="noopener">Martin Fowler：Parallel Change ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>大表變更不會長時間鎖住</b> <b class="tag bad">必須</b><br><span class="muted">先確認需要的鎖與時間</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：大表變更不會長時間鎖住</span></summary><ol><li>查出該語法需要的鎖</li><li>設定鎖等待上限</li><li>索引用 CONCURRENTLY 建立</li><li>在相近資料量測試</li></ol>
+    <div class="cb"><pre class="code "><code>SET lock_timeout = '3s';
+CREATE INDEX CONCURRENTLY idx_orders_user ON orders (user_id);</code></pre></div>
+    <p class="ckok"><b>通過標準</b>變更期間一般讀寫的延遲沒有明顯上升</p><p class="ckno"><b>常見錯誤</b>一個等待中的 ALTER TABLE 擋住後面所有查詢，服務整個停止</p>
+    <p class="muted">資料來源：<a href="https://www.postgresql.org/docs/current/sql-createindex.html" target="_blank" rel="noopener">PostgreSQL：CREATE INDEX ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>改名與刪除分成多次部署</b> <b class="tag bad">必須</b><br><span class="muted">先擴充、搬移，再移除</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：改名與刪除分成多次部署</span></summary><ol><li>新增欄位並同時寫入新舊兩邊</li><li>分批補上舊資料</li><li>讀取切換後觀察一段時間</li><li>最後才移除舊欄位</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>每一步都能單獨退回</p><p class="ckno"><b>常見錯誤</b>同一次部署改欄位名稱，尚未更新的實例全部出錯</p>
+    <p class="muted">資料來源：<a href="https://martinfowler.com/bliki/ParallelChange.html" target="_blank" rel="noopener">Martin Fowler：Parallel Change ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>大量更新分批執行</b> <b class="tag info">建議</b><br><span class="muted">避免長交易與複寫延遲</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：大量更新分批執行</span></summary><ol><li>依主鍵分批，每批數千筆</li><li>批次之間短暫停頓</li><li>記錄進度，中斷後可以接續</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>執行期間複寫延遲與鎖等待維持正常</p><p class="ckno"><b>常見錯誤</b>一個 UPDATE 改兩千萬筆，執行一小時後失敗並全部回復</p>
+    <p class="muted">資料來源：<a href="https://www.postgresql.org/docs/current/routine-vacuuming.html" target="_blank" rel="noopener">PostgreSQL：例行清理 ↗</a></p></details></div></section><section class="sec"><h3>保護與維運</h3><div class="cki"><p class="ckl"><span><b>應用帳號不是擁有者或超級使用者</b> <b class="tag bad">必須</b><br><span class="muted">限制 SQL 注入與程式錯誤的影響</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：應用帳號不是擁有者或超級使用者</span></summary><ol><li>分開遷移、應用與唯讀三種帳號</li><li>應用只給需要的表與操作</li><li>人員查詢使用唯讀帳號</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>應用帳號無法刪除資料表或讀取其他系統的資料</p><p class="ckno"><b>常見錯誤</b>所有程式與人員共用同一個管理員帳號</p>
+    <p class="muted">資料來源：<a href="https://www.postgresql.org/docs/current/ddl-priv.html" target="_blank" rel="noopener">PostgreSQL：權限 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>可以還原到指定時間點</b> <b class="tag bad">必須</b><br><span class="muted">只有每日備份會遺失一整天</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：可以還原到指定時間點</span></summary><ol><li>啟用連續封存或託管服務的時間點還原</li><li>每季還原到指定時間</li><li>核對筆數與最後一筆時間</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>還原後遺失的資料量低於目標，例如五分鐘</p><p class="ckno"><b>常見錯誤</b>以為唯讀副本就是備份，誤刪的資料同樣在副本消失</p>
+    <p class="muted">資料來源：<a href="https://www.postgresql.org/docs/current/backup.html" target="_blank" rel="noopener">PostgreSQL：備份與還原 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>隔離等級與鎖定方式符合需求</b> <b class="tag bad">必須</b><br><span class="muted">庫存、餘額與座位最容易出錯</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：隔離等級與鎖定方式符合需求</span></summary><ol><li>列出「先讀再寫」的流程</li><li>用條件更新、鎖定列或版本欄位處理</li><li>用同時執行的測試驗證</li></ol>
+    <div class="cb"><pre class="code "><code>UPDATE items SET stock = stock - 1 WHERE id = $1 AND stock &gt; 0;</code></pre></div>
+    <p class="ckok"><b>通過標準</b>一百個請求同時搶最後一件時，只有一個成功</p><p class="ckno"><b>常見錯誤</b>以為包在交易中就安全，預設隔離等級仍會遺失更新</p>
+    <p class="muted">資料來源：<a href="https://www.postgresql.org/docs/current/transaction-iso.html" target="_blank" rel="noopener">PostgreSQL：交易隔離 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>清理、膨脹與成長有監控</b> <b class="tag info">建議</b><br><span class="muted">提早知道磁碟與效能問題</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：清理、膨脹與成長有監控</span></summary><ol><li>監控資料表大小、失效資料列與最長交易</li><li>設定磁碟七成告警</li><li>估計一年後的大小</li></ol>
+    <div class="cb"><pre class="code "><code>SELECT relname, n_live_tup, n_dead_tup, last_autovacuum
+FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;</code></pre></div>
+    <p class="ckok"><b>通過標準</b>能說出最大的三張表與每月成長量</p><p class="ckno"><b>常見錯誤</b>長時間未結束的交易讓清理無法進行，資料表持續膨脹</p>
+    <p class="muted">資料來源：<a href="https://www.postgresql.org/docs/current/routine-vacuuming.html" target="_blank" rel="noopener">PostgreSQL：例行清理 ↗</a></p></details></div></section>
+  
+  <div class="sec"><h3>延伸</h3><p>相關節點：<a href="n-db-2.html">資料庫工程・資料庫設計與交易</a>、<a href="n-db-3.html">資料庫工程・索引與查詢最佳化</a>、<a href="n-db-4.html">資料庫工程・資料庫擴展與可靠性</a></p><p>開發規範：<a href="std-db.html">資料庫</a>、<a href="std-supabase.html">Supabase</a></p><p>延伸閱讀：<a href="https://www.postgresql.org/docs/current/ddl-constraints.html" target="_blank" rel="noopener">www.postgresql.org ↗</a></p><p class="muted">指令中的網址、主機與代號請換成自己的，並且只在自己擁有或獲授權的系統執行。版本與商店規定整理於 2026-12-27，使用前請再確認官方頁面。</p></div>
+  <div class="pager"><a class="btn" href="check-launch.html">← 產品上線</a><a class="btn" href="check-a11y.html">無障礙 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#check-db">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

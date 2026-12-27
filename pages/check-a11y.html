@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>無障礙｜檢查表｜軟體工程師學習地圖</title>
+<meta name="description" content="以 WCAG 2.2 AA 為目標。自動工具只能找到一部分問題，鍵盤與螢幕報讀要親自試。無障礙的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-a11y.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="無障礙｜檢查表｜軟體工程師學習地圖">
+<meta property="og:description" content="以 WCAG 2.2 AA 為目標。自動工具只能找到一部分問題，鍵盤與螢幕報讀要親自試。無障礙的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-a11y.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"檢查表","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/checks.html"},{"@type":"ListItem","position":4,"name":"無障礙"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#check-a11y">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="checks.html">檢查表</a></li><li><span aria-current="page">無障礙</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="26" y="6" width="56" height="68" rx="3" class="bx"></rect><path d="M34 20l5 5l9 -10" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 20)" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 40)" class="red"></path><polyline points="54 21 74 21" class="ln "></polyline><polyline points="54 41 74 41" class="ln "></polyline><polyline points="54 61 74 61" class="ln "></polyline><circle cx="90" cy="54" r="12" class="bx"></circle><polyline points="98 64 108 74" class="ln "></polyline></svg></span><h1 class="ph1">無障礙</h1><p class="lead">以 WCAG 2.2 AA 為目標。自動工具只能找到一部分問題，鍵盤與螢幕報讀要親自試。</p>
+  <div id="ckbar"></div>
+  <dl class="ckm"><div><dt>什麼時候用</dt><dd>設計稿完成時先看一次，上線前完整檢查</dd></div><div><dt>大約時間</dt><dd>2 到 3 小時</dd></div><div><dt>需要準備</dt><dd>鍵盤、螢幕報讀軟體（NVDA 或 VoiceOver）、axe DevTools</dd></div></dl>
+  
+  <p id="ckempty" role="status" class="muted"></p>
+  <section class="sec"><h3>鍵盤與焦點</h3><div class="cki"><p class="ckl"><span><b>全部功能只用鍵盤就能完成</b> <b class="tag bad">必須</b><br><span class="muted">包含選單、對話框與拖曳</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：全部功能只用鍵盤就能完成</span></summary><ol><li>從網址列開始按 Tab 走完主要流程</li><li>用 Enter、空白鍵與方向鍵操作</li><li>拖曳功能提供按鈕替代</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>不碰滑鼠可以完成主要任務，也不會卡在某個區塊</p><p class="ckno"><b>常見錯誤</b>用 div 加上點擊事件當按鈕，鍵盤無法到達</p>
+    <p class="muted">資料來源：<a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener">WCAG 2.2 快速參考 ↗</a>、<a href="https://www.w3.org/WAI/ARIA/apg/" target="_blank" rel="noopener">W3C：ARIA 實作指南 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>隨時看得到焦點在哪裡</b> <b class="tag bad">必須</b><br><span class="muted">焦點不能被固定的頁首蓋住</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：隨時看得到焦點在哪裡</span></summary><ol><li>確認沒有移除外框而缺少替代樣式</li><li>設定明顯的 :focus-visible 樣式</li><li>檢查固定頁首與底部橫幅</li></ol>
+    <div class="cb"><pre class="code "><code>:focus-visible { outline: 3px solid currentColor; outline-offset: 2px }</code></pre></div>
+    <p class="ckok"><b>通過標準</b>任何時候都能立刻指出目前的焦點位置</p><p class="ckno"><b>常見錯誤</b>為了美觀寫下 outline: none</p>
+    <p class="muted">資料來源：<a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener">WCAG 2.2 快速參考 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>對話框會管理焦點</b> <b class="tag bad">必須</b><br><span class="muted">開啟時移入，關閉時回到原位</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：對話框會管理焦點</span></summary><ol><li>優先使用原生 dialog 元素</li><li>確認 Esc 可以關閉</li><li>關閉後焦點回到開啟它的按鈕</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>對話框開啟時，Tab 不會跑到背後的頁面</p><p class="ckno"><b>常見錯誤</b>關閉後焦點回到頁面最上方，使用者要重新走一次</p>
+    <p class="muted">資料來源：<a href="https://www.w3.org/WAI/ARIA/apg/" target="_blank" rel="noopener">W3C：ARIA 實作指南 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>可以跳過重複的導覽</b> <b class="tag info">建議</b><br><span class="muted">第一個焦點提供跳到主要內容</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：可以跳過重複的導覽</span></summary><ol><li>在頁面最前面加入跳到內容的連結</li><li>使用 main、nav 與 header</li><li>檢查每頁只有一個 main</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>按一次 Tab 加 Enter 就到主要內容</p><p class="ckno"><b>常見錯誤</b>跳轉連結存在，但目標無法取得焦點，下一次 Tab 又回到導覽</p>
+    <p class="muted">資料來源：<a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener">WCAG 2.2 快速參考 ↗</a></p></details></div></section><section class="sec"><h3>內容與語意</h3><div class="cki"><p class="ckl"><span><b>標題階層能當作目錄</b> <b class="tag bad">必須</b><br><span class="muted">依內容層級，不依字體大小</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：標題階層能當作目錄</span></summary><ol><li>列出頁面所有標題</li><li>確認有一個 h1 且沒有跳級</li><li>只為了樣式的標題改用 CSS</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>只看標題清單就知道頁面有哪些內容</p><p class="ckno"><b>常見錯誤</b>為了字體大小選 h4，跳過中間的層級</p>
+    <p class="muted">資料來源：<a href="https://www.a11yproject.com/checklist/" target="_blank" rel="noopener">The A11Y Project 檢查表 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>圖片的替代文字說明用途</b> <b class="tag bad">必須</b><br><span class="muted">裝飾圖片留空字串</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：圖片的替代文字說明用途</span></summary><ol><li>逐張判斷是內容、功能或裝飾</li><li>連結中的圖片描述目的地</li><li>圖表附上數據或摘要</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>關閉圖片後仍能完成任務並理解內容</p><p class="ckno"><b>常見錯誤</b>替代文字寫成檔名，或每張都以「圖片」開頭</p>
+    <p class="muted">資料來源：<a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener">WCAG 2.2 快速參考 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>文字與介面元件的對比足夠</b> <b class="tag bad">必須</b><br><span class="muted">一般文字 4.5:1，大字與元件 3:1</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：文字與介面元件的對比足夠</span></summary><ol><li>用工具檢查文字、圖示與輸入框邊線</li><li>淺色與深色模式都要測</li><li>檢查停留與停用狀態</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>自動檢查沒有對比錯誤，兩種模式都通過</p><p class="ckno"><b>常見錯誤</b>只檢查主要文字，忽略提示文字與圖片上的字</p>
+    <p class="muted">資料來源：<a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener">W3C：對比最低要求 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>資訊不只靠顏色表達</b> <b class="tag bad">必須</b><br><span class="muted">加上文字、圖示或形狀</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：資訊不只靠顏色表達</span></summary><ol><li>用灰階模式檢視畫面</li><li>錯誤欄位加上文字</li><li>圖表線條加上標籤或不同樣式</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>灰階下仍分得出成功、警告與錯誤</p><p class="ckno"><b>常見錯誤</b>只用紅綠兩色表示漲跌或通過與否</p>
+    <p class="muted">資料來源：<a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener">WCAG 2.2 快速參考 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>放大到 400% 仍能閱讀</b> <b class="tag bad">必須</b><br><span class="muted">寬度相當於 320 像素</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：放大到 400% 仍能閱讀</span></summary><ol><li>瀏覽器放大到 400%</li><li>確認不需要左右捲動閱讀文字</li><li>把文字間距加大再檢查一次</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>內容重新排列且沒有被裁切或重疊</p><p class="ckno"><b>常見錯誤</b>固定高度的容器在放大後切掉文字</p>
+    <p class="muted">資料來源：<a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener">WCAG 2.2 快速參考 ↗</a></p></details></div></section><section class="sec"><h3>表單與互動</h3><div class="cki"><p class="ckl"><span><b>每個欄位都有標籤</b> <b class="tag bad">必須</b><br><span class="muted">提示文字不能代替標籤</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：每個欄位都有標籤</span></summary><ol><li>用 label 對應每個欄位</li><li>必填與格式寫在欄位前</li><li>點標籤文字能移到欄位</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>螢幕報讀唸出欄位名稱、必填與格式說明</p><p class="ckno"><b>常見錯誤</b>只用 placeholder，開始輸入後提示就消失</p>
+    <p class="muted">資料來源：<a href="https://www.w3.org/WAI/tutorials/forms/" target="_blank" rel="noopener">W3C：表單教學 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>錯誤訊息指出位置與改法</b> <b class="tag bad">必須</b><br><span class="muted">並由螢幕報讀唸出</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：錯誤訊息指出位置與改法</span></summary><ol><li>錯誤文字用 aria-describedby 連到欄位</li><li>送出失敗時把焦點移到第一個錯誤</li><li>保留已輸入的內容</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>看不到顏色的使用者也能找到並修正錯誤</p><p class="ckno"><b>常見錯誤</b>只把邊框變紅，或在頁面頂端寫「表單有誤」</p>
+    <p class="muted">資料來源：<a href="https://www.w3.org/WAI/tutorials/forms/" target="_blank" rel="noopener">W3C：表單教學 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>點擊目標夠大</b> <b class="tag bad">必須</b><br><span class="muted">至少 24×24 像素，建議 44×44</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：點擊目標夠大</span></summary><ol><li>檢查圖示按鈕與相鄰連結</li><li>太小時加大內距或間隔</li><li>用手機單手操作測試</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>相鄰的小按鈕不會誤觸</p><p class="ckno"><b>常見錯誤</b>圖示 16 像素，可點擊範圍也只有 16 像素</p>
+    <p class="muted">資料來源：<a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" target="_blank" rel="noopener">W3C：觸控目標大小 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>動態更新會被唸出來</b> <b class="tag info">建議</b><br><span class="muted">例如加入購物車、搜尋結果數量</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：動態更新會被唸出來</span></summary><ol><li>用 role="status" 或 aria-live 宣告短訊息</li><li>容器在頁面載入時就存在</li><li>用螢幕報讀實際聽一次</li></ol>
+    <div class="cb"><pre class="code "><code>&lt;p role="status"&gt;找到 12 筆結果&lt;/p&gt;</code></pre></div>
+    <p class="ckok"><b>通過標準</b>操作後不移動焦點，也聽得到結果</p><p class="ckno"><b>常見錯誤</b>整個結果清單設為即時區域，每次更新全部重唸</p>
+    <p class="muted">資料來源：<a href="https://www.w3.org/WAI/ARIA/apg/" target="_blank" rel="noopener">W3C：ARIA 實作指南 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>用螢幕報讀走完主要流程</b> <b class="tag bad">必須</b><br><span class="muted">Windows 用 NVDA，Mac 與 iPhone 用 VoiceOver</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：用螢幕報讀走完主要流程</span></summary><ol><li>學會移動、列出標題與啟動三個操作</li><li>閉上眼睛完成主要任務</li><li>記下唸錯或沒有唸的地方</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>閉上眼睛能完成主要任務</p><p class="ckno"><b>常見錯誤</b>只看自動工具的分數滿分就結束。自動工具測不出順序與意義是否合理</p>
+    <p class="muted">資料來源：<a href="https://www.a11yproject.com/checklist/" target="_blank" rel="noopener">The A11Y Project 檢查表 ↗</a></p></details></div></section>
+  
+  <div class="sec"><h3>延伸</h3><p>相關節點：<a href="n-i18n-1.html">國際化與無障礙・無障礙：WCAG 與 ARIA</a>、<a href="n-i18n-4.html">國際化與無障礙・包容性設計與無障礙互動</a>、<a href="n-fe-3.html">前端開發・Next.js 全端、效能與無障礙</a></p><p>開發規範：<a href="std-web.html">網站前端</a>、<a href="std-a11y.html">無障礙</a></p><p>延伸閱讀：<a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener">www.w3.org ↗</a></p><p class="muted">指令中的網址、主機與代號請換成自己的，並且只在自己擁有或獲授權的系統執行。版本與商店規定整理於 2026-12-27，使用前請再確認官方頁面。</p></div>
+  <div class="pager"><a class="btn" href="check-db.html">← 資料庫設計與變更</a><a class="btn" href="check-test.html">自動化測試 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#check-a11y">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

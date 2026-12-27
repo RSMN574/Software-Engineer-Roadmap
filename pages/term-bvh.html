@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BVH｜專有名詞・光線追蹤｜軟體工程師學習地圖</title>
+<meta name="description" content="用一層層盒子包住物體，快速找出光線可能碰到誰。BVH的說明、重點與相關主題，收錄在軟體工程師學習地圖的專有名詞。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/term-bvh.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="BVH｜專有名詞・光線追蹤｜軟體工程師學習地圖">
+<meta property="og:description" content="用一層層盒子包住物體，快速找出光線可能碰到誰。BVH的說明、重點與相關主題，收錄在軟體工程師學習地圖的專有名詞。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/term-bvh.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"專有名詞","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/terms.html"},{"@type":"ListItem","position":4,"name":"BVH"}]},{"@type":"DefinedTerm","name":"BVH","description":"用一層層盒子包住物體，快速找出光線可能碰到誰。","inDefinedTermSet":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/terms.html"}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#term-bvh">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="terms.html">專有名詞</a></li><li><span aria-current="page">BVH</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><path d="M16 16c16 -8 32 -6 44 4c12 -10 28 -12 44 -4v48c-16 -8 -32 -6 -44 4c-12 -10 -28 -12 -44 -4z" class="bx"></path><polyline points="60 20 60 68" class="ln "></polyline><polyline points="26 26 50 29" class="ln "></polyline><polyline points="26 37 50 40" class="ln "></polyline><polyline points="26 48 50 51" class="ln "></polyline><polyline points="70 29 94 26" class="ln red"></polyline><polyline points="70 40 94 37" class="ln "></polyline></svg></span><h1 class="ph1">BVH</h1><p class="muted ten2">Bounding Volume Hierarchy <span class="tag ktag c2">軟硬體合作</span></p><p class="lead">用一層層盒子包住物體，快速找出光線可能碰到誰。</p>
+  <figure class="fig"><svg class="art " viewBox="-2 -2 344 144" role="img" aria-label="BVH圖解：光線沒碰到外框，裡面全部跳過"><rect x="8" y="8" width="160" height="112" rx="0" class="no"></rect><rect x="14" y="16" width="70" height="60" rx="0" class="red"></rect><rect x="92" y="48" width="70" height="64" rx="0" class="red"></rect><circle cx="34" cy="36" r="9" class="hot"></circle><circle cx="62" cy="58" r="9" class="hot"></circle><circle cx="114" cy="70" r="9" class="hot"></circle><circle cx="140" cy="92" r="9" class="hot"></circle><polyline points="250 24 214 64" class="ln "></polyline><polyline points="250 24 288 64" class="ln "></polyline><polyline points="214 64 196 104" class="ln "></polyline><polyline points="214 64 232 104" class="ln "></polyline><polyline points="288 64 272 104" class="ln "></polyline><polyline points="288 64 306 104" class="ln "></polyline><rect x="236" y="12" width="28" height="22" rx="0" class="ink"></rect><rect x="200" y="54" width="28" height="22" rx="0" class="bx"></rect><rect x="274" y="54" width="28" height="22" rx="0" class="bx"></rect><circle cx="196" cy="106" r="9" class="hot"></circle><circle cx="232" cy="106" r="9" class="hot"></circle><circle cx="272" cy="106" r="9" class="hot"></circle><circle cx="306" cy="106" r="9" class="hot"></circle><text x="170" y="138.32" font-size="12" class="">光線沒碰到外框，裡面全部跳過</text></svg><figcaption>BVH 示意圖。本站繪製</figcaption></figure><dl class="tdl"><dt>怎麼運作</dt><dd>盒子沒碰到，裡面的物體就全部跳過。</dd><dt>在哪裡會看到</dt><dd>光線追蹤核心與物理碰撞偵測。</dd><dt>別搞混</dt><dd>物體移動後要更新或重建，也會花時間與 VRAM。</dd></dl>
+  
+  
+  <div class="sec"><h3>相關名詞</h3><ul class="tlist"><li><a href="term-rtcore.html"><b>光線追蹤核心</b><span class="tss">專門計算光線碰到哪個三角形的電路。</span></a></li><li><a href="term-raytracing.html"><b>光線追蹤</b><span class="tss">沿著光線計算反射、陰影與間接光。</span></a></li></ul></div>
+  <div class="sec"><h3>繼續學</h3><p>對應知識節點：<a href="n-gpu-4.html">GPU 開發與 CUDA・即時算繪、神經渲染與跨平臺</a></p><p>測驗：<a href="../index.html#tmq-rt">光線追蹤</a></p><p>延伸閱讀：<a href="https://raytracing.github.io/" target="_blank" rel="noopener">Ray Tracing in One Weekend ↗</a></p></div>
+  <div class="pager"><a class="btn" href="term-pathtracing.html">← 路徑追蹤</a><a class="btn" href="term-denoise.html">降噪 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#term-bvh">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

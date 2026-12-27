@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>記憶體效能：配置與洩漏｜效能工程｜軟體工程師學習地圖</title>
+<meta name="description" content="減少不必要的配置、壓低 GC 壓力，並能在正式環境找出記憶體為什麼一直長大。記憶體效能：配置與洩漏的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-perf-2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="記憶體效能：配置與洩漏｜效能工程｜軟體工程師學習地圖">
+<meta property="og:description" content="減少不必要的配置、壓低 GC 壓力，並能在正式環境找出記憶體為什麼一直長大。記憶體效能：配置與洩漏的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-perf-2.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"效能工程","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-perf.html"},{"@type":"ListItem","position":5,"name":"記憶體效能：配置與洩漏"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-perf-2">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-perf.html">效能工程</a></li><li><span aria-current="page">記憶體效能：配置與洩漏</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-perf.html">25 效能工程</a> · L2 中階</span></div>
+    <span class="pgart sm"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><path d="M20 62a42 42 0 1 1 80 0" class="no"></path><path d="M78 18a42 42 0 0 1 22 44" class="red"></path><polyline points="60 52 84 28" class="ln red"></polyline><circle cx="60" cy="52" r="6" class="hot"></circle></svg></span><h1 class="ph1">記憶體效能：配置與洩漏</h1>
+    
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>減少不必要的配置、壓低 GC 壓力，並能在正式環境找出記憶體為什麼一直長大。</p></div>
+  <div class="dsec" id="dn-pic"><h3>相關圖解</h3><div class="pics row1"><a class="pcard" href="hws.html#hw-ram"><svg class="art " viewBox="-2 -2 204 124" aria-hidden="true"><rect x="8" y="34" width="184" height="46" rx="2" class="bx"></rect><rect x="16" y="42" width="16" height="26" rx="0" class="ink"></rect><rect x="37.5" y="42" width="16" height="26" rx="0" class="ink"></rect><rect x="59" y="42" width="16" height="26" rx="0" class="ink"></rect><rect x="80.5" y="42" width="16" height="26" rx="0" class="ink"></rect><rect x="102" y="42" width="16" height="26" rx="0" class="ink"></rect><rect x="123.5" y="42" width="16" height="26" rx="0" class="ink"></rect><rect x="145" y="42" width="16" height="26" rx="0" class="ink"></rect><rect x="166.5" y="42" width="16" height="26" rx="0" class="ink"></rect><rect x="8" y="80" width="184" height="9" rx="0" class="dim"></rect><polyline points="13 81 13 88" class="ln "></polyline><polyline points="19.3 81 19.3 88" class="ln "></polyline><polyline points="25.6 81 25.6 88" class="ln "></polyline><polyline points="31.9 81 31.9 88" class="ln "></polyline><polyline points="38.2 81 38.2 88" class="ln "></polyline><polyline points="44.5 81 44.5 88" class="ln "></polyline><polyline points="50.8 81 50.8 88" class="ln "></polyline><polyline points="57.1 81 57.1 88" class="ln "></polyline><polyline points="63.4 81 63.4 88" class="ln "></polyline><polyline points="69.7 81 69.7 88" class="ln "></polyline><polyline points="76 81 76 88" class="ln "></polyline><polyline points="82.3 81 82.3 88" class="ln "></polyline><polyline points="88.6 81 88.6 88" class="ln "></polyline><polyline points="94.9 81 94.9 88" class="ln "></polyline><polyline points="101.2 81 101.2 88" class="ln "></polyline><polyline points="107.5 81 107.5 88" class="ln "></polyline><polyline points="113.8 81 113.8 88" class="ln "></polyline><polyline points="120.1 81 120.1 88" class="ln "></polyline><polyline points="126.4 81 126.4 88" class="ln "></polyline><polyline points="132.7 81 132.7 88" class="ln "></polyline><polyline points="139 81 139 88" class="ln "></polyline><polyline points="145.3 81 145.3 88" class="ln "></polyline><polyline points="151.6 81 151.6 88" class="ln "></polyline><polyline points="157.9 81 157.9 88" class="ln "></polyline><polyline points="164.2 81 164.2 88" class="ln "></polyline><polyline points="170.5 81 170.5 88" class="ln "></polyline><polyline points="176.8 81 176.8 88" class="ln "></polyline><polyline points="183.1 81 183.1 88" class="ln "></polyline><rect x="96" y="80" width="6" height="9" rx="0" class="bx"></rect></svg><span>記憶體 DRAM</span></a><a class="pcard" href="hws.html#hw-hbm"><svg class="art " viewBox="-2 -2 204 124" aria-hidden="true"><rect x="14" y="96" width="172" height="12" rx="0" class="dim"></rect><rect x="26" y="84" width="148" height="10" rx="0" class="bx"></rect><rect x="66" y="52" width="58" height="30" rx="0" class="hot"></rect><text x="95" y="71.68" font-size="13" class="on">GPU</text><rect x="30" y="74" width="28" height="8" rx="0" class="ink"></rect><rect x="30" y="65" width="28" height="8" rx="0" class="ink"></rect><rect x="30" y="56" width="28" height="8" rx="0" class="ink"></rect><rect x="30" y="47" width="28" height="8" rx="0" class="ink"></rect><rect x="30" y="38" width="28" height="8" rx="0" class="ink"></rect><rect x="30" y="29" width="28" height="8" rx="0" class="ink"></rect><rect x="132" y="74" width="28" height="8" rx="0" class="ink"></rect><rect x="132" y="65" width="28" height="8" rx="0" class="ink"></rect><rect x="132" y="56" width="28" height="8" rx="0" class="ink"></rect><rect x="132" y="47" width="28" height="8" rx="0" class="ink"></rect><rect x="132" y="38" width="28" height="8" rx="0" class="ink"></rect><rect x="132" y="29" width="28" height="8" rx="0" class="ink"></rect><text x="100" y="20.32" font-size="12" class="">記憶體往上疊</text><polyline points="170 78 170 34" class="ln red"></polyline><path class="tip red" d="M170 28L173.7 36.2L166.3 36.2Z"></path></svg><span>HBM 高頻寬記憶體</span></a></div></div><div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>配置成本</b><p>每次配置都要付出時間，也增加 GC 工作。</p><ul class="chips"><li>熱迴圈中的暫時物件</li><li>字串串接</li><li>預先配置容量</li></ul><p><span class="muted">練習：</span>用基準測試比較字串 += 與 join</p></li><li class=""><b>物件池與 arena</b><p>重複使用或整批釋放。</p><ul class="chips"><li>物件池的重設責任</li><li>arena 整批釋放</li><li>池子也可能洩漏</li></ul><p><span class="muted">練習：</span>用 Go 的 sync.Pool 降低配置次數</p></li><li class=""><b>洩漏診斷</b><p>比較不同時間的 heap 找出持續增加的物件。</p><ul class="chips"><li>三次快照法</li><li>保留路徑</li><li>常見來源：快取、監聽器、閉包</li></ul><p><span class="muted">練習：</span>對自己的網站做三次 heap 快照比較</p></li><li class=""><b>串流處理</b><p>一次只處理一小塊資料。</p><ul class="chips"><li>迭代器與產生器</li><li>背壓</li><li>分塊讀寫</li></ul><p><span class="muted">練習：</span>把 CSV 轉換改成逐列處理</p></li><li class=""><b>容器中的記憶體</b><p>超過限制會被直接終止。</p><ul class="chips"><li>cgroup 限制</li><li>OOMKilled</li><li>執行環境的 heap 上限設定</li></ul><p><span class="muted">練習：</span>在 256 MB 容器中設定合理的 heap 上限</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能用工具比較兩次 heap 快照找出洩漏來源</li><li>能用物件池、預先配置與串流處理降低配置量</li><li>能分辨洩漏、膨脹與碎片化</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>配置成本與 GC 壓力</li><li>物件池與 arena</li><li>RSS、heap 與虛擬記憶體</li><li>記憶體洩漏與膨脹</li><li>串流處理大檔案</li><li>heap 快照比較</li><li>OOM 與容器限制</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-perf-1.html">效能工程・CPU 效能：快取與分支預測</a> </li><li><a href="n-pl-2.html">程式語言原理・記憶體管理：Stack、Heap 與 GC</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>在 Node.js 服務中製造洩漏，用 heap 快照找到並修好</span></p><p class="ckl"> <span>把一次讀入整個檔案的程式改成串流，記錄尖峰記憶體</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>用 Python tracemalloc 找出配置最多的三行</span></p><p class="ckl"> <span>用固定大小的 LRU 取代無上限的 Map 快取</span></p><p class="ckl"> <span>處理 5 GB 的日誌檔，尖峰記憶體不得超過 100 MB</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://nodejs.org/en/learn/diagnostics/memory" target="_blank" rel="noopener">Node.js：記憶體診斷 ↗</a><a href="https://go.dev/doc/gc-guide" target="_blank" rel="noopener">Go GC 指南 ↗</a><a href="https://docs.python.org/3/library/tracemalloc.html" target="_blank" rel="noopener">Python tracemalloc ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說出判斷「真的洩漏」需要觀察什麼曲線</li><li>解釋為什麼刪掉物件後 RSS 可能不會下降</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並交出一次洩漏從發現到修復的紀錄。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-perf-3.html">效能工程・並行效能</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-devops-1.html">DevOps 與 CI/CD・Docker 容器化</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-perf-3.html">效能工程・並行效能</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-be-3.html">後端開發・可擴展後端</a>、<a href="n-fe-3.html">前端開發・Next.js 全端、效能與無障礙</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-perf-lab">效能急診室</a>（Hard） · 完成可作為本節點的實作驗收</li></ul></div>
+  
+  
+  <div class="dsec"><h3>實例拆解</h3><p><a href="arch-lechat.html">Le Chat</a>、<a href="arch-amap.html">高德地圖</a>、<a href="arch-sonytv.html">Sony BRAVIA 電視</a>、<a href="arch-googletvstreamer.html">Google TV Streamer</a>、<a href="arch-firetv.html">Fire TV Stick</a></p></div>
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-36.html">三十六、SEO / 效能 / 無障礙 / 國際化</a>、<a href="stack-ch-28.html">二十八、可觀測性 / 監控 / 分析</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-perf-2">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

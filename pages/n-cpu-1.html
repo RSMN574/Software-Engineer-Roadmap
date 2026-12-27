@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組合語言與呼叫慣例｜CPU 底層開發｜軟體工程師學習地圖</title>
+<meta name="description" content="讀懂編譯器產生的組合語言：堆疊框、參數傳遞、系統呼叫，以及如何安全地混用 C 與組合語言。組合語言與呼叫慣例的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-cpu-1.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="組合語言與呼叫慣例｜CPU 底層開發｜軟體工程師學習地圖">
+<meta property="og:description" content="讀懂編譯器產生的組合語言：堆疊框、參數傳遞、系統呼叫，以及如何安全地混用 C 與組合語言。組合語言與呼叫慣例的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-cpu-1.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"CPU 底層開發","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-cpu.html"},{"@type":"ListItem","position":5,"name":"組合語言與呼叫慣例"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-cpu-1">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-cpu.html">CPU 底層開發</a></li><li><span aria-current="page">組合語言與呼叫慣例</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-cpu.html">36 CPU 底層開發</a> · L1 基礎</span></div>
+    <span class="pgart sm"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="34" y="14" width="52" height="52" rx="0" class="bx"></rect><rect x="46" y="26" width="28" height="28" rx="0" class="hot"></rect><polyline points="43 14 43 5" class="ln "></polyline><polyline points="54 14 54 5" class="ln "></polyline><polyline points="65 14 65 5" class="ln "></polyline><polyline points="76 14 76 5" class="ln "></polyline><polyline points="43 66 43 75" class="ln "></polyline><polyline points="54 66 54 75" class="ln "></polyline><polyline points="65 66 65 75" class="ln "></polyline><polyline points="76 66 76 75" class="ln "></polyline><polyline points="34 23 25 23" class="ln "></polyline><polyline points="34 34 25 34" class="ln "></polyline><polyline points="34 45 25 45" class="ln "></polyline><polyline points="34 56 25 56" class="ln "></polyline><polyline points="86 23 95 23" class="ln "></polyline><polyline points="86 34 95 34" class="ln "></polyline><polyline points="86 45 95 45" class="ln "></polyline><polyline points="86 56 95 56" class="ln "></polyline><text x="60" y="44.68" font-size="13" class="on">01</text></svg></span><h1 class="ph1">組合語言與呼叫慣例</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>讀懂編譯器產生的組合語言：堆疊框、參數傳遞、系統呼叫，以及如何安全地混用 C 與組合語言。</p></div>
+  <div class="dsec" id="dn-pic"><h3>相關圖解</h3><div class="pics row1"><a class="pcard" href="term-ir.html"><svg class="art " viewBox="-2 -2 432 192" aria-hidden="true"><path class="ln" d="M109.0 48.8L152.7 67.6"></path><path class="tip" d="M158.2443723319719 70.00390707958285L149.2 70.1L152.1 63.4Z"></path><path class="ln" d="M109.0 94.0L152.0 94.0"></path><path class="tip" d="M158 94L149.8 97.7L149.8 90.3Z"></path><path class="ln" d="M109.0 139.2L152.7 120.4"></path><path class="tip" d="M158.2443723319719 117.99609292041715L152.1 124.6L149.2 117.9Z"></path><path class="ln" d="M267.0 71.2L310.7 52.4"></path><path class="tip" d="M316.24437233197193 49.996092920417155L310.1 56.6L307.2 49.9Z"></path><path class="ln" d="M267.0 94.0L310.0 94.0"></path><path class="tip" d="M316 94L307.8 97.7L307.8 90.3Z"></path><path class="ln" d="M267.0 116.8L310.7 135.6"></path><path class="tip" d="M316.24437233197193 138.00390707958286L307.2 138.1L310.1 131.4Z"></path><rect x="4" y="4" width="104" height="44" rx="0" class="bx"></rect><text x="56" y="31.04" font-size="14" class="">C++</text><rect x="4" y="72" width="104" height="44" rx="0" class="bx"></rect><text x="56" y="99.04" font-size="14" class="">Rust</text><rect x="4" y="140" width="104" height="44" rx="0" class="bx"></rect><text x="56" y="167.04" font-size="14" class="">Swift</text><rect x="162" y="72" width="104" height="44" rx="0" class="hot"></rect><text x="214" y="99.04" font-size="14" class="on">LLVM IR</text><rect x="320" y="4" width="104" height="44" rx="0" class="bx"></rect><text x="372" y="31.04" font-size="14" class="">x86-64</text><rect x="320" y="72" width="104" height="44" rx="0" class="bx"></rect><text x="372" y="99.04" font-size="14" class="">Arm64</text><rect x="320" y="140" width="104" height="44" rx="0" class="bx"></rect><text x="372" y="167.04" font-size="14" class="">RISC-V</text><text x="133.5" y="88.32" font-size="12" class="lb">前端</text><text x="291.5" y="88.32" font-size="12" class="lb">後端</text></svg><span>中間表示與 LLVM</span></a><a class="pcard" href="term-jit.html"><svg class="art " viewBox="-2 -2 432 124" aria-hidden="true"><path class="ln" d="M109.0 26.0L152.0 26.0"></path><path class="tip" d="M158 26L149.8 29.7L149.8 22.3Z"></path><path class="ln" d="M267.0 26.0L310.0 26.0"></path><path class="tip" d="M316 26L307.8 29.7L307.8 22.3Z"></path><path class="ln" d="M372.0 49.0L372.0 62.0"></path><path class="tip" d="M372 68L368.3 59.8L375.7 59.8Z"></path><rect x="4" y="4" width="104" height="44" rx="0" class="bx"></rect><text x="56" y="31.04" font-size="14" class="">原始碼</text><rect x="162" y="4" width="104" height="44" rx="0" class="bx"></rect><text x="214" y="31.04" font-size="14" class="">位元組碼</text><rect x="320" y="4" width="104" height="44" rx="0" class="bx"></rect><text x="372" y="31.04" font-size="14" class="">直譯執行</text><rect x="320" y="72" width="104" height="44" rx="0" class="hot"></rect><text x="372" y="91.04" font-size="14" class="on">機器碼</text><text x="372" y="107.04" font-size="12" class="on">常用的部分</text><text x="378" y="62.82" font-size="12" class="lb st">執行多次</text></svg><span>即時編譯與預先編譯</span></a><a class="pcard" href="term-linker.html"><svg class="art " viewBox="-2 -2 432 192" aria-hidden="true"><path class="ln" d="M109.0 48.8L152.7 67.6"></path><path class="tip" d="M158.2443723319719 70.00390707958285L149.2 70.1L152.1 63.4Z"></path><path class="ln" d="M109.0 94.0L152.0 94.0"></path><path class="tip" d="M158 94L149.8 97.7L149.8 90.3Z"></path><path class="ln" d="M109.0 139.2L152.7 120.4"></path><path class="tip" d="M158.2443723319719 117.99609292041715L152.1 124.6L149.2 117.9Z"></path><path class="ln" d="M267.0 94.0L310.0 94.0"></path><path class="tip" d="M316 94L307.8 97.7L307.8 90.3Z"></path><rect x="4" y="4" width="104" height="44" rx="0" class="bx"></rect><text x="56" y="31.04" font-size="14" class="">main.o</text><rect x="4" y="72" width="104" height="44" rx="0" class="bx"></rect><text x="56" y="99.04" font-size="14" class="">util.o</text><rect x="4" y="140" width="104" height="44" rx="0" class="dim"></rect><text x="56" y="167.04" font-size="14" class="">libm.a</text><rect x="162" y="72" width="104" height="44" rx="0" class="hot"></rect><text x="214" y="99.04" font-size="14" class="on">連結器</text><rect x="320" y="72" width="104" height="44" rx="22" class="bx"></rect><text x="372" y="99.04" font-size="14" class="">執行檔</text></svg><span>連結器與函式庫</span></a></div></div><div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>讀懂組合語言</b><p>從編譯器的輸出開始學。</p><ul class="chips"><li>載入、運算、儲存</li><li>比較與跳躍</li><li>定址方式</li></ul><p><span class="muted">練習：</span>在 Compiler Explorer 對照十行 C 程式</p></li><li class=""><b>呼叫慣例</b><p>函式之間的約定。</p><ul class="chips"><li>參數與回傳值</li><li>caller-saved 與 callee-saved</li><li>堆疊對齊</li></ul><p><span class="muted">練習：</span>畫出三層函式呼叫的堆疊</p></li><li class=""><b>系統呼叫</b><p>進入核心的正式入口。</p><ul class="chips"><li>編號與參數</li><li>錯誤回傳</li><li>strace 觀察</li></ul><p><span class="muted">練習：</span>不用 C 函式庫寫出檔案</p></li><li class=""><b>混用 C 與組語</b><p>只在必要的地方手寫。</p><ul class="chips"><li>獨立的 .S 檔</li><li>內嵌組語的限制條件</li><li>優先使用 intrinsics</li></ul><p><span class="muted">練習：</span>用 intrinsics 取代一段內嵌組語</p></li><li class=""><b>目的檔與連結</b><p>許多目的檔如何變成一個執行檔。</p><ul class="chips"><li>ELF 區段</li><li>符號與重定位</li><li>靜態與動態連結</li></ul><p><span class="muted">練習：</span>用 readelf 與 objdump 檢查自己的程式</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能把一個 C 函式和它的組合語言逐行對照</li><li>能畫出函式呼叫前後的堆疊</li><li>能用除錯器在指令層級找出錯誤</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>暫存器與定址</li><li>呼叫慣例與 ABI</li><li>堆疊框</li><li>caller-saved 與 callee-saved</li><li>系統呼叫</li><li>內嵌組語與 intrinsics</li><li>ELF、符號與重定位</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-cpu-0.html">CPU 底層開發・數位邏輯與指令集</a> </li><li><a href="n-cs-1.html">電腦科學基礎・程式設計基礎</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>用組合語言寫出 strlen 與 memcpy，從 C 呼叫並和標準函式庫比對結果</span></p><p class="ckl"> <span>用 GDB 單步執行指令，記錄一次函式呼叫的堆疊變化</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>不連結 C 函式庫，只用系統呼叫印出 Hello</span></p><p class="ckl"> <span>找出 -O0 與 -O2 產生的組合語言有哪三種差異</span></p><p class="ckl"> <span>修正一段忘記保存 callee-saved 暫存器而偶爾當機的程式</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://gitlab.com/x86-psABIs/x86-64-ABI" target="_blank" rel="noopener">x86-64 System V ABI ↗</a><a href="https://github.com/riscv-non-isa/riscv-elf-psabi-doc" target="_blank" rel="noopener">RISC-V 呼叫慣例 ↗</a><a href="https://sourceware.org/gdb/current/onlinedocs/gdb/" target="_blank" rel="noopener">GDB 使用手冊 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明參數如何從呼叫端傳到被呼叫的函式</li><li>看到一段反組譯，能指出迴圈與條件分支的位置</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並交出能從 C 呼叫、附測試的組合語言函式庫。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-cpu-2.html">CPU 底層開發・用 Verilog 設計管線化 CPU</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-pl-2.html">程式語言原理・記憶體管理：Stack、Heap 與 GC</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-cpu-2.html">CPU 底層開發・用 Verilog 設計管線化 CPU</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-sec-3.html">資訊安全・威脅建模與授權滲透測試</a>、<a href="n-rtos-0.html">即時系統與核心・核心架構：單體、微核心與混合</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-riscv-core">RISC-V 模擬器與處理器</a>（Expert） · 建議先完成本節點</li><li><a href="projects.html#p-boot-os">從零寫開機程式</a>（Expert） · 建議先完成本節點</li><li><a href="projects.html#p-simd-image">用 SIMD 加速影像處理</a>（Advanced） · 建議先完成本節點</li></ul></div>
+  
+  
+  
+  
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-cpu-1">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

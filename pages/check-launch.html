@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>產品上線｜檢查表｜軟體工程師學習地圖</title>
+<meta name="description" content="把服務交給真實使用者之前的最後確認。產品上線的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-launch.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="產品上線｜檢查表｜軟體工程師學習地圖">
+<meta property="og:description" content="把服務交給真實使用者之前的最後確認。產品上線的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-launch.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"檢查表","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/checks.html"},{"@type":"ListItem","position":4,"name":"產品上線"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#check-launch">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="checks.html">檢查表</a></li><li><span aria-current="page">產品上線</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="26" y="6" width="56" height="68" rx="3" class="bx"></rect><path d="M34 20l5 5l9 -10" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 20)" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 40)" class="red"></path><polyline points="54 21 74 21" class="ln "></polyline><polyline points="54 41 74 41" class="ln "></polyline><polyline points="54 61 74 61" class="ln "></polyline><circle cx="90" cy="54" r="12" class="bx"></circle><polyline points="98 64 108 74" class="ln "></polyline></svg></span><h1 class="ph1">產品上線</h1><p class="lead">把服務交給真實使用者之前的最後確認。</p>
+  <div id="ckbar"></div>
+  <dl class="ckm"><div><dt>什麼時候用</dt><dd>正式開放前一週開始，上線當天再確認一次</dd></div><div><dt>大約時間</dt><dd>一天，分散進行</dd></div><div><dt>需要準備</dt><dd>正式環境、監控儀表板、手機與桌面瀏覽器</dd></div></dl>
+  
+  <p id="ckempty" role="status" class="muted"></p>
+  <section class="sec"><h3>功能與法務</h3><div class="cki"><p class="ckl"><span><b>主要流程在手機與桌面都走過</b> <b class="tag bad">必須</b><br><span class="muted">使用正式環境設定</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：主要流程在手機與桌面都走過</span></summary><ol><li>寫下註冊、主要任務、付款與登出的步驟</li><li>用正式環境的新帳號在手機與桌面各走一次</li><li>請沒看過產品的人試一次</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>沒有人協助時，新使用者能完成主要任務</p><p class="ckno"><b>常見錯誤</b>只用開發時的舊帳號測試，新帳號的空白狀態整個壞掉</p>
+    <p class="muted">資料來源：<a href="https://sre.google/sre-book/launch-checklist/" target="_blank" rel="noopener">Google SRE：上線檢查表 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>錯誤、空白與載入狀態都有設計</b> <b class="tag bad">必須</b><br><span class="muted">斷網時也試一次</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：錯誤、空白與載入狀態都有設計</span></summary><ol><li>替每個畫面列出載入中、空白、錯誤與部分成功</li><li>用開發者工具模擬斷網與慢速</li><li>確認錯誤訊息說明下一步</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>斷網時不會出現空白畫面，恢復後可以重試而不必重新輸入</p><p class="ckno"><b>常見錯誤</b>錯誤訊息只寫「發生錯誤」，使用者不知道資料有沒有存到</p>
+    <p class="muted">資料來源：<a href="https://sre.google/sre-book/launch-checklist/" target="_blank" rel="noopener">Google SRE：上線檢查表 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>隱私說明符合實際蒐集的資料</b> <b class="tag bad">必須</b><br><span class="muted">包含第三方工具</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：隱私說明符合實際蒐集的資料</span></summary><ol><li>列出實際送出資料的所有第三方</li><li>比對隱私說明</li><li>移除沒有用到的蒐集項目</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>隱私說明、實際蒐集與同意設定三者一致</p><p class="ckno"><b>常見錯誤</b>複製別人的隱私權政策，內容和自己的產品不符</p>
+    <p class="muted">資料來源：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021" target="_blank" rel="noopener">全國法規資料庫：個人資料保護法 ↗</a>、<a href="https://www.nist.gov/privacy-framework" target="_blank" rel="noopener">NIST Privacy Framework ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>只用鍵盤可以完成主要任務</b> <b class="tag bad">必須</b><br><span class="muted">並檢查文字對比</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：只用鍵盤可以完成主要任務</span></summary><ol><li>拔掉滑鼠，用 Tab、Enter 與方向鍵完成主要任務</li><li>確認看得到焦點位置</li><li>用工具檢查對比</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>只用鍵盤可以完成註冊與主要任務</p><p class="ckno"><b>常見錯誤</b>自製的下拉選單只能用滑鼠點選</p>
+    <p class="muted">資料來源：<a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener">WCAG 2.2 快速參考 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>搜尋與分享的資訊正確</b> <b class="tag info">建議</b><br><span class="muted">標題、說明、分享圖與網站地圖</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：搜尋與分享的資訊正確</span></summary><ol><li>檢查每個主要頁面的標題與說明</li><li>用分享預覽工具看圖片</li><li>確認正式環境沒有 noindex</li></ol>
+    <div class="cb"><pre class="code "><code>curl -s https://你的網址 | grep -iE 'noindex|og:image|&lt;title'</code></pre></div>
+    <p class="ckok"><b>通過標準</b>分享連結時出現正確的標題與圖片，搜尋引擎可以收錄</p><p class="ckno"><b>常見錯誤</b>測試環境的 noindex 或 robots 設定跟著上線</p>
+    <p class="muted">資料來源：<a href="https://sre.google/sre-book/launch-checklist/" target="_blank" rel="noopener">Google SRE：上線檢查表 ↗</a></p></details></div></section><section class="sec"><h3>部署</h3><div class="cki"><p class="ckl"><span><b>知道怎麼退回上一版並試過</b> <b class="tag bad">必須</b><br><span class="muted">寫下實際指令</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：知道怎麼退回上一版並試過</span></summary><ol><li>寫下退回上一版的指令</li><li>在測試環境實際執行並計時</li><li>確認值班的人都有權限</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>任何一位值班人員能在十分鐘內退回</p><p class="ckno"><b>常見錯誤</b>只有一個人知道怎麼退回，而且從來沒有試過</p>
+    <p class="muted">資料來源：<a href="https://sre.google/sre-book/launch-checklist/" target="_blank" rel="noopener">Google SRE：上線檢查表 ↗</a>、<a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">Google SRE：金絲雀發布 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>資料庫變更與舊程式相容</b> <b class="tag bad">必須</b><br><span class="muted">先擴充、再切換、最後移除</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：資料庫變更與舊程式相容</span></summary><ol><li>把變更拆成擴充、轉換與移除三步</li><li>每一步都能獨立退回</li><li>在接近正式的資料量上測量時間</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>新舊版本同時執行時都能正常讀寫</p><p class="ckno"><b>常見錯誤</b>部署時同步執行大量資料轉換，鎖住資料表數分鐘</p>
+    <p class="muted">資料來源：<a href="https://martinfowler.com/bliki/ParallelChange.html" target="_blank" rel="noopener">Martin Fowler：Parallel Change ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>新功能可以用開關關閉</b> <b class="tag info">建議</b><br><span class="muted">不必重新部署</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：新功能可以用開關關閉</span></summary><ol><li>替風險高的功能加上開關</li><li>測試開與關兩種狀態</li><li>寫下移除開關的日期</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>關閉功能不需要重新部署，並在一分鐘內生效</p><p class="ckno"><b>常見錯誤</b>開關累積幾十個，沒有人知道哪些組合測試過</p>
+    <p class="muted">資料來源：<a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">Google SRE：金絲雀發布 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>網域、憑證與寄信設定有到期提醒</b> <b class="tag bad">必須</b><br><span class="muted">包含 SPF、DKIM、DMARC</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：網域、憑證與寄信設定有到期提醒</span></summary><ol><li>列出網域、憑證、金鑰與付費方案的到期日</li><li>憑證改為自動更新</li><li>用外部服務檢查剩餘天數</li></ol>
+    <div class="cb"><pre class="code "><code>echo | openssl s_client -connect 你的網址:443 -servername 你的網址 2&gt;/dev/null | openssl x509 -noout -enddate</code></pre></div>
+    <p class="ckok"><b>通過標準</b>到期前三十天會通知至少兩個人</p><p class="ckno"><b>常見錯誤</b>靠行事曆手動更新憑證。公開憑證的最長效期 2026 年 3 月起是 200 天，2027 年 3 月 15 日起是 100 天，2029 年 3 月 15 日起是 47 天</p>
+    <p class="muted">資料來源：<a href="https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods" target="_blank" rel="noopener">CA/Browser Forum：SC-081v3 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>寄出的信不會進垃圾郵件</b> <b class="tag bad">必須</b><br><span class="muted">三種驗證都要通過</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：寄出的信不會進垃圾郵件</span></summary><ol><li>設定 SPF、DKIM 與 DMARC</li><li>寄到兩種不同的信箱服務</li><li>查看原始標頭中的驗證結果</li></ol>
+    <div class="cb"><pre class="code "><code>dig +short TXT _dmarc.你的網址</code></pre></div>
+    <p class="ckok"><b>通過標準</b>標頭顯示三項都是 pass，而且信件在收件匣</p><p class="ckno"><b>常見錯誤</b>行銷信與交易信用同一個網域，行銷信被檢舉後，重設密碼信也收不到</p>
+    <p class="muted">資料來源：<a href="https://sre.google/sre-book/launch-checklist/" target="_blank" rel="noopener">Google SRE：上線檢查表 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>容量足以承受預估尖峰</b> <b class="tag info">建議</b><br><span class="muted">包含登入、付款與第三方限制</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：容量足以承受預估尖峰</span></summary><ol><li>估計上線當天的尖峰</li><li>用兩倍的量壓測主要流程</li><li>確認第三方服務的速率限制</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>兩倍預估量時，延遲與錯誤率仍在目標內</p><p class="ckno"><b>常見錯誤</b>壓測只打首頁，實際瓶頸在登入與寄驗證信</p>
+    <p class="muted">資料來源：<a href="https://sre.google/sre-book/launch-checklist/" target="_blank" rel="noopener">Google SRE：上線檢查表 ↗</a></p></details></div></section><section class="sec"><h3>上線後</h3><div class="cki"><p class="ckl"><span><b>告警對應使用者感受到的問題</b> <b class="tag bad">必須</b><br><span class="muted">並指定誰會收到</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：告警對應使用者感受到的問題</span></summary><ol><li>替主要流程設定成功率與延遲告警</li><li>每個告警附上處理步驟</li><li>手動觸發一次</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>測試告警在五分鐘內送到值班的人</p><p class="ckno"><b>常見錯誤</b>CPU 超過 80% 就叫醒人，但使用者完全沒有受到影響</p>
+    <p class="muted">資料來源：<a href="https://sre.google/workbook/alerting-on-slos/" target="_blank" rel="noopener">Google SRE：依 SLO 告警 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>有儀表板顯示流量、錯誤與延遲</b> <b class="tag bad">必須</b><br><span class="muted">上線時有人看著</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：有儀表板顯示流量、錯誤與延遲</span></summary><ol><li>做一個畫面放流量、錯誤率、延遲與主要商業指標</li><li>標示部署時間</li><li>指定上線時段由誰看</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>能在一分鐘內回答「現在正常嗎」</p><p class="ckno"><b>常見錯誤</b>儀表板有五十張圖，出事時不知道先看哪一張</p>
+    <p class="muted">資料來源：<a href="https://sre.google/workbook/alerting-on-slos/" target="_blank" rel="noopener">Google SRE：依 SLO 告警 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>先開放給少量使用者</b> <b class="tag info">建議</b><br><span class="muted">確認指標再擴大</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：先開放給少量使用者</span></summary><ol><li>先開放給內部，再到 1%、10%、50%</li><li>每一階段寫下觀察時間與停止條件</li><li>比較新舊兩組的指標</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>指標變差時會停止擴大，不需要開會決定</p><p class="ckno"><b>常見錯誤</b>只觀察五分鐘就全部開放，慢慢累積的問題看不到</p>
+    <p class="muted">資料來源：<a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">Google SRE：金絲雀發布 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>有回報管道與狀態公告方式</b> <b class="tag bad">必須</b><br><span class="muted">先寫好範本</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：有回報管道與狀態公告方式</span></summary><ol><li>在產品內放回報入口</li><li>準備故障與維護的公告範本</li><li>狀態頁放在不同的基礎設施</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>服務完全中斷時，使用者仍看得到公告</p><p class="ckno"><b>常見錯誤</b>狀態頁和服務在同一台主機，一起故障</p>
+    <p class="muted">資料來源：<a href="https://sre.google/sre-book/managing-incidents/" target="_blank" rel="noopener">Google SRE：管理事故 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>一週後安排回顧</b> <b class="tag info">建議</b><br><span class="muted">記錄意外與待辦</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：一週後安排回顧</span></summary><ol><li>上線時就排好回顧時間</li><li>收集告警、客服問題與數據</li><li>每個待辦都有負責人與日期</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>一個月後，回顧的待辦已完成或明確取消</p><p class="ckno"><b>常見錯誤</b>回顧只有口頭討論，下次上線又遇到同樣的問題</p>
+    <p class="muted">資料來源：<a href="https://sre.google/sre-book/postmortem-culture/" target="_blank" rel="noopener">Google SRE：事後檢討文化 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>有明確的成功與停止標準</b> <b class="tag info">建議</b><br><span class="muted">上線前就寫好，避免事後解釋</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：有明確的成功與停止標準</span></summary><ol><li>選一個主要指標與兩個不能變差的指標</li><li>寫下目標數值與判斷日期</li><li>決定沒達到時怎麼做</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>到了判斷日期，任何人看數據都會得到同樣結論</p><p class="ckno"><b>常見錯誤</b>上線後才挑表現最好的數字當成績</p>
+    <p class="muted">資料來源：<a href="https://sre.google/sre-book/launch-checklist/" target="_blank" rel="noopener">Google SRE：上線檢查表 ↗</a></p></details></div></section>
+  
+  <div class="sec"><h3>延伸</h3><p>相關節點：<a href="n-devops-2.html">DevOps 與 CI/CD・CI/CD 管線</a>、<a href="n-obs-3.html">可觀測性與監控・監控、儀表板與告警</a>、<a href="n-rel-3.html">可靠性工程・災難復原：備份與還原</a></p><p>開發規範：<a href="std-app.html">手機 App</a>、<a href="std-ops.html">部署與維運</a>、<a href="std-game.html">遊戲</a>、<a href="std-seo.html">SEO 搜尋最佳化</a>、<a href="std-a11y.html">無障礙</a>、<a href="std-firebase.html">Firebase</a>、<a href="std-vercel.html">Vercel</a>、<a href="std-gsc.html">Google Search Console</a>、<a href="std-gplay.html">Google Play Console</a>、<a href="std-appstore.html">App Store Connect</a>、<a href="std-flutter.html">Flutter</a>、<a href="std-rn.html">React Native 與 Expo</a></p><p>延伸閱讀：<a href="https://sre.google/sre-book/launch-checklist/" target="_blank" rel="noopener">sre.google ↗</a></p><p class="muted">指令中的網址、主機與代號請換成自己的，並且只在自己擁有或獲授權的系統執行。版本與商店規定整理於 2026-12-27，使用前請再確認官方頁面。</p></div>
+  <div class="pager"><a class="btn" href="check-cloud.html">← 雲端帳號與部署</a><a class="btn" href="check-db.html">資料庫設計與變更 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#check-launch">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

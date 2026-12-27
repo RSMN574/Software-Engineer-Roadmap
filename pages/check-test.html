@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自動化測試｜檢查表｜軟體工程師學習地圖</title>
+<meta name="description" content="讓測試真的能抓到錯誤，而不是只追求數量或覆蓋率。自動化測試的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-test.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="自動化測試｜檢查表｜軟體工程師學習地圖">
+<meta property="og:description" content="讓測試真的能抓到錯誤，而不是只追求數量或覆蓋率。自動化測試的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-test.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"檢查表","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/checks.html"},{"@type":"ListItem","position":4,"name":"自動化測試"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#check-test">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="checks.html">檢查表</a></li><li><span aria-current="page">自動化測試</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="26" y="6" width="56" height="68" rx="3" class="bx"></rect><path d="M34 20l5 5l9 -10" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 20)" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 40)" class="red"></path><polyline points="54 21 74 21" class="ln "></polyline><polyline points="54 41 74 41" class="ln "></polyline><polyline points="54 61 74 61" class="ln "></polyline><circle cx="90" cy="54" r="12" class="bx"></circle><polyline points="98 64 108 74" class="ln "></polyline></svg></span><h1 class="ph1">自動化測試</h1><p class="lead">讓測試真的能抓到錯誤，而不是只追求數量或覆蓋率。</p>
+  <div id="ckbar"></div>
+  <dl class="ckm"><div><dt>什麼時候用</dt><dd>建立新專案的測試、測試常常失敗，或缺陷一直漏到正式環境時</dd></div><div><dt>大約時間</dt><dd>2 小時</dd></div><div><dt>需要準備</dt><dd>測試框架、CI 紀錄</dd></div></dl>
+  
+  <p id="ckempty" role="status" class="muted"></p>
+  <section class="sec"><h3>測什麼</h3><div class="cki"><p class="ckl"><span><b>先列出壞掉代價最高的流程</b> <b class="tag bad">必須</b><br><span class="muted">付款、權限、資料遺失</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：先列出壞掉代價最高的流程</span></summary><ol><li>列出五個最不能壞的流程</li><li>標示目前由哪些測試保護</li><li>先補沒有保護的</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>每個關鍵流程至少有一個會失敗的測試</p><p class="ckno"><b>常見錯誤</b>從最好寫的工具函式開始，付款流程完全沒有測試</p>
+    <p class="muted">資料來源：<a href="https://martinfowler.com/articles/practical-test-pyramid.html" target="_blank" rel="noopener">Martin Fowler：實用測試金字塔 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>邊界與錯誤情況都有測試</b> <b class="tag bad">必須</b><br><span class="muted">空、零、最大、重複、逾時</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：邊界與錯誤情況都有測試</span></summary><ol><li>對每個輸入列出邊界值</li><li>模擬外部服務失敗與逾時</li><li>確認錯誤訊息與狀態</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>刪除任何一個錯誤處理分支時，會有測試失敗</p><p class="ckno"><b>常見錯誤</b>十個測試都是正常流程，只是換了不同的數字</p>
+    <p class="muted">資料來源：<a href="https://martinfowler.com/articles/practical-test-pyramid.html" target="_blank" rel="noopener">Martin Fowler：實用測試金字塔 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>每個修正過的錯誤都留下測試</b> <b class="tag bad">必須</b><br><span class="muted">同樣的錯誤不該出現第二次</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：每個修正過的錯誤都留下測試</span></summary><ol><li>先寫會失敗的測試再修正</li><li>測試名稱寫出情境</li><li>在說明中連到原本的問題</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>還原修正時測試會失敗</p><p class="ckno"><b>常見錯誤</b>修正後手動確認就結束，三個月後同樣的錯誤又出現</p>
+    <p class="muted">資料來源：<a href="https://martinfowler.com/articles/practical-test-pyramid.html" target="_blank" rel="noopener">Martin Fowler：實用測試金字塔 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>權限有獨立的測試</b> <b class="tag bad">必須</b><br><span class="muted">用不同身分呼叫同一個功能</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：權限有獨立的測試</span></summary><ol><li>建立角色與操作的對照表</li><li>自動測試每一格，包含應該被拒絕的</li><li>新增端點時一起更新</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>把權限檢查拿掉時會有測試失敗</p><p class="ckno"><b>常見錯誤</b>測試全部用管理員身分執行</p>
+    <p class="muted">資料來源：<a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener">OWASP ASVS ↗</a></p></details></div></section><section class="sec"><h3>怎麼寫</h3><div class="cki"><p class="ckl"><span><b>測試行為而不是內部實作</b> <b class="tag bad">必須</b><br><span class="muted">重構時測試不該大量失敗</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：測試行為而不是內部實作</span></summary><ol><li>從使用者或呼叫者的角度斷言結果</li><li>用文字與角色找元素，不用 CSS 類別</li><li>減少檢查內部呼叫次數</li></ol>
+    <div class="cb"><pre class="code "><code>screen.getByRole('button', { name: '送出' })</code></pre></div>
+    <p class="ckok"><b>通過標準</b>只改內部結構時，測試不需要修改</p><p class="ckno"><b>常見錯誤</b>模擬了所有相依，測試只是把實作再寫一遍</p>
+    <p class="muted">資料來源：<a href="https://testing-library.com/docs/" target="_blank" rel="noopener">Testing Library ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>每個測試自己準備資料</b> <b class="tag bad">必須</b><br><span class="muted">可以單獨執行，也可以改變順序</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：每個測試自己準備資料</span></summary><ol><li>每個測試建立需要的資料</li><li>用交易回復或獨立資料庫清理</li><li>用隨機順序執行一次</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>單獨執行與隨機順序都通過</p><p class="ckno"><b>常見錯誤</b>第二個測試依賴第一個留下的資料</p>
+    <p class="muted">資料來源：<a href="https://martinfowler.com/articles/practical-test-pyramid.html" target="_blank" rel="noopener">Martin Fowler：實用測試金字塔 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>時間、亂數與網路都能控制</b> <b class="tag bad">必須</b><br><span class="muted">結果不受執行環境影響</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：時間、亂數與網路都能控制</span></summary><ol><li>把時鐘與亂數當成參數傳入</li><li>用本機替身取代外部服務</li><li>把系統時區改掉再執行</li></ol>
+    <div class="cb"><pre class="code "><code>TZ=America/New_York npm test</code></pre></div>
+    <p class="ckok"><b>通過標準</b>在不同時區、月底與斷網時都通過</p><p class="ckno"><b>常見錯誤</b>測試使用目前日期，每年 2 月 29 日或跨年時失敗</p>
+    <p class="muted">資料來源：<a href="https://martinfowler.com/articles/practical-test-pyramid.html" target="_blank" rel="noopener">Martin Fowler：實用測試金字塔 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>用真實資料庫測試查詢</b> <b class="tag info">建議</b><br><span class="muted">記憶體替代品的行為不同</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：用真實資料庫測試查詢</span></summary><ol><li>用容器啟動與正式環境相同版本的資料庫</li><li>執行真正的遷移</li><li>測試限制條件與交易</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>錯誤的 SQL 與違反限制會在測試中被發現</p><p class="ckno"><b>常見錯誤</b>用 SQLite 代替 PostgreSQL，語法與型別差異到正式環境才出現</p>
+    <p class="muted">資料來源：<a href="https://martinfowler.com/articles/practical-test-pyramid.html" target="_blank" rel="noopener">Martin Fowler：實用測試金字塔 ↗</a></p></details></div></section><section class="sec"><h3>持續維持</h3><div class="cki"><p class="ckl"><span><b>端對端測試只保留少數主要流程</b> <b class="tag info">建議</b><br><span class="muted">慢而且容易受環境影響</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：端對端測試只保留少數主要流程</span></summary><ol><li>每個流程只保留一條主要路徑</li><li>其他情況移到較低層</li><li>失敗時保存截圖與追蹤</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>整套端對端測試在十分鐘內完成</p><p class="ckno"><b>常見錯誤</b>所有驗證規則都用瀏覽器測試，一次要跑一小時</p>
+    <p class="muted">資料來源：<a href="https://playwright.dev/docs/intro" target="_blank" rel="noopener">Playwright ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>不穩定的測試會被處理</b> <b class="tag bad">必須</b><br><span class="muted">偶爾失敗的測試會讓大家忽略真正的錯誤</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：不穩定的測試會被處理</span></summary><ol><li>統計一個月內重跑才通過的測試</li><li>指定負責人與期限</li><li>修正等待條件，不要加固定秒數</li></ol>
+    <div class="cb"><pre class="code "><code>npx playwright test --repeat-each=20</code></pre></div>
+    <p class="ckok"><b>通過標準</b>主線因不穩定而失敗的比例低於 1%</p><p class="ckno"><b>常見錯誤</b>設定自動重試三次，問題被藏起來</p>
+    <p class="muted">資料來源：<a href="https://playwright.dev/docs/intro" target="_blank" rel="noopener">Playwright ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>合併前必須通過</b> <b class="tag bad">必須</b><br><span class="muted">由平台強制，不靠自律</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：合併前必須通過</span></summary><ol><li>設定分支保護與必要檢查</li><li>常用測試控制在十分鐘內</li><li>失敗訊息能直接看出原因</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>測試失敗時無法合併</p><p class="ckno"><b>常見錯誤</b>檢查只是參考，趕時間時直接合併</p>
+    <p class="muted">資料來源：<a href="https://martinfowler.com/articles/practical-test-pyramid.html" target="_blank" rel="noopener">Martin Fowler：實用測試金字塔 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>覆蓋率用來找漏洞，不當成目標</b> <b class="tag info">建議</b><br><span class="muted">高覆蓋率不代表有檢查結果</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：覆蓋率用來找漏洞，不當成目標</span></summary><ol><li>看哪些重要檔案完全沒有執行到</li><li>抽查測試是否真的有斷言</li><li>對核心邏輯試用變異測試</li></ol>
+    <div class="cb"><pre class="code "><code>npx stryker run</code></pre></div>
+    <p class="ckok"><b>通過標準</b>核心邏輯改錯一個運算子時，會有測試失敗</p><p class="ckno"><b>常見錯誤</b>為了達到 90% 寫出沒有任何斷言的測試</p>
+    <p class="muted">資料來源：<a href="https://martinfowler.com/bliki/TestCoverage.html" target="_blank" rel="noopener">Martin Fowler：測試覆蓋率 ↗</a></p></details></div></section>
+  
+  <div class="sec"><h3>延伸</h3><p>相關節點：<a href="n-qa-1.html">軟體測試與 QA・單元測試與 TDD</a>、<a href="n-qa-2.html">軟體測試與 QA・整合與 E2E 測試</a>、<a href="n-qa-3.html">軟體測試與 QA・品質工程</a></p><p>開發規範：<a href="std-testing.html">測試與程式碼品質</a></p><p>延伸閱讀：<a href="https://martinfowler.com/articles/practical-test-pyramid.html" target="_blank" rel="noopener">martinfowler.com ↗</a></p><p class="muted">指令中的網址、主機與代號請換成自己的，並且只在自己擁有或獲授權的系統執行。版本與商店規定整理於 2026-12-27，使用前請再確認官方頁面。</p></div>
+  <div class="pager"><a class="btn" href="check-a11y.html">← 無障礙</a><a class="btn" href="check-app.html">App 上架 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#check-test">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

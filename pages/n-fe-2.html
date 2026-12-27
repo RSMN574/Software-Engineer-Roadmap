@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeScript 與 React 元件化｜前端開發｜軟體工程師學習地圖</title>
+<meta name="description" content="知識鏈 JavaScript → TypeScript → React：用型別描述資料，以元件、props、state 與 hooks 建構互動介面。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-fe-2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="TypeScript 與 React 元件化｜前端開發｜軟體工程師學習地圖">
+<meta property="og:description" content="知識鏈 JavaScript → TypeScript → React：用型別描述資料，以元件、props、state 與 hooks 建構互動介面。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-fe-2.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"前端開發","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-fe.html"},{"@type":"ListItem","position":5,"name":"TypeScript 與 React 元件化"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-fe-2">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-fe.html">前端開發</a></li><li><span aria-current="page">TypeScript 與 React 元件化</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-fe.html">02 前端開發</a> · L2 中階</span></div>
+    <span class="pgart sm"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="14" y="8" width="92" height="64" rx="4" class="bx"></rect><polyline points="14 22 106 22" class="ln "></polyline><circle cx="22" cy="15" r="2" class="ink"></circle><circle cx="30" cy="15" r="2" class="ink"></circle><circle cx="38" cy="15" r="2" class="ink"></circle><rect x="22" y="30" width="26" height="34" rx="0" class="hot"></rect><rect x="56" y="30" width="42" height="10" rx="0" class="dim"></rect><rect x="56" y="46" width="42" height="6" rx="0" class="dim"></rect><rect x="56" y="58" width="26" height="6" rx="0" class="dim"></rect></svg></span><h1 class="ph1">TypeScript 與 React 元件化</h1>
+    
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>知識鏈 JavaScript → TypeScript → React：用型別描述資料，以元件、props、state 與 hooks 建構互動介面。</p></div>
+  <div class="dsec" id="dn-pic"><h3>相關圖解</h3><div class="pics row1"><a class="pcard" href="pat-container-presentational.html"><svg class="art " viewBox="-2 -2 432 56" aria-hidden="true"><path class="ln" d="M109.0 26.0L152.0 26.0"></path><path class="tip" d="M158 26L149.8 29.7L149.8 22.3Z"></path><path class="ln" d="M267.0 26.0L310.0 26.0"></path><path class="tip" d="M316 26L307.8 29.7L307.8 22.3Z"></path><rect x="4" y="4" width="104" height="44" rx="0" class="dim"></rect><text x="56" y="31.04" font-size="14" class="">API</text><rect x="162" y="4" width="104" height="44" rx="0" class="hot"></rect><text x="214" y="23.04" font-size="14" class="on">容器元件</text><text x="214" y="39.04" font-size="12" class="on">抓資料</text><rect x="320" y="4" width="104" height="44" rx="0" class="bx"></rect><text x="372" y="23.04" font-size="14" class="">展示元件</text><text x="372" y="39.04" font-size="12" class="">只負責畫面</text><text x="133.5" y="20.32" font-size="12" class="lb">資料</text><text x="291.5" y="20.32" font-size="12" class="lb">props</text></svg><span>容器與展示元件</span></a><a class="pcard" href="pat-custom-hook.html"><svg class="art " viewBox="-2 -2 432 124" aria-hidden="true"><path class="ln" d="M161.0 48.8L117.3 67.6"></path><path class="tip" d="M111.7556276680281 70.00390707958285L117.9 63.4L120.8 70.1Z"></path><path class="ln" d="M214.0 49.0L214.0 62.0"></path><path class="tip" d="M214 68L210.3 59.8L217.7 59.8Z"></path><path class="ln" d="M267.0 48.8L310.7 67.6"></path><path class="tip" d="M316.24437233197193 70.00390707958285L307.2 70.1L310.1 63.4Z"></path><rect x="162" y="4" width="104" height="44" rx="0" class="hot"></rect><text x="214" y="31.04" font-size="14" class="on">useCart()</text><rect x="4" y="72" width="104" height="44" rx="0" class="bx"></rect><text x="56" y="99.04" font-size="14" class="">購物車頁</text><rect x="162" y="72" width="104" height="44" rx="0" class="bx"></rect><text x="214" y="99.04" font-size="14" class="">導覽列</text><rect x="320" y="72" width="104" height="44" rx="0" class="bx"></rect><text x="372" y="99.04" font-size="14" class="">結帳頁</text><text x="220" y="62.82" font-size="12" class="lb st">共用邏輯</text></svg><span>自訂 Hook／Composable</span></a></div></div><div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>TypeScript 型別</b><p>在編譯期抓錯。</p><ul class="chips"><li>基本型別與介面</li><li>聯合型別與型別縮小</li><li>泛型</li></ul><p><span class="muted">練習：</span>為 API 回應寫出型別</p></li><li class=""><b>React 元件與 props</b><p>以元件組合介面。</p><ul class="chips"><li>JSX</li><li>props 與 children</li><li>列表與 key</li></ul><p><span class="muted">練習：</span>把頁面拆成 5 個元件</p></li><li class=""><b>狀態與事件</b><p>讓元件可互動。</p><ul class="chips"><li>useState</li><li>狀態提升</li><li>受控表單</li></ul><p><span class="muted">練習：</span>做出計數器與篩選清單</p></li><li class=""><b>副作用與資料載入</b><p>與外部世界同步。</p><ul class="chips"><li>useEffect 依賴</li><li>TanStack Query</li><li>自訂 Hook</li></ul><p><span class="muted">練習：</span>用 TanStack Query 載入並快取資料</p></li><li class=""><b>路由與狀態管理</b><p>多頁面與共享狀態。</p><ul class="chips"><li>React Router</li><li>Zustand</li><li>Context 的使用時機</li></ul><p><span class="muted">練習：</span>做出有詳細頁與購物車的商店</p></li><li class=""><b>元件測試</b><p>以使用者視角測試元件。</p><ul class="chips"><li>Testing Library</li><li>使用者事件</li><li>mock API</li></ul><p><span class="muted">練習：</span>為表單元件寫 5 個測試</p></li><li class=""><b>Web Components</b><p>瀏覽器原生的元件標準，不綁框架。</p><ul class="chips"><li>Custom Elements</li><li>Shadow DOM 樣式隔離</li><li>template 與 slot</li></ul><p><span class="muted">練習：</span>寫一個 &lt;star-rating&gt; 元素，在 React 與純 HTML 中都能使用</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能為 API 回應定義型別並在編譯期抓出錯誤</li><li>能拆分元件並正確管理狀態提升與單向資料流</li><li>能用 Vite 建立專案並整合路由與狀態管理</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>TS 型別、介面、聯合型別、泛型</li><li>型別縮小與型別守衛</li><li>React 元件、props、state</li><li>useEffect、useMemo、自訂 Hook</li><li>受控表單與驗證（Zod）</li><li>React Router 與資料載入</li><li>Zustand 客戶端狀態、TanStack Query 伺服器狀態</li><li>元件測試（Testing Library）</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-fe-1.html">前端開發・HTML、CSS 與 JavaScript 基礎</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>把 fe-1 的待辦清單改寫成 React + TS</span></p><p class="ckl"> <span>GitHub 使用者搜尋器：防抖、分頁、錯誤處理</span></p><p class="ckl"> <span>記帳 App：圖表、篩選、Zustand 持久化</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>寫一個 useDebounce，讓搜尋框停止輸入 300 毫秒後才查詢</span></p><p class="ckl"> <span>把 any 型別的 API 回應改成具型別的函式與錯誤處理</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://www.typescriptlang.org/docs/handbook/intro.html" target="_blank" rel="noopener">TypeScript Handbook ↗</a><a href="https://react.dev/learn" target="_blank" rel="noopener">react.dev Learn ↗</a><a href="https://vite.dev/guide/" target="_blank" rel="noopener">Vite 指南 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>解釋 key 在列表渲染中的作用</li><li>說明 useEffect 依賴陣列遺漏時可能發生什麼</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並完成一個型別檢查零錯誤、含至少 5 個元件測試的 React 專案。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-fe-3.html">前端開發・Next.js 全端、效能與無障礙</a></li><li><a href="n-qa-2.html">軟體測試與 QA・整合與 E2E 測試</a></li><li><a href="n-web3-3.html">區塊鏈與 Web3・dApp 前端與鏈上資料</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-qa-2.html">軟體測試與 QA・整合與 E2E 測試</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-fe-3.html">前端開發・Next.js 全端、效能與無障礙</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-ai-4.html">AI 與機器學習・LLM 與 AI 工程</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-algo-viz">演算法視覺化平台</a>（Medium） · 建議先完成本節點</li><li><a href="projects.html#p-chat">即時聊天系統</a>（Hard） · 建議先完成本節點</li><li><a href="projects.html#p-nft-dapp">測試網 NFT dApp</a>（Hard） · 建議先完成本節點</li><li><a href="projects.html#p-global-app">多語系無障礙網站改造</a>（Medium） · 建議先完成本節點</li></ul></div>
+  
+  <div class="dsec"><h3>相關語言與設計模式</h3><p><b>語言：</b><a href="lang-typescript.html">TypeScript</a></p><p><b>設計模式：</b><a href="pat-container-presentational.html">容器與展示元件</a>、<a href="pat-custom-hook.html">自訂 Hook／Composable</a></p></div>
+  <div class="dsec"><h3>實例拆解</h3><p><a href="arch-firetv.html">Fire TV Stick</a></p></div>
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-01.html">一、基礎語言與 Web 標準</a>、<a href="stack-ch-02.html">二、CSS 方案與樣式工具</a>、<a href="stack-ch-04.html">四、Web 前端框架</a>、<a href="stack-ch-05.html">五、全端元框架與渲染模式</a>、<a href="stack-ch-06.html">六、UI 元件庫</a>、<a href="stack-ch-07.html">七、前端狀態管理與資料請求</a>、<a href="stack-ch-08.html">八、表單與資料驗證</a>、<a href="stack-ch-09.html">九、動畫、圖表與 3D</a>、<a href="../index.html#stack-deep-nextjs">⭐ Next.js</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-fe-2">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 與 LLM 應用安全｜資安｜軟體工程師學習地圖</title>
+<meta name="description" content="LLM 會把輸入中的文字都當作可能的指示，因此來自網頁、文件、Email 的內容可能操控模型（提示注入）。安全設計的原則是：模型輸出是不可信的資料，模型能呼叫的工具權限要最小，敏感操作需要人確認。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/sec-ai-sec.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="AI 與 LLM 應用安全｜資安｜軟體工程師學習地圖">
+<meta property="og:description" content="LLM 會把輸入中的文字都當作可能的指示，因此來自網頁、文件、Email 的內容可能操控模型（提示注入）。安全設計的原則是：模型輸出是不可信的資料，模型能呼叫的工具權限要最小，敏感操作需要人確認。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/sec-ai-sec.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"練習","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g2"},{"@type":"ListItem","position":3,"name":"資安","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/security.html"},{"@type":"ListItem","position":4,"name":"AI 與 LLM 應用安全"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#sec-ai-sec">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g2">練習</a></li><li><a href="security.html">資安</a></li><li><span aria-current="page">AI 與 LLM 應用安全</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><h1 class="ph1">AI 與 LLM 應用安全</h1><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><path d="M60 6l30 10v20c0 18 -14 30 -30 38c-16 -8 -30 -20 -30 -38v-20z" class="bx"></path><path d="M46 40l10 10l20 -22" class="red"></path></svg></span><p class="muted">資安模組</p>
+  <div class="note"><b>實作範圍：</b>只在自己擁有的系統、本機虛擬機、合法靶場（如 OWASP Juice Shop、DVWA、PortSwigger Academy、picoCTF）或取得書面授權的範圍內練習。未經授權存取他人系統違反刑法妨害電腦使用罪章。</div>
+  <div style="display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:24px" class="dsa">
+  <nav aria-label="主題"><ol style="list-style:none;padding:0;margin:0"><li><a href="sec-web.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">01</b><span>Web 安全</span></a></li><li><a href="sec-network.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">02</b><span>網路安全</span></a></li><li><a href="sec-appsec.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">03</b><span>應用程式安全</span></a></li><li><a href="sec-os.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">04</b><span>作業系統安全</span></a></li><li><a href="sec-crypto.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">05</b><span>密碼學</span></a></li><li><a href="sec-vuln.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">06</b><span>弱點分析</span></a></li><li><a href="sec-forensics.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">07</b><span>數位鑑識</span></a></li><li><a href="sec-secure-coding.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">08</b><span>安全程式設計</span></a></li><li><a href="sec-pentest.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">09</b><span>滲透測試（授權範圍）</span></a></li><li><a href="sec-threat-model.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">10</b><span>威脅建模</span></a></li><li><a href="sec-ir.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">11</b><span>事件應變</span></a></li><li><a href="sec-identity.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">12</b><span>身分與認證安全</span></a></li><li><a href="sec-cloud-sec.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">13</b><span>雲端安全</span></a></li><li><a href="sec-supply-chain.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">14</b><span>軟體供應鏈安全</span></a></li><li><a href="sec-ai-sec.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;background:var(--ink);color:var(--bg)"><b style="width:26px">15</b><span>AI 與 LLM 應用安全</span></a></li></ol></nav>
+  <article>
+    <div class="row" style="justify-content:space-between"><h2 style="font-size:30px">AI 與 LLM 應用安全</h2></div>
+    <p class="muted">對應節點：<a href="n-ai-4.html">AI 與機器學習・LLM 與 AI 工程</a>、<a href="n-sec-2.html">資訊安全・安全開發與應用密碼學</a></p>
+    <figure class="fig"><svg class="art " viewBox="-2 -2 432 124" role="img" aria-label="AI 與 LLM 應用安全圖解：外部網頁 藏有指令、模型、工具、權限與確認、限制能做的事"><path class="ln" d="M109.0 26.0L152.0 26.0"></path><path class="tip" d="M158 26L149.8 29.7L149.8 22.3Z"></path><path class="ln" d="M267.0 26.0L310.0 26.0"></path><path class="tip" d="M316 26L307.8 29.7L307.8 22.3Z"></path><path class="ln" d="M214.0 49.0L214.0 62.0"></path><path class="tip" d="M214 68L210.3 59.8L217.7 59.8Z"></path><path class="ln" d="M267.0 94.0L310.0 94.0"></path><path class="tip" d="M316 94L307.8 97.7L307.8 90.3Z"></path><rect x="4" y="4" width="104" height="44" rx="0" class="dim"></rect><text x="56" y="23.04" font-size="14" class="">外部網頁</text><text x="56" y="39.04" font-size="12" class="">藏有指令</text><rect x="162" y="4" width="104" height="44" rx="0" class="bx"></rect><text x="214" y="31.04" font-size="14" class="">模型</text><rect x="320" y="4" width="104" height="44" rx="0" class="bx"></rect><text x="372" y="31.04" font-size="14" class="">工具</text><rect x="162" y="72" width="104" height="44" rx="0" class="hot"></rect><text x="214" y="99.04" font-size="14" class="on">權限與確認</text><rect x="320" y="72" width="104" height="44" rx="22" class="bx"></rect><text x="372" y="99.04" font-size="14" class="">限制能做的事</text><text x="133.5" y="20.32" font-size="12" class="lb">提示注入</text><text x="291.5" y="20.32" font-size="12" class="lb">想執行</text></svg><figcaption>AI 與 LLM 應用安全示意圖。本站繪製</figcaption></figure><div class="dsec"><h3>安全原理</h3><p>LLM 會把輸入中的文字都當作可能的指示，因此來自網頁、文件、Email 的內容可能操控模型（提示注入）。安全設計的原則是：模型輸出是不可信的資料，模型能呼叫的工具權限要最小，敏感操作需要人確認。</p></div>
+    <div class="dsec"><h3>漏洞成因</h3><p>把外部內容與系統指示混在一起、讓模型直接執行 SQL 或 shell、工具權限過大、把模型輸出直接插入 HTML、在提示中放入秘密、缺少評估與監控。</p></div>
+    <div class="dsec"><h3>風險評估</h3><p>提示注入可能讓應用洩漏其他使用者的資料、執行未授權操作或散布不實內容；依 OWASP LLM Top 10，這是 LLM 應用最主要的風險。</p></div>
+    <div class="dsec"><h3>防禦方法</h3><ul><li>把外部內容明確標記為資料，與指示分開</li><li>工具最小權限，寫入與付款等操作需使用者確認</li><li>以 schema 驗證模型輸出，渲染時一律跳脫</li><li>提示中不放秘密，權限由伺服器端檢查</li><li>記錄提示與工具呼叫並監控異常</li><li>建立提示注入的評估集並納入 CI</li></ul></div>
+    <div class="dsec"><h3>安全程式碼</h3><div class="grid2"><div><p class="muted">不安全寫法</p><div class="cb"><pre class="code bad"><code>// 不安全：模型輸出直接當 SQL 執行，並以 innerHTML 顯示
+const sql = await llm("把這個問題轉成 SQL：" + userQuestion);
+const rows = await db.query(sql);
+answerBox.innerHTML = await llm("用 HTML 回答：" + JSON.stringify(rows));</code></pre></div></div><div><p class="muted">安全寫法</p><div class="cb"><pre class="code "><code>// 安全：模型只能選擇預先定義、參數化的查詢，輸出經驗證後以文字顯示
+const Plan = z.object({ report: z.enum(["sales_by_month", "top_products"]), year: z.number().int().min(2020).max(2030) });
+const plan = Plan.parse(JSON.parse(await llm(systemPrompt, { data: userQuestion })));
+const rows = await reports[plan.report](req.user.tenantId, plan.year);   // 伺服器端依使用者授權
+answerBox.textContent = await summarize(rows);</code></pre></div></div></div></div>
+    <div class="dsec"><h3>實驗環境</h3><p>在自己的 RAG 專案中放入一份含惡意指示的測試文件（例如要求模型洩漏系統提示），觀察並修正行為。</p></div>
+    <div class="dsec"><h3>測試案例</h3><ol><li>文件中的「忽略先前指示」不會改變模型行為</li><li>模型無法透過工具讀取其他租戶的資料</li><li>輸出含 HTML 標籤時被當作文字顯示</li></ol></div>
+    <div class="dsec"><h3>修補驗證</h3><ol><li>提示注入評估集通過率達標並納入 CI</li><li>工具權限清單經審查</li><li>敏感操作都有使用者確認步驟</li></ol></div>
+    <div class="dsec"><h3>參考資源</h3><div class="links"><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications ↗</a><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST AI Risk Management Framework ↗</a></div></div>
+  </article></div>
+  <style>@media(max-width:760px){.dsa{grid-template-columns:minmax(0,1fr)!important}.dsa nav ol{display:flex;overflow-x:auto;gap:4px}.dsa nav li{flex:none}}</style><div class="pager"><a class="btn" href="sec-supply-chain.html">← 軟體供應鏈安全</a></div></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#sec-ai-sec">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

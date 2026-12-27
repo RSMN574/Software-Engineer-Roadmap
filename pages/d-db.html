@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資料庫工程｜知識樹・核心領域｜軟體工程師學習地圖</title>
+<meta name="description" content="SQL、資料建模、正規化、交易、索引、查詢最佳化與資料庫擴展。資料庫工程的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-db.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="資料庫工程｜知識樹・核心領域｜軟體工程師學習地圖">
+<meta property="og:description" content="SQL、資料建模、正規化、交易、索引、查詢最佳化與資料庫擴展。資料庫工程的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-db.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"資料庫工程"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#d-db">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><span aria-current="page">資料庫工程</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="row" style="align-items:flex-end;gap:20px"><span class="big">07</span><div><h1 class="ph1">資料庫工程</h1><p class="muted" style="margin:4px 0 0">Database Engineering</p></div><span class="pgart fx"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><path d="M30 18v44c0 14 60 14 60 0v-44" class="bx"></path><path d="M30 18c0 -13 60 -13 60 0s-60 13 -60 0" class="hot"></path><path d="M30 34c0 13 60 13 60 0M30 48c0 13 60 13 60 0" class="ln"></path></svg></span></div>
+  <p class="lead">SQL、資料建模、正規化、交易、索引、查詢最佳化與資料庫擴展。</p>
+  <p class="muted">技術棧總覽相關章節：<a href="stack-ch-14.html">十四、SQL 資料庫</a>、<a href="stack-ch-15.html">十五、NoSQL / 快取 / 搜尋 / 向量資料庫</a>、<a href="stack-ch-16.html">十六、ORM / 資料庫存取層</a>、<a href="../index.html#stack-deep-postgresql">⭐ PostgreSQL</a>、<a href="../index.html#stack-deep-prisma">⭐ Prisma</a></p>
+  <p class="muted"><a href="../index.html#learn-db">去哪裡學「資料庫工程」：課程、練習平台與中文資源 →</a></p>
+  <p><b>語言：</b><a href="lang-sql.html">SQL</a></p><p><b>設計模式：</b><a href="pat-object-pool.html">物件池</a>、<a href="pat-unit-of-work.html">工作單元</a>、<a href="pat-cqrs.html">讀寫分離模型</a>、<a href="pat-sharding.html">分片</a></p>
+  
+  <div class="sec"><h3>完整知識樹（L0 → L4）</h3>
+  <article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L0 先備知識 · Prerequisites · 必修 · 約 8 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-db-0.html">資料與表格思維</a></h3>
+    <p style="margin:4px 0">從試算表過渡到資料庫：資料表、欄位、資料型別與主鍵的概念。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 從試算表到資料表</span> → <span style="">2. 資料型別</span> → <span style="">3. 主鍵與唯一性</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>資料表、列、欄</li><li>資料型別</li><li>主鍵與唯一性</li><li>CSV 與結構化資料</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能把一份試算表拆成結構清楚的資料表</li><li>能說明主鍵的意義</li><li>能選擇合適的欄位型別</li></ul>
+      <p><b>必備先修</b>：<a href="n-cs-0.html">電腦科學基礎・電腦操作與數學先備</a></p>
+      <p><b>完成標準</b>：通過測驗，並提交資料表設計。</p>
+      <p><b>下一階段</b>：<a href="n-db-1.html">資料庫工程・SQL 基礎</a>、<a href="n-privacy-0.html">隱私與資料治理・資料隱私基礎</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L1 基礎 · Beginner · 必修 · 約 40 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-db-1.html">SQL 基礎</a></h3>
+    <p style="margin:4px 0">知識鏈 SQL → Database Design：查詢、篩選、排序、聚合、連接與資料修改。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 查詢與篩選</span> → <span style="">2. JOIN</span> → <span style="">3. 聚合</span> → <span style="">4. 子查詢與 CTE</span> → <span style="">5. 修改資料與視窗函式</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>SELECT、WHERE、ORDER BY、LIMIT</li><li>INNER／LEFT JOIN</li><li>GROUP BY 與 HAVING</li><li>子查詢與 CTE</li><li>INSERT、UPDATE、DELETE</li><li>NULL 三值邏輯</li><li>視窗函式入門</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能寫出含 JOIN 與 GROUP BY 的報表查詢</li><li>能正確處理 NULL</li><li>能安全地修改與刪除資料</li></ul>
+      <p><b>必備先修</b>：<a href="n-db-0.html">資料庫工程・資料與表格思維</a>、<a href="n-cs-1.html">電腦科學基礎・程式設計基礎</a></p>
+      <p><b>完成標準</b>：通過測驗，並提交 15 個查詢與結果。</p>
+      <p><b>下一階段</b>：<a href="n-be-2.html">後端開發・資料庫整合與認證授權</a>、<a href="n-db-2.html">資料庫工程・資料庫設計與交易</a>、<a href="n-data-1.html">資料工程・資料處理</a>、<a href="n-search-0.html">搜尋與資訊檢索・倒排索引與布林檢索</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L2 中階 · Intermediate · 必修 · 約 50 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-db-2.html">資料庫設計與交易</a></h3>
+    <p style="margin:4px 0">ER 建模、正規化、約束、交易與隔離等級，以及以遷移管理 schema 演進。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. ER 建模</span> → <span style="">2. 正規化</span> → <span style="">3. 約束</span> → <span style="">4. 交易與隔離</span> → <span style="">5. 遷移</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>ER 模型與關聯類型</li><li>正規化 1NF、2NF、3NF、BCNF</li><li>外鍵、唯一、檢查約束</li><li>交易與 ACID</li><li>隔離等級與異常（髒讀、不可重複讀、幻讀）</li><li>Schema 遷移與零停機變更</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能畫出 ER 圖並轉成資料表</li><li>能把資料表正規化到 3NF 並說明反正規化的時機</li><li>能說明各隔離等級可能出現的異常</li></ul>
+      <p><b>必備先修</b>：<a href="n-db-1.html">資料庫工程・SQL 基礎</a></p>
+      <p><b>完成標準</b>：通過測驗，並提交 ER 圖、遷移檔與設計說明。</p>
+      <p><b>下一階段</b>：<a href="n-db-3.html">資料庫工程・索引與查詢最佳化</a>、<a href="n-sd-2.html">系統設計與架構・可擴展系統基礎</a>、<a href="n-rel-3.html">可靠性工程・災難復原：備份與還原</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L3 進階 · Advanced · 必修 · 約 50 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-db-3.html">索引與查詢最佳化</a></h3>
+    <p style="margin:4px 0">知識鏈 Database Design → Index → Query Optimization：理解 B-tree 索引、讀懂執行計畫並解決慢查詢。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 索引原理</span> → <span style="">2. 複合與特殊索引</span> → <span style="">3. 執行計畫</span> → <span style="">4. 常見效能問題</span> → <span style="">5. 鎖與連線</span> → <span style="">6. Redis 實務</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>B-tree 與雜湊索引</li><li>複合索引與最左前綴</li><li>覆蓋索引與部分索引</li><li>執行計畫：Seq Scan、Index Scan、Join 演算法</li><li>N+1 問題</li><li>Keyset 分頁</li><li>鎖、死結與連線池</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能用 EXPLAIN ANALYZE 判斷查詢是否使用索引</li><li>能設計符合查詢模式的複合索引</li><li>能找出並修正 N+1 與分頁效能問題</li></ul>
+      <p><b>必備先修</b>：<a href="n-db-2.html">資料庫工程・資料庫設計與交易</a>、<a href="n-dsa-2.html">資料結構與演算法・排序、搜尋、遞迴與樹</a></p>
+      <p><b>完成標準</b>：通過測驗，並提交含前後執行計畫的優化報告。</p>
+      <p><b>下一階段</b>：<a href="n-db-4.html">資料庫工程・資料庫擴展與可靠性</a>、<a href="n-data-3.html">資料工程・資料倉儲、串流與編排</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L4 專業 · Professional · 選修 · 約 80 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-db-4.html">資料庫擴展與可靠性</a></h3>
+    <p style="margin:4px 0">複寫、分割與分片、備份與時間點復原、高可用，以及 OLTP 與 OLAP 的分工。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 複寫</span> → <span style="">2. 分割與分片</span> → <span style="">3. 備份與復原</span> → <span style="">4. 高可用與分析</span> → <span style="">5. NoSQL 選型</span> → <span style="">6. 複寫拓撲 Replication</span> → <span style="">7. 分片策略 Sharding</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>串流複寫與邏輯複寫</li><li>讀寫分離與複寫延遲</li><li>分割表與分片</li><li>備份、WAL、PITR</li><li>高可用與自動切換</li><li>OLAP、資料倉儲與 CDC</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能設計主從複寫與讀寫分離</li><li>能制定備份策略並實際演練復原</li><li>能說明分片鍵選擇的影響</li></ul>
+      <p><b>必備先修</b>：<a href="n-db-3.html">資料庫工程・索引與查詢最佳化</a>、<a href="n-sd-2.html">系統設計與架構・可擴展系統基礎</a></p>
+      <p><b>完成標準</b>：通過測驗，並提交故障切換與復原演練紀錄。</p>
+      <p><b>下一階段</b>：此為最高等級</p>
+    </details></article></div>
+  <div class="sec grid2">
+    <div><h3>跨領域先修（Prerequisite）</h3><ul><li><a href="n-cs-0.html">電腦科學基礎・電腦操作與數學先備</a> </li><li><a href="n-cs-1.html">電腦科學基礎・程式設計基礎</a> </li><li><a href="n-dsa-2.html">資料結構與演算法・排序、搜尋、遞迴與樹</a> </li><li><a href="n-sd-2.html">系統設計與架構・可擴展系統基礎</a> </li></ul></div>
+    <div><h3>以此領域為先修的其他領域</h3><ul><li><a href="n-privacy-0.html">隱私與資料治理・資料隱私基礎</a></li><li><a href="n-be-2.html">後端開發・資料庫整合與認證授權</a></li><li><a href="n-data-1.html">資料工程・資料處理</a></li><li><a href="n-search-0.html">搜尋與資訊檢索・倒排索引與布林檢索</a></li><li><a href="n-sd-2.html">系統設計與架構・可擴展系統基礎</a></li><li><a href="n-rel-3.html">可靠性工程・災難復原：備份與還原</a></li><li><a href="n-data-3.html">資料工程・資料倉儲、串流與編排</a></li></ul></div>
+    <div><h3>跨領域應用（Cross-domain）</h3><ul><li><a href="n-ai-1.html">AI 與機器學習・資料分析</a></li><li><a href="n-sd-2.html">系統設計與架構・可擴展系統基礎</a></li><li><a href="n-sd-4.html">系統設計與架構・架構治理與大規模系統</a></li></ul></div>
+  </div>
+  <div class="sec"><h3>相關專案</h3><ul><li><a href="projects.html#p-data-report">開放資料分析報告</a> </li><li><a href="projects.html#p-rest-api">REST API</a> </li><li><a href="projects.html#p-auth">認證系統</a> </li><li><a href="projects.html#p-search-engine">搜尋引擎</a> </li><li><a href="projects.html#p-mini-db">資料庫管理系統</a> </li><li><a href="projects.html#p-transit-pipeline">公共運輸資料管線</a> </li></ul></div>
+  
+  <div class="pager"><a class="btn" href="d-sec.html">← 資訊安全</a><a class="btn" href="d-git.html">Git 與版本控制 →</a></div></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#d-db">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

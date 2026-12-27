@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>架構治理與大規模系統｜系統設計與架構｜軟體工程師學習地圖</title>
+<meta name="description" content="以 ADR、適應度函數與領域驅動設計治理架構演進，設計全球化、高可靠的大型系統。架構治理與大規模系統的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-sd-4.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="架構治理與大規模系統｜系統設計與架構｜軟體工程師學習地圖">
+<meta property="og:description" content="以 ADR、適應度函數與領域驅動設計治理架構演進，設計全球化、高可靠的大型系統。架構治理與大規模系統的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-sd-4.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"系統設計與架構","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-sd.html"},{"@type":"ListItem","position":5,"name":"架構治理與大規模系統"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-sd-4">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-sd.html">系統設計與架構</a></li><li><span aria-current="page">架構治理與大規模系統</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-sd.html">12 系統設計與架構</a> · L4 專業</span></div>
+    <span class="pgart sm"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="46" y="6" width="28" height="16" rx="0" class="hot"></rect><rect x="10" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="46" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="82" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="30" y="62" width="60" height="12" rx="0" class="dim"></rect><path d="M60 22v12M60 28h-36v6M60 28h36v6M24 50v18h6M96 50v18h-6M60 50v12" class="ln"></path></svg></span><h1 class="ph1">架構治理與大規模系統</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>以 ADR、適應度函數與領域驅動設計治理架構演進，設計全球化、高可靠的大型系統。</p></div>
+  <div class="dsec" id="dn-pic"><h3>相關圖解</h3><div class="pics row1"><a class="pcard" href="pat-ddd.html"><svg class="art " viewBox="-2 -2 432 124" aria-hidden="true"><path class="ln" d="M109.0 26.0L310.0 26.0"></path><path class="tip" d="M316 26L307.8 29.7L307.8 22.3Z"></path><path class="ln" d="M109.0 48.8L152.7 67.6"></path><path class="tip" d="M158.2443723319719 70.00390707958285L149.2 70.1L152.1 63.4Z"></path><path class="ln" d="M319.0 48.8L275.3 67.6"></path><path class="tip" d="M269.75562766802807 70.00390707958285L275.9 63.4L278.8 70.1Z"></path><rect x="4" y="4" width="104" height="44" rx="0" class="hot"></rect><text x="56" y="23.04" font-size="14" class="on">訂單</text><text x="56" y="39.04" font-size="12" class="on">界限上下文</text><rect x="320" y="4" width="104" height="44" rx="0" class="hot"></rect><text x="372" y="23.04" font-size="14" class="on">庫存</text><text x="372" y="39.04" font-size="12" class="on">界限上下文</text><rect x="162" y="72" width="104" height="44" rx="0" class="hot"></rect><text x="214" y="91.04" font-size="14" class="on">帳務</text><text x="214" y="107.04" font-size="12" class="on">界限上下文</text><text x="212.5" y="20.32" font-size="12" class="lb">事件</text></svg><span>領域驅動設計</span></a><a class="pcard" href="pat-strangler.html"><svg class="art " viewBox="-2 -2 432 192" aria-hidden="true"><path class="ln" d="M109.0 94.0L152.0 94.0"></path><path class="tip" d="M158 94L149.8 97.7L149.8 90.3Z"></path><path class="ln" d="M267.0 71.2L310.7 52.4"></path><path class="tip" d="M316.24437233197193 49.996092920417155L310.1 56.6L307.2 49.9Z"></path><path class="ln" d="M267.0 116.8L310.7 135.6"></path><path class="tip" d="M316.24437233197193 138.00390707958286L307.2 138.1L310.1 131.4Z"></path><rect x="4" y="72" width="104" height="44" rx="0" class="bx"></rect><text x="56" y="99.04" font-size="14" class="">使用者</text><rect x="162" y="72" width="104" height="44" rx="0" class="hot"></rect><text x="214" y="99.04" font-size="14" class="on">路由層</text><rect x="320" y="4" width="104" height="44" rx="0" class="bx"></rect><text x="372" y="23.04" font-size="14" class="">新系統</text><text x="372" y="39.04" font-size="12" class="">逐步增加</text><rect x="320" y="140" width="104" height="44" rx="0" class="dim"></rect><text x="372" y="159.04" font-size="14" class="">舊系統</text><text x="372" y="175.04" font-size="12" class="">逐步減少</text><text x="291.62218616598597" y="64.91298316906934" font-size="12" class="lb">已搬移</text><text x="291.62218616598597" y="131.72701683093067" font-size="12" class="lb">其餘</text></svg><span>絞殺榕</span></a></div></div><div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>架構決策</b><p>記錄為什麼。</p><ul class="chips"><li>ADR</li><li>選項與取捨</li><li>決策審查</li></ul><p><span class="muted">練習：</span>撰寫 3 份 ADR</p></li><li class=""><b>領域驅動設計</b><p>以業務為中心。</p><ul class="chips"><li>bounded context</li><li>聚合</li><li>通用語言</li></ul><p><span class="muted">練習：</span>畫出領域地圖</p></li><li class=""><b>架構治理</b><p>讓架構不退化。</p><ul class="chips"><li>適應度函數</li><li>相依規則</li><li>技術雷達</li></ul><p><span class="muted">練習：</span>以工具檢查模組相依規則</p></li><li class=""><b>技術策略</b><p>長期方向。</p><ul class="chips"><li>遷移計畫</li><li>全球化</li><li>可靠性目標</li></ul><p><span class="muted">練習：</span>撰寫一份兩年技術路線圖</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能撰寫 ADR 並主持架構審查</li><li>能用 DDD 劃分 bounded context</li><li>能制定技術策略與演進路線</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>架構決策紀錄（ADR）</li><li>架構適應度函數</li><li>領域驅動設計：戰略與戰術</li><li>全球化與資料在地化</li><li>可靠性設計</li><li>技術策略與遷移計畫</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-sd-3.html">系統設計與架構・分散式系統設計</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>為大型全端專案撰寫 5 份 ADR 與領域地圖</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>為最近一次技術選擇寫一份 ADR</span></p><p class="ckl"> <span>寫一個自動檢查「領域層不得引用框架」的測試</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://adr.github.io/" target="_blank" rel="noopener">ADR 資源 ↗</a><a href="https://martinfowler.com/bliki/BoundedContext.html" target="_blank" rel="noopener">Martin Fowler：Bounded Context ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明 ADR 應包含哪些段落</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並提交 ADR 與領域地圖。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><p>這是本路線最高等級。</p></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-se-4.html">軟體工程實務・工程領導</a>、<a href="n-cloud-4.html">雲端運算・多區域與雲端原生平台</a></p>
+    <p><b>Advanced 進階延伸：</b>—</p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-cs-4.html">電腦科學基礎・編譯器、並行與分散式基礎</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-search-engine">搜尋引擎</a>（Hard） · 本領域的代表作品</li><li><a href="projects.html#p-fullstack">全端大型專案（學習地圖平台）</a>（Expert） · 本領域的代表作品</li></ul></div>
+  
+  <div class="dsec"><h3>相關語言與設計模式</h3><p><b>設計模式：</b><a href="pat-ddd.html">領域驅動設計</a>、<a href="pat-strangler.html">絞殺榕</a></p></div>
+  <div class="dsec"><h3>實例拆解</h3><p><a href="arch-threads.html">Threads</a>、<a href="arch-tiktok.html">TikTok</a>、<a href="arch-wechatpay.html">微信支付</a>、<a href="arch-alipay.html">支付寶</a>、<a href="arch-taobao.html">淘寶（雙 11）</a>、<a href="arch-shopify.html">Shopify</a>、<a href="arch-thsr.html">台灣高鐵訂票</a>、<a href="arch-dbnav.html">德鐵 DB Navigator</a>、<a href="arch-google-search.html">Google 搜尋</a></p></div>
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-37.html">三十七、架構模式與選型方法</a>、<a href="stack-decision-tree.html">技術選型決策樹</a>、<a href="stack-diagrams.html">架構圖與流程圖（Mermaid）</a>、<a href="stack-stacks.html">推薦技術棧組合</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-sd-4">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elasticsearch 實戰｜搜尋與資訊檢索｜軟體工程師學習地圖</title>
+<meta name="description" content="把搜尋放進產品：對應設計、查詢 DSL、分片與副本、同步資料，以及叢集維運。Elasticsearch 實戰的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-search-3.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Elasticsearch 實戰｜搜尋與資訊檢索｜軟體工程師學習地圖">
+<meta property="og:description" content="把搜尋放進產品：對應設計、查詢 DSL、分片與副本、同步資料，以及叢集維運。Elasticsearch 實戰的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-search-3.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"搜尋與資訊檢索","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-search.html"},{"@type":"ListItem","position":5,"name":"Elasticsearch 實戰"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-search-3">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-search.html">搜尋與資訊檢索</a></li><li><span aria-current="page">Elasticsearch 實戰</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-search.html">34 搜尋與資訊檢索</a> · L3 進階</span></div>
+    <span class="pgart sm"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><circle cx="52" cy="34" r="24" class="bx"></circle><polyline points="70 52 92 72" class="ln "></polyline><polyline points="40 25 62 25" class="ln "></polyline><polyline points="40 35 62 35" class="ln "></polyline><polyline points="40 45 62 45" class="ln "></polyline><polyline points="40 35 64 35" class="ln red"></polyline></svg></span><h1 class="ph1">Elasticsearch 實戰</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>把搜尋放進產品：對應設計、查詢 DSL、分片與副本、同步資料，以及叢集維運。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>Mapping</b><p>欄位怎麼存、怎麼搜。</p><ul class="chips"><li>text 與 keyword</li><li>多重欄位</li><li>避免動態對應爆量</li></ul><p><span class="muted">練習：</span>為商品設計 mapping</p></li><li class=""><b>查詢 DSL</b><p>組合條件與計分。</p><ul class="chips"><li>bool 的四個子句</li><li>filter 可快取且不計分</li><li>function_score</li></ul><p><span class="muted">練習：</span>寫出三條件加全文的查詢</p></li><li class=""><b>聚合</b><p>篩選側欄與報表的基礎。</p><ul class="chips"><li>terms</li><li>range</li><li>近似基數</li></ul><p><span class="muted">練習：</span>做品牌與價格區間分面</p></li><li class=""><b>叢集與分片</b><p>水平擴展與備援。</p><ul class="chips"><li>主分片數不易更改</li><li>副本提升讀取</li><li>黃燈與紅燈</li></ul><p><span class="muted">練習：</span>三節點叢集關掉一台觀察</p></li><li class=""><b>資料同步</b><p>搜尋引擎通常不是資料的正本。</p><ul class="chips"><li>雙寫的風險</li><li>CDC 或 Outbox</li><li>重建索引</li></ul><p><span class="muted">練習：</span>用別名切換新索引</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能設計 mapping 與分析器並無停機重建索引</li><li>能寫出結合條件、全文、聚合的查詢</li><li>能規劃分片並處理常見叢集問題</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>文件、索引、mapping</li><li>text 與 keyword</li><li>bool 查詢：must、filter、should</li><li>聚合與分面</li><li>主分片與副本</li><li>近即時與 refresh</li><li>別名與重建索引</li><li>CDC 同步</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-search-2.html">搜尋與資訊檢索・排序演算法與檢索評估</a> </li><li><a href="n-devops-1.html">DevOps 與 CI/CD・Docker 容器化</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>為電商做搜尋：全文、篩選、分面、排序、標示關鍵字</span></p><p class="ckl"> <span>用別名完成零停機的 mapping 變更</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>說明為什麼精確篩選要放 filter</span></p><p class="ckl"> <span>寫聚合：各品牌的商品數與平均價格</span></p><p class="ckl"> <span>解釋寫入後立刻查不到的原因</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://www.elastic.co/docs/solutions/search" target="_blank" rel="noopener">Elasticsearch 文件 ↗</a><a href="https://docs.opensearch.org/latest/" target="_blank" rel="noopener">OpenSearch 文件 ↗</a><a href="https://www.meilisearch.com/docs" target="_blank" rel="noopener">Meilisearch 文件 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明 text 與 keyword 的差別</li><li>說出分片太多的問題</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並交出具分面與零停機重建流程的商品搜尋。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-search-4.html">搜尋與資訊檢索・向量搜尋與混合檢索</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-db-4.html">資料庫工程・資料庫擴展與可靠性</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-search-4.html">搜尋與資訊檢索・向量搜尋與混合檢索</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-be-3.html">後端開發・可擴展後端</a>、<a href="n-obs-0.html">可觀測性與監控・日誌：結構化日誌與等級</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-hybrid-search">混合式文件搜尋引擎</a>（Expert） · 完成可作為本節點的實作驗收</li></ul></div>
+  
+  
+  <div class="dsec"><h3>實例拆解</h3><p><a href="arch-jd.html">京東</a></p></div>
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-15.html">十五、NoSQL / 快取 / 搜尋 / 向量資料庫</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-search-3">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>進階語言特性：泛型、反射與元程式設計｜程式語言原理｜軟體工程師學習地圖</title>
+<meta name="description" content="用泛型寫出可重用又型別安全的程式，用反射與元程式設計在執行期或編譯期產生行為，並知道代價。進階語言特性：泛型、反射與元程式設計的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-pl-3.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="進階語言特性：泛型、反射與元程式設計｜程式語言原理｜軟體工程師學習地圖">
+<meta property="og:description" content="用泛型寫出可重用又型別安全的程式，用反射與元程式設計在執行期或編譯期產生行為，並知道代價。進階語言特性：泛型、反射與元程式設計的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-pl-3.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"程式語言原理","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-pl.html"},{"@type":"ListItem","position":5,"name":"進階語言特性：泛型、反射與元程式設計"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-pl-3">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-pl.html">程式語言原理</a></li><li><span aria-current="page">進階語言特性：泛型、反射與元程式設計</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-pl.html">24 程式語言原理</a> · L3 進階</span></div>
+    <span class="pgart sm"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="18" y="8" width="84" height="64" rx="3" class="bx"></rect><text x="34" y="28.68" font-size="13" class="rd">fn</text><polyline points="48 24 84 24" class="ln "></polyline><polyline points="40 38 72 38" class="ln "></polyline><polyline points="40 50 88 50" class="ln red"></polyline><polyline points="28 62 50 62" class="ln "></polyline></svg></span><h1 class="ph1">進階語言特性：泛型、反射與元程式設計</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>用泛型寫出可重用又型別安全的程式，用反射與元程式設計在執行期或編譯期產生行為，並知道代價。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>泛型 Generics</b><p>讓同一份邏輯安全地處理多種型別。</p><ul class="chips"><li>型別參數與限制</li><li>單態化（Rust、C++）</li><li>型別抹除（Java）</li></ul><p><span class="muted">練習：</span>寫一個泛型 LRU 快取</p></li><li class=""><b>變異 Variance</b><p>子型別關係如何套用到泛型容器。</p><ul class="chips"><li>共變：只讀取</li><li>逆變：只寫入</li><li>不變：可讀可寫</li></ul><p><span class="muted">練習：</span>用 Java 的 extends 與 super 萬用字元各寫一例</p></li><li class=""><b>反射 Reflection</b><p>程式在執行時查看並操作自己的結構。</p><ul class="chips"><li>讀取類別、欄位、註解</li><li>框架的依賴注入與 ORM</li><li>效能與混淆問題</li></ul><p><span class="muted">練習：</span>用反射把任意物件轉成字典</p></li><li class=""><b>裝飾器與註解</b><p>在不改函式內容的情況下附加行為或資訊。</p><ul class="chips"><li>Python 裝飾器</li><li>Java 註解</li><li>執行順序</li></ul><p><span class="muted">練習：</span>寫一個可設定次數的 @retry 裝飾器</p></li><li class=""><b>巨集與程式碼產生</b><p>在編譯前或編譯時產生程式。</p><ul class="chips"><li>Rust 巨集</li><li>C++ constexpr</li><li>go generate、Protobuf</li></ul><p><span class="muted">練習：</span>為列舉自動產生字串轉換函式</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能設計帶限制條件的泛型函式與容器</li><li>能說明反射的用途與效能、安全代價</li><li>能用裝飾器、巨集或程式碼產生減少重複</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>泛型與型別參數限制</li><li>共變與逆變</li><li>單態化與型別抹除</li><li>反射與內省</li><li>裝飾器與註解</li><li>巨集與編譯期計算</li><li>程式碼產生</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-pl-2.html">程式語言原理・記憶體管理：Stack、Heap 與 GC</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>寫一個以裝飾器註冊路由的迷你 Web 框架</span></p><p class="ckl"> <span>比較反射式與程式碼產生式 JSON 序列化的速度</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>寫 groupBy&lt;T, K&gt;(items, keyFn)，讓回傳型別正確</span></p><p class="ckl"> <span>用 Python 裝飾器加上執行時間量測，並保留原函式名稱</span></p><p class="ckl"> <span>解釋 List&lt;Dog&gt; 為什麼不能直接當 List&lt;Animal&gt; 使用</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://www.typescriptlang.org/docs/handbook/2/generics.html" target="_blank" rel="noopener">TypeScript 泛型 ↗</a><a href="https://doc.rust-lang.org/book/ch20-05-macros.html" target="_blank" rel="noopener">Rust Book：巨集 ↗</a><a href="https://docs.oracle.com/javase/tutorial/reflect/" target="_blank" rel="noopener">Java 反射教學 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>舉例說明共變會在哪裡破壞型別安全</li><li>說出三個大量使用反射或註解的框架</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並完成裝飾器式迷你框架，附上測試。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-pl-4.html">程式語言原理・執行環境：JVM、CLR、V8 與 Dart VM</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-se-3.html">軟體工程實務・設計模式、重構與技術債</a>、<a href="n-fe-2.html">前端開發・TypeScript 與 React 元件化</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-pl-4.html">程式語言原理・執行環境：JVM、CLR、V8 與 Dart VM</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-be-1.html">後端開發・REST API 開發</a>、<a href="n-cs-4.html">電腦科學基礎・編譯器、並行與分散式基礎</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-tiny-lang">迷你程式語言與虛擬機</a>（Expert） · 完成可作為本節點的實作驗收</li></ul></div>
+  
+  
+  
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-01.html">一、基礎語言與 Web 標準</a>、<a href="stack-ch-03.html">三、JavaScript 執行環境</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-pl-3">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

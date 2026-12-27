@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUDA C++ 入門｜GPU 開發與 CUDA｜軟體工程師學習地圖</title>
+<meta name="description" content="寫出第一個 CUDA 程式：核心函式、網格與區塊、記憶體配置與複製、錯誤檢查，以及用 nvcc 與 CMake 建置。CUDA C++ 入門的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-gpu-1.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="CUDA C++ 入門｜GPU 開發與 CUDA｜軟體工程師學習地圖">
+<meta property="og:description" content="寫出第一個 CUDA 程式：核心函式、網格與區塊、記憶體配置與複製、錯誤檢查，以及用 nvcc 與 CMake 建置。CUDA C++ 入門的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-gpu-1.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"GPU 開發與 CUDA","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-gpu.html"},{"@type":"ListItem","position":5,"name":"CUDA C++ 入門"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-gpu-1">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-gpu.html">GPU 開發與 CUDA</a></li><li><span aria-current="page">CUDA C++ 入門</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-gpu.html">37 GPU 開發與 CUDA</a> · L1 基礎</span></div>
+    <span class="pgart sm"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="10" y="18" width="100" height="44" rx="4" class="bx"></rect><circle cx="38" cy="40" r="16" class="dim"></circle><circle cx="82" cy="40" r="16" class="dim"></circle><circle cx="38" cy="40" r="4" class="hot"></circle><circle cx="82" cy="40" r="4" class="hot"></circle><rect x="34" y="62" width="50" height="7" rx="0" class="ink"></rect><polyline points="10 10 10 72" class="ln "></polyline></svg></span><h1 class="ph1">CUDA C++ 入門</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>寫出第一個 CUDA 程式：核心函式、網格與區塊、記憶體配置與複製、錯誤檢查，以及用 nvcc 與 CMake 建置。</p></div>
+  <div class="dsec" id="dn-pic"><h3>相關圖解</h3><div class="pics row1"><a class="pcard" href="term-grid.html"><svg class="art " viewBox="-2 -2 344 164" aria-hidden="true"><rect x="8" y="8" width="210" height="128" rx="0" class="no"></rect><rect x="16" y="34" width="60" height="42" rx="0" class="bx"></rect><rect x="84" y="34" width="60" height="42" rx="0" class="bx"></rect><rect x="152" y="34" width="60" height="42" rx="0" class="bx"></rect><rect x="16" y="84" width="60" height="42" rx="0" class="bx"></rect><rect x="84" y="84" width="60" height="42" rx="0" class="bx"></rect><rect x="152" y="84" width="60" height="42" rx="0" class="bx"></rect><rect x="16" y="34" width="60" height="42" rx="0" class="hot"></rect><text x="112" y="24.32" font-size="12" class="">網格 Grid</text><text x="46" y="59.68" font-size="13" class="on">區塊</text><path d="M76 40l160 -24M76 72l160 56" class="no"></path><rect x="238" y="14" width="92" height="116" rx="0" class="bx"></rect><circle cx="254" cy="34" r="5" class="ink"></circle><circle cx="274" cy="34" r="5" class="ink"></circle><circle cx="294" cy="34" r="5" class="ink"></circle><circle cx="314" cy="34" r="5" class="ink"></circle><circle cx="254" cy="58" r="5" class="ink"></circle><circle cx="274" cy="58" r="5" class="ink"></circle><circle cx="294" cy="58" r="5" class="ink"></circle><circle cx="314" cy="58" r="5" class="ink"></circle><circle cx="254" cy="82" r="5" class="ink"></circle><circle cx="274" cy="82" r="5" class="ink"></circle><circle cx="294" cy="82" r="5" class="ink"></circle><circle cx="314" cy="82" r="5" class="ink"></circle><circle cx="254" cy="106" r="5" class="ink"></circle><circle cx="274" cy="106" r="5" class="ink"></circle><circle cx="294" cy="106" r="5" class="ink"></circle><circle cx="314" cy="106" r="5" class="ink"></circle><text x="284" y="150.32" font-size="12" class="">執行緒</text></svg><span>網格、區塊與執行緒</span></a><a class="pcard" href="term-warp.html"><svg class="art " viewBox="-2 -2 344 134" aria-hidden="true"><rect x="10" y="40" width="70" height="40" rx="0" class="hot"></rect><text x="45" y="64.68" font-size="13" class="on">一個指令</text><rect x="104" y="14" width="24" height="40" rx="0" class="bx"></rect><rect x="132" y="14" width="24" height="40" rx="0" class="bx"></rect><rect x="160" y="14" width="24" height="40" rx="0" class="bx"></rect><rect x="188" y="14" width="24" height="40" rx="0" class="bx"></rect><rect x="216" y="14" width="24" height="40" rx="0" class="bx"></rect><rect x="244" y="14" width="24" height="40" rx="0" class="bx"></rect><rect x="272" y="14" width="24" height="40" rx="0" class="bx"></rect><rect x="300" y="14" width="24" height="40" rx="0" class="bx"></rect><rect x="104" y="62" width="24" height="40" rx="0" class="bx"></rect><rect x="132" y="62" width="24" height="40" rx="0" class="bx"></rect><rect x="160" y="62" width="24" height="40" rx="0" class="bx"></rect><rect x="188" y="62" width="24" height="40" rx="0" class="bx"></rect><rect x="216" y="62" width="24" height="40" rx="0" class="bx"></rect><rect x="244" y="62" width="24" height="40" rx="0" class="bx"></rect><rect x="272" y="62" width="24" height="40" rx="0" class="bx"></rect><rect x="300" y="62" width="24" height="40" rx="0" class="bx"></rect><text x="116" y="38.32" font-size="12" class="">0</text><text x="144" y="38.32" font-size="12" class="">1</text><text x="172" y="38.32" font-size="12" class="">2</text><text x="200" y="38.32" font-size="12" class="">3</text><text x="228" y="38.32" font-size="12" class="">4</text><text x="256" y="38.32" font-size="12" class="">5</text><text x="284" y="38.32" font-size="12" class="">6</text><text x="312" y="38.32" font-size="12" class="">7</text><text x="116" y="86.32" font-size="12" class="">24</text><text x="144" y="86.32" font-size="12" class="">25</text><text x="172" y="86.32" font-size="12" class="">26</text><text x="200" y="86.32" font-size="12" class="">27</text><text x="228" y="86.32" font-size="12" class="">28</text><text x="256" y="86.32" font-size="12" class="">29</text><text x="284" y="86.32" font-size="12" class="">30</text><text x="312" y="86.32" font-size="12" class="">31</text><polyline points="82 60 102 60" class="ln red"></polyline><text x="216" y="122.32" font-size="12" class="">32 個執行緒一起走同一步</text></svg><span>Warp 與 SIMT</span></a></div></div><div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>環境設定</b><p>驅動程式與工具包是兩件事。</p><ul class="chips"><li>驅動程式版本</li><li>CUDA Toolkit</li><li>Compute Capability</li></ul><p><span class="muted">練習：</span>記錄自己電腦的三個版本</p></li><li class=""><b>核心函式</b><p>每個執行緒都執行同一段程式。</p><ul class="chips"><li>__global__ 與 __device__</li><li>啟動語法</li><li>全域索引</li></ul><p><span class="muted">練習：</span>寫出 SAXPY</p></li><li class=""><b>網格與區塊</b><p>怎麼把資料分給執行緒。</p><ul class="chips"><li>一維到三維</li><li>無條件進位</li><li>邊界檢查</li></ul><p><span class="muted">練習：</span>處理不能整除的影像寬度</p></li><li class=""><b>記憶體與複製</b><p>把資料送進 GPU 再拿回來。</p><ul class="chips"><li>cudaMalloc</li><li>cudaMemcpy 的方向</li><li>釋放與 RAII</li></ul><p><span class="muted">練習：</span>用 unique_ptr 包裝 GPU 記憶體</p></li><li class=""><b>建置與相容</b><p>讓程式能在別人的 GPU 執行。</p><ul class="chips"><li>cubin 與 PTX</li><li>-gencode 選項</li><li>CMake</li></ul><p><span class="muted">練習：</span>同時產生兩種架構與 PTX</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能寫出並執行自己的核心函式</li><li>能正確計算網格大小並處理邊界</li><li>能檢查每一個 CUDA 呼叫的錯誤</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>host 與 device</li><li>__global__、__device__、__host__</li><li>執行緒、區塊、網格</li><li>threadIdx 與 blockIdx</li><li>cudaMalloc 與 cudaMemcpy</li><li>錯誤檢查</li><li>nvcc 與 CMake</li><li>Compute Capability 與 PTX</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-gpu-0.html">GPU 開發與 CUDA・GPU 架構與圖形管線</a> </li><li><a href="n-pl-2.html">程式語言原理・記憶體管理：Stack、Heap 與 GC</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>實作向量加法、矩陣乘法與影像灰階三個核心函式，並和 CPU 版本比對結果</span></p><p class="ckl"> <span>把矩陣乘法加入 CMake 專案，測試在沒有 GPU 的電腦會顯示清楚的錯誤</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>用 256 個執行緒的區塊處理 1,000,003 個元素，不可越界</span></p><p class="ckl"> <span>寫 CUDA_CHECK 巨集，印出檔名、行號與錯誤說明</span></p><p class="ckl"> <span>用 nvidia-smi 與 nvcc --version 說明驅動程式與工具包的版本差異</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/intro-to-cuda-cpp.html" target="_blank" rel="noopener">CUDA C++ 入門 ↗</a><a href="https://github.com/NVIDIA/cuda-samples" target="_blank" rel="noopener">CUDA 範例程式 ↗</a><a href="https://cmake.org/cmake/help/latest/module/FindCUDAToolkit.html" target="_blank" rel="noopener">CMake：FindCUDAToolkit ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>由 blockIdx、blockDim、threadIdx 寫出全域索引</li><li>說明核心函式啟動後，CPU 會不會等它完成</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並交出三個核心函式、CPU 對照測試與 CMake 專案。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-gpu-2.html">GPU 開發與 CUDA・CUDA 記憶體、同步與串流</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-hpc-3.html">高效能與並行計算・GPU 運算：CUDA 與 OpenCL</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-gpu-2.html">GPU 開發與 CUDA・CUDA 記憶體、同步與串流</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-ai-3.html">AI 與機器學習・深度學習</a>、<a href="n-cpu-1.html">CPU 底層開發・組合語言與呼叫慣例</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-cuda-image">CUDA 即時影像處理</a>（Hard） · 建議先完成本節點</li><li><a href="projects.html#p-ray-tracer">光線追蹤器</a>（Expert） · 完成可作為本節點的實作驗收</li><li><a href="projects.html#p-local-llm">在自己的電腦執行語言模型</a>（Expert） · 建議先完成本節點</li></ul></div>
+  
+  
+  <div class="dsec"><h3>實例拆解</h3><p><a href="arch-xbox.html">Xbox Series X|S</a>、<a href="arch-steamdeck.html">Steam Deck 與 Steam Machine</a></p></div>
+  
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-gpu-1">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

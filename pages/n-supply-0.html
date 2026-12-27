@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>相依管理：npm、Pub、Maven｜軟體供應鏈｜軟體工程師學習地圖</title>
+<meta name="description" content="你的專案有九成程式碼是別人寫的。學會讀懂版本範圍、鎖定檔與相依樹，讓安裝結果可預期。相依管理：npm、Pub、Maven的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-supply-0.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="相依管理：npm、Pub、Maven｜軟體供應鏈｜軟體工程師學習地圖">
+<meta property="og:description" content="你的專案有九成程式碼是別人寫的。學會讀懂版本範圍、鎖定檔與相依樹，讓安裝結果可預期。相依管理：npm、Pub、Maven的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-supply-0.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"軟體供應鏈","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-supply.html"},{"@type":"ListItem","position":5,"name":"相依管理：npm、Pub、Maven"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-supply-0">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-supply.html">軟體供應鏈</a></li><li><span aria-current="page">相依管理：npm、Pub、Maven</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-supply.html">28 軟體供應鏈</a> · L0 先備知識</span></div>
+    <span class="pgart sm"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><path d="M60 8l30 14v32l-30 16l-30 -16v-32z" class="bx"></path><path d="M30 22l30 15l30 -15M60 37v33" class="no"></path><path d="M74 46l6 6l12 -14" class="red"></path></svg></span><h1 class="ph1">相依管理：npm、Pub、Maven</h1>
+    
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>你的專案有九成程式碼是別人寫的。學會讀懂版本範圍、鎖定檔與相依樹，讓安裝結果可預期。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>套件管理器</b><p>安裝、解析與執行相依套件。</p><ul class="chips"><li>npm、pnpm、Yarn</li><li>pub</li><li>Maven 與 Gradle</li></ul><p><span class="muted">練習：</span>用三種生態系各安裝一個日期函式庫</p></li><li class=""><b>版本範圍</b><p>告訴工具可以接受哪些更新。</p><ul class="chips"><li>^ 與 ~</li><li>主版本不相容</li><li>預發布版本</li></ul><p><span class="muted">練習：</span>用 semver 計算器驗證五個範圍</p></li><li class=""><b>鎖定檔</b><p>記錄實際安裝的精確版本與雜湊。</p><ul class="chips"><li>package-lock.json、pubspec.lock</li><li>應用程式要提交</li><li>CI 使用乾淨安裝</li></ul><p><span class="muted">練習：</span>刪除鎖定檔重裝，觀察差異</p></li><li class=""><b>相依樹與衝突</b><p>間接相依遠多於直接相依。</p><ul class="chips"><li>提升與重複安裝</li><li>Maven 最近者優先</li><li>覆寫版本</li></ul><p><span class="muted">練習：</span>畫出一個套件的三層相依樹</p></li><li class=""><b>選擇套件</b><p>每個相依都是長期承諾。</p><ul class="chips"><li>維護活躍度</li><li>授權</li><li>體積與替代方案</li></ul><p><span class="muted">練習：</span>為兩個候選套件填評估表</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能說明版本範圍與鎖定檔各自的作用</li><li>能找出某個間接相依是誰帶進來的</li><li>能安全地升級一個主要版本</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>套件管理器與登錄庫</li><li>語意化版本與範圍</li><li>鎖定檔</li><li>直接與間接相依</li><li>相依衝突與解析</li><li>開發相依</li><li>Monorepo 工作區</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-git-1.html">Git 與版本控制・Git 基本操作</a> </li><li><a href="n-cs-1.html">電腦科學基礎・程式設計基礎</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>為一個專案設定 Renovate 或 Dependabot，合併三個更新 PR</span></p><p class="ckl"> <span>比較 npm、pub、Maven 解決同一種版本衝突的方式</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>解釋 ^1.4.2、~1.4.2、1.4.2 各允許哪些版本</span></p><p class="ckl"> <span>用 npm why、mvn dependency:tree 或 dart pub deps 追出某套件來源</span></p><p class="ckl"> <span>移除專案中三個沒用到的相依</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://docs.npmjs.com/" target="_blank" rel="noopener">npm 文件 ↗</a><a href="https://dart.dev/tools/pub/dependencies" target="_blank" rel="noopener">Dart：套件相依 ↗</a><a href="https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html" target="_blank" rel="noopener">Maven：相依機制 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明 npm ci 與 npm install 的差別</li><li>說出引入新套件前要檢查的五件事</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並交出一份專案相依盤點：用途、授權、維護狀態。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-supply-1.html">軟體供應鏈・相依安全：CVE 與稽核</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-se-3.html">軟體工程實務・設計模式、重構與技術債</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-supply-1.html">軟體供應鏈・相依安全：CVE 與稽核</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-devops-2.html">DevOps 與 CI/CD・CI/CD 管線</a>、<a href="n-fe-2.html">前端開發・TypeScript 與 React 元件化</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-secure-pipeline">可信任的發布流程</a>（Hard） · 本領域的代表作品</li></ul></div>
+  
+  
+  
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-25.html">二十五、建置工具 / 套件管理 / Monorepo</a>、<a href="stack-ch-29.html">二十九、安全 / DevSecOps</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-supply-0">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

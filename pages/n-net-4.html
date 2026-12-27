@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>網路工程｜網路｜軟體工程師學習地圖</title>
+<meta name="description" content="網際網路骨幹與大型服務網路：BGP、Anycast 與 CDN、L4／L7 負載平衡、軟體定義網路與網路監控。網路工程的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-net-4.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="網路工程｜網路｜軟體工程師學習地圖">
+<meta property="og:description" content="網際網路骨幹與大型服務網路：BGP、Anycast 與 CDN、L4／L7 負載平衡、軟體定義網路與網路監控。網路工程的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-net-4.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"網路","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-net.html"},{"@type":"ListItem","position":5,"name":"網路工程"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-net-4">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-net.html">網路</a></li><li><span aria-current="page">網路工程</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-net.html">15 網路</a> · L4 專業</span></div>
+    <span class="pgart sm"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><circle cx="60" cy="40" r="32" class="bx"></circle><path d="M28 40h64M60 8c-22 18 -22 46 0 64M60 8c22 18 22 46 0 64M34 22h52M34 58h52" class="no"></path><circle cx="60" cy="40" r="5" class="hot"></circle></svg></span><h1 class="ph1">網路工程</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>網際網路骨幹與大型服務網路：BGP、Anycast 與 CDN、L4／L7 負載平衡、軟體定義網路與網路監控。</p></div>
+  <div class="dsec" id="dn-pic"><h3>相關圖解</h3><div class="pics row1"><a class="pcard" href="hws.html#hw-router"><svg class="art " viewBox="-2 -2 204 124" aria-hidden="true"><rect x="34" y="66" width="132" height="30" rx="5" class="bx"></rect><polyline points="49 66 49 22" class="ln "></polyline><polyline points="83 66 83 22" class="ln "></polyline><polyline points="117 66 117 22" class="ln "></polyline><polyline points="151 66 151 22" class="ln "></polyline><circle cx="49" cy="20" r="3" class="ink"></circle><circle cx="83" cy="20" r="3" class="ink"></circle><circle cx="117" cy="20" r="3" class="ink"></circle><circle cx="151" cy="20" r="3" class="ink"></circle><circle cx="52" cy="81" r="3" class="hot"></circle><circle cx="64" cy="81" r="2.5" class="ink"></circle><circle cx="74" cy="81" r="2.5" class="ink"></circle><circle cx="84" cy="81" r="2.5" class="ink"></circle><circle cx="94" cy="81" r="2.5" class="ink"></circle><rect x="118" y="74" width="11" height="14" rx="0" class="dim"></rect><rect x="134" y="74" width="11" height="14" rx="0" class="dim"></rect><rect x="150" y="74" width="11" height="14" rx="0" class="dim"></rect><path d="M88 48a18 18 0 0 1 24 0M82 40a28 28 0 0 1 36 0" class="red"></path></svg><span>路由器</span></a><a class="pcard" href="hws.html#hw-switch"><svg class="art " viewBox="-2 -2 204 124" aria-hidden="true"><rect x="12" y="40" width="176" height="44" rx="3" class="bx"></rect><rect x="24" y="47" width="10" height="12" rx="0" class="ink"></rect><rect x="37" y="47" width="10" height="12" rx="0" class="ink"></rect><rect x="50" y="47" width="10" height="12" rx="0" class="ink"></rect><rect x="63" y="47" width="10" height="12" rx="0" class="ink"></rect><rect x="76" y="47" width="10" height="12" rx="0" class="ink"></rect><rect x="89" y="47" width="10" height="12" rx="0" class="ink"></rect><rect x="102" y="47" width="10" height="12" rx="0" class="ink"></rect><rect x="115" y="47" width="10" height="12" rx="0" class="ink"></rect><rect x="128" y="47" width="10" height="12" rx="0" class="ink"></rect><rect x="141" y="47" width="10" height="12" rx="0" class="ink"></rect><rect x="154" y="47" width="10" height="12" rx="0" class="ink"></rect><rect x="167" y="47" width="10" height="12" rx="0" class="ink"></rect><rect x="24" y="65" width="10" height="12" rx="0" class="ink"></rect><rect x="37" y="65" width="10" height="12" rx="0" class="ink"></rect><rect x="50" y="65" width="10" height="12" rx="0" class="ink"></rect><rect x="63" y="65" width="10" height="12" rx="0" class="ink"></rect><rect x="76" y="65" width="10" height="12" rx="0" class="ink"></rect><rect x="89" y="65" width="10" height="12" rx="0" class="ink"></rect><rect x="102" y="65" width="10" height="12" rx="0" class="ink"></rect><rect x="115" y="65" width="10" height="12" rx="0" class="ink"></rect><rect x="128" y="65" width="10" height="12" rx="0" class="ink"></rect><rect x="141" y="65" width="10" height="12" rx="0" class="ink"></rect><rect x="154" y="65" width="10" height="12" rx="0" class="ink"></rect><rect x="167" y="65" width="10" height="12" rx="0" class="ink"></rect><circle cx="18" cy="50" r="2" class="hot"></circle><path d="M40 40c0 -26 40 -26 40 -26M66 40c0 -14 40 -14 40 -26" class="red"></path></svg><span>交換器</span></a><a class="pcard" href="hws.html#hw-fiber"><svg class="art " viewBox="-2 -2 204 124" aria-hidden="true"><rect x="10" y="44" width="70" height="34" rx="3" class="bx"></rect><rect x="18" y="52" width="34" height="18" rx="0" class="dim"></rect><text x="35" y="64.96" font-size="11" class="">SFP</text><rect x="80" y="50" width="10" height="9" rx="0" class="ink"></rect><rect x="80" y="63" width="10" height="9" rx="0" class="ink"></rect><path d="M90 54c40 0 30 -34 98 -34M90 68c50 0 40 34 98 34" class="red"></path><circle cx="188" cy="20" r="4" class="hot"></circle><circle cx="188" cy="102" r="4" class="hot"></circle><text x="144" y="65.32" font-size="12" class="">光訊號</text></svg><span>光纖與收發模組</span></a></div></div><div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>網際網路路由</b><p>大型網路如何互連。</p><ul class="chips"><li>自治系統</li><li>BGP</li><li>路由洩漏</li></ul><p><span class="muted">練習：</span>閱讀一次 BGP 事件分析</p></li><li class=""><b>CDN 與 Anycast</b><p>就近服務。</p><ul class="chips"><li>Anycast</li><li>邊緣節點</li><li>快取階層</li></ul><p><span class="muted">練習：</span>比較使用 CDN 前後的延遲</p></li><li class=""><b>負載平衡</b><p>分散流量。</p><ul class="chips"><li>L4 與 L7</li><li>健康檢查</li><li>會話黏著</li></ul><p><span class="muted">練習：</span>以 Nginx 設定 L7 分流</p></li><li class=""><b>網路監控</b><p>看見網路狀態。</p><ul class="chips"><li>主動探測</li><li>流量分析</li><li>告警</li></ul><p><span class="muted">練習：</span>建立網路監控儀表板</p></li><li class=""><b>BGP 深入</b><p>網際網路的路由協定。</p><ul class="chips"><li>AS 與路徑屬性</li><li>對等與轉送關係</li><li>路由外洩與 RPKI</li></ul><p><span class="muted">練習：</span>整理一次著名 BGP 事故的經過</p></li><li class=""><b>負載平衡演算法 Load Balancing</b><p>決定請求交給誰。</p><ul class="chips"><li>輪詢、加權、最少連線</li><li>兩隨機選擇</li><li>一致性雜湊與健康檢查</li></ul><p><span class="muted">練習：</span>模擬四種演算法在慢節點下的表現</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能說明 BGP 與 Anycast 如何支撐 CDN</li><li>能設計 L4 與 L7 負載平衡方案</li><li>能建立網路監控與告警</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>自治系統與 BGP</li><li>Anycast 與 CDN</li><li>L4、L7 負載平衡</li><li>軟體定義網路與 overlay</li><li>網路效能調校</li><li>流量監控：SNMP、NetFlow</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-net-3.html">網路・TLS 與網路安全</a> </li><li><a href="n-cloud-2.html">雲端運算・核心雲端服務</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>網路監控系統：收集延遲、封包遺失與頻寬指標，異常時告警並視覺化</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>用 HAProxy 比較輪詢與最少連線演算法</span></p><p class="ckl"> <span>用公開的 looking glass 查詢一個前綴的 BGP 路徑</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://www.cloudflare.com/learning/security/glossary/what-is-bgp/" target="_blank" rel="noopener">Cloudflare Learning：BGP ↗</a><a href="https://github.com/prometheus/blackbox_exporter" target="_blank" rel="noopener">Prometheus Blackbox Exporter ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明 Anycast 如何讓使用者連到最近節點</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並完成網路監控系統專案。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><p>這是本路線最高等級。</p></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-devops-4.html">DevOps 與 CI/CD・SRE 與平台工程</a></p>
+    <p><b>Advanced 進階延伸：</b>—</p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-sd-3.html">系統設計與架構・分散式系統設計</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-net-monitor">網路監控系統</a>（Hard） · 完成可作為本節點的實作驗收</li></ul></div>
+  
+  
+  <div class="dsec"><h3>實例拆解</h3><p><a href="arch-aliyun.html">阿里雲</a>、<a href="arch-cloudflare.html">Cloudflare</a></p></div>
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-13.html">十三、API 風格與 API 工具</a>、<a href="stack-ch-36.html">三十六、SEO / 效能 / 無障礙 / 國際化</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-net-4">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

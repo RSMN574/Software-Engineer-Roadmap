@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>儲存庫｜設計模式・資料存取模式｜軟體工程師學習地圖</title>
+<meta name="description" content="查詢語法散落在商業邏輯中。用像集合一樣的介面封裝資料存取。儲存庫的說明、重點與相關主題，收錄在軟體工程師學習地圖的設計模式。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/pat-repository.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="儲存庫｜設計模式・資料存取模式｜軟體工程師學習地圖">
+<meta property="og:description" content="查詢語法散落在商業邏輯中。用像集合一樣的介面封裝資料存取。儲存庫的說明、重點與相關主題，收錄在軟體工程師學習地圖的設計模式。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/pat-repository.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"設計模式","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/pats.html"},{"@type":"ListItem","position":4,"name":"儲存庫"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#pat-repository">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="pats.html">設計模式</a></li><li><span aria-current="page">儲存庫</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry">
+  <div class="ehead"><div><h1 class="ph1">儲存庫</h1><p class="muted">Repository · 難度 <span class="dots" role="img" aria-label="難度 1／3"><i class="on"></i><i class=""></i><i class=""></i></span></p></div><span class="pgart fx"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="46" y="6" width="28" height="16" rx="0" class="hot"></rect><rect x="10" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="46" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="82" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="30" y="62" width="60" height="12" rx="0" class="dim"></rect><path d="M60 22v12M60 28h-36v6M60 28h36v6M24 50v18h6M96 50v18h-6M60 50v12" class="ln"></path></svg></span></div>
+  <dl class="pdl"><dt>問題</dt><dd>查詢語法散落在商業邏輯中。</dd><dt>做法</dt><dd>用像集合一樣的介面封裝資料存取。</dd></dl><figure class="fig"><svg class="art " viewBox="-2 -2 432 124" role="img" aria-label="儲存庫圖解：商業邏輯、儲存庫介面、PostgreSQL、記憶體 測試用"><path class="ln" d="M109.0 60.0L152.0 60.0"></path><path class="tip" d="M158 60L149.8 63.7L149.8 56.3Z"></path><path class="ln" d="M267.0 48.6L310.2 39.3"></path><path class="tip" d="M316.0671371438601 38.03618567790352L308.8 43.4L307.3 36.2Z"></path><path class="ln" d="M267.0 71.4L310.2 80.7"></path><path class="tip" d="M316.0671371438601 81.96381432209648L307.3 83.8L308.8 76.6Z"></path><rect x="4" y="38" width="104" height="44" rx="0" class="bx"></rect><text x="56" y="65.04" font-size="14" class="">商業邏輯</text><rect x="162" y="38" width="104" height="44" rx="0" class="hot"></rect><text x="214" y="65.04" font-size="14" class="on">儲存庫介面</text><rect x="320" y="4" width="104" height="44" rx="0" class="bx"></rect><text x="372" y="31.04" font-size="14" class="">PostgreSQL</text><rect x="320" y="72" width="104" height="44" rx="0" class="dim"></rect><text x="372" y="91.04" font-size="14" class="">記憶體</text><text x="372" y="107.04" font-size="12" class="">測試用</text><text x="133.5" y="54.32" font-size="12" class="lb">找訂單</text></svg><figcaption>儲存庫示意圖。本站繪製</figcaption></figure>
+  <div class="two"><div class="card"><h3>適用</h3><p>需要替換資料來源或測試。</p></div><div class="card"><h3>避免</h3><p>只是把 ORM 每個方法重新包一次。</p></div></div>
+  <div class="sec"><h3>TypeScript 範例</h3><div class="cb"><pre class="code "><code>interface Todo { id: number; title: string }
+interface TodoRepo { add(t: Todo): Promise&lt;void&gt;; all(): Promise&lt;Todo[]&gt; }
+class MemoryTodoRepo implements TodoRepo {
+  private items: Todo[] = [];
+  async add(t: Todo) { this.items.push(t); }
+  async all() { return [...this.items]; }
+}
+const repo: TodoRepo = new MemoryTodoRepo();
+await repo.add({ id: 1, title: "讀設計模式" });
+console.log(await repo.all());</code></pre></div></div>
+  <div class="sec"><h3>延伸</h3><p>實際例子：Spring Data JPA</p><p>相關模式：<a href="pat-unit-of-work.html">工作單元</a>、<a href="pat-layered.html">分層架構</a></p><p>對應知識節點：<a href="n-be-2.html">後端開發・資料庫整合與認證授權</a>、<a href="n-sd-1.html">系統設計與架構・應用程式架構</a></p><p>專案檔案樹：<a href="bp-django-apps.html">Django 專案（MTV）</a>、<a href="bp-express-layered.html">三層式 API（Express）</a>、<a href="bp-go-service.html">Go 服務</a>、<a href="bp-android-mvvm.html">Android MVVM 加 Jetpack</a>、<a href="bp-flutter-mvvm.html">Flutter 官方建議架構</a></p></div>
+  <div class="pager"><a class="btn" href="pat-object-pool.html">← 物件池</a><a class="btn" href="pat-unit-of-work.html">工作單元 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#pat-repository">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

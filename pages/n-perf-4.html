@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>系統最佳化：延遲、吞吐量與瓶頸｜效能工程｜軟體工程師學習地圖</title>
+<meta name="description" content="從單一程式走向整個系統：排隊理論、尾端延遲、負載測試與容量規劃，找出並移除真正的瓶頸。系統最佳化：延遲、吞吐量與瓶頸的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-perf-4.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="系統最佳化：延遲、吞吐量與瓶頸｜效能工程｜軟體工程師學習地圖">
+<meta property="og:description" content="從單一程式走向整個系統：排隊理論、尾端延遲、負載測試與容量規劃，找出並移除真正的瓶頸。系統最佳化：延遲、吞吐量與瓶頸的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-perf-4.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"效能工程","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-perf.html"},{"@type":"ListItem","position":5,"name":"系統最佳化：延遲、吞吐量與瓶頸"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-perf-4">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-perf.html">效能工程</a></li><li><span aria-current="page">系統最佳化：延遲、吞吐量與瓶頸</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-perf.html">25 效能工程</a> · L4 專業</span></div>
+    <span class="pgart sm"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><path d="M20 62a42 42 0 1 1 80 0" class="no"></path><path d="M78 18a42 42 0 0 1 22 44" class="red"></path><polyline points="60 52 84 28" class="ln red"></polyline><circle cx="60" cy="52" r="6" class="hot"></circle></svg></span><h1 class="ph1">系統最佳化：延遲、吞吐量與瓶頸</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>從單一程式走向整個系統：排隊理論、尾端延遲、負載測試與容量規劃，找出並移除真正的瓶頸。</p></div>
+  <div class="dsec" id="dn-pic"><h3>相關圖解</h3><div class="pics row1"><a class="pcard" href="hws.html#hw-nvme"><svg class="art " viewBox="-2 -2 204 124" aria-hidden="true"><rect x="14" y="42" width="172" height="38" rx="2" class="bx"></rect><rect x="34" y="48" width="26" height="26" rx="0" class="ink"></rect><rect x="72" y="48" width="36" height="26" rx="0" class="dim"></rect><rect x="118" y="48" width="36" height="26" rx="0" class="dim"></rect><rect x="14" y="46" width="7" height="30" rx="0" class="hot"></rect><path d="M186 55a6 6 0 0 0 0 12" class="no"></path><text x="47" y="64.6" font-size="10" class="inv">主控</text><text x="90" y="64.96" font-size="11" class="">快閃</text><text x="136" y="64.96" font-size="11" class="">快閃</text></svg><span>NVMe 固態硬碟</span></a></div></div><div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>延遲與吞吐量</b><p>一個請求多快，與單位時間能處理多少。</p><ul class="chips"><li>批次提高吞吐、增加延遲</li><li>管線化</li><li>取捨</li></ul><p><span class="muted">練習：</span>比較逐筆與批次寫入資料庫</p></li><li class=""><b>排隊與飽和</b><p>使用率越高，等待時間非線性成長。</p><ul class="chips"><li>使用率 80% 之後的陡升</li><li>有界佇列</li><li>負載卸除</li></ul><p><span class="muted">練習：</span>用模擬畫出使用率對延遲的曲線</p></li><li class=""><b>尾端延遲</b><p>扇出越多，越容易碰到最慢的那個。</p><ul class="chips"><li>p99 的放大</li><li>對沖請求</li><li>逾時與部分結果</li></ul><p><span class="muted">練習：</span>模擬 100 個下游並加入對沖請求</p></li><li class=""><b>瓶頸分析方法</b><p>用固定步驟，不靠運氣。</p><ul class="chips"><li>USE：資源角度</li><li>RED：服務角度</li><li>一次只改一件事</li></ul><p><span class="muted">練習：</span>為一次效能問題寫下完整排查紀錄</p></li><li class=""><b>負載測試與容量</b><p>在上線前知道極限在哪裡。</p><ul class="chips"><li>負載、壓力、尖峰、浸泡</li><li>真實流量比例</li><li>保留餘裕</li></ul><p><span class="muted">練習：</span>找出系統的飽和點並算出需要幾台</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能用 USE 與 RED 方法系統化找瓶頸</li><li>能設計貼近真實流量的負載測試</li><li>能說明降低尾端延遲的三種做法</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>延遲與吞吐量的關係</li><li>排隊與使用率</li><li>尾端延遲與扇出</li><li>USE 方法與 RED 方法</li><li>負載、壓力、尖峰測試</li><li>批次與管線化</li><li>容量規劃</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-perf-3.html">效能工程・並行效能</a> </li><li><a href="n-sd-2.html">系統設計與架構・可擴展系統基礎</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>對自己的 API 做負載測試，找出第一個瓶頸並修正，重複三輪</span></p><p class="ckl"> <span>寫一份容量規劃：流量成長三倍時需要哪些改變</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>單一服務有 1% 的請求很慢，一個頁面同時呼叫 100 個服務，算出至少遇到一次慢回應的機率</span></p><p class="ckl"> <span>用 k6 寫出每分鐘遞增的負載腳本</span></p><p class="ckl"> <span>對一台主機逐項檢查 CPU、記憶體、磁碟、網路的使用率、飽和度與錯誤</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://www.brendangregg.com/usemethod.html" target="_blank" rel="noopener">The USE Method ↗</a><a href="https://research.google/pubs/the-tail-at-scale/" target="_blank" rel="noopener">The Tail at Scale ↗</a><a href="https://grafana.com/docs/k6/latest/" target="_blank" rel="noopener">k6 文件 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>解釋使用率接近 100% 時延遲為什麼暴增</li><li>說明協調遺漏（coordinated omission）</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並交出三輪瓶頸分析紀錄，每輪都有前後數據。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><p>這是本路線最高等級。</p></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-rel-2.html">可靠性工程・高可用：冗餘與故障轉移</a>、<a href="n-obs-3.html">可觀測性與監控・監控、儀表板與告警</a></p>
+    <p><b>Advanced 進階延伸：</b>—</p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-cloud-3.html">雲端運算・雲端架構與成本</a>、<a href="n-qa-3.html">軟體測試與 QA・品質工程</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-perf-lab">效能急診室</a>（Hard） · 本領域的代表作品</li><li><a href="projects.html#p-simd-image">用 SIMD 加速影像處理</a>（Advanced） · 本領域的代表作品</li></ul></div>
+  
+  
+  <div class="dsec"><h3>實例拆解</h3><p><a href="arch-zoom.html">Zoom</a>、<a href="arch-kkbox.html">KKBOX</a>、<a href="arch-netease.html">網易雲音樂</a>、<a href="arch-momo.html">momo 購物網</a>、<a href="arch-pchome.html">PChome 24h 購物</a>、<a href="arch-deepseek.html">DeepSeek</a>、<a href="arch-tra.html">台鐵訂票</a>、<a href="arch-korail.html">韓國鐵路 KORAIL</a>、<a href="arch-cloudflare.html">Cloudflare</a>、<a href="arch-homepod.html">HomePod</a>、<a href="arch-lgtv.html">LG OLED 電視</a>、<a href="arch-appletv.html">Apple TV 4K</a>、<a href="arch-airpods.html">AirPods Pro</a>、<a href="arch-sonyxm.html">Sony WH-1000XM6</a></p></div>
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-36.html">三十六、SEO / 效能 / 無障礙 / 國際化</a>、<a href="stack-ch-28.html">二十八、可觀測性 / 監控 / 分析</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-perf-4">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>無障礙：WCAG 與 ARIA｜國際化與無障礙｜軟體工程師學習地圖</title>
+<meta name="description" content="讓看不見、聽不到、不能用滑鼠的人也能使用。以語意化 HTML 為基礎，用 WCAG 檢驗，必要時才加 ARIA。無障礙：WCAG 與 ARIA的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-i18n-1.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="無障礙：WCAG 與 ARIA｜國際化與無障礙｜軟體工程師學習地圖">
+<meta property="og:description" content="讓看不見、聽不到、不能用滑鼠的人也能使用。以語意化 HTML 為基礎，用 WCAG 檢驗，必要時才加 ARIA。無障礙：WCAG 與 ARIA的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-i18n-1.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"國際化與無障礙","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-i18n.html"},{"@type":"ListItem","position":5,"name":"無障礙：WCAG 與 ARIA"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-i18n-1">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-i18n.html">國際化與無障礙</a></li><li><span aria-current="page">無障礙：WCAG 與 ARIA</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-i18n.html">31 國際化與無障礙</a> · L1 基礎</span></div>
+    <span class="pgart sm"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="10" y="8" width="52" height="40" rx="3" class="bx"></rect><text x="36" y="35.92" font-size="22" class="">文</text><rect x="56" y="32" width="54" height="40" rx="3" class="hot"></rect><text x="83" y="59.92" font-size="22" class="on">A</text></svg></span><h1 class="ph1">無障礙：WCAG 與 ARIA</h1>
+    
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>讓看不見、聽不到、不能用滑鼠的人也能使用。以語意化 HTML 為基礎，用 WCAG 檢驗，必要時才加 ARIA。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>WCAG 與等級</b><p>國際通用的檢驗標準。</p><ul class="chips"><li>可感知、可操作、可理解、穩健</li><li>AA 是常見目標</li><li>各地法規</li></ul><p><span class="muted">練習：</span>用清單檢查首頁的 AA 項目</p></li><li class=""><b>語意化 HTML</b><p>用對標籤就解決一半問題。</p><ul class="chips"><li>標題階層</li><li>地標</li><li>表單標籤</li></ul><p><span class="muted">練習：</span>把頁面改成正確的標題階層</p></li><li class=""><b>鍵盤與焦點</b><p>沒有滑鼠也能用。</p><ul class="chips"><li>可見焦點</li><li>合理順序</li><li>避免鍵盤陷阱</li></ul><p><span class="muted">練習：</span>拔掉滑鼠用一小時</p></li><li class=""><b>ARIA</b><p>補足 HTML 表達不了的語意。</p><ul class="chips"><li>能用原生就不用 ARIA</li><li>aria-expanded 等狀態</li><li>aria-live</li></ul><p><span class="muted">練習：</span>實作無障礙的手風琴元件</p></li><li class=""><b>測試</b><p>工具找得到的只是一部分。</p><ul class="chips"><li>axe 自動檢測</li><li>螢幕閱讀器</li><li>真實使用者</li></ul><p><span class="muted">練習：</span>把 axe 加入 E2E 測試</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能只用鍵盤完成網站所有主要任務</li><li>能依 WCAG 2.2 AA 找出並修正問題</li><li>能正確判斷何時需要 ARIA</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>POUR 四原則</li><li>WCAG 等級 A、AA、AAA</li><li>語意化 HTML</li><li>無障礙名稱</li><li>ARIA 角色、狀態、屬性</li><li>焦點管理</li><li>對比 4.5:1</li><li>即時區域</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-i18n-0.html">國際化與無障礙・國際化與在地化：i18n 與 l10n</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>用鍵盤與螢幕閱讀器走完自己的網站並修正阻礙</span></p><p class="ckl"> <span>做一個符合 ARIA 模式的對話框：焦點鎖定、Esc 關閉、焦點還原</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>把 div onclick 改成正確的按鈕</span></p><p class="ckl"> <span>為圖示按鈕加上無障礙名稱</span></p><p class="ckl"> <span>計算一組顏色的對比並調整到 AA</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener">WCAG 2.2 快速參考 ↗</a><a href="https://www.w3.org/WAI/ARIA/apg/" target="_blank" rel="noopener">ARIA 實作指引 ↗</a><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility" target="_blank" rel="noopener">MDN：無障礙 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>背出「ARIA 的第一條規則」</li><li>說明自動檢測工具為什麼不夠</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並以鍵盤與螢幕閱讀器完成三個主要任務的錄影或紀錄。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-i18n-2.html">國際化與無障礙・響應式與自適應介面</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-fe-3.html">前端開發・Next.js 全端、效能與無障礙</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-i18n-2.html">國際化與無障礙・響應式與自適應介面</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-qa-2.html">軟體測試與 QA・整合與 E2E 測試</a>、<a href="n-mobile-1.html">行動 App 開發・行動 UI 開發</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-global-app">多語系無障礙網站改造</a>（Medium） · 完成可作為本節點的實作驗收</li></ul></div>
+  
+  
+  
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-36.html">三十六、SEO / 效能 / 無障礙 / 國際化</a>、<a href="stack-ch-06.html">六、UI 元件庫</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-i18n-1">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>事故應變｜檢查表｜軟體工程師學習地圖</title>
+<meta name="description" content="平時準備、發生時照做、結束後改善。先恢復服務，再找根本原因。事故應變的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-incident.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="事故應變｜檢查表｜軟體工程師學習地圖">
+<meta property="og:description" content="平時準備、發生時照做、結束後改善。先恢復服務，再找根本原因。事故應變的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-incident.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"檢查表","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/checks.html"},{"@type":"ListItem","position":4,"name":"事故應變"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#check-incident">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="checks.html">檢查表</a></li><li><span aria-current="page">事故應變</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="26" y="6" width="56" height="68" rx="3" class="bx"></rect><path d="M34 20l5 5l9 -10" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 20)" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 40)" class="red"></path><polyline points="54 21 74 21" class="ln "></polyline><polyline points="54 41 74 41" class="ln "></polyline><polyline points="54 61 74 61" class="ln "></polyline><circle cx="90" cy="54" r="12" class="bx"></circle><polyline points="98 64 108 74" class="ln "></polyline></svg></span><h1 class="ph1">事故應變</h1><p class="lead">平時準備、發生時照做、結束後改善。先恢復服務，再找根本原因。</p>
+  <div id="ckbar"></div>
+  <dl class="ckm"><div><dt>什麼時候用</dt><dd>服務有真實使用者之前先準備，每季演練一次</dd></div><div><dt>大約時間</dt><dd>準備半天，演練 1 小時</dd></div><div><dt>需要準備</dt><dd>告警工具、通訊頻道、狀態頁</dd></div></dl>
+  
+  <p id="ckempty" role="status" class="muted"></p>
+  <section class="sec"><h3>平時準備</h3><div class="cki"><p class="ckl"><span><b>有值班表與聯絡方式</b> <b class="tag bad">必須</b><br><span class="muted">包含備援人員與供應商</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：有值班表與聯絡方式</span></summary><ol><li>排出主要與備援值班</li><li>確認電話與推播都會響</li><li>列出雲端、網域與付款服務的支援管道</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>隨機選一個時間測試，五分鐘內有人回應</p><p class="ckno"><b>常見錯誤</b>只有一個人知道怎麼處理，而且永遠在值班</p>
+    <p class="muted">資料來源：<a href="https://response.pagerduty.com/" target="_blank" rel="noopener">PagerDuty：事故應變 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>嚴重程度有明確定義</b> <b class="tag bad">必須</b><br><span class="muted">依使用者影響，不依技術原因</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：嚴重程度有明確定義</span></summary><ol><li>用影響人數、功能與資料遺失定義三到四級</li><li>寫出每一級的回應時間與通知對象</li><li>附上實例</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>兩個人看到同樣的情況會選出同一級</p><p class="ckno"><b>常見錯誤</b>每次都先花十分鐘爭論算不算事故</p>
+    <p class="muted">資料來源：<a href="https://response.pagerduty.com/" target="_blank" rel="noopener">PagerDuty：事故應變 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>每個告警都連到處理步驟</b> <b class="tag bad">必須</b><br><span class="muted">半夜也看得懂</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：每個告警都連到處理步驟</span></summary><ol><li>寫出確認方式、緩解動作與升級條件</li><li>指令可以直接複製</li><li>由沒寫過的人演練一次</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>新加入的值班人員能獨立完成第一步處理</p><p class="ckno"><b>常見錯誤</b>操作手冊寫「重啟服務」，沒有說哪一個與怎麼做</p>
+    <p class="muted">資料來源：<a href="https://sre.google/workbook/alerting-on-slos/" target="_blank" rel="noopener">Google SRE：依 SLO 告警 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>定期演練</b> <b class="tag info">建議</b><br><span class="muted">包含還原備份與切換</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：定期演練</span></summary><ol><li>每季選一個情境</li><li>在測試環境真的製造故障</li><li>記錄時間與卡住的地方</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>上次演練發現的問題都已處理</p><p class="ckno"><b>常見錯誤</b>計畫寫好放著，第一次使用就是真的事故</p>
+    <p class="muted">資料來源：<a href="https://sre.google/sre-book/managing-incidents/" target="_blank" rel="noopener">Google SRE：管理事故 ↗</a></p></details></div></section><section class="sec"><h3>發生時</h3><div class="cki"><p class="ckl"><span><b>先指定一位指揮者</b> <b class="tag bad">必須</b><br><span class="muted">指揮者協調，不親自修</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：先指定一位指揮者</span></summary><ol><li>宣告事故並開專用頻道</li><li>指定指揮、處理與對外溝通</li><li>交接時明確說出來</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>任何人都能立刻回答現在由誰指揮</p><p class="ckno"><b>常見錯誤</b>五個人同時修改正式環境，互相影響</p>
+    <p class="muted">資料來源：<a href="https://sre.google/sre-book/managing-incidents/" target="_blank" rel="noopener">Google SRE：管理事故 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>先緩解，再找原因</b> <b class="tag bad">必須</b><br><span class="muted">退回、關閉功能或切換流量</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：先緩解，再找原因</span></summary><ol><li>確認最近的部署與設定變更</li><li>選擇最快又可退回的動作</li><li>一次只做一個變更並觀察</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>影響先停止，原因可以之後再查</p><p class="ckno"><b>常見錯誤</b>堅持找到根本原因才動手，服務多停一小時</p>
+    <p class="muted">資料來源：<a href="https://sre.google/sre-book/managing-incidents/" target="_blank" rel="noopener">Google SRE：管理事故 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>邊做邊記錄時間與動作</b> <b class="tag bad">必須</b><br><span class="muted">事後記憶不可靠</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：邊做邊記錄時間與動作</span></summary><ol><li>在共用文件記下時間、觀察、決定與結果</li><li>貼上圖表與指令</li><li>標示還不確定的假設</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>沒參與的人看紀錄就能接手</p><p class="ckno"><b>常見錯誤</b>結束後才回想，時間順序對不起來</p>
+    <p class="muted">資料來源：<a href="https://sre.google/sre-book/managing-incidents/" target="_blank" rel="noopener">Google SRE：管理事故 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>固定時間更新給使用者</b> <b class="tag bad">必須</b><br><span class="muted">沒有進展也要說</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：固定時間更新給使用者</span></summary><ol><li>第一則說明影響範圍與下次更新時間</li><li>依約定間隔更新</li><li>避免未確認的原因與保證</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>客服、主管與使用者看到同樣的資訊</p><p class="ckno"><b>常見錯誤</b>兩小時沒有消息，使用者自己在社群猜測</p>
+    <p class="muted">資料來源：<a href="https://response.pagerduty.com/" target="_blank" rel="noopener">PagerDuty：事故應變 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>資安事故先保留證據</b> <b class="tag bad">必須</b><br><span class="muted">不要急著重灌</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：資安事故先保留證據</span></summary><ol><li>隔離受影響的主機但先不關機</li><li>保存日誌、記憶體與磁碟快照</li><li>撤換可能外洩的憑證</li><li>通知法務與資安窗口</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>能回答何時進入、碰過什麼、資料是否外流</p><p class="ckno"><b>常見錯誤</b>立刻刪除主機，證據與進入途徑一起消失</p>
+    <p class="muted">資料來源：<a href="https://response.pagerduty.com/" target="_blank" rel="noopener">PagerDuty：事故應變 ↗</a></p></details></div></section><section class="sec"><h3>結束後</h3><div class="cki"><p class="ckl"><span><b>確認真的恢復</b> <b class="tag bad">必須</b><br><span class="muted">看使用者指標，不只看程序存活</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：確認真的恢復</span></summary><ol><li>用主要流程的成功率確認</li><li>處理累積的佇列與失敗工作</li><li>觀察一段時間才宣布結束</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>指標回到平常範圍並維持到約定時間</p><p class="ckno"><b>常見錯誤</b>服務回來就宣布結束，累積的工作又把它壓垮</p>
+    <p class="muted">資料來源：<a href="https://sre.google/workbook/alerting-on-slos/" target="_blank" rel="noopener">Google SRE：依 SLO 告警 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>一週內完成不究責的檢討</b> <b class="tag bad">必須</b><br><span class="muted">問系統為什麼讓這件事發生</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：一週內完成不究責的檢討</span></summary><ol><li>整理時間線、影響、有效與無效的動作</li><li>連續追問造成因素</li><li>避免把結論寫成人為疏失</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>讀者能理解當時的人為什麼會那樣判斷</p><p class="ckno"><b>常見錯誤</b>結論是「某人下次要小心」，沒有任何系統改善</p>
+    <p class="muted">資料來源：<a href="https://sre.google/sre-book/postmortem-culture/" target="_blank" rel="noopener">Google SRE：事後檢討文化 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>改善項目有負責人與期限</b> <b class="tag bad">必須</b><br><span class="muted">優先處理會縮短影響時間的項目</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：改善項目有負責人與期限</span></summary><ol><li>每項都寫成可驗證的結果</li><li>放進一般工作排程</li><li>每月追蹤完成率</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>三個月內完成高優先項目</p><p class="ckno"><b>常見錯誤</b>列出二十項而沒有一項完成，同樣的事故再次發生</p>
+    <p class="muted">資料來源：<a href="https://sre.google/sre-book/postmortem-culture/" target="_blank" rel="noopener">Google SRE：事後檢討文化 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>把學到的事分享出去</b> <b class="tag info">建議</b><br><span class="muted">其他團隊也會遇到</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：把學到的事分享出去</span></summary><ol><li>整理一頁摘要</li><li>標示可套用到其他系統的項目</li><li>更新操作手冊與這份檢查表</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>其他團隊根據摘要做了至少一項改善</p><p class="ckno"><b>常見錯誤</b>檢討文件只有參加會議的人看過</p>
+    <p class="muted">資料來源：<a href="https://sre.google/sre-book/postmortem-culture/" target="_blank" rel="noopener">Google SRE：事後檢討文化 ↗</a></p></details></div></section>
+  
+  <div class="sec"><h3>延伸</h3><p>相關節點：<a href="n-obs-4.html">可觀測性與監控・事故管理與事後檢討</a>、<a href="n-sec-4.html">資訊安全・事件應變、數位鑑識與安全架構</a>、<a href="n-rel-3.html">可靠性工程・災難復原：備份與還原</a></p><p>開發規範：<a href="std-security.html">應用程式安全</a>、<a href="std-ops.html">部署與維運</a></p><p>延伸閱讀：<a href="https://sre.google/sre-book/managing-incidents/" target="_blank" rel="noopener">sre.google ↗</a></p><p class="muted">指令中的網址、主機與代號請換成自己的，並且只在自己擁有或獲授權的系統執行。版本與商店規定整理於 2026-12-27，使用前請再確認官方頁面。</p></div>
+  <div class="pager"><a class="btn" href="check-privacy.html">← 隱私與個資</a><a class="btn" href="check-ai.html">AI 功能 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#check-incident">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIMD 向量化｜高效能與並行計算｜軟體工程師學習地圖</title>
+<meta name="description" content="一道指令處理多筆資料：理解向量暫存器、讓編譯器自動向量化，並在必要時使用 intrinsics。SIMD 向量化的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-hpc-2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="SIMD 向量化｜高效能與並行計算｜軟體工程師學習地圖">
+<meta property="og:description" content="一道指令處理多筆資料：理解向量暫存器、讓編譯器自動向量化，並在必要時使用 intrinsics。SIMD 向量化的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-hpc-2.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"高效能與並行計算","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-hpc.html"},{"@type":"ListItem","position":5,"name":"SIMD 向量化"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-hpc-2">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-hpc.html">高效能與並行計算</a></li><li><span aria-current="page">SIMD 向量化</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-hpc.html">32 高效能與並行計算</a> · L2 中階</span></div>
+    <span class="pgart sm"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><polyline points="12 13 78 13" class="ln "></polyline><path class="tip " d="M84 13L75.8 16.7L75.8 9.3Z"></path><polyline points="12 31 78 31" class="ln "></polyline><path class="tip " d="M84 31L75.8 34.7L75.8 27.3Z"></path><polyline points="12 49 78 49" class="ln "></polyline><path class="tip " d="M84 49L75.8 52.7L75.8 45.3Z"></path><polyline points="12 67 78 67" class="ln "></polyline><path class="tip " d="M84 67L75.8 70.7L75.8 63.3Z"></path><rect x="88" y="6" width="20" height="13" rx="0" class="hot"></rect><rect x="88" y="24" width="20" height="13" rx="0" class="hot"></rect><rect x="88" y="42" width="20" height="13" rx="0" class="hot"></rect><rect x="88" y="60" width="20" height="13" rx="0" class="hot"></rect><circle cx="12" cy="13" r="4" class="ink"></circle><circle cx="12" cy="31" r="4" class="ink"></circle><circle cx="12" cy="49" r="4" class="ink"></circle><circle cx="12" cy="67" r="4" class="ink"></circle></svg></span><h1 class="ph1">SIMD 向量化</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>一道指令處理多筆資料：理解向量暫存器、讓編譯器自動向量化，並在必要時使用 intrinsics。</p></div>
+  <div class="dsec" id="dn-pic"><h3>相關圖解</h3><div class="pics row1"><a class="pcard" href="hws.html#hw-fpga"><svg class="art " viewBox="-2 -2 204 124" aria-hidden="true"><rect x="20" y="12" width="160" height="96" rx="4" class="bx"></rect><rect x="66" y="28" width="64" height="64" rx="0" class="ink"></rect><rect x="71" y="34" width="10" height="8" rx="0" class="dim"></rect><rect x="71" y="48" width="10" height="8" rx="0" class="dim"></rect><rect x="71" y="62" width="10" height="8" rx="0" class="dim"></rect><rect x="71" y="76" width="10" height="8" rx="0" class="dim"></rect><rect x="86" y="34" width="10" height="8" rx="0" class="hot"></rect><rect x="86" y="48" width="10" height="8" rx="0" class="hot"></rect><rect x="86" y="62" width="10" height="8" rx="0" class="hot"></rect><rect x="86" y="76" width="10" height="8" rx="0" class="hot"></rect><rect x="101" y="34" width="10" height="8" rx="0" class="dim"></rect><rect x="101" y="48" width="10" height="8" rx="0" class="dim"></rect><rect x="101" y="62" width="10" height="8" rx="0" class="dim"></rect><rect x="101" y="76" width="10" height="8" rx="0" class="dim"></rect><rect x="116" y="34" width="10" height="8" rx="0" class="hot"></rect><rect x="116" y="48" width="10" height="8" rx="0" class="hot"></rect><rect x="116" y="62" width="10" height="8" rx="0" class="hot"></rect><rect x="116" y="76" width="10" height="8" rx="0" class="hot"></rect><rect x="28" y="26" width="14" height="7" rx="0" class="dim"></rect><rect x="28" y="38" width="14" height="7" rx="0" class="dim"></rect><rect x="28" y="50" width="14" height="7" rx="0" class="dim"></rect><rect x="28" y="62" width="14" height="7" rx="0" class="dim"></rect><rect x="28" y="74" width="14" height="7" rx="0" class="dim"></rect><rect x="28" y="86" width="14" height="7" rx="0" class="dim"></rect><rect x="152" y="26" width="14" height="7" rx="0" class="dim"></rect><rect x="152" y="38" width="14" height="7" rx="0" class="dim"></rect><rect x="152" y="50" width="14" height="7" rx="0" class="dim"></rect><rect x="152" y="62" width="14" height="7" rx="0" class="dim"></rect><rect x="152" y="74" width="14" height="7" rx="0" class="dim"></rect><rect x="152" y="86" width="14" height="7" rx="0" class="dim"></rect></svg><span>FPGA 開發板</span></a></div></div><div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>向量暫存器</b><p>一個暫存器放多個數值。</p><ul class="chips"><li>128、256、512 位元</li><li>通道數</li><li>ARM NEON 與 SVE</li></ul><p><span class="muted">練習：</span>列出自己 CPU 支援的指令集</p></li><li class=""><b>自動向量化</b><p>先讓編譯器幫你做。</p><ul class="chips"><li>簡單的計數迴圈</li><li>無相依與別名</li><li>讀最佳化報告</li></ul><p><span class="muted">練習：</span>在 Compiler Explorer 比較兩種寫法</p></li><li class=""><b>Intrinsics</b><p>編譯器做不到時手動控制。</p><ul class="chips"><li>載入、運算、儲存</li><li>尾端處理</li><li>可讀性代價</li></ul><p><span class="muted">練習：</span>用 AVX2 寫向量內積</p></li><li class=""><b>分支與遮罩</b><p>向量中不能各走各的路。</p><ul class="chips"><li>比較產生遮罩</li><li>blend 選擇</li><li>計算後丟棄</li></ul><p><span class="muted">練習：</span>把條件加總改成遮罩版本</p></li><li class=""><b>可攜與執行期偵測</b><p>不同機器支援不同指令。</p><ul class="chips"><li>CPU 功能偵測</li><li>多版本函式</li><li>可攜 SIMD 函式庫</li></ul><p><span class="muted">練習：</span>依 CPU 能力選擇實作</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能讓編譯器成功向量化迴圈並讀懂報告</li><li>能用 intrinsics 或可攜 SIMD 函式庫改寫熱點</li><li>能判斷何時向量化沒有幫助</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>SSE、AVX2、AVX-512、NEON、SVE</li><li>自動向量化</li><li>對齊與別名</li><li>遮罩與分支消除</li><li>資料版面 SoA</li><li>水平運算</li><li>可攜 SIMD</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-hpc-1.html">高效能與並行計算・平行演算法</a> </li><li><a href="n-perf-1.html">效能工程・CPU 效能：快取與分支預測</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>用 AVX2 或 NEON 加速灰階轉換，與純量版本比較</span></p><p class="ckl"> <span>讀 simdjson 的說明文件，整理它使用的三個技巧</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>開啟 -O3 與向量化報告，修正沒有被向量化的迴圈</span></p><p class="ckl"> <span>加上 restrict 並觀察組合語言變化</span></p><p class="ckl"> <span>用遮罩寫出「大於 0 才相加」</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html" target="_blank" rel="noopener">Intel Intrinsics Guide ↗</a><a href="https://godbolt.org/" target="_blank" rel="noopener">Compiler Explorer ↗</a><a href="https://developer.arm.com/Architectures/Neon" target="_blank" rel="noopener">Arm Neon ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說出 AVX2 一次能處理幾個 32 位元浮點數</li><li>列出三個阻礙自動向量化的原因</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並讓一個真實熱點加速三倍以上且結果正確。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-hpc-3.html">高效能與並行計算・GPU 運算：CUDA 與 OpenCL</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-pl-4.html">程式語言原理・執行環境：JVM、CLR、V8 與 Dart VM</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-hpc-3.html">高效能與並行計算・GPU 運算：CUDA 與 OpenCL</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-game-3.html">遊戲開發・圖形、效能與遊戲 AI</a>、<a href="n-ai-1.html">AI 與機器學習・資料分析</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-parallel-render">平行運算加速器</a>（Expert） · 完成可作為本節點的實作驗收</li></ul></div>
+  
+  
+  
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-32.html">三十二、AI / LLM 應用開發</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-hpc-2">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

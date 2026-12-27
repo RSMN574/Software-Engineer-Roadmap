@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高效能與並行計算｜知識樹・專精領域｜軟體工程師學習地圖</title>
+<meta name="description" content="多執行緒、多行程、平行演算法、SIMD、CUDA、OpenCL 與叢集運算。高效能與並行計算的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-hpc.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="高效能與並行計算｜知識樹・專精領域｜軟體工程師學習地圖">
+<meta property="og:description" content="多執行緒、多行程、平行演算法、SIMD、CUDA、OpenCL 與叢集運算。高效能與並行計算的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-hpc.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"高效能與並行計算"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#d-hpc">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><span aria-current="page">高效能與並行計算</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="row" style="align-items:flex-end;gap:20px"><span class="big">32</span><div><h1 class="ph1">高效能與並行計算</h1><p class="muted" style="margin:4px 0 0">High Performance &amp; Parallel Computing</p></div><span class="pgart fx"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><polyline points="12 13 78 13" class="ln "></polyline><path class="tip " d="M84 13L75.8 16.7L75.8 9.3Z"></path><polyline points="12 31 78 31" class="ln "></polyline><path class="tip " d="M84 31L75.8 34.7L75.8 27.3Z"></path><polyline points="12 49 78 49" class="ln "></polyline><path class="tip " d="M84 49L75.8 52.7L75.8 45.3Z"></path><polyline points="12 67 78 67" class="ln "></polyline><path class="tip " d="M84 67L75.8 70.7L75.8 63.3Z"></path><rect x="88" y="6" width="20" height="13" rx="0" class="hot"></rect><rect x="88" y="24" width="20" height="13" rx="0" class="hot"></rect><rect x="88" y="42" width="20" height="13" rx="0" class="hot"></rect><rect x="88" y="60" width="20" height="13" rx="0" class="hot"></rect><circle cx="12" cy="13" r="4" class="ink"></circle><circle cx="12" cy="31" r="4" class="ink"></circle><circle cx="12" cy="49" r="4" class="ink"></circle><circle cx="12" cy="67" r="4" class="ink"></circle></svg></span></div>
+  <p class="lead">多執行緒、多行程、平行演算法、SIMD、CUDA、OpenCL 與叢集運算。</p>
+  <p class="muted">技術棧總覽相關章節：<a href="stack-ch-32.html">三十二、AI / LLM 應用開發</a></p>
+  <p class="muted"><a href="../index.html#learn-hpc">去哪裡學「高效能與並行計算」：課程、練習平台與中文資源 →</a></p>
+  
+  
+  <div class="sec"><h3>完整知識樹（L0 → L4）</h3>
+  <article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L0 先備知識 · Prerequisites · 選修 · 約 20 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-hpc-0.html">多執行緒與多行程</a></h3>
+    <p style="margin:4px 0">把工作分給多個核心：執行緒與行程的差別、同步工具、死結，以及何時該用哪一種。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 執行緒與行程</span> → <span style="">2. 同步工具</span> → <span style="">3. 死結與活結</span> → <span style="">4. 工作分配</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>行程與執行緒</li><li>共享記憶體與訊息傳遞</li><li>互斥鎖、號誌、條件變數</li><li>生產者與消費者</li><li>死結四條件</li><li>GIL 與自由執行緒 Python</li><li>執行緒池</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能為 CPU 密集與 I/O 密集工作選擇執行緒或行程</li><li>能正確使用互斥鎖、條件變數與佇列</li><li>能分析並避免死結</li></ul>
+      <p><b>必備先修</b>：<a href="n-cs-2.html">電腦科學基礎・計算機組織與作業系統</a>、<a href="n-perf-1.html">效能工程・CPU 效能：快取與分支預測</a></p>
+      <p><b>完成標準</b>：通過測驗，並交出含加速比曲線的平行處理程式。</p>
+      <p><b>下一階段</b>：<a href="n-hpc-1.html">高效能與並行計算・平行演算法</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L1 基礎 · Beginner · 選修 · 約 28 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-hpc-1.html">平行演算法</a></h3>
+    <p style="margin:4px 0">重新設計演算法讓它能被切開：分解、歸約、前綴和、工作與深度分析，以及加速比的極限。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 分解</span> → <span style="">2. 平行模式</span> → <span style="">3. 工作與跨度</span> → <span style="">4. 擴展定律</span> → <span style="">5. OpenMP</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>資料平行與工作平行</li><li>map、reduce、scan</li><li>分治平行</li><li>工作與跨度</li><li>強擴展與弱擴展</li><li>OpenMP</li><li>浮點加總的不確定性</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能用工作與跨度分析平行演算法</li><li>能把循序迴圈改寫成平行 map、reduce、scan</li><li>能以 Amdahl 與 Gustafson 定律評估擴展性</li></ul>
+      <p><b>必備先修</b>：<a href="n-hpc-0.html">高效能與並行計算・多執行緒與多行程</a>、<a href="n-dsa-2.html">資料結構與演算法・排序、搜尋、遞迴與樹</a></p>
+      <p><b>完成標準</b>：通過測驗，並交出兩個演算法的平行版本與擴展性分析。</p>
+      <p><b>下一階段</b>：<a href="n-hpc-2.html">高效能與並行計算・SIMD 向量化</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L2 中階 · Intermediate · 選修 · 約 28 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-hpc-2.html">SIMD 向量化</a></h3>
+    <p style="margin:4px 0">一道指令處理多筆資料：理解向量暫存器、讓編譯器自動向量化，並在必要時使用 intrinsics。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 向量暫存器</span> → <span style="">2. 自動向量化</span> → <span style="">3. Intrinsics</span> → <span style="">4. 分支與遮罩</span> → <span style="">5. 可攜與執行期偵測</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>SSE、AVX2、AVX-512、NEON、SVE</li><li>自動向量化</li><li>對齊與別名</li><li>遮罩與分支消除</li><li>資料版面 SoA</li><li>水平運算</li><li>可攜 SIMD</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能讓編譯器成功向量化迴圈並讀懂報告</li><li>能用 intrinsics 或可攜 SIMD 函式庫改寫熱點</li><li>能判斷何時向量化沒有幫助</li></ul>
+      <p><b>必備先修</b>：<a href="n-hpc-1.html">高效能與並行計算・平行演算法</a>、<a href="n-perf-1.html">效能工程・CPU 效能：快取與分支預測</a></p>
+      <p><b>完成標準</b>：通過測驗，並讓一個真實熱點加速三倍以上且結果正確。</p>
+      <p><b>下一階段</b>：<a href="n-hpc-3.html">高效能與並行計算・GPU 運算：CUDA 與 OpenCL</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L3 進階 · Advanced · 選修 · 約 40 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-hpc-3.html">GPU 運算：CUDA 與 OpenCL</a></h3>
+    <p style="margin:4px 0">用上千個執行緒處理大量相同運算：GPU 架構、核心函式、記憶體階層，以及 CUDA、OpenCL 等程式模型。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. GPU 架構</span> → <span style="">2. CUDA</span> → <span style="">3. OpenCL 與其他</span> → <span style="">4. 記憶體與傳輸</span> → <span style="">5. 適用性判斷</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>SIMT 執行模型</li><li>執行緒、區塊、網格</li><li>全域、共享、暫存器記憶體</li><li>主機與裝置傳輸</li><li>分歧（divergence）</li><li>CUDA、OpenCL、HIP、SYCL、WebGPU</li><li>佔用率與剖析</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能寫出並執行一個 CUDA 或 OpenCL 核心函式</li><li>能說明 CPU 與 GPU 資料傳輸的成本</li><li>能判斷問題適不適合 GPU</li></ul>
+      <p><b>必備先修</b>：<a href="n-hpc-2.html">高效能與並行計算・SIMD 向量化</a></p>
+      <p><b>完成標準</b>：通過測驗，並交出含傳輸時間的 CPU 與 GPU 公平比較。</p>
+      <p><b>下一階段</b>：<a href="n-hpc-4.html">高效能與並行計算・叢集與異質運算</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L4 專業 · Professional · 選修 · 約 40 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-hpc-4.html">叢集與異質運算</a></h3>
+    <p style="margin:4px 0">一台機器不夠時：MPI 訊息傳遞、作業排程、分散式訓練、平行檔案系統與效能可攜性。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. MPI</span> → <span style="">2. 領域分解</span> → <span style="">3. 作業排程</span> → <span style="">4. 分散式訓練</span> → <span style="">5. 容錯與可重現</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>MPI 點對點與集體通訊</li><li>領域分解與 halo 交換</li><li>Slurm</li><li>InfiniBand 與 RDMA</li><li>資料、模型、管線平行</li><li>檢查點</li><li>效能可攜性</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能用 MPI 寫出跨節點程式</li><li>能提交並管理 Slurm 作業</li><li>能說明資料平行與模型平行訓練的差別</li></ul>
+      <p><b>必備先修</b>：<a href="n-hpc-3.html">高效能與並行計算・GPU 運算：CUDA 與 OpenCL</a></p>
+      <p><b>完成標準</b>：通過測驗，並交出多行程模擬的擴展性報告與可續跑示範。</p>
+      <p><b>下一階段</b>：此為最高等級</p>
+    </details></article></div>
+  <div class="sec grid2">
+    <div><h3>跨領域先修（Prerequisite）</h3><ul><li><a href="n-cs-2.html">電腦科學基礎・計算機組織與作業系統</a> </li><li><a href="n-perf-1.html">效能工程・CPU 效能：快取與分支預測</a> </li><li><a href="n-dsa-2.html">資料結構與演算法・排序、搜尋、遞迴與樹</a> </li></ul></div>
+    <div><h3>以此領域為先修的其他領域</h3><ul><li>無</li></ul></div>
+    <div><h3>跨領域應用（Cross-domain）</h3><ul><li><a href="n-linux-2.html">Linux 與系統管理・系統管理</a></li><li><a href="n-ai-1.html">AI 與機器學習・資料分析</a></li><li><a href="n-cp-3.html">競技程式設計・進階資料結構與技巧</a></li><li><a href="n-data-3.html">資料工程・資料倉儲、串流與編排</a></li><li><a href="n-game-3.html">遊戲開發・圖形、效能與遊戲 AI</a></li><li><a href="n-iot-3.html">嵌入式與 IoT・邊緣運算與電腦視覺</a></li><li><a href="n-cloud-3.html">雲端運算・雲端架構與成本</a></li><li><a href="n-data-4.html">資料工程・資料平台與治理</a></li></ul></div>
+  </div>
+  <div class="sec"><h3>相關專案</h3><ul><li><a href="projects.html#p-parallel-render">平行運算加速器</a> </li></ul></div>
+  
+  <div class="pager"><a class="btn" href="d-datasci.html">← 資料科學</a><a class="btn" href="d-rtos.html">即時系統與核心 →</a></div></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#d-hpc">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Review｜檢查表｜軟體工程師學習地圖</title>
+<meta name="description" content="送審的人先自己檢查一次，審查的人依重要程度由上往下看。Code Review的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-review.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Code Review｜檢查表｜軟體工程師學習地圖">
+<meta property="og:description" content="送審的人先自己檢查一次，審查的人依重要程度由上往下看。Code Review的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-review.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"檢查表","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/checks.html"},{"@type":"ListItem","position":4,"name":"Code Review"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#check-review">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="checks.html">檢查表</a></li><li><span aria-current="page">Code Review</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="26" y="6" width="56" height="68" rx="3" class="bx"></rect><path d="M34 20l5 5l9 -10" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 20)" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 40)" class="red"></path><polyline points="54 21 74 21" class="ln "></polyline><polyline points="54 41 74 41" class="ln "></polyline><polyline points="54 61 74 61" class="ln "></polyline><circle cx="90" cy="54" r="12" class="bx"></circle><polyline points="98 64 108 74" class="ln "></polyline></svg></span><h1 class="ph1">Code Review</h1><p class="lead">送審的人先自己檢查一次，審查的人依重要程度由上往下看。</p>
+  <div id="ckbar"></div>
+  <dl class="ckm"><div><dt>什麼時候用</dt><dd>每次送出或審查變更時</dd></div><div><dt>大約時間</dt><dd>10 到 60 分鐘</dd></div><div><dt>需要準備</dt><dd>差異檢視畫面、CI 結果</dd></div></dl>
+  
+  <p id="ckempty" role="status" class="muted"></p>
+  <section class="sec"><h3>送審前</h3><div class="cki"><p class="ckl"><span><b>變更只做一件事</b> <b class="tag bad">必須</b><br><span class="muted">重構與新功能分開送</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：變更只做一件事</span></summary><ol><li>用一句話說明這次變更，出現「還有」就考慮拆開</li><li>重構先送一個不改行為的變更</li><li>自動產生的檔案分開提交</li></ol>
+    <div class="cb"><pre class="code "><code>git diff --stat main...HEAD</code></pre></div>
+    <p class="ckok"><b>通過標準</b>審查者能在一次專注時間內看完，通常在 400 行以內</p><p class="ckno"><b>常見錯誤</b>把改名、格式化和新功能放在一起，真正的變更藏在幾百行差異裡</p>
+    <p class="muted">資料來源：<a href="https://google.github.io/eng-practices/review/" target="_blank" rel="noopener">Google：Code Review 指南 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>說明寫出原因與驗證方式</b> <b class="tag bad">必須</b><br><span class="muted">不只寫改了什麼</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：說明寫出原因與驗證方式</span></summary><ol><li>寫出問題、做法、沒有採用的做法與驗證方式</li><li>畫面變更附上前後截圖</li><li>標出希望審查者特別看的地方</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>沒參加討論的人看完說明就知道為什麼要改</p><p class="ckno"><b>常見錯誤</b>說明只寫「修正問題」，半年後查不到原因</p>
+    <p class="muted">資料來源：<a href="https://google.github.io/eng-practices/review/" target="_blank" rel="noopener">Google：Code Review 指南 ↗</a>、<a href="https://www.conventionalcommits.org/en/v1.0.0/" target="_blank" rel="noopener">Conventional Commits ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>自己先看過一次差異</b> <b class="tag bad">必須</b><br><span class="muted">移除除錯輸出與無關變更</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：自己先看過一次差異</span></summary><ol><li>在網頁上從頭到尾看一次自己的差異</li><li>移除除錯輸出、註解掉的程式與無關變更</li><li>先替可能的疑問留言</li></ol>
+    <div class="cb"><pre class="code "><code>git diff main...HEAD | grep -nE 'console\.log|debugger|TODO'</code></pre></div>
+    <p class="ckok"><b>通過標準</b>審查者的第一輪留言不會是錯字或忘記刪除的程式</p><p class="ckno"><b>常見錯誤</b>寫完立刻送審，把審查者當成第一個讀者</p>
+    <p class="muted">資料來源：<a href="https://google.github.io/eng-practices/review/" target="_blank" rel="noopener">Google：Code Review 指南 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>測試在修正前會失敗</b> <b class="tag bad">必須</b><br><span class="muted">否則無法證明有效</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：測試在修正前會失敗</span></summary><ol><li>先寫重現問題的測試並確認它失敗</li><li>套用修正後再執行</li><li>把失敗的訊息放進說明</li></ol>
+    <div class="cb"><pre class="code "><code>git stash push -- src/ &amp;&amp; npm test; git stash pop</code></pre></div>
+    <p class="ckok"><b>通過標準</b>暫時還原修正時，新測試會失敗</p><p class="ckno"><b>常見錯誤</b>補了一個無論如何都會通過的測試</p>
+    <p class="muted">資料來源：<a href="https://google.github.io/eng-practices/review/" target="_blank" rel="noopener">Google：Code Review 指南 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>標明風險與退回方式</b> <b class="tag info">建議</b><br><span class="muted">資料庫、權限、付款與設定變更尤其需要</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：標明風險與退回方式</span></summary><ol><li>寫出最壞的情況與影響範圍</li><li>說明如何關閉或退回</li><li>需要先後順序時列出步驟</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>值班的人只看說明就能退回這次變更</p><p class="ckno"><b>常見錯誤</b>退回程式後才發現資料已經被轉換，無法直接還原</p>
+    <p class="muted">資料來源：<a href="https://google.github.io/eng-practices/review/" target="_blank" rel="noopener">Google：Code Review 指南 ↗</a></p></details></div></section><section class="sec"><h3>審查時</h3><div class="cki"><p class="ckl"><span><b>先確認做法是否合適</b> <b class="tag bad">必須</b><br><span class="muted">方向錯了就不必先挑命名</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：先確認做法是否合適</span></summary><ol><li>先讀說明與測試，再看主要檔案</li><li>方向有疑慮時立刻提出，不要先留二十則小意見</li><li>需要時約十分鐘討論</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>設計層面的意見在第一輪就提出</p><p class="ckno"><b>常見錯誤</b>第三輪才說整個做法要重來</p>
+    <p class="muted">資料來源：<a href="https://google.github.io/eng-practices/review/" target="_blank" rel="noopener">Google：Code Review 指南 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>檢查錯誤、空值、並行與權限</b> <b class="tag bad">必須</b><br><span class="muted">正常流程通常已測過</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：檢查錯誤、空值、並行與權限</span></summary><ol><li>對每個輸入問：空的、很大、重複、同時發生時會怎樣</li><li>檢查每個外部呼叫失敗時的處理</li><li>確認權限在伺服器端檢查</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>至少針對錯誤、並行與權限各確認過一次</p><p class="ckno"><b>常見錯誤</b>只看正常流程，看起來合理就核准</p>
+    <p class="muted">資料來源：<a href="https://google.github.io/eng-practices/review/" target="_blank" rel="noopener">Google：Code Review 指南 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>想像六個月後的人能不能看懂</b> <b class="tag info">建議</b><br><span class="muted">看不懂就要求改程式，而非只補註解</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：想像六個月後的人能不能看懂</span></summary><ol><li>不看說明先讀程式，記下看不懂的地方</li><li>請作者改名稱或結構</li><li>仍需要背景時才補註解說明原因</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>名稱與結構能表達意圖，註解只寫為什麼</p><p class="ckno"><b>常見錯誤</b>作者在留言中解釋清楚就算了，程式本身沒有改</p>
+    <p class="muted">資料來源：<a href="https://google.github.io/eng-practices/review/" target="_blank" rel="noopener">Google：Code Review 指南 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>注意資料庫變更能否退回</b> <b class="tag bad">必須</b><br><span class="muted">新舊版本會同時執行</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：注意資料庫變更能否退回</span></summary><ol><li>確認新舊版本能同時使用同一份結構</li><li>刪除或改名分成多次部署</li><li>大表變更確認不會長時間鎖表</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>只退回程式、不退回資料庫時，服務仍能運作</p><p class="ckno"><b>常見錯誤</b>同一次部署裡改欄位名稱並更新程式，部署期間舊版本全部出錯</p>
+    <p class="muted">資料來源：<a href="https://martinfowler.com/bliki/ParallelChange.html" target="_blank" rel="noopener">Martin Fowler：Parallel Change ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>留言標明必改或建議</b> <b class="tag info">建議</b><br><span class="muted">避免對方猜測</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：留言標明必改或建議</span></summary><ol><li>在留言開頭標示「必改」、「建議」或「提問」</li><li>說明理由並附上範例</li><li>做得好的地方也寫出來</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>作者能分辨哪些會擋下合併</p><p class="ckno"><b>常見錯誤</b>所有意見口氣相同，作者花半天改完純粹是個人偏好的部分</p>
+    <p class="muted">資料來源：<a href="https://google.github.io/eng-practices/review/" target="_blank" rel="noopener">Google：Code Review 指南 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>AI 產生的程式用同樣標準檢查</b> <b class="tag bad">必須</b><br><span class="muted">確認呼叫的函式與套件真的存在</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：AI 產生的程式用同樣標準檢查</span></summary><ol><li>確認新增的套件名稱、來源與下載量</li><li>查證不熟悉的 API</li><li>要求作者能解釋每一段</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>作者能說明每個分支的用途，新增的套件都確認過來源</p><p class="ckno"><b>常見錯誤</b>測試全部通過就合併，但測試與程式出自同一個錯誤假設</p>
+    <p class="muted">資料來源：<a href="https://google.github.io/eng-practices/review/" target="_blank" rel="noopener">Google：Code Review 指南 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>新增的相依套件有理由</b> <b class="tag info">建議</b><br><span class="muted">每個套件都是長期維護成本</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：新增的相依套件有理由</span></summary><ol><li>看授權、最後更新時間、維護人數與大小</li><li>確認標準函式庫或現有套件不能做到</li><li>檢查鎖定檔的變更範圍</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>說明中寫出為什麼需要它，以及放棄了哪些選項</p><p class="ckno"><b>常見錯誤</b>為了一個十行的函式引入帶有上百個間接相依的套件</p>
+    <p class="muted">資料來源：<a href="https://google.github.io/eng-practices/review/" target="_blank" rel="noopener">Google：Code Review 指南 ↗</a></p></details></div></section><section class="sec"><h3>協作</h3><div class="cki"><p class="ckl"><span><b>一個工作天內給第一次回應</b> <b class="tag bad">必須</b><br><span class="muted">太大就請對方拆分</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：一個工作天內給第一次回應</span></summary><ol><li>每天固定兩個時段處理審查</li><li>沒空時先回覆預計時間</li><li>太大的變更直接請對方拆分</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>第一次回應的中位數在一個工作天內</p><p class="ckno"><b>常見錯誤</b>變更放了三天，分支與主線衝突，作者也忘了細節</p>
+    <p class="muted">資料來源：<a href="https://google.github.io/eng-practices/review/" target="_blank" rel="noopener">Google：Code Review 指南 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>對事不對人，說明理由</b> <b class="tag bad">必須</b><br><span class="muted">用提問代替指責</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：對事不對人，說明理由</span></summary><ol><li>留言描述程式而不是人</li><li>用提問了解原因</li><li>文字來回超過三次就改用口頭討論，並把結論寫回去</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>意見都附上理由或規範連結</p><p class="ckno"><b>常見錯誤</b>用「你怎麼會這樣寫」開頭，對方開始避免找你審查</p>
+    <p class="muted">資料來源：<a href="https://google.github.io/eng-practices/review/" target="_blank" rel="noopener">Google：Code Review 指南 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>格式問題交給工具</b> <b class="tag bad">必須</b><br><span class="muted">不花人力爭論空白</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：格式問題交給工具</span></summary><ol><li>設定格式化與靜態檢查</li><li>在提交前與 CI 都執行</li><li>規則有爭議時改設定檔，不在審查中爭論</li></ol>
+    <div class="cb"><pre class="code "><code>npx prettier --check . &amp;&amp; npx eslint .</code></pre></div>
+    <p class="ckok"><b>通過標準</b>審查留言中沒有空白、引號與排序問題</p><p class="ckno"><b>常見錯誤</b>工具只提出警告而不會擋下，大家逐漸忽略</p>
+    <p class="muted">資料來源：<a href="https://google.github.io/eng-practices/review/" target="_blank" rel="noopener">Google：Code Review 指南 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>合併後的責任清楚</b> <b class="tag info">建議</b><br><span class="muted">作者負責確認上線結果</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：合併後的責任清楚</span></summary><ol><li>合併前確認 CI 全部通過</li><li>部署後看錯誤率與相關指標</li><li>發現異常先退回再調查</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>每次合併都有人在部署後確認過</p><p class="ckno"><b>常見錯誤</b>合併後立刻下班，問題由值班的人處理</p>
+    <p class="muted">資料來源：<a href="https://google.github.io/eng-practices/review/" target="_blank" rel="noopener">Google：Code Review 指南 ↗</a></p></details></div></section>
+  
+  <div class="sec"><h3>延伸</h3><p>相關節點：<a href="n-se-1.html">軟體工程實務・程式碼品質與 Code Review</a>、<a href="n-git-2.html">Git 與版本控制・GitHub 協作</a></p><p>開發規範：<a href="std-testing.html">測試與程式碼品質</a>、<a href="std-git.html">Git 與團隊協作</a>、<a href="std-a11y.html">無障礙</a>、<a href="std-vue.html">Vue</a>、<a href="std-pinia.html">Vue 狀態管理：Vuex 與 Pinia</a>、<a href="std-react.html">React</a>、<a href="std-typescript.html">TypeScript</a>、<a href="std-flutter.html">Flutter</a>、<a href="std-getx.html">Flutter 狀態管理：GetX 等</a>、<a href="std-rn.html">React Native 與 Expo</a>、<a href="std-lowlevel.html">底層與韌體</a></p><p>延伸閱讀：<a href="https://google.github.io/eng-practices/review/" target="_blank" rel="noopener">google.github.io ↗</a></p><p class="muted">指令中的網址、主機與代號請換成自己的，並且只在自己擁有或獲授權的系統執行。版本與商店規定整理於 2026-12-27，使用前請再確認官方頁面。</p></div>
+  <div class="pager"><a class="btn" href="check-api-sec.html">← API 安全</a><a class="btn" href="check-cloud.html">雲端帳號與部署 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#check-review">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

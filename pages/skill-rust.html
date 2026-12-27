@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rust｜技能路線・程式語言｜軟體工程師學習地圖</title>
+<meta name="description" content="不用垃圾回收也能保證記憶體安全，代價是先學會所有權。Rust的說明、重點與相關主題，收錄在軟體工程師學習地圖的技能路線。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skill-rust.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Rust｜技能路線・程式語言｜軟體工程師學習地圖">
+<meta property="og:description" content="不用垃圾回收也能保證記憶體安全，代價是先學會所有權。Rust的說明、重點與相關主題，收錄在軟體工程師學習地圖的技能路線。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skill-rust.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"技能路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skills.html"},{"@type":"ListItem","position":4,"name":"Rust"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#skill-rust">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="skills.html">技能路線</a></li><li><span aria-current="page">Rust</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><img class="lg big " src="../images/logo/l-rust.svg" alt="Rust 標誌" width="40" height="40" loading="lazy" decoding="async"></span><h1 class="ph1">Rust</h1><p class="lead">不用垃圾回收也能保證記憶體安全，代價是先學會所有權。</p>
+  
+  <p><b>先具備：</b><a href="n-cs-2.html">電腦科學基礎・計算機組織與作業系統</a></p>
+  <section class="sec" style="border-top-color:var(--red)"><h3 style="font-size:22px"><span style="color:var(--red)">1</span>　所有權</h3>
+    <ul><li>移動與複製</li><li>借用規則</li><li>切片</li><li>String 與 &amp;str</li></ul><p><b>練習：</b>修好五段借用檢查器拒絕的程式。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">2</span>　型別與錯誤</h3>
+    <ul><li>enum 與 match</li><li>Option 與 Result</li><li>? 運算子</li><li>trait</li></ul><p><b>練習：</b>寫一個不用 unwrap 的設定檔解析器。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">3</span>　抽象</h3>
+    <ul><li>泛型與 trait 限制</li><li>生命週期</li><li>迭代器</li><li>智慧指標</li></ul><p><b>練習：</b>實作自己的迭代器並串接標準方法。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">4</span>　並行與非同步</h3>
+    <ul><li>Send 與 Sync</li><li>Arc 與 Mutex</li><li>async 執行環境</li><li>unsafe 的邊界</li></ul><p><b>練習：</b>做一個多連線的聊天伺服器。</p>
+    </section>
+  <div class="note"><b>學會的標準：</b>能看懂編譯器訊息並調整設計，而不是到處加 clone。</div>
+  <div class="sec"><h3>延伸</h3><p>主要參考：<a href="https://doc.rust-lang.org/book/" target="_blank" rel="noopener">doc.rust-lang.org ↗</a></p><p>相關圖鑑：<a href="lang-rust.html">Rust</a>、<a href="fws.html#fw-axum">Axum</a>（<a href="../index.html#fwq-axum">測驗</a>）</p><p>同類技能：<a href="skill-javascript.html">JavaScript</a>、<a href="skill-typescript.html">TypeScript</a>、<a href="skill-python.html">Python</a>、<a href="skill-java.html">Java</a>、<a href="skill-go.html">Go</a>、<a href="skill-cpp.html">C++</a>、<a href="skill-kotlin.html">Kotlin</a>、<a href="skill-swift.html">Swift</a>、<a href="skill-php.html">PHP</a>、<a href="skill-bash.html">Shell／Bash</a>、<a href="skill-c.html">C</a>、<a href="skill-r.html">R</a>、<a href="skill-ruby.html">Ruby</a>、<a href="skill-scala.html">Scala</a></p></div>
+  <div class="pager"><a class="btn" href="skill-go.html">← Go</a><a class="btn" href="skill-cpp.html">C++ →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#skill-rust">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

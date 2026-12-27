@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thunderbolt｜接口與協定・有線接口｜軟體工程師學習地圖</title>
+<meta name="description" content="使用 USB-C 接頭的高速接口，要求比 USB4 更嚴格，常見於筆電、擴充座與外接硬碟。Thunderbolt的說明、重點與相關主題，收錄在軟體工程師學習地圖的接口與協定。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/if-thunderbolt.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Thunderbolt｜接口與協定・有線接口｜軟體工程師學習地圖">
+<meta property="og:description" content="使用 USB-C 接頭的高速接口，要求比 USB4 更嚴格，常見於筆電、擴充座與外接硬碟。Thunderbolt的說明、重點與相關主題，收錄在軟體工程師學習地圖的接口與協定。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/if-thunderbolt.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"接口與協定","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/ifs.html"},{"@type":"ListItem","position":4,"name":"Thunderbolt"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#if-thunderbolt">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="ifs.html">接口與協定</a></li><li><span aria-current="page">Thunderbolt</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="40" y="20" width="40" height="40" rx="0" class="ink"></rect><polyline points="48 20 48 10" class="ln "></polyline><polyline points="60 20 60 10" class="ln "></polyline><polyline points="72 20 72 10" class="ln "></polyline><polyline points="48 60 48 70" class="ln "></polyline><polyline points="60 60 60 70" class="ln "></polyline><polyline points="72 60 72 70" class="ln "></polyline><polyline points="40 28 30 28" class="ln "></polyline><polyline points="40 40 30 40" class="ln "></polyline><polyline points="40 52 30 52" class="ln "></polyline><polyline points="80 28 90 28" class="ln "></polyline><polyline points="80 40 90 40" class="ln "></polyline><polyline points="80 52 90 52" class="ln "></polyline><circle cx="60" cy="40" r="7" class="hot"></circle><path d="M96 14a14 14 0 0 1 12 12M98 4a24 24 0 0 1 20 20" class="red"></path></svg></span><h1 class="ph1">Thunderbolt</h1><p class="muted">Thunderbolt 5・有線接口</p>
+  <p class="lead">使用 USB-C 接頭的高速接口，要求比 USB4 更嚴格，常見於筆電、擴充座與外接硬碟。</p>
+  <div class="dsec"><h3>規格</h3><dl class="dimt"><div><dt>制定組織</dt><dd>Intel</dd></div><div><dt>版本</dt><dd>Thunderbolt 5 <a class="srct" href="https://intel.com/content/www/us/en/architecture-and-technology/thunderbolt/overview.html" target="_blank" rel="noopener" aria-label="公開資料，出處：Intel：Thunderbolt 技術介紹" title="Intel：Thunderbolt 技術介紹">公開 ↗</a></dd></div><div><dt>速度</dt><dd>雙向 80 Gbps，加速模式 120 Gbps <a class="srct" href="https://intel.com/content/www/us/en/architecture-and-technology/thunderbolt/overview.html" target="_blank" rel="noopener" aria-label="公開資料，出處：Intel：Thunderbolt 技術介紹" title="Intel：Thunderbolt 技術介紹">公開 ↗</a></dd></div><div><dt>距離</dt><dd>高速被動線約 1 公尺，更長需要主動線 <span class="srct inf" title="本站整理或業界常見做法">推論</span></dd></div></dl></div>
+  <div class="dsec"><h3>怎麼運作</h3><ul><li>Thunderbolt 5 最高供電 240 W，並支援兩台 8K 螢幕。 <a class="srct" href="https://intel.com/content/www/us/en/architecture-and-technology/thunderbolt/overview.html" target="_blank" rel="noopener" aria-label="公開資料，出處：Intel：Thunderbolt 技術介紹" title="Intel：Thunderbolt 技術介紹">公開 ↗</a></li><li>Thunderbolt 4 是 40 Gbps、最高 100 W 與兩台 4K 螢幕。 <a class="srct" href="https://intel.com/content/www/us/en/architecture-and-technology/thunderbolt/overview.html" target="_blank" rel="noopener" aria-label="公開資料，出處：Intel：Thunderbolt 技術介紹" title="Intel：Thunderbolt 技術介紹">公開 ↗</a></li></ul></div>
+  <div class="dsec"><h3>開發與選購時注意</h3><ul><li>認證產品必須完整支援規定的功能；USB4 有許多項目是選用，購買時需要看細項。 <span class="srct inf" title="本站整理或業界常見做法">推論</span></li></ul></div>
+  <div class="dsec"><h3>容易混淆</h3><dl class="dimt"><div><dt>USB-C 與 USB4</dt><dd>USB-C 是接頭，USB4 與 Thunderbolt 是協定。同一個孔可能只能充電，也可能支援 80 Gbps。<br><a href="if-usb.html">USB</a></dd></div></dl></div>
+  
+  <div class="dsec"><h3>來源</h3><p class="muted" style="font-size:14px">版本查詢日期：2026-12-27。</p><ul><li><a href="https://intel.com/content/www/us/en/architecture-and-technology/thunderbolt/overview.html" target="_blank" rel="noopener">Intel：Thunderbolt 技術介紹</a></li></ul></div></article><div class="pager"><a class="btn" href="if-usb-pd.html">← USB PD</a><a class="btn" href="if-hdmi.html">HDMI →</a></div></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#if-thunderbolt">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

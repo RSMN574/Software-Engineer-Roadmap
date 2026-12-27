@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>時間複雜度｜專有名詞・資料結構與演算法｜軟體工程師學習地圖</title>
+<meta name="description" content="資料變多時，執行步驟增加得多快。時間複雜度的說明、重點與相關主題，收錄在軟體工程師學習地圖的專有名詞。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/term-bigo.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="時間複雜度｜專有名詞・資料結構與演算法｜軟體工程師學習地圖">
+<meta property="og:description" content="資料變多時，執行步驟增加得多快。時間複雜度的說明、重點與相關主題，收錄在軟體工程師學習地圖的專有名詞。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/term-bigo.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"專有名詞","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/terms.html"},{"@type":"ListItem","position":4,"name":"時間複雜度"}]},{"@type":"DefinedTerm","name":"時間複雜度","description":"資料變多時，執行步驟增加得多快。","inDefinedTermSet":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/terms.html"}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#term-bigo">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="terms.html">專有名詞</a></li><li><span aria-current="page">時間複雜度</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><path d="M16 16c16 -8 32 -6 44 4c12 -10 28 -12 44 -4v48c-16 -8 -32 -6 -44 4c-12 -10 -28 -12 -44 -4z" class="bx"></path><polyline points="60 20 60 68" class="ln "></polyline><polyline points="26 26 50 29" class="ln "></polyline><polyline points="26 37 50 40" class="ln "></polyline><polyline points="26 48 50 51" class="ln "></polyline><polyline points="70 29 94 26" class="ln red"></polyline><polyline points="70 40 94 37" class="ln "></polyline></svg></span><h1 class="ph1">時間複雜度</h1><p class="muted ten2">Big O notation <span class="tag ktag c3">程式開發</span></p><p class="lead">資料變多時，執行步驟增加得多快。</p>
+  <dl class="tdl"><dt>怎麼運作</dt><dd>只看成長趨勢，忽略常數。O(n) 加倍資料時間約加倍，O(n²) 約變四倍。</dd><dt>在哪裡會看到</dt><dd>雙層迴圈通常是 O(n²)。</dd><dt>別搞混</dt><dd>資料量小時，複雜度較差的作法可能更快，因為常數較小。</dd></dl>
+  
+  <div class="sec"><h3>資料量 1,000 與 1,000,000 時的約略步驟</h3><table class="tbl combo bpc tmt"><thead><tr><th>複雜度</th><th>n = 1,000</th><th>n = 1,000,000</th><th>例子</th></tr></thead><tbody><tr><td><b>O(1)</b></td><td>1</td><td>1</td><td>雜湊表查詢</td></tr><tr><td><b>O(log n)</b></td><td>10</td><td>20</td><td>二分搜尋</td></tr><tr><td><b>O(n)</b></td><td>1,000</td><td>100 萬</td><td>逐一尋找</td></tr><tr><td><b>O(n log n)</b></td><td>1 萬</td><td>2,000 萬</td><td>排序</td></tr><tr><td><b>O(n²)</b></td><td>100 萬</td><td>1 兆</td><td>兩兩比較</td></tr></tbody></table><p class="muted">來源：<a href="https://www.bigocheatsheet.com/" target="_blank" rel="noopener">Big-O Cheat Sheet ↗</a>，查核於 2026-12-26。</p></div>
+  <div class="sec"><h3>相關名詞</h3><ul class="tlist"><li><a href="term-hashmap.html"><b>雜湊表</b><span class="tss">用鍵直接找到值，平均只需要固定時間。</span></a></li><li><a href="term-sortalg.html"><b>排序與穩定性</b><span class="tss">依順序排列資料，穩定排序會保留相同項目的原順序。</span></a></li><li><a href="term-arraylist.html"><b>陣列與鏈結串列</b><span class="tss">連續存放，或每個元素指向下一個。</span></a></li></ul></div>
+  <div class="sec"><h3>繼續學</h3><p>對應知識節點：<a href="n-dsa-0.html">資料結構與演算法・複雜度分析與數學基礎</a>、<a href="n-dsa-1.html">資料結構與演算法・線性資料結構</a>、<a href="n-dsa-2.html">資料結構與演算法・排序、搜尋、遞迴與樹</a></p><p>測驗：<a href="../index.html#tmq-algo">資料結構與演算法</a></p><p>延伸閱讀：<a href="https://www.bigocheatsheet.com/" target="_blank" rel="noopener">Big-O Cheat Sheet ↗</a></p></div>
+  <div class="pager"><a class="btn" href="term-pubsub.html">← 發布與訂閱</a><a class="btn" href="term-arraylist.html">陣列與鏈結串列 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#term-bigo">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

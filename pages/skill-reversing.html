@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>除錯與逆向工程｜技能路線・底層與 GPU｜軟體工程師學習地圖</title>
+<meta name="description" content="沒有原始碼或只有當機紀錄時，找出程式做了什麼。只分析自己擁有或取得授權的程式。除錯與逆向工程的說明、重點與相關主題，收錄在軟體工程師學習地圖的技能路線。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skill-reversing.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="除錯與逆向工程｜技能路線・底層與 GPU｜軟體工程師學習地圖">
+<meta property="og:description" content="沒有原始碼或只有當機紀錄時，找出程式做了什麼。只分析自己擁有或取得授權的程式。除錯與逆向工程的說明、重點與相關主題，收錄在軟體工程師學習地圖的技能路線。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skill-reversing.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"技能路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skills.html"},{"@type":"ListItem","position":4,"name":"除錯與逆向工程"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#skill-reversing">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="skills.html">技能路線</a></li><li><span aria-current="page">除錯與逆向工程</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><img class="lg big " src="../images/logo/d-ghidra.webp" alt="reversing 標誌" width="40" height="40" loading="lazy" decoding="async"></span><h1 class="ph1">除錯與逆向工程</h1><p class="lead">沒有原始碼或只有當機紀錄時，找出程式做了什麼。只分析自己擁有或取得授權的程式。</p>
+  
+  <p><b>先具備：</b><a href="n-cpu-1.html">CPU 底層開發・組合語言與呼叫慣例</a>、<a href="n-sec-0.html">資訊安全・資安意識與倫理</a></p>
+  <section class="sec" style="border-top-color:var(--red)"><h3 style="font-size:22px"><span style="color:var(--red)">1</span>　GDB 除錯</h3>
+    <ul><li>中斷點與監看點</li><li>堆疊回溯</li><li>core dump</li><li>反向執行</li></ul><p><b>練習：</b>只用一份 core dump 找出當機原因。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">2</span>　二進位檔案</h3>
+    <ul><li>ELF 與 PE</li><li>區段與符號</li><li>動態連結</li><li>strip</li></ul><p><b>練習：</b>用 readelf 與 objdump 畫出程式載入後的配置。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">3</span>　靜態分析</h3>
+    <ul><li>Ghidra</li><li>反編譯</li><li>交叉參考</li><li>還原資料結構</li></ul><p><b>練習：</b>還原自己編譯並移除符號的程式，再和原始碼比對。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">4</span>　動態分析</h3>
+    <ul><li>strace 與 ltrace</li><li>Frida</li><li>隔離的虛擬機</li><li>網路紀錄</li></ul><p><b>練習：</b>記錄一個程式的檔案與網路行為。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">5</span>　找出弱點</h3>
+    <ul><li>緩衝區溢位</li><li>釋放後使用</li><li>模糊測試</li><li>Sanitizer</li></ul><p><b>練習：</b>對自己的解析器做模糊測試並修好找到的錯誤。</p>
+    </section>
+  <div class="note"><b>學會的標準：</b>能把一段沒有符號的函式還原成可讀的 C，並用動態執行驗證自己的推論。</div>
+  <div class="sec"><h3>延伸</h3><p>主要參考：<a href="https://github.com/NationalSecurityAgency/ghidra" target="_blank" rel="noopener">github.com ↗</a></p><p>相關圖鑑：、<a href="lang-c.html">C</a>、</p><p>同類技能：<a href="skill-assembly.html">組合語言</a>、<a href="skill-verilog.html">Verilog 與 SystemVerilog</a>、<a href="skill-cuda.html">CUDA</a>、<a href="skill-vulkan.html">Vulkan</a>、<a href="skill-embedded-c.html">嵌入式 C 與 RTOS</a>、<a href="skill-linux-driver.html">Linux 驅動程式與 eBPF</a>、<a href="skill-python-gpu.html">用 Python 寫 GPU 程式</a>、<a href="skill-shaders.html">著色器與 WebGPU</a></p></div>
+  <div class="pager"><a class="btn" href="skill-embedded-c.html">← 嵌入式 C 與 RTOS</a><a class="btn" href="skill-linux-driver.html">Linux 驅動程式與 eBPF →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#skill-reversing">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

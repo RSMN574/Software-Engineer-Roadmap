@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重點技術深入解析｜技術棧總覽｜軟體工程師學習地圖</title>
+<meta name="description" content="重點技術深入解析的說明、重點與相關主題，收錄在軟體工程師學習地圖的技術棧總覽。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/stack-deep-dive.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="重點技術深入解析｜技術棧總覽｜軟體工程師學習地圖">
+<meta property="og:description" content="重點技術深入解析的說明、重點與相關主題，收錄在軟體工程師學習地圖的技術棧總覽。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/stack-deep-dive.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"技術棧總覽","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/stack.html"},{"@type":"ListItem","position":4,"name":"重點技術深入解析"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#stack-deep-dive">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="stack.html">技術棧總覽</a></li><li><span aria-current="page">重點技術深入解析</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><h1 class="ph1">重點技術深入解析</h1><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><path d="M60 8l30 14v32l-30 16l-30 -16v-32z" class="bx"></path><path d="M30 22l30 15l30 -15M60 37v33" class="no"></path><path d="M74 46l6 6l12 -14" class="red"></path></svg></span><p class="muted">2026 全端開發技術棧總覽</p>
+  <p class="lead">共 61 章，一次讀一章。版本與價格變動快速，選型前請以官方網站為準。</p>
+  
+  <div class="stwrap"><nav class="stnav" aria-label="技術棧章節"><ol><li><a href="../index.html#stack-toc">目錄</a></li><li class="sth">第一部分：基礎</li><li><a href="stack-ch-01.html">一、基礎語言與 Web 標準</a></li><li><a href="stack-ch-02.html">二、CSS 方案與樣式工具</a></li><li><a href="stack-ch-03.html">三、JavaScript 執行環境</a></li><li class="sth">第二部分：前端</li><li><a href="stack-ch-04.html">四、Web 前端框架</a></li><li><a href="stack-ch-05.html">五、全端元框架與渲染模式</a></li><li><a href="stack-ch-06.html">六、UI 元件庫</a></li><li><a href="stack-ch-07.html">七、前端狀態管理與資料請求</a></li><li><a href="stack-ch-08.html">八、表單與資料驗證</a></li><li><a href="stack-ch-09.html">九、動畫、圖表與 3D</a></li><li class="sth">第三部分：App 與桌面</li><li><a href="stack-ch-10.html">十、App 開發框架</a></li><li><a href="stack-ch-11.html">十一、桌面應用框架</a></li><li class="sth">第四部分：後端與資料</li><li><a href="stack-ch-12.html">十二、後端框架</a></li><li><a href="stack-ch-13.html">十三、API 風格與 API 工具</a></li><li><a href="stack-ch-14.html">十四、SQL 資料庫</a></li><li><a href="stack-ch-15.html">十五、NoSQL / 快取 / 搜尋 / 向量資料庫</a></li><li><a href="stack-ch-16.html">十六、ORM / 資料庫存取層</a></li><li><a href="stack-ch-17.html">十七、CMS 內容管理系統</a></li><li><a href="stack-ch-18.html">十八、BaaS 後端即服務</a></li><li><a href="stack-ch-19.html">十九、認證與授權</a></li><li><a href="stack-ch-20.html">二十、訊息佇列 / 事件流 / 背景任務</a></li><li class="sth">第五部分：部署與維運</li><li><a href="stack-ch-21.html">二十一、部署 / 託管 / 雲端平台</a></li><li><a href="stack-ch-22.html">二十二、容器、編排與基礎設施即程式碼</a></li><li><a href="stack-ch-23.html">二十三、CI/CD</a></li><li><a href="stack-ch-24.html">二十四、版本控制與程式碼託管</a></li><li><a href="stack-ch-25.html">二十五、建置工具 / 套件管理 / Monorepo</a></li><li><a href="stack-ch-26.html">二十六、程式碼品質工具</a></li><li><a href="stack-ch-27.html">二十七、測試工具</a></li><li><a href="stack-ch-28.html">二十八、可觀測性 / 監控 / 分析</a></li><li><a href="stack-ch-29.html">二十九、安全 / DevSecOps</a></li><li class="sth">第六部分：周邊與 AI</li><li><a href="stack-ch-30.html">三十、第三方服務整合</a></li><li><a href="stack-ch-31.html">三十一、AI 編程工具</a></li><li><a href="stack-ch-32.html">三十二、AI / LLM 應用開發</a></li><li><a href="stack-ch-33.html">三十三、低代碼 / 內部工具 / 自動化</a></li><li><a href="stack-ch-34.html">三十四、設計 / 協作 / 文件</a></li><li><a href="stack-ch-35.html">三十五、開發環境與編輯器</a></li><li><a href="stack-ch-36.html">三十六、SEO / 效能 / 無障礙 / 國際化</a></li><li><a href="stack-ch-37.html">三十七、架構模式與選型方法</a></li><li class="sth">第七部分：重點解析與實戰</li><li><a href="stack-deep-dive.html" aria-current="page">重點技術深入解析</a></li><li><a href="stack-stacks.html">推薦技術棧組合</a></li><li><a href="stack-learning-path.html">學習路線建議</a></li><li class="sth">第八部分：延伸主題</li><li><a href="stack-ch-38.html">三十八、Web3 / 區塊鏈開發</a></li><li><a href="stack-ch-39.html">三十九、遊戲開發</a></li><li><a href="stack-ch-40.html">四十、IoT / 嵌入式</a></li><li><a href="stack-ch-41.html">四十一、資料工程</a></li><li><a href="stack-ch-42.html">四十二、Email 範本與文件產生</a></li><li><a href="stack-ch-43.html">四十三、瀏覽器擴充功能</a></li><li><a href="stack-ch-44.html">四十四、Bot 開發</a></li><li><a href="stack-ch-45.html">四十五、爬蟲與瀏覽器自動化</a></li><li><a href="stack-ch-46.html">四十六、開源授權</a></li><li class="sth">第九部分：實戰與職涯</li><li><a href="stack-diagrams.html">架構圖與流程圖（Mermaid）</a></li><li><a href="stack-decision-tree.html">技術選型決策樹</a></li><li><a href="stack-compare.html">同類工具比較</a></li><li><a href="stack-pricing.html">免費方案與費用估算</a></li><li><a href="stack-pitfalls.html">常見錯誤與踩雷</a></li><li><a href="stack-tutorial.html">實作範例：從 0 到部署的部落格</a></li><li><a href="stack-resources.html">學習資源清單</a></li><li><a href="stack-career.html">面試與作品集</a></li><li><a href="stack-taiwan.html">台灣在地資源</a></li><li><a href="stack-glossary.html">附錄：名詞速查</a></li><li><a href="../index.html#stack-keywords">附錄：關鍵字索引</a></li></ol></nav>
+  <article id="stack-doc" class="stdoc"><p class="stmeta"><a href="../index.html#mind-deep-dive">在心智圖中查看這一章</a></p><h2 id="st-deep-dive">重點技術深入解析</h2><h3 id="st-deep-nextjs">⭐ Next.js</h3><div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>項目</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>定位</strong></td>
+<td>由 Vercel 開發的 React 全端元框架，React 官方推薦的建站方式之一</td>
+</tr>
+<tr>
+<td><strong>語言</strong></td>
+<td>TypeScript / JavaScript</td>
+</tr>
+<tr>
+<td><strong>路由</strong></td>
+<td><strong>App Router</strong>（<code>app/</code> 目錄，新專案預設）；Pages Router（<code>pages/</code>，舊專案）</td>
+</tr>
+<tr>
+<td><strong>核心特色</strong></td>
+<td>React Server Components（RSC）、Server Actions（表單直接呼叫伺服器函式）、Route Handlers（<code>route.ts</code> 寫 API）、巢狀 Layout、Loading／Error UI、Streaming、ISR、<code>next/image</code> 圖片最佳化、<code>next/font</code> 字型最佳化、Metadata API（SEO）、Middleware／Proxy、快取元件（<code>"use cache"</code>）、Partial Prerendering</td>
+</tr>
+<tr>
+<td><strong>打包器</strong></td>
+<td>新版以 Turbopack 為預設（Rust 撰寫）</td>
+</tr>
+<tr>
+<td><strong>渲染</strong></td>
+<td>SSR、SSG、ISR、CSR、RSC 可在同一專案混用</td>
+</tr>
+<tr>
+<td><strong>部署</strong></td>
+<td>Vercel（零設定最佳）、<code>next start</code> 自架 Node 伺服器、Docker（<code>output: "standalone"</code>）、靜態匯出（<code>output: "export"</code>）、OpenNext（部署至 AWS／Cloudflare）</td>
+</tr>
+<tr>
+<td><strong>適合</strong></td>
+<td>SaaS、電商、部落格、企業官網、儀表板、AI 應用</td>
+</tr>
+<tr>
+<td><strong>優點</strong></td>
+<td>生態最大、SEO 友好、全端一體、文件完整、就業市場需求高</td>
+</tr>
+<tr>
+<td><strong>注意</strong></td>
+<td>快取機制與 RSC 心智模型學習曲線陡；版本迭代快、大版本有破壞性變更；部分進階功能在 Vercel 以外需額外設定</td>
+</tr>
+<tr>
+<td><strong>常見搭配</strong></td>
+<td>Tailwind CSS、shadcn/ui、Prisma 或 Drizzle、PostgreSQL、Auth.js／Better Auth／Clerk、Zod、TanStack Query、Vercel</td>
+</tr>
+</tbody>
+</table></div><p><strong>快速開始：</strong></p><pre class="code"><code class="language-bash">npx create-next-app@latest my-app
+cd my-app
+npm run dev
+# 開啟 http://localhost:3000
+</code></pre><p><strong>App Router 目錄結構範例：</strong></p><pre class="code"><code class="language-text">app/
+├── layout.tsx          # 根佈局
+├── page.tsx            # 首頁 /
+├── blog/
+│   ├── page.tsx        # /blog
+│   └── [slug]/
+│       └── page.tsx    # /blog/:slug（動態路由）
+├── api/
+│   └── posts/
+│       └── route.ts    # API：/api/posts
+└── (admin)/            # 路由群組（不影響網址）
+    └── dashboard/
+        └── page.tsx    # /dashboard
+</code></pre><h3 id="st-deep-vercel">⭐ Vercel</h3><div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>項目</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>定位</strong></td>
+<td>前端雲端平台，Next.js 開發商；主打「推送 Git 即部署」</td>
+</tr>
+<tr>
+<td><strong>支援框架</strong></td>
+<td>Next.js、Nuxt、SvelteKit、Astro、Remix／React Router、Vite、Angular 等，也支援 Python（FastAPI／Flask）等後端函式</td>
+</tr>
+<tr>
+<td><strong>核心功能</strong></td>
+<td>Git 整合自動部署、<strong>每個 PR 產生預覽網址（Preview Deployments）</strong>、全球 CDN（Edge Network）、Serverless／Fluid Compute 函式、Edge Middleware、圖片最佳化、自訂網域與自動 HTTPS、環境變數管理、Cron Jobs、Instant Rollback</td>
+</tr>
+<tr>
+<td><strong>儲存與整合</strong></td>
+<td>Vercel Blob（檔案）、Edge Config；資料庫透過 <strong>Marketplace</strong> 整合（Neon Postgres、Upstash Redis、Supabase 等）</td>
+</tr>
+<tr>
+<td><strong>觀測</strong></td>
+<td>Web Analytics、Speed Insights、Logs、Observability</td>
+</tr>
+<tr>
+<td><strong>安全</strong></td>
+<td>Vercel Firewall、WAF、DDoS 防護、Bot 防護</td>
+</tr>
+<tr>
+<td><strong>AI 相關</strong></td>
+<td>AI SDK、AI Gateway、v0（AI 產生 UI／應用）</td>
+</tr>
+<tr>
+<td><strong>方案</strong></td>
+<td>Hobby（免費，限個人非商業用途）、Pro（團隊／商業）、Enterprise</td>
+</tr>
+<tr>
+<td><strong>適合</strong></td>
+<td>Next.js 專案、前端團隊、需要快速迭代與預覽的專案</td>
+</tr>
+<tr>
+<td><strong>優點</strong></td>
+<td>開發體驗極佳、零設定、預覽部署利於協作審查</td>
+</tr>
+<tr>
+<td><strong>注意</strong></td>
+<td>流量大時費用可能快速上升（頻寬、函式執行時間）；函式有執行時間上限，不適合長時間運算或持久連線；部分功能有平台綁定；建議設定用量警示（Spend Management）</td>
+</tr>
+<tr>
+<td><strong>替代方案</strong></td>
+<td>Netlify、Cloudflare Pages／Workers、Render、Railway、Zeabur、Coolify（自架）</td>
+</tr>
+</tbody>
+</table></div><p><strong>快速開始：</strong></p><pre class="code"><code class="language-bash">npm i -g vercel
+vercel login
+vercel          # 部署預覽環境
+vercel --prod   # 部署正式環境
+# 或直接在 vercel.com 匯入 GitHub 倉庫，之後每次 push 自動部署
+</code></pre><h3 id="st-deep-postgresql">⭐ PostgreSQL</h3><div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>項目</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>定位</strong></td>
+<td>功能最完整的開源物件關係型資料庫，新專案最受信任的預設選擇；連續多年名列開發者調查中最常用／最受喜愛的資料庫</td>
+</tr>
+<tr>
+<td><strong>授權</strong></td>
+<td>PostgreSQL License（類 MIT，非常寬鬆）</td>
+</tr>
+<tr>
+<td><strong>核心特色</strong></td>
+<td>完整 ACID、MVCC 並行控制、<strong>JSONB</strong>（可索引的 JSON，兼顧 NoSQL 彈性）、全文搜尋、CTE／遞迴查詢、視窗函式、分割表（Partitioning）、物化視圖、<strong>Row Level Security（列級權限）</strong>、邏輯複寫、豐富資料型別（陣列、範圍、UUID、網路位址、幾何）</td>
+</tr>
+<tr>
+<td><strong>索引類型</strong></td>
+<td>B-tree、Hash、GIN（JSONB／全文）、GiST（地理）、BRIN（大型時序）、部分索引、表達式索引</td>
+</tr>
+<tr>
+<td><strong>擴充套件</strong></td>
+<td><strong>pgvector</strong>（向量搜尋／AI）、<strong>PostGIS</strong>（地理資訊）、TimescaleDB（時序）、pg_cron（排程）、pg_trgm（模糊搜尋）、pg_stat_statements（效能分析）、Citus（分散式）</td>
+</tr>
+<tr>
+<td><strong>近期版本重點</strong></td>
+<td>PostgreSQL 18（2025 年 9 月）引入非同步 I/O、<code>uuidv7()</code>、虛擬生成欄位等</td>
+</tr>
+<tr>
+<td><strong>託管選項</strong></td>
+<td>Neon、Supabase、Prisma Postgres、AWS RDS／Aurora、Google Cloud SQL／AlloyDB、Azure、Render、Railway</td>
+</tr>
+<tr>
+<td><strong>適合</strong></td>
+<td>幾乎所有 Web 應用、SaaS、地理資訊系統、AI（RAG）應用、金融交易</td>
+</tr>
+<tr>
+<td><strong>優點</strong></td>
+<td>功能強大、標準相容度高、擴充性極佳、免費開源、社群活躍</td>
+</tr>
+<tr>
+<td><strong>注意</strong></td>
+<td>大量連線需搭配連線池（PgBouncer、Supavisor，Serverless 環境尤其重要）；需定期 VACUUM（通常 autovacuum 自動處理）；設定調校有學習門檻</td>
+</tr>
+<tr>
+<td><strong>常用工具</strong></td>
+<td>psql（CLI）、pgAdmin、DBeaver、TablePlus、DataGrip</td>
+</tr>
+</tbody>
+</table></div><p><strong>快速開始（Docker）：</strong></p><pre class="code"><code class="language-bash">docker run --name my-postgres \
+  -e POSTGRES_PASSWORD=mysecret \
+  -p 5432:5432 \
+  -d postgres:latest
+
+# 連線字串
+# postgresql://postgres:mysecret@localhost:5432/postgres
+</code></pre><p><strong>常用 SQL 範例：</strong></p><pre class="code"><code class="language-sql">-- 建立資料表
+CREATE TABLE posts (
+  id         BIGSERIAL PRIMARY KEY,
+  title      TEXT NOT NULL,
+  content    TEXT,
+  meta       JSONB DEFAULT '{}',
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+
+-- JSONB 查詢
+SELECT * FROM posts WHERE meta-&gt;&gt;'category' = 'tech';
+
+-- 為 JSONB 建立 GIN 索引
+CREATE INDEX idx_posts_meta ON posts USING GIN (meta);
+
+-- 啟用 pgvector
+CREATE EXTENSION IF NOT EXISTS vector;
+</code></pre><h3 id="st-deep-prisma">⭐ Prisma</h3><div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>項目</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>定位</strong></td>
+<td>Node.js／TypeScript 的新一代 ORM，主打型別安全與開發體驗</td>
+</tr>
+<tr>
+<td><strong>組成</strong></td>
+<td><strong>Prisma Schema</strong>（<code>schema.prisma</code> 定義資料模型）、<strong>Prisma Client</strong>（自動產生的型別安全查詢用戶端）、<strong>Prisma Migrate</strong>（遷移）、<strong>Prisma Studio</strong>（資料瀏覽 GUI）</td>
+</tr>
+<tr>
+<td><strong>支援資料庫</strong></td>
+<td>PostgreSQL、MySQL、MariaDB、SQLite、SQL Server、CockroachDB、MongoDB</td>
+</tr>
+<tr>
+<td><strong>架構演進</strong></td>
+<td>新版已移除 Rust 查詢引擎，改以 TypeScript 實作，套件更小、Serverless／Edge 相容性更好</td>
+</tr>
+<tr>
+<td><strong>相關服務</strong></td>
+<td>Prisma Postgres（官方託管資料庫）、Prisma Accelerate（連線池與全域快取）</td>
+</tr>
+<tr>
+<td><strong>適合</strong></td>
+<td>TS 全端專案（Next.js、NestJS、Express、Hono）</td>
+</tr>
+<tr>
+<td><strong>優點</strong></td>
+<td>極佳的自動完成與型別推導、Schema 易讀、遷移流程完整、文件優秀</td>
+</tr>
+<tr>
+<td><strong>注意</strong></td>
+<td>複雜查詢仍需使用 <code>$queryRaw</code> 原生 SQL；與 Drizzle 相比抽象層較厚；修改 schema 後需執行 <code>prisma generate</code></td>
+</tr>
+<tr>
+<td><strong>替代方案</strong></td>
+<td>Drizzle ORM（更貼近 SQL、更輕量）、Kysely、TypeORM、MikroORM</td>
+</tr>
+</tbody>
+</table></div><p><strong>快速開始：</strong></p><pre class="code"><code class="language-bash">npm install prisma --save-dev
+npm install @prisma/client
+npx prisma init --datasource-provider postgresql
+</code></pre><p><strong><code>schema.prisma</code> 範例：</strong></p><pre class="code"><code class="language-prisma">model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String?
+  posts     Post[]
+  createdAt DateTime @default(now())
+}
+
+model Post {
+  id        Int     @id @default(autoincrement())
+  title     String
+  content   String?
+  published Boolean @default(false)
+  author    User    @relation(fields: [authorId], references: [id])
+  authorId  Int
+}
+</code></pre><p><strong>常用指令與查詢：</strong></p><pre class="code"><code class="language-bash">npx prisma migrate dev --name init   # 建立並套用遷移
+npx prisma generate                  # 產生 Prisma Client
+npx prisma studio                    # 開啟資料 GUI
+</code></pre><pre class="code"><code class="language-ts">const posts = await prisma.post.findMany({
+  where: { published: true },
+  include: { author: true },
+  orderBy: { id: "desc" },
+  take: 10,
+});
+</code></pre><h3 id="st-deep-strapi">⭐ Strapi</h3><div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>項目</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>定位</strong></td>
+<td>最知名的開源 Headless CMS，以 Node.js／TypeScript 撰寫</td>
+</tr>
+<tr>
+<td><strong>授權</strong></td>
+<td>社群版開源（MIT）；企業功能（SSO、稽核日誌等）需付費；另有官方託管 Strapi Cloud</td>
+</tr>
+<tr>
+<td><strong>支援資料庫</strong></td>
+<td>PostgreSQL（正式環境推薦）、MySQL、MariaDB、SQLite（開發用）</td>
+</tr>
+<tr>
+<td><strong>核心特色</strong></td>
+<td>視覺化 <strong>Content-Type Builder</strong>（點選即可建立內容模型）、自動產生 <strong>REST 與 GraphQL API</strong>、角色與權限管理（RBAC）、媒體庫（可接 S3／Cloudinary）、國際化（i18n）、草稿與發布流程、Webhooks、外掛市集、可客製化 Admin Panel</td>
+</tr>
+<tr>
+<td><strong>Strapi 5 重點</strong></td>
+<td>Document Service API、完整 TypeScript 支援、內建草稿／發布與內容歷史</td>
+</tr>
+<tr>
+<td><strong>適合</strong></td>
+<td>搭配 Next.js／Nuxt／Astro 的內容型網站、行銷網站、多語系官網、行動 App 後台、多通路內容發布</td>
+</tr>
+<tr>
+<td><strong>優點</strong></td>
+<td>上手快、非工程師也能管理內容、開源可自架、可完全掌控資料</td>
+</tr>
+<tr>
+<td><strong>注意</strong></td>
+<td>自架需自行處理部署、備份與升級；大版本遷移（如 v4→v5）成本不低；複雜商業邏輯仍需寫客製程式碼</td>
+</tr>
+<tr>
+<td><strong>替代方案</strong></td>
+<td>Payload（TS 程式碼即設定、可嵌入 Next.js）、Directus、Sanity、Contentful、WordPress Headless</td>
+</tr>
+</tbody>
+</table></div><p><strong>快速開始：</strong></p><pre class="code"><code class="language-bash">npx create-strapi@latest my-cms
+cd my-cms
+npm run develop
+# 開啟 http://localhost:1337/admin 建立管理員帳號
+</code></pre><p><strong>在 Next.js 中取得 Strapi 資料：</strong></p><pre class="code"><code class="language-ts">const res = await fetch(
+  `${process.env.STRAPI_URL}/api/articles?populate=*`,
+  { next: { revalidate: 60 } } // ISR：每 60 秒重新驗證
+);
+const { data } = await res.json();
+</code></pre><h3 id="st-deep-django">⭐ Django（Python）</h3><div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>項目</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>定位</strong></td>
+<td>Python 最成熟的全端 Web 框架，「電池全包（batteries-included）」理念</td>
+</tr>
+<tr>
+<td><strong>架構</strong></td>
+<td>MTV（Model–Template–View），本質同 MVC</td>
+</tr>
+<tr>
+<td><strong>內建功能</strong></td>
+<td><strong>ORM</strong>、<strong>自動產生的 Admin 後台</strong>（最大賣點之一）、使用者認證與權限、表單與驗證、資料庫遷移、模板引擎、快取框架、國際化、Session、安全防護（CSRF、XSS、SQL Injection、Clickjacking）</td>
+</tr>
+<tr>
+<td><strong>非同步</strong></td>
+<td>支援 async views、ASGI 部署</td>
+</tr>
+<tr>
+<td><strong>API 開發</strong></td>
+<td><strong>Django REST Framework（DRF）</strong>（最普及）、Django Ninja（FastAPI 風格、型別化）</td>
+</tr>
+<tr>
+<td><strong>常見生態</strong></td>
+<td>Celery（背景任務）、django-allauth（社群登入）、Channels（WebSocket）、Wagtail（CMS）、django-debug-toolbar、HTMX（django-htmx）、Unfold（Admin 美化）</td>
+</tr>
+<tr>
+<td><strong>支援資料庫</strong></td>
+<td>PostgreSQL（推薦，支援最完整）、MySQL、MariaDB、SQLite、Oracle</td>
+</tr>
+<tr>
+<td><strong>部署</strong></td>
+<td>Gunicorn／Uvicorn + Nginx、Docker、Render、Railway、Fly.io、PythonAnywhere、AWS</td>
+</tr>
+<tr>
+<td><strong>適合</strong></td>
+<td>內容平台、後台管理系統、電商、資料密集應用、需結合 Python AI／資料科學的網站</td>
+</tr>
+<tr>
+<td><strong>優點</strong></td>
+<td>開發速度快、安全預設完善、Admin 省下大量後台開發、文件被公認為業界最佳之一、LTS 版本長期支援</td>
+</tr>
+<tr>
+<td><strong>注意</strong></td>
+<td>架構較「有主見」、彈性不如 Flask／FastAPI；純 API 專案可能偏重；非同步支援仍持續完善中</td>
+</tr>
+<tr>
+<td><strong>知名使用者</strong></td>
+<td>Instagram、Pinterest、Mozilla、Disqus</td>
+</tr>
+</tbody>
+</table></div><p><strong>快速開始：</strong></p><pre class="code"><code class="language-bash">python -m venv .venv
+source .venv/bin/activate        # Windows：.venv\Scripts\activate
+pip install django
+django-admin startproject mysite
+cd mysite
+python manage.py startapp blog
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+# 開啟 http://127.0.0.1:8000/admin
+</code></pre><p><strong>Model 範例：</strong></p><pre class="code"><code class="language-python"># blog/models.py
+from django.db import models
+
+class Post(models.Model):
+    title = models.CharField(max_length=200)
+    content = models.TextField()
+    published = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title
+</code></pre><pre class="code"><code class="language-python"># blog/admin.py —— 一行註冊即獲得完整 CRUD 後台
+from django.contrib import admin
+from .models import Post
+
+admin.site.register(Post)
+</code></pre><h3 id="st-deep-laravel">⭐ Laravel（PHP）</h3><div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>項目</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>定位</strong></td>
+<td>PHP 最受歡迎的全端框架，以優雅語法與完整生態著稱</td>
+</tr>
+<tr>
+<td><strong>架構</strong></td>
+<td>MVC</td>
+</tr>
+<tr>
+<td><strong>核心功能</strong></td>
+<td><strong>Eloquent ORM</strong>（Active Record）、<strong>Blade</strong> 模板、<strong>Artisan</strong> CLI、路由、中介層、資料庫遷移與 Seeder、驗證、佇列（Queue）、排程（Scheduler）、事件與廣播、通知、檔案儲存（可接 S3）、快取、Service Container（依賴注入）</td>
+</tr>
+<tr>
+<td><strong>前端整合</strong></td>
+<td><strong>Livewire</strong>（以 PHP 寫互動元件）、<strong>Inertia.js</strong>（搭配 React／Vue 做 SPA，無需另寫 API）、官方 Starter Kits（React／Vue／Livewire）、Vite 整合</td>
+</tr>
+<tr>
+<td><strong>官方生態</strong></td>
+<td>Sanctum（API／SPA 認證）、Breeze／Fortify（認證樣板）、Socialite（社群登入）、Cashier（Stripe 訂閱）、Horizon（佇列監控）、Reverb（WebSocket）、Pulse（效能監控）、Telescope（除錯）、Octane（高效能常駐）、Scout（全文搜尋）、Pint（程式碼格式化）、Sail（Docker 開發環境）、<strong>Herd</strong>（本地開發環境）</td>
+</tr>
+<tr>
+<td><strong>部署</strong></td>
+<td><strong>Laravel Cloud</strong>（官方全託管）、Forge（伺服器管理）、Vapor（AWS Serverless）、Docker、傳統 VPS、共享主機</td>
+</tr>
+<tr>
+<td><strong>管理後台</strong></td>
+<td><strong>Filament</strong>（社群最熱門）、Nova（官方付費）</td>
+</tr>
+<tr>
+<td><strong>支援資料庫</strong></td>
+<td>MySQL、MariaDB、PostgreSQL、SQLite、SQL Server</td>
+</tr>
+<tr>
+<td><strong>測試</strong></td>
+<td>PHPUnit、<strong>Pest</strong>（更簡潔語法）</td>
+</tr>
+<tr>
+<td><strong>適合</strong></td>
+<td>全端網站、SaaS、電商、CRM／ERP、API 後端、接案專案</td>
+</tr>
+<tr>
+<td><strong>優點</strong></td>
+<td>開發速度極快、文件與學習資源豐富（Laracasts）、一站式生態、部署選擇多（含便宜的 PHP 主機）</td>
+</tr>
+<tr>
+<td><strong>注意</strong></td>
+<td>「魔法」較多（Facade、Eloquent 慣例），初學者需理解背後機制；高併發需搭配 Octane 或佇列</td>
+</tr>
+<tr>
+<td><strong>台灣常見搭配</strong></td>
+<td>綠界／藍新金流 SDK、MySQL、Redis、Filament 後台</td>
+</tr>
+</tbody>
+</table></div><p><strong>快速開始：</strong></p><pre class="code"><code class="language-bash"># 需先安裝 PHP 與 Composer（或使用 Laravel Herd）
+composer global require laravel/installer
+laravel new my-app
+cd my-app
+php artisan serve
+# 開啟 http://127.0.0.1:8000
+</code></pre><p><strong>常用 Artisan 指令：</strong></p><pre class="code"><code class="language-bash">php artisan make:model Post -mcr   # 建立 Model + Migration + Controller（Resource）
+php artisan migrate                 # 執行遷移
+php artisan db:seed                 # 填入測試資料
+php artisan route:list              # 列出所有路由
+php artisan queue:work              # 啟動佇列 worker
+php artisan tinker                  # 互動式 REPL
+</code></pre><p><strong>Eloquent 範例：</strong></p><pre class="code"><code class="language-php">// app/Models/Post.php
+class Post extends Model
+{
+    protected $fillable = ['title', 'content', 'published'];
+
+    public function author()
+    {
+        return $this-&gt;belongsTo(User::class);
+    }
+}
+
+// 查詢
+$posts = Post::with('author')
+    -&gt;where('published', true)
+    -&gt;latest()
+    -&gt;paginate(10);
+</code></pre><h3 id="st-deep-summary">七項重點技術對照表</h3><div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>技術</th>
+<th>類別</th>
+<th>語言</th>
+<th>開源</th>
+<th>學習難度</th>
+<th>最佳搭配</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Next.js</td>
+<td>全端框架</td>
+<td>TS / JS</td>
+<td>✅ MIT</td>
+<td>⭐⭐⭐⭐</td>
+<td>Vercel、Prisma、PostgreSQL</td>
+</tr>
+<tr>
+<td>Vercel</td>
+<td>部署平台</td>
+<td>—</td>
+<td>❌ 商用（有免費方案）</td>
+<td>⭐</td>
+<td>Next.js、Neon</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>關係型資料庫</td>
+<td>SQL</td>
+<td>✅</td>
+<td>⭐⭐⭐</td>
+<td>任何後端框架</td>
+</tr>
+<tr>
+<td>Prisma</td>
+<td>ORM</td>
+<td>TS</td>
+<td>✅ Apache 2.0</td>
+<td>⭐⭐</td>
+<td>Next.js、PostgreSQL</td>
+</tr>
+<tr>
+<td>Strapi</td>
+<td>Headless CMS</td>
+<td>TS / JS</td>
+<td>✅ MIT（社群版）</td>
+<td>⭐⭐</td>
+<td>Next.js、PostgreSQL</td>
+</tr>
+<tr>
+<td>Django</td>
+<td>後端框架</td>
+<td>Python</td>
+<td>✅ BSD</td>
+<td>⭐⭐⭐</td>
+<td>PostgreSQL、Celery</td>
+</tr>
+<tr>
+<td>Laravel</td>
+<td>後端框架</td>
+<td>PHP</td>
+<td>✅ MIT</td>
+<td>⭐⭐⭐</td>
+<td>MySQL／PostgreSQL、Redis</td>
+</tr>
+</tbody>
+</table></div>
+  <div class="pager"><a class="btn" href="stack-ch-37.html">← 三十七、架構模式與選型方法</a><a class="btn" href="stack-stacks.html">推薦技術棧組合 →</a></div></article></div></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#stack-deep-dive">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

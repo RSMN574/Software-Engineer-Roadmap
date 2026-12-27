@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android MVI｜架構與檔案樹・Android｜軟體工程師學習地圖</title>
+<meta name="description" content="畫面只有一個不可變的 State，所有操作都是 Intent，由 reducer 算出下一個 State。每一步都能記錄與重現。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bp-android-mvi.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Android MVI｜架構與檔案樹・Android｜軟體工程師學習地圖">
+<meta property="og:description" content="畫面只有一個不可變的 State，所有操作都是 Intent，由 reducer 算出下一個 State。每一步都能記錄與重現。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bp-android-mvi.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"架構與檔案樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bps.html"},{"@type":"ListItem","position":4,"name":"Android MVI"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#bp-android-mvi">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="bps.html">架構與檔案樹</a></li><li><span aria-current="page">Android MVI</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry">
+  <div class="ehead"><div><h1 class="ph1">Android MVI</h1><p class="muted">Model–View–Intent · 難度 <span class="dots" role="img" aria-label="難度 3／3"><i class="on"></i><i class="on"></i><i class="on"></i></span></p></div><span class="pgart fx"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="46" y="6" width="28" height="16" rx="0" class="hot"></rect><rect x="10" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="46" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="82" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="30" y="62" width="60" height="12" rx="0" class="dim"></rect><path d="M60 22v12M60 28h-36v6M60 28h36v6M24 50v18h6M96 50v18h-6M60 50v12" class="ln"></path></svg></span></div>
+  <p class="lead">畫面只有一個不可變的 State，所有操作都是 Intent，由 reducer 算出下一個 State。每一步都能記錄與重現。</p>
+  <div class="two"><div class="card"><h3>適用</h3><p>結帳、編輯器等狀態多又互相影響的畫面。</p></div><div class="card"><h3>避免</h3><p>只有列表與詳情的簡單畫面。</p></div></div>
+  <div class="sec"><h3>資料流</h3><ol class="flow"><li><span>畫面送出 Intent</span></li><li><span>ViewModel</span></li><li><span>Reducer</span></li><li><span>新的 State</span></li><li><span>畫面重組；Effect 處理一次性事件</span></li></ol></div>
+  <div class="sec"><div class="row" style="justify-content:space-between"><h3>檔案樹</h3></div><div class="ftree" id="ftree"><div class="fl" style="--i:0"><em></em></div><div class="fl" style="--i:1"><span>CheckoutContract.kt</span><em>State、Intent、Effect 三個型別</em></div><div class="fl" style="--i:1"><span>CheckoutReducer.kt</span><em>純函式：(State, Result) -&gt; State</em></div><div class="fl" style="--i:1"><span>CheckoutViewModel.kt</span><em>收 Intent、跑副作用、呼叫 reducer</em></div><div class="fl" style="--i:1"><span>CheckoutRoute.kt</span><em>連接 ViewModel 與導覽</em></div><div class="fl" style="--i:1"><span>CheckoutScreen.kt</span><em>只吃 State 與 onIntent</em></div><div class="fl" style="--i:1"><em></em></div><div class="fl" style="--i:2"><span>AddressSection.kt</span><em></em></div><div class="fl" style="--i:2"><span>PaymentSection.kt</span><em></em></div><div class="fl" style="--i:1"><span>di/CheckoutModule.kt</span><em></em></div><div class="fl" style="--i:0"><em></em></div><div class="fl" style="--i:1"><span>CheckoutReducerTest.kt</span><em>不需要模擬物件</em></div><div class="fl" style="--i:1"><span>CheckoutViewModelTest.kt</span><em></em></div><div class="fl" style="--i:0"><em></em></div><div class="fl" style="--i:1"><span>MviViewModel.kt</span><em>共用基底類別</em></div></div><p class="muted">名稱是範例，請換成自己的功能。</p></div>
+  <div class="sec"><h3>放檔案的規則</h3><ul><li>Reducer 是純函式，不呼叫網路也不讀時間。</li><li>State 用 data class 並保持不可變。</li><li>導覽與 Toast 這類一次性事件要想清楚在旋轉螢幕後的行為。</li></ul></div>
+  <div class="sec"><h3>延伸</h3><p>常搭配：<a href="../index.html#mind-sec-10-2.1.0">Jetpack Compose</a>、<a href="../index.html#mind-x-jetpack.1.0">ViewModel</a>、<a href="../index.html#mind-x-android.0">Kotlin Coroutines / Flow</a>、<a href="../index.html#mind-x-android.12">Turbine</a></p><p>相關設計模式：<a href="pat-flux.html">單向資料流</a>、<a href="pat-state.html">狀態</a>、<a href="pat-command.html">命令</a></p><p>參考：<a href="https://developer.android.com/topic/architecture/ui-layer" target="_blank" rel="noopener">Android UI 層指南 ↗</a></p></div>
+  <div class="pager"><a class="btn" href="bp-android-mvvm.html">← Android MVVM 加 Jetpack</a><a class="btn" href="bp-android-modules.html">Android 多模組專案 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#bp-android-mvi">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

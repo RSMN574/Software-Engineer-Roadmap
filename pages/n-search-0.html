@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>倒排索引與布林檢索｜搜尋與資訊檢索｜軟體工程師學習地圖</title>
+<meta name="description" content="搜尋引擎的心臟：把「文件有哪些詞」翻轉成「詞出現在哪些文件」，並快速求交集。倒排索引與布林檢索的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-search-0.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="倒排索引與布林檢索｜搜尋與資訊檢索｜軟體工程師學習地圖">
+<meta property="og:description" content="搜尋引擎的心臟：把「文件有哪些詞」翻轉成「詞出現在哪些文件」，並快速求交集。倒排索引與布林檢索的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-search-0.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"搜尋與資訊檢索","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-search.html"},{"@type":"ListItem","position":5,"name":"倒排索引與布林檢索"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-search-0">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-search.html">搜尋與資訊檢索</a></li><li><span aria-current="page">倒排索引與布林檢索</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-search.html">34 搜尋與資訊檢索</a> · L0 先備知識</span></div>
+    <span class="pgart sm"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><circle cx="52" cy="34" r="24" class="bx"></circle><polyline points="70 52 92 72" class="ln "></polyline><polyline points="40 25 62 25" class="ln "></polyline><polyline points="40 35 62 35" class="ln "></polyline><polyline points="40 45 62 45" class="ln "></polyline><polyline points="40 35 64 35" class="ln red"></polyline></svg></span><h1 class="ph1">倒排索引與布林檢索</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>搜尋引擎的心臟：把「文件有哪些詞」翻轉成「詞出現在哪些文件」，並快速求交集。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>倒排索引</b><p>從詞找到文件。</p><ul class="chips"><li>詞典</li><li>倒排串列</li><li>文件編號</li></ul><p><span class="muted">練習：</span>手繪三篇短文的倒排索引</p></li><li class=""><b>布林查詢</b><p>集合的交、聯、差。</p><ul class="chips"><li>雙指標交集</li><li>先處理短串列</li><li>NOT 的代價</li></ul><p><span class="muted">練習：</span>實作 AND、OR、NOT 解析</p></li><li class=""><b>片語與鄰近</b><p>不只要出現，還要相鄰。</p><ul class="chips"><li>位置索引</li><li>鄰近查詢</li><li>索引變大</li></ul><p><span class="muted">練習：</span>支援以引號包住的片語</p></li><li class=""><b>索引壓縮</b><p>省空間通常也更快。</p><ul class="chips"><li>差值編碼</li><li>varint</li><li>區塊壓縮</li></ul><p><span class="muted">練習：</span>量測壓縮前後的大小與速度</p></li><li class=""><b>更新與合併</b><p>文件一直在變。</p><ul class="chips"><li>不可變的段</li><li>刪除標記</li><li>背景合併</li></ul><p><span class="muted">練習：</span>支援新增與刪除文件</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能實作含位置資訊的倒排索引</li><li>能處理 AND、OR、NOT 與片語查詢</li><li>能說明索引壓縮與跳躍指標</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>文件、詞項、倒排串列</li><li>詞典結構</li><li>布林查詢與交集</li><li>位置索引與片語</li><li>差值編碼與 varint</li><li>跳躍串列</li><li>索引段與合併</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-dsa-1.html">資料結構與演算法・線性資料結構</a> </li><li><a href="n-db-1.html">資料庫工程・SQL 基礎</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>為 1 萬篇文章建立倒排索引並提供命令列查詢</span></p><p class="ckl"> <span>把索引寫入磁碟，重新啟動後可直接查詢</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>寫出兩個已排序串列的交集，複雜度 O(m+n)</span></p><p class="ckl"> <span>用位置資訊實作片語查詢</span></p><p class="ckl"> <span>用差值與 varint 壓縮串列並比較大小</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://nlp.stanford.edu/IR-book/" target="_blank" rel="noopener">Introduction to Information Retrieval ↗</a><a href="https://lucene.apache.org/core/" target="_blank" rel="noopener">Apache Lucene ↗</a><a href="https://www.sqlite.org/fts5.html" target="_blank" rel="noopener">SQLite FTS5 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明 LIKE '%字%' 為什麼慢</li><li>說明交集時為什麼從最短的串列開始</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並交出可查詢 1 萬篇文章的迷你搜尋引擎。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-search-1.html">搜尋與資訊檢索・全文搜尋與文字分析</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-sd-3.html">系統設計與架構・分散式系統設計</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-search-1.html">搜尋與資訊檢索・全文搜尋與文字分析</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-cs-1.html">電腦科學基礎・程式設計基礎</a>、<a href="n-data-1.html">資料工程・資料處理</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-hybrid-search">混合式文件搜尋引擎</a>（Expert） · 本領域的代表作品</li></ul></div>
+  
+  
+  
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-15.html">十五、NoSQL / 快取 / 搜尋 / 向量資料庫</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-search-0">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

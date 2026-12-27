@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>程式語言原理｜知識樹・核心領域｜軟體工程師學習地圖</title>
+<meta name="description" content="語言範式、型別系統、記憶體管理、泛型與元程式設計，以及 JVM、CLR、V8、Dart VM 等執行環境。程式語言原理的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-pl.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="程式語言原理｜知識樹・核心領域｜軟體工程師學習地圖">
+<meta property="og:description" content="語言範式、型別系統、記憶體管理、泛型與元程式設計，以及 JVM、CLR、V8、Dart VM 等執行環境。程式語言原理的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-pl.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"程式語言原理"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#d-pl">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><span aria-current="page">程式語言原理</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="row" style="align-items:flex-end;gap:20px"><span class="big">24</span><div><h1 class="ph1">程式語言原理</h1><p class="muted" style="margin:4px 0 0">Language Design &amp; Programming Paradigms</p></div><span class="pgart fx"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="18" y="8" width="84" height="64" rx="3" class="bx"></rect><text x="34" y="28.68" font-size="13" class="rd">fn</text><polyline points="48 24 84 24" class="ln "></polyline><polyline points="40 38 72 38" class="ln "></polyline><polyline points="40 50 88 50" class="ln red"></polyline><polyline points="28 62 50 62" class="ln "></polyline></svg></span></div>
+  <p class="lead">語言範式、型別系統、記憶體管理、泛型與元程式設計，以及 JVM、CLR、V8、Dart VM 等執行環境。</p>
+  <p class="muted">技術棧總覽相關章節：<a href="stack-ch-01.html">一、基礎語言與 Web 標準</a>、<a href="stack-ch-03.html">三、JavaScript 執行環境</a></p>
+  <p class="muted"><a href="../index.html#learn-pl">去哪裡學「程式語言原理」：課程、練習平台與中文資源 →</a></p>
+  
+  
+  <div class="sec"><h3>完整知識樹（L0 → L4）</h3>
+  <article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L0 先備知識 · Prerequisites · 必修 · 約 18 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-pl-0.html">程式語言範式</a></h3>
+    <p style="margin:4px 0">認識程序式、物件導向與函數式三種思考方式，知道每種範式如何組織狀態與行為，並能依問題選擇。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 程序式與結構化</span> → <span style="">2. 物件導向 OOP</span> → <span style="">3. 函數式 FP</span> → <span style="">4. 宣告式與多範式</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>程序式：步驟與狀態</li><li>物件導向：封裝、繼承、多型</li><li>函數式：純函式、不可變資料、高階函式</li><li>宣告式與命令式</li><li>組合優於繼承</li><li>多範式語言</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能用同一題目分別寫出程序式、物件導向、函數式版本</li><li>能說明封裝、繼承、多型各解決什麼問題</li><li>能辨識純函式與副作用，並把副作用推到程式邊界</li></ul>
+      <p><b>必備先修</b>：<a href="n-cs-1.html">電腦科學基礎・程式設計基礎</a></p>
+      <p><b>完成標準</b>：通過測驗，並交出同一題目的三種範式版本與一頁比較說明。</p>
+      <p><b>下一階段</b>：<a href="n-pl-1.html">程式語言原理・型別系統</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L1 基礎 · Beginner · 必修 · 約 24 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-pl-1.html">型別系統</a></h3>
+    <p style="margin:4px 0">理解型別系統能替你擋下哪些錯誤：靜態與動態、強與弱、名目與結構型別，以及型別推論如何運作。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 靜態與動態</span> → <span style="">2. 型別推論</span> → <span style="">3. 名目與結構型別</span> → <span style="">4. 代數資料型別</span> → <span style="">5. 邊界驗證</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>靜態與動態型別</li><li>強型別與弱型別</li><li>型別推論</li><li>名目型別與結構型別</li><li>和型別與積型別（ADT）</li><li>可空型別與 Option</li><li>漸進式型別</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能區分靜態／動態與強／弱型別這兩個不同的軸</li><li>能用型別讓不合法的狀態無法表示</li><li>能讀懂編譯器的型別錯誤並正確修正</li></ul>
+      <p><b>必備先修</b>：<a href="n-pl-0.html">程式語言原理・程式語言範式</a></p>
+      <p><b>完成標準</b>：通過測驗，並完成一個在嚴格模式下零錯誤的小專案。</p>
+      <p><b>下一階段</b>：<a href="n-pl-2.html">程式語言原理・記憶體管理：Stack、Heap 與 GC</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L2 中階 · Intermediate · 必修 · 約 28 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-pl-2.html">記憶體管理：Stack、Heap 與 GC</a></h3>
+    <p style="margin:4px 0">弄清楚值放在哪裡、活多久、誰負責釋放：呼叫堆疊、堆積、手動管理、所有權與各種垃圾回收策略。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. Stack 堆疊</span> → <span style="">2. Heap 堆積</span> → <span style="">3. 手動管理的錯誤</span> → <span style="">4. 垃圾回收 GC</span> → <span style="">5. 參考計數與所有權</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>呼叫堆疊與堆疊框</li><li>堆積配置與碎片化</li><li>懸空指標、重複釋放、洩漏</li><li>標記清除與複製式 GC</li><li>分代假說</li><li>參考計數與循環參考</li><li>所有權與借用</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能畫出一段程式執行時的 stack 與 heap</li><li>能說明追蹤式 GC、參考計數與所有權三種方式的取捨</li><li>能找出並修正 GC 語言中的記憶體洩漏</li></ul>
+      <p><b>必備先修</b>：<a href="n-pl-1.html">程式語言原理・型別系統</a>、<a href="n-cs-2.html">電腦科學基礎・計算機組織與作業系統</a></p>
+      <p><b>完成標準</b>：通過測驗，並附上一次洩漏的前後 heap 比較圖。</p>
+      <p><b>下一階段</b>：<a href="n-pl-3.html">程式語言原理・進階語言特性：泛型、反射與元程式設計</a>、<a href="n-perf-2.html">效能工程・記憶體效能：配置與洩漏</a>、<a href="n-rtos-3.html">即時系統與核心・作業系統記憶體管理</a>、<a href="n-gpu-1.html">GPU 開發與 CUDA・CUDA C++ 入門</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L3 進階 · Advanced · 選修 · 約 32 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-pl-3.html">進階語言特性：泛型、反射與元程式設計</a></h3>
+    <p style="margin:4px 0">用泛型寫出可重用又型別安全的程式，用反射與元程式設計在執行期或編譯期產生行為，並知道代價。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 泛型 Generics</span> → <span style="">2. 變異 Variance</span> → <span style="">3. 反射 Reflection</span> → <span style="">4. 裝飾器與註解</span> → <span style="">5. 巨集與程式碼產生</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>泛型與型別參數限制</li><li>共變與逆變</li><li>單態化與型別抹除</li><li>反射與內省</li><li>裝飾器與註解</li><li>巨集與編譯期計算</li><li>程式碼產生</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能設計帶限制條件的泛型函式與容器</li><li>能說明反射的用途與效能、安全代價</li><li>能用裝飾器、巨集或程式碼產生減少重複</li></ul>
+      <p><b>必備先修</b>：<a href="n-pl-2.html">程式語言原理・記憶體管理：Stack、Heap 與 GC</a></p>
+      <p><b>完成標準</b>：通過測驗，並完成裝飾器式迷你框架，附上測試。</p>
+      <p><b>下一階段</b>：<a href="n-pl-4.html">程式語言原理・執行環境：JVM、CLR、V8 與 Dart VM</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L4 專業 · Professional · 選修 · 約 36 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-pl-4.html">執行環境：JVM、CLR、V8 與 Dart VM</a></h3>
+    <p style="margin:4px 0">打開語言背後的引擎：位元組碼、直譯器、JIT 與 AOT 編譯、去最佳化、以及各執行環境的並行模型。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. JVM</span> → <span style="">2. CLR／.NET</span> → <span style="">3. V8</span> → <span style="">4. Dart VM</span> → <span style="">5. JIT 與 AOT 取捨</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>位元組碼與直譯器</li><li>分層 JIT 編譯</li><li>AOT 編譯</li><li>隱藏類別與內嵌快取</li><li>去最佳化</li><li>類別載入</li><li>執行緒、事件迴圈與 isolate</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能說明原始碼到機器碼的路徑在 JVM、CLR、V8、Dart 各有何不同</li><li>能解釋 JIT 暖機與去最佳化如何影響效能</li><li>能依啟動時間、尖峰效能與體積選擇 JIT 或 AOT</li></ul>
+      <p><b>必備先修</b>：<a href="n-pl-3.html">程式語言原理・進階語言特性：泛型、反射與元程式設計</a></p>
+      <p><b>完成標準</b>：通過測驗，並交出可執行的迷你位元組碼直譯器與效能報告。</p>
+      <p><b>下一階段</b>：此為最高等級</p>
+    </details></article></div>
+  <div class="sec grid2">
+    <div><h3>跨領域先修（Prerequisite）</h3><ul><li><a href="n-cs-1.html">電腦科學基礎・程式設計基礎</a> </li><li><a href="n-cs-2.html">電腦科學基礎・計算機組織與作業系統</a> </li></ul></div>
+    <div><h3>以此領域為先修的其他領域</h3><ul><li><a href="n-perf-2.html">效能工程・記憶體效能：配置與洩漏</a></li><li><a href="n-rtos-3.html">即時系統與核心・作業系統記憶體管理</a></li><li><a href="n-gpu-1.html">GPU 開發與 CUDA・CUDA C++ 入門</a></li></ul></div>
+    <div><h3>跨領域應用（Cross-domain）</h3><ul><li><a href="n-fe-2.html">前端開發・TypeScript 與 React 元件化</a></li><li><a href="n-sd-1.html">系統設計與架構・應用程式架構</a></li><li><a href="n-be-1.html">後端開發・REST API 開發</a></li><li><a href="n-db-0.html">資料庫工程・資料與表格思維</a></li><li><a href="n-iot-1.html">嵌入式與 IoT・微控制器程式設計</a></li><li><a href="n-linux-4.html">Linux 與系統管理・核心與效能工程</a></li><li><a href="n-cs-4.html">電腦科學基礎・編譯器、並行與分散式基礎</a></li><li><a href="n-be-3.html">後端開發・可擴展後端</a></li><li><a href="n-mobile-3.html">行動 App 開發・裝置能力、效能與上架</a></li></ul></div>
+  </div>
+  <div class="sec"><h3>相關專案</h3><ul><li><a href="projects.html#p-tiny-lang">迷你程式語言與虛擬機</a> </li></ul></div>
+  
+  <div class="pager"><a class="btn" href="d-se.html">← 軟體工程實務</a><a class="btn" href="d-perf.html">效能工程 →</a></div></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#d-pl">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

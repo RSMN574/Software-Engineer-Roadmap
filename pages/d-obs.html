@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可觀測性與監控｜知識樹・核心領域｜軟體工程師學習地圖</title>
+<meta name="description" content="結構化日誌、Prometheus 指標、OpenTelemetry 追蹤、Grafana 告警，以及事故應變與事後檢討。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-obs.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="可觀測性與監控｜知識樹・核心領域｜軟體工程師學習地圖">
+<meta property="og:description" content="結構化日誌、Prometheus 指標、OpenTelemetry 追蹤、Grafana 告警，以及事故應變與事後檢討。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-obs.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"可觀測性與監控"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#d-obs">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><span aria-current="page">可觀測性與監控</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="row" style="align-items:flex-end;gap:20px"><span class="big">26</span><div><h1 class="ph1">可觀測性與監控</h1><p class="muted" style="margin:4px 0 0">Observability &amp; Monitoring</p></div><span class="pgart fx"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="10" y="8" width="100" height="64" rx="3" class="bx"></rect><path d="M18 50h16l8 -24l12 36l10 -22l6 10h32" class="red"></path><polyline points="10 20 10 20" class="ln "></polyline></svg></span></div>
+  <p class="lead">結構化日誌、Prometheus 指標、OpenTelemetry 追蹤、Grafana 告警，以及事故應變與事後檢討。</p>
+  <p class="muted">技術棧總覽相關章節：<a href="stack-ch-28.html">二十八、可觀測性 / 監控 / 分析</a></p>
+  <p class="muted"><a href="../index.html#learn-obs">去哪裡學「可觀測性與監控」：課程、練習平台與中文資源 →</a></p>
+  
+  
+  <div class="sec"><h3>完整知識樹（L0 → L4）</h3>
+  <article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L0 先備知識 · Prerequisites · 必修 · 約 14 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-obs-0.html">日誌：結構化日誌與等級</a></h3>
+    <p style="margin:4px 0">讓程式留下查得到、看得懂、不洩漏機密的紀錄：結構化日誌、等級、關聯識別碼與保存策略。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 為什麼要記錄</span> → <span style="">2. 結構化日誌</span> → <span style="">3. 日誌等級</span> → <span style="">4. 關聯與集中</span> → <span style="">5. 安全與成本</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>結構化日誌（JSON）</li><li>日誌等級</li><li>關聯識別碼</li><li>輸出到 stdout</li><li>集中收集與索引</li><li>敏感資料遮罩</li><li>保存期限與取樣</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能把 print 改成帶欄位的結構化日誌</li><li>能正確使用 DEBUG、INFO、WARN、ERROR</li><li>能用關聯識別碼串起同一個請求的所有日誌</li></ul>
+      <p><b>必備先修</b>：<a href="n-be-1.html">後端開發・REST API 開發</a>、<a href="n-linux-1.html">Linux 與系統管理・Shell 與檔案權限</a></p>
+      <p><b>完成標準</b>：通過測驗，並能在一分鐘內用 request id 找出某次失敗請求的完整日誌。</p>
+      <p><b>下一階段</b>：<a href="n-obs-1.html">可觀測性與監控・指標與 Prometheus</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L1 基礎 · Beginner · 必修 · 約 20 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-obs-1.html">指標與 Prometheus</a></h3>
+    <p style="margin:4px 0">用數字描述系統健康：計數器、量規與直方圖、標籤基數、PromQL，以及該量哪些東西。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 指標類型</span> → <span style="">2. 標籤與基數</span> → <span style="">3. PromQL</span> → <span style="">4. 該量什麼</span> → <span style="">5. 匯出與抓取</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>時序資料與標籤</li><li>Counter、Gauge、Histogram、Summary</li><li>拉取與推送模型</li><li>PromQL：rate、sum by、histogram_quantile</li><li>標籤基數</li><li>RED 與四個黃金訊號</li><li>記錄規則</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能為服務加上 RED 三類指標</li><li>能依情境選擇 counter、gauge、histogram</li><li>能寫出計算錯誤率與 p95 的 PromQL</li></ul>
+      <p><b>必備先修</b>：<a href="n-obs-0.html">可觀測性與監控・日誌：結構化日誌與等級</a>、<a href="n-devops-1.html">DevOps 與 CI/CD・Docker 容器化</a></p>
+      <p><b>完成標準</b>：通過測驗，並讓服務的三項 RED 指標出現在 Prometheus。</p>
+      <p><b>下一階段</b>：<a href="n-obs-2.html">可觀測性與監控・分散式追蹤與 OpenTelemetry</a>、<a href="n-rel-4.html">可靠性工程・可靠性指標：SLI、SLO 與錯誤預算</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L2 中階 · Intermediate · 必修 · 約 24 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-obs-2.html">分散式追蹤與 OpenTelemetry</a></h3>
+    <p style="margin:4px 0">跟著一個請求走過所有服務：trace、span、情境傳遞、取樣，並用 OpenTelemetry 統一三種訊號。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. Trace 與 Span</span> → <span style="">2. 情境傳遞</span> → <span style="">3. OpenTelemetry</span> → <span style="">4. 取樣</span> → <span style="">5. 三種訊號整合</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>Trace 與 Span</li><li>父子關係與瀑布圖</li><li>W3C traceparent</li><li>自動與手動插樁</li><li>OTLP 與 Collector</li><li>頭部取樣與尾部取樣</li><li>語意慣例</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能為兩個以上服務加上追蹤並看到完整瀑布圖</li><li>能說明 trace context 如何跨行程傳遞</li><li>能依成本選擇頭部或尾部取樣</li></ul>
+      <p><b>必備先修</b>：<a href="n-obs-1.html">可觀測性與監控・指標與 Prometheus</a>、<a href="n-be-2.html">後端開發・資料庫整合與認證授權</a></p>
+      <p><b>完成標準</b>：通過測驗，並附上一張跨兩個服務的追蹤瀑布圖與你的診斷。</p>
+      <p><b>下一階段</b>：<a href="n-obs-3.html">可觀測性與監控・監控、儀表板與告警</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L3 進階 · Advanced · 選修 · 約 24 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-obs-3.html">監控、儀表板與告警</a></h3>
+    <p style="margin:4px 0">把資料變成決定：有層次的 Grafana 儀表板，以及只在真的需要人時才響的告警。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 儀表板設計</span> → <span style="">2. 告警原則</span> → <span style="">3. 告警路由</span> → <span style="">4. SLO 燃燒率</span> → <span style="">5. 合成與真實監控</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>儀表板層級</li><li>症狀與原因</li><li>Alertmanager：分組、抑制、靜音</li><li>告警疲勞</li><li>多視窗燃燒率</li><li>處理手冊 Runbook</li><li>儀表板即程式碼</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能設計一眼看出服務是否健康的儀表板</li><li>能寫出以症狀為主、附處理手冊的告警</li><li>能用燃燒率告警取代固定門檻</li></ul>
+      <p><b>必備先修</b>：<a href="n-obs-2.html">可觀測性與監控・分散式追蹤與 OpenTelemetry</a>、<a href="n-devops-2.html">DevOps 與 CI/CD・CI/CD 管線</a></p>
+      <p><b>完成標準</b>：通過測驗，並交出儀表板截圖、三條告警規則與對應處理手冊。</p>
+      <p><b>下一階段</b>：<a href="n-obs-4.html">可觀測性與監控・事故管理與事後檢討</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L4 專業 · Professional · 選修 · 約 28 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-obs-4.html">事故管理與事後檢討</a></h3>
+    <p style="margin:4px 0">系統一定會出事。學會分級、指揮、溝通、先緩解再找根因，並把每次事故變成改善。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 分級與啟動</span> → <span style="">2. 角色分工</span> → <span style="">3. 緩解優先</span> → <span style="">4. 溝通</span> → <span style="">5. 無責檢討</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>嚴重度分級</li><li>事故指揮官與角色分工</li><li>先緩解後根因</li><li>狀態頁與溝通</li><li>時間軸</li><li>無責檢討</li><li>行動項目追蹤</li><li>MTTD 與 MTTR</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能在模擬事故中擔任指揮官並維持溝通節奏</li><li>能寫出無責、有可追蹤行動項目的檢討報告</li><li>能用時間軸重建事故經過</li></ul>
+      <p><b>必備先修</b>：<a href="n-obs-3.html">可觀測性與監控・監控、儀表板與告警</a></p>
+      <p><b>完成標準</b>：通過測驗，並交出一份演練檢討報告，至少三個可驗證的行動項目。</p>
+      <p><b>下一階段</b>：此為最高等級</p>
+    </details></article></div>
+  <div class="sec grid2">
+    <div><h3>跨領域先修（Prerequisite）</h3><ul><li><a href="n-be-1.html">後端開發・REST API 開發</a> </li><li><a href="n-linux-1.html">Linux 與系統管理・Shell 與檔案權限</a> </li><li><a href="n-devops-1.html">DevOps 與 CI/CD・Docker 容器化</a> </li><li><a href="n-be-2.html">後端開發・資料庫整合與認證授權</a> </li><li><a href="n-devops-2.html">DevOps 與 CI/CD・CI/CD 管線</a> </li></ul></div>
+    <div><h3>以此領域為先修的其他領域</h3><ul><li><a href="n-rel-4.html">可靠性工程・可靠性指標：SLI、SLO 與錯誤預算</a></li></ul></div>
+    <div><h3>跨領域應用（Cross-domain）</h3><ul><li><a href="n-sec-2.html">資訊安全・安全開發與應用密碼學</a></li><li><a href="n-qa-0.html">軟體測試與 QA・測試思維</a></li><li><a href="n-be-3.html">後端開發・可擴展後端</a></li><li><a href="n-db-3.html">資料庫工程・索引與查詢最佳化</a></li><li><a href="n-sd-3.html">系統設計與架構・分散式系統設計</a></li><li><a href="n-net-1.html">網路・HTTP 與網頁協定</a></li><li><a href="n-qa-4.html">軟體測試與 QA・品質領導與可靠性</a></li><li><a href="n-cloud-3.html">雲端運算・雲端架構與成本</a></li><li><a href="n-se-4.html">軟體工程實務・工程領導</a></li><li><a href="n-rel-3.html">可靠性工程・災難復原：備份與還原</a></li></ul></div>
+  </div>
+  <div class="sec"><h3>相關專案</h3><ul><li><a href="projects.html#p-obs-stack">可觀測性平台</a> </li></ul></div>
+  
+  <div class="pager"><a class="btn" href="d-perf.html">← 效能工程</a><a class="btn" href="d-api.html">API 工程與整合 →</a></div></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#d-obs">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

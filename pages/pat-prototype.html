@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原型｜設計模式・建立型（GoF）｜軟體工程師學習地圖</title>
+<meta name="description" content="建立物件的成本高，或想從範本複製再微調。複製既有物件而不是重新建立。原型的說明、重點與相關主題，收錄在軟體工程師學習地圖的設計模式。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/pat-prototype.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="原型｜設計模式・建立型（GoF）｜軟體工程師學習地圖">
+<meta property="og:description" content="建立物件的成本高，或想從範本複製再微調。複製既有物件而不是重新建立。原型的說明、重點與相關主題，收錄在軟體工程師學習地圖的設計模式。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/pat-prototype.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"設計模式","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/pats.html"},{"@type":"ListItem","position":4,"name":"原型"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#pat-prototype">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="pats.html">設計模式</a></li><li><span aria-current="page">原型</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry">
+  <div class="ehead"><div><h1 class="ph1">原型</h1><p class="muted">Prototype · 難度 <span class="dots" role="img" aria-label="難度 1／3"><i class="on"></i><i class=""></i><i class=""></i></span></p></div><span class="pgart fx"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="46" y="6" width="28" height="16" rx="0" class="hot"></rect><rect x="10" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="46" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="82" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="30" y="62" width="60" height="12" rx="0" class="dim"></rect><path d="M60 22v12M60 28h-36v6M60 28h36v6M24 50v18h6M96 50v18h-6M60 50v12" class="ln"></path></svg></span></div>
+  <dl class="pdl"><dt>問題</dt><dd>建立物件的成本高，或想從範本複製再微調。</dd><dt>做法</dt><dd>複製既有物件而不是重新建立。</dd></dl><figure class="fig"><svg class="art " viewBox="-2 -2 432 192" role="img" aria-label="原型圖解：原型物件、複本1、複本2、複本3"><path class="ln" d="M109.0 82.6L310.2 39.3"></path><path class="tip" d="M316.0671371438601 38.03618567790352L308.8 43.4L307.3 36.2Z"></path><path class="ln" d="M109.0 94.0L310.0 94.0"></path><path class="tip" d="M316 94L307.8 97.7L307.8 90.3Z"></path><path class="ln" d="M109.0 105.4L310.2 148.7"></path><path class="tip" d="M316.0671371438601 149.96381432209648L307.3 151.8L308.8 144.6Z"></path><rect x="4" y="72" width="104" height="44" rx="0" class="hot"></rect><text x="56" y="99.04" font-size="14" class="on">原型物件</text><rect x="320" y="4" width="104" height="44" rx="0" class="bx"></rect><text x="372" y="31.04" font-size="14" class="">複本1</text><rect x="320" y="72" width="104" height="44" rx="0" class="bx"></rect><text x="372" y="99.04" font-size="14" class="">複本2</text><rect x="320" y="140" width="104" height="44" rx="0" class="bx"></rect><text x="372" y="167.04" font-size="14" class="">複本3</text><text x="212.5" y="88.32" font-size="12" class="lb">clone</text></svg><figcaption>原型示意圖。本站繪製</figcaption></figure>
+  <div class="two"><div class="card"><h3>適用</h3><p>遊戲敵人範本、文件複製。</p></div><div class="card"><h3>避免</h3><p>物件含連線或檔案控制代碼時不能直接複製。</p></div></div>
+  <div class="sec"><h3>TypeScript 範例</h3><div class="cb"><pre class="code "><code>const slime = { hp: 10, loot: ["gel"] };
+const boss = { ...structuredClone(slime), hp: 200 };
+boss.loot.push("crown");
+console.log(slime.loot); // ["gel"]，原型不受影響</code></pre></div></div>
+  <div class="sec"><h3>延伸</h3><p>實際例子：JavaScript 的 structuredClone</p><p>相關模式：<a href="pat-flyweight.html">享元</a></p><p>對應知識節點：<a href="n-se-3.html">軟體工程實務・設計模式、重構與技術債</a>、<a href="n-game-2.html">遊戲開發・遊戲系統與物理</a></p></div>
+  <div class="pager"><a class="btn" href="pat-builder.html">← 建造者</a><a class="btn" href="pat-adapter.html">轉接器 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#pat-prototype">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

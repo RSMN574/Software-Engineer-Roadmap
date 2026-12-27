@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>觀察者｜設計模式・行為型（GoF）｜軟體工程師學習地圖</title>
+<meta name="description" content="一個物件改變時，許多其他物件要跟著更新。主體保存訂閱者清單，狀態改變時逐一通知。觀察者的說明、重點與相關主題，收錄在軟體工程師學習地圖的設計模式。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/pat-observer.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="觀察者｜設計模式・行為型（GoF）｜軟體工程師學習地圖">
+<meta property="og:description" content="一個物件改變時，許多其他物件要跟著更新。主體保存訂閱者清單，狀態改變時逐一通知。觀察者的說明、重點與相關主題，收錄在軟體工程師學習地圖的設計模式。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/pat-observer.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"設計模式","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/pats.html"},{"@type":"ListItem","position":4,"name":"觀察者"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#pat-observer">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="pats.html">設計模式</a></li><li><span aria-current="page">觀察者</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry">
+  <div class="ehead"><div><h1 class="ph1">觀察者</h1><p class="muted">Observer · 難度 <span class="dots" role="img" aria-label="難度 1／3"><i class="on"></i><i class=""></i><i class=""></i></span></p></div><span class="pgart fx"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="46" y="6" width="28" height="16" rx="0" class="hot"></rect><rect x="10" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="46" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="82" y="34" width="28" height="16" rx="0" class="bx"></rect><rect x="30" y="62" width="60" height="12" rx="0" class="dim"></rect><path d="M60 22v12M60 28h-36v6M60 28h36v6M24 50v18h6M96 50v18h-6M60 50v12" class="ln"></path></svg></span></div>
+  <dl class="pdl"><dt>問題</dt><dd>一個物件改變時，許多其他物件要跟著更新。</dd><dt>做法</dt><dd>主體保存訂閱者清單，狀態改變時逐一通知。</dd></dl><figure class="fig"><svg class="art " viewBox="-2 -2 432 192" role="img" aria-label="觀察者圖解：主體、訂閱者A、訂閱者B、訂閱者C"><path class="ln" d="M109.0 82.6L310.2 39.3"></path><path class="tip" d="M316.0671371438601 38.03618567790352L308.8 43.4L307.3 36.2Z"></path><path class="ln" d="M109.0 94.0L310.0 94.0"></path><path class="tip" d="M316 94L307.8 97.7L307.8 90.3Z"></path><path class="ln" d="M109.0 105.4L310.2 148.7"></path><path class="tip" d="M316.0671371438601 149.96381432209648L307.3 151.8L308.8 144.6Z"></path><rect x="4" y="72" width="104" height="44" rx="0" class="hot"></rect><text x="56" y="99.04" font-size="14" class="on">主體</text><rect x="320" y="4" width="104" height="44" rx="0" class="bx"></rect><text x="372" y="31.04" font-size="14" class="">訂閱者A</text><rect x="320" y="72" width="104" height="44" rx="0" class="bx"></rect><text x="372" y="99.04" font-size="14" class="">訂閱者B</text><rect x="320" y="140" width="104" height="44" rx="0" class="bx"></rect><text x="372" y="167.04" font-size="14" class="">訂閱者C</text><text x="212.5" y="88.32" font-size="12" class="lb">逐一通知</text></svg><figcaption>觀察者示意圖。本站繪製</figcaption></figure>
+  <div class="two"><div class="card"><h3>適用</h3><p>事件系統、UI 更新。</p></div><div class="card"><h3>避免</h3><p>忘記取消訂閱會造成記憶體洩漏。</p></div></div>
+  <div class="sec"><h3>TypeScript 範例</h3><div class="cb"><pre class="code "><code>class Store&lt;T&gt; {
+  private subs = new Set&lt;(v: T) =&gt; void&gt;();
+  constructor(private value: T) {}
+  subscribe(fn: (v: T) =&gt; void) { this.subs.add(fn); return () =&gt; this.subs.delete(fn); }
+  set(v: T) { this.value = v; this.subs.forEach(fn =&gt; fn(v)); }
+}
+const count = new Store(0);
+const off = count.subscribe(v =&gt; console.log("現在是", v));
+count.set(1);
+off();</code></pre></div></div>
+  <div class="sec"><h3>延伸</h3><p>實際例子：DOM 的 addEventListener</p><p>相關模式：<a href="pat-pubsub.html">發布與訂閱</a>、<a href="pat-mediator.html">中介者</a>、<a href="pat-signals.html">訊號</a></p><p>對應知識節點：<a href="n-se-3.html">軟體工程實務・設計模式、重構與技術債</a>、<a href="n-fe-4.html">前端開發・前端架構與設計系統</a></p><p>專案檔案樹：<a href="bp-laravel-mvc.html">Laravel 網站（MVC）</a>、<a href="bp-android-mvvm.html">Android MVVM 加 Jetpack</a>、<a href="bp-flutter-getx.html">Flutter 搭配 GetX</a>、<a href="bp-ios-mvvm.html">iOS SwiftUI 加 MVVM</a>、<a href="bp-unity-game.html">Unity 遊戲專案</a></p></div>
+  <div class="pager"><a class="btn" href="pat-strategy.html">← 策略</a><a class="btn" href="pat-command.html">命令 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#pat-observer">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>
