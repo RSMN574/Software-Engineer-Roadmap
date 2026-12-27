@@ -395,14 +395,14 @@ a.theme{display:inline-flex;align-items:center;text-decoration:none}
 .c0{--k:var(--k0)}.c1{--k:var(--k1)}.c2{--k:var(--k2)}.c3{--k:var(--k3)}
 .tag{display:inline-block;font-size:13px;line-height:1.5;padding:1px 7px;border:1px solid var(--t);color:var(--t);background:color-mix(in srgb,var(--t) 9%,var(--bg));white-space:nowrap}
 .tag.bad{--t:var(--no)}.tag.good{--t:var(--ok)}.tag.warn{--t:var(--wa)}.tag.info{--t:var(--in)}
-.ck{display:inline-grid;place-items:center;width:24px;height:24px;background:var(--k);color:var(--bg);font-size:14px;line-height:1;flex:none}
+b.ck{display:inline-grid;place-items:center;width:24px;height:24px;background:var(--k);color:var(--bg);font-size:14px;line-height:1;flex:none}
 .pair>div{min-width:0}.pbad{--t:var(--no)}.pgood{--t:var(--ok)}
 .pair .pbad pre.code,.pair .pgood pre.code{border:2px solid var(--t);border-left-width:8px;background:color-mix(in srgb,var(--t) 5%,var(--bg));padding:10px 0}
 .ln{display:block;padding:0 10px 0 26px;position:relative}.ln.del,.ln.add{background:color-mix(in srgb,var(--t) 15%,var(--bg))}.ln.del::before,.ln.add::before{position:absolute;left:9px;color:var(--t);font-weight:700}.ln.del::before{content:"−"}.ln.add::before{content:"+"}
 .btree .ftree{border-color:var(--no)}.no{color:var(--no)}
 td.yes{box-shadow:inset 4px 0 var(--ok)}td.nope{box-shadow:inset 4px 0 var(--no)}
 .vsk{display:flex;flex-wrap:wrap;gap:6px 14px}.vsk>span{display:inline-flex;align-items:center;gap:6px}
-.vpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.vp{display:flex;flex-direction:column;gap:6px;border:2px solid var(--k);border-top-width:8px;padding:12px;background:color-mix(in srgb,var(--k) 6%,var(--bg))}.vp b{color:var(--k)}.vp .ck,.cmpt .ck,.vcode .ck{color:var(--bg)}
+.vpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.vp{display:flex;flex-direction:column;gap:6px;border:2px solid var(--k);border-top-width:8px;padding:12px;background:color-mix(in srgb,var(--k) 6%,var(--bg))}.vp b{color:var(--k)}.vp b.ck,.cmpt b.ck,.vcode b.ck{color:var(--bg)}
 .cmpt thead th[class^=c]{border-top:8px solid var(--k);color:var(--k);background:color-mix(in srgb,var(--k) 10%,var(--bg))}.cmpt thead th[class^=c] a{color:inherit}.cmpt td[class^=c]{background:color-mix(in srgb,var(--k) 4%,var(--bg))}
 .vcode>b{display:flex;gap:8px;align-items:center;color:var(--k)}.vcode pre.code{border:2px solid var(--k);border-left-width:8px;background:color-mix(in srgb,var(--k) 5%,var(--bg))}
 .cmf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-bottom:8px}.cmf label{display:grid;gap:4px;font-weight:600}.cmf input,.cmf select{width:100%;min-height:44px}
@@ -448,6 +448,13 @@ html:has(#menu[open]){overflow:hidden}
 .term form button{background:#f2f2f2;color:#0e0e0e;border:0;min-height:36px;padding:0 12px;font-weight:700;font-family:var(--f)}
 .clik{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.clik .btn{font-family:var(--mono);font-size:14px}
 @media (max-width:760px){.term .r{grid-template-columns:3ch minmax(0,1fr)}.term .r>:nth-child(3){grid-column:2}.term .cm{grid-template-columns:minmax(0,1fr)}.term .cm>:last-child{padding-left:2ch;color:#c9c9c9}.term .out,.term form{padding-inline:12px}.mng a{font-size:15px}}
+/* 檢查表 */
+.cki{border-top:1px solid var(--soft2);padding:6px 0 10px}.cki[hidden],[data-ckg][hidden]{display:none}.cki .ck b.tag{font-weight:600;margin-left:4px}
+.cki .ck input{margin-top:4px;flex:none}.cki details{margin-left:37px}.cki summary{display:inline-flex;align-items:center;min-height:36px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.cki ol{margin:4px 0 10px;padding-left:1.4em}.cki li{margin:3px 0}.ckok,.ckno{margin:8px 0;padding:2px 0 2px 12px;border-left:4px solid var(--ok)}.ckno{border-color:var(--no)}.ckok b,.ckno b{display:block;font-size:13px;color:var(--ok)}.ckno b{color:var(--no)}
+.ckm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px 24px;margin:16px 0}.ckm dt{font-size:13px;color:var(--grey)}.ckm dd{margin:0}
+.ckc .hbar{grid-template-columns:auto minmax(0,1fr) auto}
+@media (max-width:600px){.cki details{margin-left:0}}
 .adl dt{font-weight:700;margin-top:10px}.adl dd{margin:2px 0 0}
 .aflow li{margin:6px 0}
 label.opt{display:flex;gap:10px;align-items:flex-start;padding:5px 0;min-height:40px}
@@ -8119,7 +8126,7 @@ RM.hws = { cats: [["board","開發板與單板電腦","動手做的起點"],["pc
 {"c":"board","id":"pico","t":"Raspberry Pi Pico 2","type":"雙核心微控制器板","s":"支援 C 與 MicroPython，可程式化 I/O 很有特色。","use":"學習時序與週邊控制","learn":"需要 Wi-Fi 要買 W 版本","url":"https://www.raspberrypi.com/documentation/microcontrollers/","arch":"devboard","nodes":["iot-1"]},
 {"c":"board","id":"rpi5","t":"Raspberry Pi 5","type":"可跑 Linux 的單板電腦","s":"完整電腦，周邊與教學最多。","use":"家用伺服器、影像辨識、學 Linux","learn":"需要好的電源與散熱；不適合硬即時控制","url":"https://www.raspberrypi.com/documentation/computers/raspberry-pi.html","arch":"devboard","nodes":["iot-3","linux-2"]},
 {"c":"board","id":"jetson","t":"NVIDIA Jetson Orin","type":"帶 GPU 的邊緣 AI 平台","s":"可在裝置端執行 CUDA 與神經網路。","use":"機器人、影像分析","learn":"價格與耗電都比樹莓派高","url":"https://developer.nvidia.com/embedded/learn/get-started-jetson-orin-nano-devkit","arch":"devboard","nodes":["iot-3","hpc-3"]},
-{"c":"board","id":"microbit","t":"BBC micro:bit","type":"教育用微控制器板","s":"內建感測器與 LED，可用積木或 Python。","use":"國中小與零基礎","learn":"功能有限，做專案後通常會換板子","url":"https://microbit.org/get-started/","arch":"","nodes":["iot-0","cs-0"]},
+{"c":"board","id":"microbit","t":"BBC micro:bit","type":"教育用微控制器板","s":"內建感測器與 LED，可用積木或 Python。","use":"國中小與零基礎","learn":"功能有限，做專案後通常會換板子","url":"https://microbit.org/get-started/getting-started/introduction/","arch":"","nodes":["iot-0","cs-0"]},
 {"c":"board","id":"fpga","t":"FPGA 開發板","type":"可重新設定的邏輯電路","s":"用硬體描述語言設計自己的數位電路。","use":"學習處理器設計、低延遲運算","learn":"學習曲線陡，思考方式與寫軟體不同","url":"https://www.amd.com/en/products/adaptive-socs-and-fpgas/fpga.html","arch":"chip","nodes":["hpc-2","cs-2"]},
 {"c":"board","id":"riscv","t":"RISC-V 開發板","type":"採用開放指令集的處理器板","s":"不需授權費的開放指令集架構。","use":"學習指令集與編譯器","learn":"軟體支援仍在成熟，先確認系統映像","url":"https://riscv.org/developers/","arch":"cpu","nodes":["cs-4","rtos-0"]},
 {"c":"pc","id":"cpu","t":"中央處理器 CPU","type":"少量強核心，擅長複雜控制流程","s":"時脈、核心數與快取共同決定效能。","use":"編譯、一般程式、資料庫","learn":"核心多不代表快，要看程式能否平行","url":"https://en.wikichip.org/wiki/WikiChip","arch":"cpu","nodes":["perf-1","cs-2"]},
@@ -17023,6 +17030,389 @@ RM.cli = [
   ["clear", "clear", "清除畫面", ["cls", "清除"]]
 ];
 </script>
+<script>/* data/checks2.js */
+/* 檢查表的詳細內容（本站自行撰寫）。
+   ckD(清單, 組, [[等級, 步驟, 通過標準, 常見錯誤, 指令, 來源], …]) 依原本項目的順序補上說明；
+   ckA(清單, 組, [[項目, 提示, 等級, 步驟, 通過標準, 常見錯誤, 指令, 來源], …]) 在該組最後面加新項目。
+   等級 M 必須、S 建議；步驟用「；」分開；指令可留空字串；來源是 RM.ckSrc 的代號。
+   勾選紀錄用「組-項」順序編號儲存，新項目只能加在各組最後面，不能插入或刪除。 */
+RM.ckSrc = {
+ vitals: ["web.dev：Web Vitals", "https://web.dev/articles/vitals"],
+ lcp: ["web.dev：改善 LCP", "https://web.dev/articles/optimize-lcp"],
+ inp: ["web.dev：改善 INP", "https://web.dev/articles/optimize-inp"],
+ cls: ["web.dev：改善 CLS", "https://web.dev/articles/optimize-cls"],
+ budget: ["web.dev：效能預算", "https://web.dev/articles/performance-budgets-101"],
+ cache: ["web.dev：HTTP 快取", "https://web.dev/articles/http-cache"],
+ prio: ["web.dev：Fetch Priority", "https://web.dev/articles/fetch-priority"],
+ bfcache: ["web.dev：上一頁快取", "https://web.dev/articles/bfcache"],
+ index: ["Use The Index, Luke", "https://use-the-index-luke.com/"],
+ pgidx: ["PostgreSQL：索引", "https://www.postgresql.org/docs/current/indexes.html"],
+ pgci: ["PostgreSQL：CREATE INDEX", "https://www.postgresql.org/docs/current/sql-createindex.html"],
+ pgcon: ["PostgreSQL：限制條件", "https://www.postgresql.org/docs/current/ddl-constraints.html"],
+ pgiso: ["PostgreSQL：交易隔離", "https://www.postgresql.org/docs/current/transaction-iso.html"],
+ pgbak: ["PostgreSQL：備份與還原", "https://www.postgresql.org/docs/current/backup.html"],
+ pgvac: ["PostgreSQL：例行清理", "https://www.postgresql.org/docs/current/routine-vacuuming.html"],
+ pgpriv: ["PostgreSQL：權限", "https://www.postgresql.org/docs/current/ddl-priv.html"],
+ pgdont: ["PostgreSQL Wiki：不要這樣做", "https://wiki.postgresql.org/wiki/Don%27t_Do_This"],
+ parallel: ["Martin Fowler：Parallel Change", "https://martinfowler.com/bliki/ParallelChange.html"],
+ apitop: ["OWASP API Security Top 10 2023", "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"],
+ asvs: ["OWASP ASVS", "https://owasp.org/www-project-application-security-verification-standard/"],
+ llm: ["OWASP LLM Top 10", "https://genai.owasp.org/llm-top-10/"],
+ trifecta: ["Simon Willison：致命三要素", "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"],
+ evals: ["Claude 文件：設計測試", "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"],
+ agents: ["Anthropic：Building effective agents", "https://www.anthropic.com/engineering/building-effective-agents"],
+ oauth: ["RFC 9700：OAuth 2.0 安全實務", "https://www.rfc-editor.org/rfc/rfc9700"],
+ r429: ["RFC 6585：429 狀態碼", "https://www.rfc-editor.org/rfc/rfc6585.html"],
+ prob: ["RFC 9457：錯誤回應格式", "https://www.rfc-editor.org/rfc/rfc9457.html"],
+ review: ["Google：Code Review 指南", "https://google.github.io/eng-practices/review/"],
+ cc: ["Conventional Commits", "https://www.conventionalcommits.org/en/v1.0.0/"],
+ waf: ["AWS Well-Architected", "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"],
+ cis: ["CIS Benchmarks", "https://www.cisecurity.org/cis-benchmarks"],
+ finops: ["FinOps Foundation", "https://www.finops.org/"],
+ launch: ["Google SRE：上線檢查表", "https://sre.google/sre-book/launch-checklist/"],
+ canary: ["Google SRE：金絲雀發布", "https://sre.google/workbook/canarying-releases/"],
+ slo: ["Google SRE：依 SLO 告警", "https://sre.google/workbook/alerting-on-slos/"],
+ inc: ["Google SRE：管理事故", "https://sre.google/sre-book/managing-incidents/"],
+ pm: ["Google SRE：事後檢討文化", "https://sre.google/sre-book/postmortem-culture/"],
+ pdr: ["PagerDuty：事故應變", "https://response.pagerduty.com/"],
+ cab: ["CA/Browser Forum：SC-081v3", "https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods"],
+ wcag: ["WCAG 2.2 快速參考", "https://www.w3.org/WAI/WCAG22/quickref/"],
+ contrast: ["W3C：對比最低要求", "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"],
+ target: ["W3C：觸控目標大小", "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"],
+ apg: ["W3C：ARIA 實作指南", "https://www.w3.org/WAI/ARIA/apg/"],
+ forms: ["W3C：表單教學", "https://www.w3.org/WAI/tutorials/forms/"],
+ a11yck: ["The A11Y Project 檢查表", "https://www.a11yproject.com/checklist/"],
+ pyramid: ["Martin Fowler：實用測試金字塔", "https://martinfowler.com/articles/practical-test-pyramid.html"],
+ cov: ["Martin Fowler：測試覆蓋率", "https://martinfowler.com/bliki/TestCoverage.html"],
+ tl: ["Testing Library", "https://testing-library.com/docs/"],
+ pw: ["Playwright", "https://playwright.dev/docs/intro"],
+ playapi: ["Google Play：目標 API 等級", "https://support.google.com/googleplay/android-developer/answer/11926878?hl=en"],
+ playtest: ["Google Play：新個人帳號測試要求", "https://support.google.com/googleplay/android-developer/answer/14151465?hl=en"],
+ playdata: ["Google Play：資料安全性", "https://support.google.com/googleplay/android-developer/answer/10787469?hl=en"],
+ playdel: ["Google Play：刪除帳號", "https://support.google.com/googleplay/android-developer/answer/13327111?hl=en"],
+ playroll: ["Google Play：分階段發布", "https://support.google.com/googleplay/android-developer/answer/6346149?hl=en"],
+ page16: ["Android：16 KB 分頁大小", "https://developer.android.com/guide/practices/page-sizes"],
+ appup: ["Apple：即將生效的要求", "https://developer.apple.com/news/upcoming-requirements/"],
+ appdel: ["Apple：提供刪除帳號", "https://developer.apple.com/support/offering-account-deletion-in-your-app/"],
+ mas: ["OWASP MASVS", "https://mas.owasp.org/MASVS/"],
+ pdpa: ["全國法規資料庫：個人資料保護法", "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021"],
+ pdpaqa: ["個資會籌備處：修法問答集", "https://ws.pdpc.gov.tw/FS01/FilePath/3/relfile/30/1072/9f4f5187-09dc-4906-8d97-34917349331f.pdf"],
+ dpia: ["ICO：資料保護影響評估", "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/"],
+ retain: ["ICO：保存期限原則", "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/"],
+ nistp: ["NIST Privacy Framework", "https://www.nist.gov/privacy-framework"],
+ airmf: ["NIST AI RMF", "https://www.nist.gov/itl/ai-risk-management-framework"]
+};
+RM.ckDay = "2026-12-27";
+RM.ckDet = {};
+{
+ const row = ([lv, st, ok, bad, cmd, src]) => ({ lv, st: st.split("；"), ok, bad, cmd: cmd || "", src: src ? src.split(",") : [] });
+ const ckD = (id, g, rows) => { const m = (RM.ckDet[id] = RM.ckDet[id] || {}); rows.forEach((r, j) => (m[g + "-" + j] = row(r))); };
+ const ckA = (id, g, rows) => { const x = RM.checks.find(c => c.id === id), m = (RM.ckDet[id] = RM.ckDet[id] || {}); rows.forEach(([t, h, ...r]) => { m[g + "-" + x.gs[g][1].length] = row(r); x.gs[g][1].push([t, h]); }); };
+ const ckN = x => { const gs = x.gs; x.gs = gs.map(g => [g[0], []]); RM.checks.push(x); gs.forEach((g, i) => ckA(x.id, i, g[1])); };
+/* 每份清單的使用時機、預估時間與需要的工具 */
+RM.ckMeta = {
+ "fe-perf": ["上線前、改版後，以及使用者反映頁面很慢時", "1 到 2 小時", "Chrome DevTools、Lighthouse、PageSpeed Insights、一支中階手機"],
+ "be-perf": ["端點變慢、流量成長前，以及資料量明顯增加時", "半天", "APM 或 OpenTelemetry、資料庫慢查詢紀錄、壓力測試工具"],
+ "api-sec": ["公開新端點前、修改權限邏輯後，每半年完整檢查一次", "半天", "兩個不同權限的測試帳號、curl、相依套件掃描工具"],
+ "review": ["每次送出或審查變更時", "10 到 60 分鐘", "差異檢視畫面、CI 結果"],
+ "cloud": ["開新帳號、上線前，以及每季檢查", "半天到一天", "雲端主控台、CLI、基礎設施程式碼"],
+ "launch": ["正式開放前一週開始，上線當天再確認一次", "一天，分散進行", "正式環境、監控儀表板、手機與桌面瀏覽器"],
+ "db": ["設計新資料表、上線結構變更，以及資料量成長十倍前", "2 到 4 小時", "psql 或資料庫工具、接近正式環境的資料量"],
+ "a11y": ["設計稿完成時先看一次，上線前完整檢查", "2 到 3 小時", "鍵盤、螢幕報讀軟體（NVDA 或 VoiceOver）、axe DevTools"],
+ "test": ["建立新專案的測試、測試常常失敗，或缺陷一直漏到正式環境時", "2 小時", "測試框架、CI 紀錄"],
+ "app": ["第一次送審前兩週，以及每次大改版前", "一天", "實機、Play Console、App Store Connect"],
+ "privacy": ["開始蒐集新資料、加入第三方工具，或進入新市場前", "半天", "資料流程圖、隱私權政策、法務或顧問"],
+ "incident": ["服務有真實使用者之前先準備，每季演練一次", "準備半天，演練 1 小時", "告警工具、通訊頻道、狀態頁"],
+ "ai": ["把模型接進產品之前，以及更換模型或提示之後", "一天", "評估資料集、用量儀表板、測試帳號"]
+};
+
+/* ───── 前端效能 ───── */
+ckD("fe-perf", 0, [
+ ["M", "在頁面加入 web-vitals 套件，把三項指標送到分析工具；依裝置類型與頁面分開統計；每週看第 75 百分位，不看平均", "手機與桌面的第 75 百分位都在建議範圍內", "只看 Lighthouse 分數。那是單次模擬，沒有真實操作，也量不到完整的 INP", "npm install web-vitals\n\nimport { onLCP, onINP, onCLS } from 'web-vitals';\nconst send = m => navigator.sendBeacon('/vitals', JSON.stringify({ n: m.name, v: m.value, id: m.id }));\nonLCP(send); onINP(send); onCLS(send);", "vitals"],
+ ["M", "在 DevTools 的 Performance 面板開啟 CPU 降速與慢速 4G；再用真的中階 Android 手機走一次主要流程；記錄每一步等待多久", "在降速條件下，主要內容 2.5 秒內出現，按鈕按下後立刻有反應", "只在公司網路與高階筆電上測試，得到的數字和使用者的感受差好幾倍", "", "vitals"],
+ ["S", "先量目前的 JavaScript、圖片與字型總量；設定略低於現況的上限；在 CI 比對，超過就讓檢查失敗", "每次合併都會自動比對大小，超標的變更有人說明原因", "預算訂得太理想，每次都失敗，最後大家直接忽略", "npm install -D size-limit @size-limit/file\nnpx size-limit", "budget"]]);
+ckA("fe-perf", 0, [
+ ["把實驗室與真實數據分開看", "實驗室用來找原因，真實數據用來判斷好壞", "S", "用 PageSpeed Insights 同時看兩種資料；真實數據不佳時，用實驗室工具重現；修正後等 28 天的統計視窗更新再下結論", "報告中清楚標示數字來自哪一種資料", "改完隔天就看 CrUX，認為沒有改善。它是滾動 28 天的統計", "", "vitals"]]);
+ckD("fe-perf", 1, [
+ ["M", "用 DevTools 找出 LCP 元素；確認它沒有 loading=\"lazy\"；加上 fetchpriority=\"high\"，並讓圖片網址直接寫在 HTML 中", "LCP 圖片在 HTML 解析後立刻開始下載", "替所有圖片一次套用延遲載入，連首屏主圖也包含在內", "<img src=\"/hero.avif\" width=\"1200\" height=\"630\" fetchpriority=\"high\" alt=\"…\">", "lcp,prio"],
+ ["M", "輸出三到四種寬度；用 srcset 與 sizes 讓瀏覽器選擇；在手機檢視下查看實際下載的檔案尺寸", "下載尺寸不超過顯示尺寸乘上螢幕像素比太多", "只轉了格式，沒有縮小尺寸，手機仍下載 2000 像素寬的圖", "<img srcset=\"a-480.avif 480w, a-960.avif 960w\" sizes=\"(max-width: 600px) 100vw, 50vw\" src=\"a-960.avif\" alt=\"…\">", "lcp"],
+ ["M", "替圖片、影片與 iframe 寫上 width 與 height，或用 aspect-ratio；廣告與推薦區塊先保留最小高度；在 DevTools 開啟 Layout Shift Regions 檢查", "載入過程中文字與按鈕不會移動，CLS 在 0.1 以下", "公告列在載入後才從上方插入，把整頁往下推", "", "cls"],
+ ["S", "列出實際用到的字重；中文字型使用依 Unicode 範圍切割的子集，或直接用系統字型；加上 font-display: swap 並選擇相近的備用字型", "首頁字型總量有上限，字型載入前仍看得到文字", "一次載入五種字重的完整中文字型，單一檔案就有數 MB", "", "lcp,cls"],
+ ["M", "用打包分析工具看每個路由載入哪些模組；把後台、圖表與編輯器改成動態載入；確認首頁沒有只在其他頁使用的套件", "新增一個後台功能時，首頁的 JavaScript 大小不變", "共用的 index 檔把所有元件重新匯出，造成拆分失效", "const Chart = lazy(() => import('./Chart'));", "inp,budget"],
+ ["M", "檢查回應標頭：雜湊檔名的檔案用一年加 immutable；HTML 用 no-cache，讓瀏覽器每次重新驗證；部署後確認使用者拿到新版", "重複造訪時靜態檔案由快取提供，部署後不需要清快取", "HTML 也設定長期快取，部署後使用者一直看到舊版", "curl -sI https://你的網址/assets/app.3f2a.js | grep -i cache-control", "cache"]]);
+ckA("fe-perf", 1, [
+ ["第三方網域先建立連線，但只限關鍵的一兩個", "preconnect 太多會互相搶頻寬", "S", "找出首屏需要的第三方來源；只替它們加 preconnect；其餘用 dns-prefetch 或不加", "首屏資源的連線等待時間縮短，沒有未使用的 preconnect 警告", "把十個網域都加上 preconnect，反而延後主要資源", "", "lcp"],
+ ["返回上一頁可以立即顯示", "確認頁面符合上一頁快取條件", "S", "在 DevTools 的 Application 面板執行 Back/forward cache 測試；移除 unload 事件；需要時在 pageshow 重新整理資料", "測試顯示可以使用上一頁快取", "監聽 unload 事件傳送統計，導致整頁失去資格", "", "bfcache"]]);
+ckD("fe-perf", 2, [
+ ["M", "錄製 Performance，找出標記紅色的長任務；把大量計算分段，段落之間讓出主執行緒；可以移走的計算改用 Web Worker", "主要操作期間沒有超過 200 毫秒的任務，INP 在 200 毫秒內", "用 setTimeout 延後整個大任務，只是把卡頓移到後面", "for (const part of chunks) {\n  work(part);\n  await (globalThis.scheduler?.yield?.() ?? new Promise(r => setTimeout(r)));\n}", "inp"],
+ ["S", "找出超過一兩百列的清單；採用分頁或虛擬化；檢查鍵盤操作、頁內搜尋與螢幕報讀仍然可用", "一萬筆資料捲動時維持順暢，DOM 節點數量穩定", "採用虛擬化後，使用者無法用瀏覽器搜尋文字，也沒有提供站內搜尋", "", "inp"],
+ ["M", "列出所有第三方腳本、負責人與用途；在 DevTools 封鎖每一個，比較差異；移除沒有人認領的，其餘用 async 或延後載入", "清單中的每個腳本都有負責人與檢討日期", "行銷工具經由代碼管理工具持續加入，工程團隊不知情", "", "inp"],
+ ["S", "檢查動畫使用的 CSS 屬性；改用 transform 與 opacity；尊重 prefers-reduced-motion 設定", "動畫期間沒有連續的 Layout 事件", "用 top、left 或 height 做動畫，每一格都重新排版", "@media (prefers-reduced-motion: reduce) { * { animation: none; transition: none } }", "inp"]]);
+ckA("fe-perf", 2, [
+ ["輸入時的搜尋與篩選不會卡住文字", "輸入框先更新，結果可以晚一點", "S", "快速輸入十個字並觀察延遲；把結果更新標成低優先或加上短暫延遲；取消過期的請求", "輸入的字立即出現，結果不會顯示成較早那次查詢的內容", "只加延遲而沒有取消舊請求，慢的回應蓋掉新的結果", "", "inp"]]);
+
+/* ───── 後端效能 ───── */
+ckD("be-perf", 0, [
+ ["M", "替每個端點記錄延遲分布，而不是平均；用路由樣板當標籤，不用完整網址；把成功與失敗分開統計", "能在一分鐘內說出最慢的三個端點與它們的 p99", "把使用者編號放進指標標籤，造成時間序列數量爆炸", "histogram_quantile(0.99, sum by (le, route) (rate(http_request_duration_seconds_bucket[5m])))", "slo"],
+ ["M", "導入 OpenTelemetry，自動追蹤 HTTP 與資料庫呼叫；替重要的商業步驟加上自訂區段；從最慢的請求反查追蹤", "任何一個慢請求都能看出時間花在哪一段", "取樣時隨機丟棄，剛好把慢的與失敗的請求都丟掉", "", ""],
+ ["M", "用接近正式環境的資料量與分布建立測試資料；同時測試平均與尖峰流量；記錄瓶頸先出現在 CPU、連線數或磁碟", "知道目前的容量上限，以及達到上限時最先壞掉的是什麼", "在自己的電腦上對空資料庫壓測，結論完全無法參考", "", ""]]);
+ckA("be-perf", 0, [
+ ["替關鍵流程訂出延遲目標", "沒有目標就無法判斷夠不夠快", "S", "選出三個最重要的使用者流程；各訂一個百分位與毫秒數；放進儀表板並檢視達成率", "每個流程都有目標、目前數值與負責人", "所有端點套用同一個目標，結果不是太鬆就是太嚴", "", "slo"]]);
+ckD("be-perf", 1, [
+ ["M", "開啟慢查詢紀錄或 pg_stat_statements；依總耗時排序，每週檢視前十名；替每一個記錄決定與後續", "前十名的查詢都有人看過，並知道原因", "只看單次最慢的報表，忽略每秒執行一千次、每次 20 毫秒的查詢", "SELECT calls, round(total_exec_time) AS ms, query\nFROM pg_stat_statements\nORDER BY total_exec_time DESC LIMIT 10;", "index"],
+ ["M", "在整合測試中計算每個請求的查詢次數；資料從 1 筆增加到 50 筆時，次數應該不變；改用一次查詢或批次載入", "清單端點的查詢次數不隨筆數增加", "開發時只有三筆資料，看不出每列都多查一次", "", "index"],
+ ["M", "列出所有回傳陣列的端點；在伺服器設定每頁上限；資料量大或持續新增時改用游標分頁", "要求 100 萬筆時，伺服器仍只回傳上限筆數", "用很大的 OFFSET 翻頁，越後面越慢", "SELECT * FROM orders\nWHERE (created_at, id) < ($1, $2)\nORDER BY created_at DESC, id DESC LIMIT 50;", "index"],
+ ["M", "算出實例數乘上每個實例的連線上限；加上排程工作與管理工具；總和要低於資料庫上限並保留餘裕", "擴展到最大實例數時，連線仍不超過上限", "Serverless 函式各自開連線，流量一高就把資料庫連線用完", "SHOW max_connections;\nSELECT state, count(*) FROM pg_stat_activity GROUP BY state;", ""],
+ ["S", "用 EXPLAIN ANALYZE 確認索引真的被使用；找出長期沒有使用的索引；移除前先確認唯讀副本也沒有用到", "每個索引都能對應到至少一個查詢或限制", "看到慢就加索引，同一張表累積十幾個，寫入越來越慢", "SELECT relname, indexrelname, idx_scan\nFROM pg_stat_user_indexes ORDER BY idx_scan LIMIT 20;", "pgidx,index"]]);
+ckA("be-perf", 1, [
+ ["交易維持在短時間內", "交易中不要呼叫外部服務", "M", "搜尋交易區塊內的 HTTP 呼叫與檔案操作；把它們移到交易之外；設定交易閒置逾時", "沒有長時間停在 idle in transaction 的連線", "在交易中等待付款服務回應，鎖住的資料列讓其他請求排隊", "SET idle_in_transaction_session_timeout = '30s';", "pgiso"]]);
+ckD("be-perf", 2, [
+ ["M", "列出所有外部呼叫；設定連線與讀取逾時；確認總逾時比上游願意等待的時間短", "把外部服務改成永遠不回應時，自己的服務仍能在期限內回覆錯誤", "使用 HTTP 函式庫的預設值，有些預設是永遠等待", "const res = await fetch(url, { signal: AbortSignal.timeout(2000) });", ""],
+ ["M", "只重試可以安全重複的操作；設定次數上限、指數退避與隨機延遲；只在一層重試", "下游故障時，送出的請求量不會變成平常的數倍", "三層服務各自重試三次，一個失敗變成 27 個請求", "", ""],
+ ["S", "寫下每個快取的鍵、期限與失效時機；同一個鍵同時失效時，只讓一個請求回源；監控命中率", "清空快取後服務仍能承受，只是變慢", "快取鍵忘了包含使用者或語言，造成資料外洩或錯誤內容", "", "cache"],
+ ["M", "把寄信、影像處理與報表移到佇列；消費者用唯一編號防止重複處理；設定失敗佇列與告警", "同一則訊息處理兩次時，結果和處理一次相同", "假設佇列只會送一次，結果使用者收到兩封信或被扣款兩次", "", ""],
+ ["S", "查看回應的實際傳輸大小；開啟 Brotli 或 gzip；移除畫面沒有使用的欄位", "一般清單回應壓縮後在數十 KB 以內", "直接輸出整個資料庫物件，包含不該公開的欄位", "curl -s -o /dev/null -H 'Accept-Encoding: br, gzip' -w '%{size_download}\\n' https://你的網址/api/items", ""]]);
+ckA("be-perf", 2, [
+ ["過載時會拒絕請求，而不是全部變慢", "先保護已經在處理的工作", "S", "設定同時處理數量與佇列長度上限；超過時回傳 429 或 503，並附上 Retry-After；壓測到超過容量，確認能自行恢復", "流量降回正常後，服務不需要重啟就能恢復", "佇列沒有上限，請求等到使用者早已離開才被處理", "", "r429"],
+ ["每個請求的工作量都有上限", "避免單一請求用掉全部資源", "S", "限制本文大小、陣列長度與查詢時間；大量匯出改成背景工作；測試一個刻意過大的請求", "過大的請求在早期就被拒絕，並回傳清楚的錯誤", "允許使用者一次查詢五年的資料，單一報表拖慢所有人", "", "apitop"]]);
+
+/* ───── API 安全 ───── */
+ckD("api-sec", 0, [
+ ["M", "在路由最外層統一要求登入；公開端點用明確的標記列出；寫一個測試，掃描所有路由並比對公開清單", "新增端點而沒有設定權限時，測試會失敗", "每個處理函式自己檢查登入，漏掉一個就公開了", "", "apitop,asvs"],
+ ["M", "準備兩個一般帳號，各建立一筆資料；用甲的權杖讀取、修改、刪除乙的編號；清單、匯出與檔案下載也要測", "全部回傳 403 或 404，而且資料沒有改變", "只檢查有沒有登入，沒有檢查這筆資料是不是他的。這是 API 最常見的漏洞", "curl -i -H \"Authorization: Bearer $TOKEN_A\" https://你的網址/api/orders/$ORDER_OF_B", "apitop"],
+ ["M", "列出所有管理功能；用一般使用者的權杖直接呼叫；確認改角色與改價格等欄位無法經由一般端點寫入", "一般使用者呼叫管理端點時全部被拒絕，並留下紀錄", "前端隱藏按鈕就認為安全，端點本身沒有檢查", "", "apitop"],
+ ["M", "確認驗證時固定允許的演算法；檢查簽章、exp、iss 與 aud；存取權杖設定短期限，更新權杖每次使用就換新", "修改內容、過期、或發給其他服務的權杖都會被拒絕", "只解碼 JWT 就相信內容，沒有驗證簽章", "", "oauth,asvs"],
+ ["M", "分別依帳號與來源 IP 計算；失敗次數增加時延長等待；登入、註冊、驗證碼與重設密碼都要包含", "連續嘗試一百次時會被限制，正常使用者不受影響", "只依 IP 限制，攻擊者換 IP 就繞過；或直接鎖帳號，讓人可以惡意鎖住別人", "", "apitop,r429"]]);
+ckA("api-sec", 0, [
+ ["敏感操作要求重新驗證", "改密碼、改信箱、匯出資料與付款設定", "S", "列出敏感操作；要求最近一次驗證在短時間內；完成後通知使用者原本的信箱", "拿到一個舊的登入狀態時，無法直接改掉帳號的信箱", "改信箱後只通知新信箱，原本的擁有者完全不知情", "", "asvs"],
+ ["登出與停權會立即生效", "權杖撤銷後不能再使用", "M", "登出後用原本的權杖再呼叫一次；停用帳號後測試既有的登入；確認更新權杖也失效", "停權後最多在存取權杖的短期限內完全失效", "登出只刪除瀏覽器中的權杖，伺服器端仍然接受", "", "oauth"]]);
+ckD("api-sec", 1, [
+ ["M", "用結構驗證函式庫定義每個端點的輸入；限制型別、長度、範圍與列舉值；多出的欄位一律拒絕", "送出多餘的 role 或 isAdmin 欄位時不會被寫入", "把整個請求物件直接存進資料庫，使用者能改任何欄位", "const Body = z.strictObject({ title: z.string().min(1).max(200), qty: z.int().min(1).max(99) });\nconst data = Body.parse(await req.json());", "apitop"],
+ ["M", "搜尋程式中用字串組合的 SQL；全部改成參數；排序欄位與方向用固定清單對應", "輸入單引號或 SQL 片段時，查詢結果正常且沒有錯誤", "欄位值用了參數，但 ORDER BY 直接接上使用者輸入", "const col = { price: 'price', date: 'created_at' }[req.query.sort] ?? 'created_at';", "asvs"],
+ ["M", "替每個端點定義輸出結構；比對實際回應，找出沒有列出的欄位；錯誤回應也要檢查", "資料表新增敏感欄位時，API 回應不會自動多出那個欄位", "前端沒有顯示就以為安全，但開發者工具看得到密碼雜湊與內部備註", "", "apitop"],
+ ["M", "以檔案內容判斷類型，不只看副檔名；限制大小與數量；存到物件儲存並改用隨機檔名，由另一個網域提供下載", "上傳改名成 .png 的 HTML 或指令檔時會被拒絕，也不會被執行", "使用原始檔名存到網站目錄，造成覆蓋或執行惡意檔案", "", "asvs"],
+ ["M", "只允許 https 與白名單網域；解析後檢查 IP 不是內部或本機位址；限制轉址次數，並對每次轉址重新檢查", "輸入 http://169.254.169.254/ 或內部主機名稱時會被擋下", "只檢查輸入的網址，沒有檢查轉址後與 DNS 解析後的位址", "", "apitop"]]);
+ckA("api-sec", 1, [
+ ["重複送出不會造成重複扣款或建立", "使用冪等鍵", "S", "要求建立訂單與付款帶上唯一鍵；伺服器保存鍵與結果；同時送出兩個相同請求做測試", "相同的鍵只產生一筆資料，第二次回傳同樣的結果", "先查詢再新增而沒有唯一限制，兩個同時的請求都通過檢查", "", ""]]);
+ckD("api-sec", 2, [
+ ["M", "確認 HTTP 會轉到 HTTPS 並設定 HSTS；CORS 列出明確的來源；用不允許的來源測試預檢請求", "未列出的來源無法讀取帶有登入狀態的回應", "直接把請求的 Origin 原樣放進允許清單，等於全部開放", "curl -sI -H 'Origin: https://evil.example' https://你的網址/api/me | grep -i access-control", "apitop"],
+ ["M", "在正式環境觸發一個例外；確認回應只有代碼、訊息與追蹤編號；用編號在日誌找到完整細節", "錯誤回應不包含堆疊、SQL、檔案路徑或套件版本", "正式環境忘了關閉除錯模式", "{ \"type\": \"about:blank\", \"title\": \"無法處理請求\", \"status\": 500, \"traceId\": \"4bf92f35\" }", "prob"],
+ ["M", "列出會進入日誌的欄位；替權杖、密碼、信用卡與身分證字號設定遮罩；搜尋最近一天的日誌做抽查", "搜尋 Bearer、password 與測試帳號的個資時沒有結果", "記錄整個請求標頭或本文，權杖就留在日誌系統裡", "", "asvs"],
+ ["M", "機密集中放在密鑰管理服務；同時支援新舊兩組；實際輪替一次並記錄步驟", "能在一小時內更換任何一把金鑰，而且服務不中斷", "金鑰散落在程式碼、CI 設定與同事的電腦中，外洩時不知道要換哪些", "", "asvs"],
+ ["M", "列出所有版本、網域與環境；替舊版設定下線日期並觀察剩餘流量；關閉公開的測試環境", "清單與實際對外開放的端點一致", "測試環境接到正式資料庫，而且沒有登入保護", "", "apitop"]]);
+ckA("api-sec", 2, [
+ ["相依套件會自動掃描已知漏洞", "高風險漏洞有處理期限", "M", "在 CI 與每日排程執行掃描；依可利用性決定處理順序；鎖定版本並提交鎖定檔", "沒有超過期限的高風險漏洞，例外都有理由與到期日", "掃描結果幾百筆而沒有人分類，最後全部忽略", "npm audit --omit=dev\nosv-scanner scan source -r .", "asvs"],
+ ["異常存取會觸發告警", "例如短時間讀取大量不同的資料", "S", "定義幾個異常樣態，例如大量 403 或連續編號；設定告警並指定接收人；用測試帳號觸發一次", "測試觸發後，有人在約定時間內收到並知道怎麼處理", "只監控服務是否存活，資料被慢慢抓走也不會發現", "", "apitop"]]);
+
+/* ───── Code Review ───── */
+ckD("review", 0, [
+ ["M", "用一句話說明這次變更，出現「還有」就考慮拆開；重構先送一個不改行為的變更；自動產生的檔案分開提交", "審查者能在一次專注時間內看完，通常在 400 行以內", "把改名、格式化和新功能放在一起，真正的變更藏在幾百行差異裡", "git diff --stat main...HEAD", "review"],
+ ["M", "寫出問題、做法、沒有採用的做法與驗證方式；畫面變更附上前後截圖；標出希望審查者特別看的地方", "沒參加討論的人看完說明就知道為什麼要改", "說明只寫「修正問題」，半年後查不到原因", "", "review,cc"],
+ ["M", "在網頁上從頭到尾看一次自己的差異；移除除錯輸出、註解掉的程式與無關變更；先替可能的疑問留言", "審查者的第一輪留言不會是錯字或忘記刪除的程式", "寫完立刻送審，把審查者當成第一個讀者", "git diff main...HEAD | grep -nE 'console\\.log|debugger|TODO'", "review"],
+ ["M", "先寫重現問題的測試並確認它失敗；套用修正後再執行；把失敗的訊息放進說明", "暫時還原修正時，新測試會失敗", "補了一個無論如何都會通過的測試", "git stash push -- src/ && npm test; git stash pop", "review"]]);
+ckA("review", 0, [
+ ["標明風險與退回方式", "資料庫、權限、付款與設定變更尤其需要", "S", "寫出最壞的情況與影響範圍；說明如何關閉或退回；需要先後順序時列出步驟", "值班的人只看說明就能退回這次變更", "退回程式後才發現資料已經被轉換，無法直接還原", "", "review"]]);
+ckD("review", 1, [
+ ["M", "先讀說明與測試，再看主要檔案；方向有疑慮時立刻提出，不要先留二十則小意見；需要時約十分鐘討論", "設計層面的意見在第一輪就提出", "第三輪才說整個做法要重來", "", "review"],
+ ["M", "對每個輸入問：空的、很大、重複、同時發生時會怎樣；檢查每個外部呼叫失敗時的處理；確認權限在伺服器端檢查", "至少針對錯誤、並行與權限各確認過一次", "只看正常流程，看起來合理就核准", "", "review"],
+ ["S", "不看說明先讀程式，記下看不懂的地方；請作者改名稱或結構；仍需要背景時才補註解說明原因", "名稱與結構能表達意圖，註解只寫為什麼", "作者在留言中解釋清楚就算了，程式本身沒有改", "", "review"],
+ ["M", "確認新舊版本能同時使用同一份結構；刪除或改名分成多次部署；大表變更確認不會長時間鎖表", "只退回程式、不退回資料庫時，服務仍能運作", "同一次部署裡改欄位名稱並更新程式，部署期間舊版本全部出錯", "", "parallel"],
+ ["S", "在留言開頭標示「必改」、「建議」或「提問」；說明理由並附上範例；做得好的地方也寫出來", "作者能分辨哪些會擋下合併", "所有意見口氣相同，作者花半天改完純粹是個人偏好的部分", "", "review"]]);
+ckA("review", 1, [
+ ["AI 產生的程式用同樣標準檢查", "確認呼叫的函式與套件真的存在", "M", "確認新增的套件名稱、來源與下載量；查證不熟悉的 API；要求作者能解釋每一段", "作者能說明每個分支的用途，新增的套件都確認過來源", "測試全部通過就合併，但測試與程式出自同一個錯誤假設", "", "review"],
+ ["新增的相依套件有理由", "每個套件都是長期維護成本", "S", "看授權、最後更新時間、維護人數與大小；確認標準函式庫或現有套件不能做到；檢查鎖定檔的變更範圍", "說明中寫出為什麼需要它，以及放棄了哪些選項", "為了一個十行的函式引入帶有上百個間接相依的套件", "", "review"]]);
+ckD("review", 2, [
+ ["M", "每天固定兩個時段處理審查；沒空時先回覆預計時間；太大的變更直接請對方拆分", "第一次回應的中位數在一個工作天內", "變更放了三天，分支與主線衝突，作者也忘了細節", "", "review"],
+ ["M", "留言描述程式而不是人；用提問了解原因；文字來回超過三次就改用口頭討論，並把結論寫回去", "意見都附上理由或規範連結", "用「你怎麼會這樣寫」開頭，對方開始避免找你審查", "", "review"],
+ ["M", "設定格式化與靜態檢查；在提交前與 CI 都執行；規則有爭議時改設定檔，不在審查中爭論", "審查留言中沒有空白、引號與排序問題", "工具只提出警告而不會擋下，大家逐漸忽略", "npx prettier --check . && npx eslint .", "review"]]);
+ckA("review", 2, [
+ ["合併後的責任清楚", "作者負責確認上線結果", "S", "合併前確認 CI 全部通過；部署後看錯誤率與相關指標；發現異常先退回再調查", "每次合併都有人在部署後確認過", "合併後立刻下班，問題由值班的人處理", "", "review"]]);
+
+/* ───── 雲端帳號與部署 ───── */
+ckD("cloud", 0, [
+ ["M", "登入根帳號，啟用硬體金鑰或通行密鑰並登記備援；刪除根帳號的存取金鑰；設定根帳號登入時的告警", "帳號摘要顯示根帳號有 MFA 且沒有存取金鑰", "日常工作都用根帳號，權限無法限制，也分不出是誰做的", "aws iam get-account-summary --query 'SummaryMap.[AccountMFAEnabled,AccountAccessKeysPresent]'", "waf,cis"],
+ ["M", "設定單一登入並對應群組權限；移除個人的長期存取金鑰；用離職清單演練一次停權", "停用一個人的登入後，所有雲端存取同時失效", "人員離職後，金鑰仍留在個人筆電中而且有效", "aws configure sso\naws sts get-caller-identity", "waf"],
+ ["M", "正式、測試與共用服務各用一個帳號或專案；限制誰能進入正式環境；確認測試環境沒有真實個資", "在測試帳號中無法讀取或修改正式環境的資源", "用名稱前綴區分環境，一個寫錯的指令就刪掉正式資料", "", "waf"],
+ ["M", "設定月預算與 50%、80%、100% 通知；開啟異常費用偵測；確認通知寄到有人看的地方", "用很低的金額建立測試預算，確實收到通知", "以為預算會自動停止服務。大多數雲端只會通知，不會關閉資源", "", "finops"]]);
+ckA("cloud", 0, [
+ ["有緊急存取的方式", "單一登入故障時仍能進入", "S", "建立一組平常不使用的緊急帳號；憑證分開保管；每次使用都觸發告警，每半年測試一次", "測試時能在約定時間內登入，而且有人收到告警", "緊急帳號的密碼只有一個人知道，那個人剛好休假", "", "waf"]]);
+ckD("cloud", 1, [
+ ["M", "搜尋程式碼與 CI 設定中的固定金鑰；執行環境改用角色；CI 改用 OIDC，並限制儲存庫與分支", "全部環境中沒有長期金鑰，或每一把都有理由與到期日", "OIDC 信任條件只寫組織名稱，組織內任何儲存庫都能部署", "aws iam list-users --query 'Users[].UserName' --output text | xargs -n1 aws iam list-access-keys --user-name", "waf,cis"],
+ ["M", "從實際使用紀錄產生權限建議；動作與資源都寫明；移除 90 天沒有使用的權限", "應用角色無法存取其他服務的資料或修改權限", "為了先跑起來給了管理員權限，之後沒有收回", "", "waf"],
+ ["M", "確認資料庫在私有子網路；安全群組只允許應用的群組；從外部網路嘗試連線驗證", "從公司外的網路連線會逾時", "為了方便用工具連線，把 5432 對全世界開放", "nc -vz -w 3 你的資料庫主機 5432", "cis"],
+ ["M", "在帳號層級開啟封鎖公開存取；需要公開的檔案透過 CDN；用未登入的瀏覽器測試檔案網址", "未登入時直接開啟物件網址會被拒絕", "單一儲存桶政策設為公開，之後放進備份檔也一起公開", "aws s3control get-public-access-block --account-id $ACCOUNT_ID", "cis"],
+ ["S", "訂出必填標籤：負責人、環境、專案；用政策或 CI 擋下缺少標籤的資源；每月列出沒有標籤的資源", "每一筆費用都能對應到負責的團隊", "標籤的寫法不一致，Prod、prod 與 production 各算一筆", "", "finops"]]);
+ckA("cloud", 1, [
+ ["對外開放的項目有清單", "包含網域、負載平衡器與公開 IP", "S", "列出所有公開 IP 與 DNS 紀錄；移除指向已刪除資源的紀錄；確認每一項都有負責人", "清單與外部掃描自己網域的結果一致", "刪除服務後忘了移除 DNS，別人可以接管那個子網域", "", "cis"]]);
+ckD("cloud", 2, [
+ ["M", "應用至少在兩個可用區執行；資料庫啟用跨區備援；在測試環境關閉一區並觀察", "關閉一個可用區後，服務在約定時間內恢復", "應用跨區，但 NAT、快取或排程只有一份，仍然是單點故障", "", "waf"],
+ ["M", "備份複製到另一個帳號，並設定不可刪除的保存期間；加密金鑰也要能在該帳號使用；監控備份是否成功", "正式帳號的管理員無法刪除備份", "備份和資料庫放在同一個帳號，帳號被入侵時一起消失", "", "waf"],
+ ["M", "在全新環境還原最近的備份；計時並核對筆數；把實際步驟寫進操作手冊", "還原時間與資料遺失量都低於事先訂的目標", "只確認備份檔存在，真的需要時才發現無法還原", "", "waf"],
+ ["M", "所有區域開啟稽核紀錄；送到獨立帳號並設定保存期間；實際查詢一次「誰刪除了這個資源」", "五分鐘內查得到指定操作的時間、身分與來源", "只在主要區域開啟紀錄，攻擊者在其他區域建立資源", "", "cis,waf"],
+ ["S", "所有資源寫成程式並經過審查；狀態檔集中保存並加鎖；定期執行計畫，找出手動修改", "計畫顯示沒有差異，並能在新帳號重建環境", "緊急時手動修改而沒有補回程式，下次部署被蓋掉", "terraform plan -detailed-exitcode", "waf"]]);
+ckA("cloud", 2, [
+ ["知道服務配額與距離", "擴展時常先碰到配額", "S", "列出關鍵配額，例如同時執行數、連線數與 IP 數量；在八成時告警；提早申請提高", "尖峰預估量低於所有配額的八成", "活動當天自動擴展失敗，才發現需要幾天才能提高配額", "", "waf"],
+ ["閒置資源會定期清理", "未掛載的磁碟、舊快照與測試環境", "S", "每月列出閒置資源；測試環境設定下班關閉；替快照與日誌設定保存期限", "每月費用報告中的閒置項目持續減少", "日誌預設永久保存，兩年後比運算費用還高", "", "finops"]]);
+
+/* ───── 產品上線 ───── */
+ckD("launch", 0, [
+ ["M", "寫下註冊、主要任務、付款與登出的步驟；用正式環境的新帳號在手機與桌面各走一次；請沒看過產品的人試一次", "沒有人協助時，新使用者能完成主要任務", "只用開發時的舊帳號測試，新帳號的空白狀態整個壞掉", "", "launch"],
+ ["M", "替每個畫面列出載入中、空白、錯誤與部分成功；用開發者工具模擬斷網與慢速；確認錯誤訊息說明下一步", "斷網時不會出現空白畫面，恢復後可以重試而不必重新輸入", "錯誤訊息只寫「發生錯誤」，使用者不知道資料有沒有存到", "", "launch"],
+ ["M", "列出實際送出資料的所有第三方；比對隱私說明；移除沒有用到的蒐集項目", "隱私說明、實際蒐集與同意設定三者一致", "複製別人的隱私權政策，內容和自己的產品不符", "", "pdpa,nistp"],
+ ["M", "拔掉滑鼠，用 Tab、Enter 與方向鍵完成主要任務；確認看得到焦點位置；用工具檢查對比", "只用鍵盤可以完成註冊與主要任務", "自製的下拉選單只能用滑鼠點選", "", "wcag"]]);
+ckA("launch", 0, [
+ ["搜尋與分享的資訊正確", "標題、說明、分享圖與網站地圖", "S", "檢查每個主要頁面的標題與說明；用分享預覽工具看圖片；確認正式環境沒有 noindex", "分享連結時出現正確的標題與圖片，搜尋引擎可以收錄", "測試環境的 noindex 或 robots 設定跟著上線", "curl -s https://你的網址 | grep -iE 'noindex|og:image|<title'", "launch"]]);
+ckD("launch", 1, [
+ ["M", "寫下退回上一版的指令；在測試環境實際執行並計時；確認值班的人都有權限", "任何一位值班人員能在十分鐘內退回", "只有一個人知道怎麼退回，而且從來沒有試過", "", "launch,canary"],
+ ["M", "把變更拆成擴充、轉換與移除三步；每一步都能獨立退回；在接近正式的資料量上測量時間", "新舊版本同時執行時都能正常讀寫", "部署時同步執行大量資料轉換，鎖住資料表數分鐘", "", "parallel"],
+ ["S", "替風險高的功能加上開關；測試開與關兩種狀態；寫下移除開關的日期", "關閉功能不需要重新部署，並在一分鐘內生效", "開關累積幾十個，沒有人知道哪些組合測試過", "", "canary"],
+ ["M", "列出網域、憑證、金鑰與付費方案的到期日；憑證改為自動更新；用外部服務檢查剩餘天數", "到期前三十天會通知至少兩個人", "靠行事曆手動更新憑證。公開憑證的最長效期 2026 年 3 月起是 200 天，2027 年 3 月 15 日起是 100 天，2029 年 3 月 15 日起是 47 天", "echo | openssl s_client -connect 你的網址:443 -servername 你的網址 2>/dev/null | openssl x509 -noout -enddate", "cab"]]);
+ckA("launch", 1, [
+ ["寄出的信不會進垃圾郵件", "三種驗證都要通過", "M", "設定 SPF、DKIM 與 DMARC；寄到兩種不同的信箱服務；查看原始標頭中的驗證結果", "標頭顯示三項都是 pass，而且信件在收件匣", "行銷信與交易信用同一個網域，行銷信被檢舉後，重設密碼信也收不到", "dig +short TXT _dmarc.你的網址", "launch"],
+ ["容量足以承受預估尖峰", "包含登入、付款與第三方限制", "S", "估計上線當天的尖峰；用兩倍的量壓測主要流程；確認第三方服務的速率限制", "兩倍預估量時，延遲與錯誤率仍在目標內", "壓測只打首頁，實際瓶頸在登入與寄驗證信", "", "launch"]]);
+ckD("launch", 2, [
+ ["M", "替主要流程設定成功率與延遲告警；每個告警附上處理步驟；手動觸發一次", "測試告警在五分鐘內送到值班的人", "CPU 超過 80% 就叫醒人，但使用者完全沒有受到影響", "", "slo"],
+ ["M", "做一個畫面放流量、錯誤率、延遲與主要商業指標；標示部署時間；指定上線時段由誰看", "能在一分鐘內回答「現在正常嗎」", "儀表板有五十張圖，出事時不知道先看哪一張", "", "slo"],
+ ["S", "先開放給內部，再到 1%、10%、50%；每一階段寫下觀察時間與停止條件；比較新舊兩組的指標", "指標變差時會停止擴大，不需要開會決定", "只觀察五分鐘就全部開放，慢慢累積的問題看不到", "", "canary"],
+ ["M", "在產品內放回報入口；準備故障與維護的公告範本；狀態頁放在不同的基礎設施", "服務完全中斷時，使用者仍看得到公告", "狀態頁和服務在同一台主機，一起故障", "", "inc"],
+ ["S", "上線時就排好回顧時間；收集告警、客服問題與數據；每個待辦都有負責人與日期", "一個月後，回顧的待辦已完成或明確取消", "回顧只有口頭討論，下次上線又遇到同樣的問題", "", "pm"]]);
+ckA("launch", 2, [
+ ["有明確的成功與停止標準", "上線前就寫好，避免事後解釋", "S", "選一個主要指標與兩個不能變差的指標；寫下目標數值與判斷日期；決定沒達到時怎麼做", "到了判斷日期，任何人看數據都會得到同樣結論", "上線後才挑表現最好的數字當成績", "", "launch"]]);
+
+/* ───── 新增：資料庫設計與變更 ───── */
+ckN({ id: "db", t: "資料庫設計與變更", s: "建立資料表、修改結構與確認備份時逐項檢查。範例以 PostgreSQL 為主。", nodes: ["db-2", "db-3", "db-4"], url: "https://www.postgresql.org/docs/current/ddl-constraints.html", gs: [
+ ["結構", [
+  ["每張表都有主鍵，關聯都有外鍵", "由資料庫保證資料不會變成孤兒", "M", "列出沒有主鍵的表；替關聯欄位加上外鍵，並決定刪除時的行為；在外鍵欄位建立索引", "嘗試刪除被引用的資料時，會依設計擋下或一起處理", "只在程式中檢查關聯，一次手動修正就留下孤兒資料", "", "pgcon"],
+  ["必填、唯一與範圍寫成限制條件", "程式會有多個入口，資料庫只有一個", "M", "替必填欄位加 NOT NULL；商業上不能重複的組合加唯一限制；數量與金額加 CHECK", "直接用 SQL 寫入錯誤資料時會被拒絕", "先查詢再新增來避免重複，兩個同時的請求都會成功", "ALTER TABLE orders ADD CONSTRAINT qty_pos CHECK (qty > 0);", "pgcon"],
+  ["金額不用浮點數", "0.1 加 0.2 不等於 0.3", "M", "用整數最小單位或 numeric 儲存；同時保存幣別；測試加總與四捨五入", "一萬筆金額加總與會計結果完全相同", "用 float 儲存，月結時差幾塊錢而找不到原因", "", "pgdont"],
+  ["時間使用含時區的型別", "儲存同一個時間點，顯示時才轉換", "M", "欄位改用 timestamptz；排程與報表寫明使用的時區；測試跨日與夏令時間地區", "不同時區的使用者看到的是同一個時間點", "儲存沒有時區的當地時間，伺服器搬遷後全部偏移", "", "pgdont"],
+  ["欄位與表的用途有說明", "半年後的人才看得懂狀態代碼", "S", "替不明顯的欄位寫註解；列出狀態的所有值與轉換；標示哪些欄位含個資", "新成員不用問人就能寫出正確的查詢", "狀態用 1、2、3 表示，意思只在某位同事的記憶裡", "COMMENT ON COLUMN orders.status IS 'pending、paid、shipped、cancelled';", ""]]],
+ ["變更", [
+  ["變更以檔案保存並依序執行", "每個環境都能重建同樣的結構", "M", "使用遷移工具；檔案合併後不再修改；CI 從空資料庫執行全部遷移", "新環境只靠遷移檔就能建立，並與正式環境相同", "直接在正式環境改結構，之後沒有人知道差異", "", "parallel"],
+  ["大表變更不會長時間鎖住", "先確認需要的鎖與時間", "M", "查出該語法需要的鎖；設定鎖等待上限；索引用 CONCURRENTLY 建立；在相近資料量測試", "變更期間一般讀寫的延遲沒有明顯上升", "一個等待中的 ALTER TABLE 擋住後面所有查詢，服務整個停止", "SET lock_timeout = '3s';\nCREATE INDEX CONCURRENTLY idx_orders_user ON orders (user_id);", "pgci"],
+  ["改名與刪除分成多次部署", "先擴充、搬移，再移除", "M", "新增欄位並同時寫入新舊兩邊；分批補上舊資料；讀取切換後觀察一段時間；最後才移除舊欄位", "每一步都能單獨退回", "同一次部署改欄位名稱，尚未更新的實例全部出錯", "", "parallel"],
+  ["大量更新分批執行", "避免長交易與複寫延遲", "S", "依主鍵分批，每批數千筆；批次之間短暫停頓；記錄進度，中斷後可以接續", "執行期間複寫延遲與鎖等待維持正常", "一個 UPDATE 改兩千萬筆，執行一小時後失敗並全部回復", "", "pgvac"]]],
+ ["保護與維運", [
+  ["應用帳號不是擁有者或超級使用者", "限制 SQL 注入與程式錯誤的影響", "M", "分開遷移、應用與唯讀三種帳號；應用只給需要的表與操作；人員查詢使用唯讀帳號", "應用帳號無法刪除資料表或讀取其他系統的資料", "所有程式與人員共用同一個管理員帳號", "", "pgpriv"],
+  ["可以還原到指定時間點", "只有每日備份會遺失一整天", "M", "啟用連續封存或託管服務的時間點還原；每季還原到指定時間；核對筆數與最後一筆時間", "還原後遺失的資料量低於目標，例如五分鐘", "以為唯讀副本就是備份，誤刪的資料同樣在副本消失", "", "pgbak"],
+  ["隔離等級與鎖定方式符合需求", "庫存、餘額與座位最容易出錯", "M", "列出「先讀再寫」的流程；用條件更新、鎖定列或版本欄位處理；用同時執行的測試驗證", "一百個請求同時搶最後一件時，只有一個成功", "以為包在交易中就安全，預設隔離等級仍會遺失更新", "UPDATE items SET stock = stock - 1 WHERE id = $1 AND stock > 0;", "pgiso"],
+  ["清理、膨脹與成長有監控", "提早知道磁碟與效能問題", "S", "監控資料表大小、失效資料列與最長交易；設定磁碟七成告警；估計一年後的大小", "能說出最大的三張表與每月成長量", "長時間未結束的交易讓清理無法進行，資料表持續膨脹", "SELECT relname, n_live_tup, n_dead_tup, last_autovacuum\nFROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;", "pgvac"]]]] });
+
+/* ───── 新增：無障礙 ───── */
+ckN({ id: "a11y", t: "無障礙", s: "以 WCAG 2.2 AA 為目標。自動工具只能找到一部分問題，鍵盤與螢幕報讀要親自試。", nodes: ["i18n-1", "i18n-4", "fe-3"], url: "https://www.w3.org/WAI/WCAG22/quickref/", gs: [
+ ["鍵盤與焦點", [
+  ["全部功能只用鍵盤就能完成", "包含選單、對話框與拖曳", "M", "從網址列開始按 Tab 走完主要流程；用 Enter、空白鍵與方向鍵操作；拖曳功能提供按鈕替代", "不碰滑鼠可以完成主要任務，也不會卡在某個區塊", "用 div 加上點擊事件當按鈕，鍵盤無法到達", "", "wcag,apg"],
+  ["隨時看得到焦點在哪裡", "焦點不能被固定的頁首蓋住", "M", "確認沒有移除外框而缺少替代樣式；設定明顯的 :focus-visible 樣式；檢查固定頁首與底部橫幅", "任何時候都能立刻指出目前的焦點位置", "為了美觀寫下 outline: none", ":focus-visible { outline: 3px solid currentColor; outline-offset: 2px }", "wcag"],
+  ["對話框會管理焦點", "開啟時移入，關閉時回到原位", "M", "優先使用原生 dialog 元素；確認 Esc 可以關閉；關閉後焦點回到開啟它的按鈕", "對話框開啟時，Tab 不會跑到背後的頁面", "關閉後焦點回到頁面最上方，使用者要重新走一次", "", "apg"],
+  ["可以跳過重複的導覽", "第一個焦點提供跳到主要內容", "S", "在頁面最前面加入跳到內容的連結；使用 main、nav 與 header；檢查每頁只有一個 main", "按一次 Tab 加 Enter 就到主要內容", "跳轉連結存在，但目標無法取得焦點，下一次 Tab 又回到導覽", "", "wcag"]]],
+ ["內容與語意", [
+  ["標題階層能當作目錄", "依內容層級，不依字體大小", "M", "列出頁面所有標題；確認有一個 h1 且沒有跳級；只為了樣式的標題改用 CSS", "只看標題清單就知道頁面有哪些內容", "為了字體大小選 h4，跳過中間的層級", "", "a11yck"],
+  ["圖片的替代文字說明用途", "裝飾圖片留空字串", "M", "逐張判斷是內容、功能或裝飾；連結中的圖片描述目的地；圖表附上數據或摘要", "關閉圖片後仍能完成任務並理解內容", "替代文字寫成檔名，或每張都以「圖片」開頭", "", "wcag"],
+  ["文字與介面元件的對比足夠", "一般文字 4.5:1，大字與元件 3:1", "M", "用工具檢查文字、圖示與輸入框邊線；淺色與深色模式都要測；檢查停留與停用狀態", "自動檢查沒有對比錯誤，兩種模式都通過", "只檢查主要文字，忽略提示文字與圖片上的字", "", "contrast"],
+  ["資訊不只靠顏色表達", "加上文字、圖示或形狀", "M", "用灰階模式檢視畫面；錯誤欄位加上文字；圖表線條加上標籤或不同樣式", "灰階下仍分得出成功、警告與錯誤", "只用紅綠兩色表示漲跌或通過與否", "", "wcag"],
+  ["放大到 400% 仍能閱讀", "寬度相當於 320 像素", "M", "瀏覽器放大到 400%；確認不需要左右捲動閱讀文字；把文字間距加大再檢查一次", "內容重新排列且沒有被裁切或重疊", "固定高度的容器在放大後切掉文字", "", "wcag"]]],
+ ["表單與互動", [
+  ["每個欄位都有標籤", "提示文字不能代替標籤", "M", "用 label 對應每個欄位；必填與格式寫在欄位前；點標籤文字能移到欄位", "螢幕報讀唸出欄位名稱、必填與格式說明", "只用 placeholder，開始輸入後提示就消失", "", "forms"],
+  ["錯誤訊息指出位置與改法", "並由螢幕報讀唸出", "M", "錯誤文字用 aria-describedby 連到欄位；送出失敗時把焦點移到第一個錯誤；保留已輸入的內容", "看不到顏色的使用者也能找到並修正錯誤", "只把邊框變紅，或在頁面頂端寫「表單有誤」", "", "forms"],
+  ["點擊目標夠大", "至少 24×24 像素，建議 44×44", "M", "檢查圖示按鈕與相鄰連結；太小時加大內距或間隔；用手機單手操作測試", "相鄰的小按鈕不會誤觸", "圖示 16 像素，可點擊範圍也只有 16 像素", "", "target"],
+  ["動態更新會被唸出來", "例如加入購物車、搜尋結果數量", "S", "用 role=\"status\" 或 aria-live 宣告短訊息；容器在頁面載入時就存在；用螢幕報讀實際聽一次", "操作後不移動焦點，也聽得到結果", "整個結果清單設為即時區域，每次更新全部重唸", "<p role=\"status\">找到 12 筆結果</p>", "apg"],
+  ["用螢幕報讀走完主要流程", "Windows 用 NVDA，Mac 與 iPhone 用 VoiceOver", "M", "學會移動、列出標題與啟動三個操作；閉上眼睛完成主要任務；記下唸錯或沒有唸的地方", "閉上眼睛能完成主要任務", "只看自動工具的分數滿分就結束。自動工具測不出順序與意義是否合理", "", "a11yck"]]]] });
+
+/* ───── 新增：測試 ───── */
+ckN({ id: "test", t: "自動化測試", s: "讓測試真的能抓到錯誤，而不是只追求數量或覆蓋率。", nodes: ["qa-1", "qa-2", "qa-3"], url: "https://martinfowler.com/articles/practical-test-pyramid.html", gs: [
+ ["測什麼", [
+  ["先列出壞掉代價最高的流程", "付款、權限、資料遺失", "M", "列出五個最不能壞的流程；標示目前由哪些測試保護；先補沒有保護的", "每個關鍵流程至少有一個會失敗的測試", "從最好寫的工具函式開始，付款流程完全沒有測試", "", "pyramid"],
+  ["邊界與錯誤情況都有測試", "空、零、最大、重複、逾時", "M", "對每個輸入列出邊界值；模擬外部服務失敗與逾時；確認錯誤訊息與狀態", "刪除任何一個錯誤處理分支時，會有測試失敗", "十個測試都是正常流程，只是換了不同的數字", "", "pyramid"],
+  ["每個修正過的錯誤都留下測試", "同樣的錯誤不該出現第二次", "M", "先寫會失敗的測試再修正；測試名稱寫出情境；在說明中連到原本的問題", "還原修正時測試會失敗", "修正後手動確認就結束，三個月後同樣的錯誤又出現", "", "pyramid"],
+  ["權限有獨立的測試", "用不同身分呼叫同一個功能", "M", "建立角色與操作的對照表；自動測試每一格，包含應該被拒絕的；新增端點時一起更新", "把權限檢查拿掉時會有測試失敗", "測試全部用管理員身分執行", "", "asvs"]]],
+ ["怎麼寫", [
+  ["測試行為而不是內部實作", "重構時測試不該大量失敗", "M", "從使用者或呼叫者的角度斷言結果；用文字與角色找元素，不用 CSS 類別；減少檢查內部呼叫次數", "只改內部結構時，測試不需要修改", "模擬了所有相依，測試只是把實作再寫一遍", "screen.getByRole('button', { name: '送出' })", "tl"],
+  ["每個測試自己準備資料", "可以單獨執行，也可以改變順序", "M", "每個測試建立需要的資料；用交易回復或獨立資料庫清理；用隨機順序執行一次", "單獨執行與隨機順序都通過", "第二個測試依賴第一個留下的資料", "", "pyramid"],
+  ["時間、亂數與網路都能控制", "結果不受執行環境影響", "M", "把時鐘與亂數當成參數傳入；用本機替身取代外部服務；把系統時區改掉再執行", "在不同時區、月底與斷網時都通過", "測試使用目前日期，每年 2 月 29 日或跨年時失敗", "TZ=America/New_York npm test", "pyramid"],
+  ["用真實資料庫測試查詢", "記憶體替代品的行為不同", "S", "用容器啟動與正式環境相同版本的資料庫；執行真正的遷移；測試限制條件與交易", "錯誤的 SQL 與違反限制會在測試中被發現", "用 SQLite 代替 PostgreSQL，語法與型別差異到正式環境才出現", "", "pyramid"]]],
+ ["持續維持", [
+  ["端對端測試只保留少數主要流程", "慢而且容易受環境影響", "S", "每個流程只保留一條主要路徑；其他情況移到較低層；失敗時保存截圖與追蹤", "整套端對端測試在十分鐘內完成", "所有驗證規則都用瀏覽器測試，一次要跑一小時", "", "pw"],
+  ["不穩定的測試會被處理", "偶爾失敗的測試會讓大家忽略真正的錯誤", "M", "統計一個月內重跑才通過的測試；指定負責人與期限；修正等待條件，不要加固定秒數", "主線因不穩定而失敗的比例低於 1%", "設定自動重試三次，問題被藏起來", "npx playwright test --repeat-each=20", "pw"],
+  ["合併前必須通過", "由平台強制，不靠自律", "M", "設定分支保護與必要檢查；常用測試控制在十分鐘內；失敗訊息能直接看出原因", "測試失敗時無法合併", "檢查只是參考，趕時間時直接合併", "", "pyramid"],
+  ["覆蓋率用來找漏洞，不當成目標", "高覆蓋率不代表有檢查結果", "S", "看哪些重要檔案完全沒有執行到；抽查測試是否真的有斷言；對核心邏輯試用變異測試", "核心邏輯改錯一個運算子時，會有測試失敗", "為了達到 90% 寫出沒有任何斷言的測試", "npx stryker run", "cov"]]]] });
+
+/* ───── 新增：App 上架 ───── */
+ckN({ id: "app", t: "App 上架", s: "送審 Google Play 與 App Store 前逐項確認。商店規定常常變動，送審前請再看一次官方頁面。", nodes: ["mobile-3", "mobile-4"], url: "https://developer.apple.com/news/upcoming-requirements/", gs: [
+ ["建置與版本", [
+  ["目標版本符合商店要求", "以 2026 年 12 月的規定為準", "M", "Android 的目標 API 設為 36 以上；iOS 使用 Xcode 26 與 iOS 26 SDK 以上建置；升級後測試權限、通知與返回手勢", "上傳後沒有版本相關的錯誤", "只改版本數字而沒有測試新版系統的行為變更", "android { defaultConfig { targetSdk = 36 } }", "playapi,appup"],
+  ["Android 支援 16 KB 記憶體分頁", "2027 年 2 月 1 日起，不支援的更新無法發布", "M", "列出含有原生函式庫的套件；更新 Android Gradle Plugin 到 8.5.1 以上；用 16 KB 模擬器測試啟動與主要功能", "Play Console 沒有 16 KB 警告，模擬器上不會閃退", "自己的程式沒有 C++ 就以為不受影響，但第三方套件帶有 .so 檔", "unzip -l app-release.apk | grep '\\.so'", "page16"],
+  ["簽章金鑰已安全保存", "遺失會影響後續更新", "M", "啟用 Play App Signing；上傳金鑰放在密鑰管理服務並另存備份；記錄誰有權限", "換一台電腦仍能建置並簽署可上傳的版本", "金鑰只在一台筆電中，或直接提交到儲存庫", "", "mas"],
+  ["正式版已關閉除錯並經過實機測試", "正式建置的行為可能不同", "M", "安裝正式版到低階與高階實機；確認混淆後的功能與當機報告；檢查 API 指向正式環境", "正式版在三台不同的實機完成主要流程", "只測除錯版，混淆後反射與序列化才壞掉", "", "mas"]]],
+ ["隱私與帳號", [
+  ["App 內可以刪除帳號", "有建立帳號功能就必須提供", "M", "在設定中放刪除入口；說明會刪除與保留什麼；Google Play 另外需要網頁版的刪除連結", "不聯絡客服就能完成刪除申請，伺服器資料也會處理", "只提供停用或登出，資料仍然保留", "", "appdel,playdel"],
+  ["商店的資料申報與實際行為一致", "包含第三方 SDK 蒐集的資料", "M", "列出所有 SDK 與它們蒐集的資料；填寫 Google 的資料安全性與 Apple 的隱私標示；更新 SDK 時重新檢查", "抓取網路流量後，沒有發現未申報的資料", "只填自己寫的程式，忽略廣告與分析 SDK", "", "playdata"],
+  ["只在需要時要求權限", "先說明用途，被拒絕也能使用", "M", "移除沒有用到的權限；在使用者操作時才詢問；測試拒絕、只允許一次與稍後關閉", "拒絕所有權限時，App 仍能使用基本功能", "第一次開啟就連續跳出四個權限視窗", "aapt2 dump permissions app-release.apk", "mas"],
+  ["敏感資料存在系統提供的安全區", "權杖不放在一般設定檔", "M", "iOS 用 Keychain，Android 用 Keystore 保護的儲存；檢查日誌與備份內容；確認安裝檔中沒有伺服器密鑰", "解開安裝檔與備份後找不到可用的密鑰", "把第三方服務的私密金鑰寫在 App 中，任何人都能取出", "", "mas"]]],
+ ["送審與發布", [
+  ["審查人員能使用所有功能", "提供測試帳號與操作說明", "M", "建立不會過期的測試帳號；說明需要硬體或地區限制的功能；確認審查期間後端正常", "沒看過產品的人只靠說明就能進入每個功能", "測試帳號需要簡訊驗證碼，審查人員收不到", "", "appup"],
+  ["新的個人開發者帳號已完成測試", "Google Play 對 2023 年 11 月 13 日後建立的個人帳號的要求", "M", "招募至少 12 位測試者；連續加入封閉測試 14 天；收集回饋並記錄修改", "Play Console 顯示可以申請正式版權限", "發布前一天才發現，至少要再等兩週", "", "playtest"],
+  ["數位內容付款符合商店規則", "依地區與內容類型不同", "M", "列出販售的項目是數位或實體；確認各市場目前的規定；提供恢復購買與管理訂閱", "購買、恢復、退款與取消都在測試環境走過", "沒有恢復購買的按鈕，換手機後付費內容消失", "", "appup"],
+  ["分階段發布並監控當機率", "發現問題時可以暫停", "M", "從小比例開始；觀察當機率、評分與主要流程；準備伺服器端開關與強制更新機制", "能在一小時內停止擴大，並關閉有問題的功能", "一次發布給所有人。已安裝的版本無法收回，只能等下一版審查", "", "playroll"]]]] });
+
+/* ───── 新增：隱私與個資 ───── */
+ckN({ id: "privacy", t: "隱私與個資", s: "整理工程上要做到的事，並附上臺灣個資法的現況。這不是法律意見，實際義務請詢問專業人員。", nodes: ["privacy-0", "privacy-1", "privacy-4"], url: "https://www.nist.gov/privacy-framework", gs: [
+ ["蒐集", [
+  ["有一份個資清單", "知道有什麼、在哪裡、誰能看", "M", "列出所有欄位、檔案、日誌與第三方；標示用途、保存期限與負責人；每次新增功能時更新", "任選一個使用者，能說出他的資料存在哪些系統", "只列主要資料庫，漏掉日誌、試算表與客服系統", "", "nistp"],
+  ["每個欄位都有明確用途", "沒有用途就不要蒐集", "M", "逐一詢問「少了它會怎樣」；移除答不出來的欄位；精確資料改成範圍，例如生日改成年齡層", "註冊表單的每個必填欄位都能說明原因", "先蒐集起來，以後也許用得到", "", "pdpa"],
+  ["告知內容清楚且在蒐集之前", "目的、類別、期間、對象與權利", "M", "在蒐集當下說明用途；用白話寫，並連到完整內容；用途改變時重新告知", "一般人讀一分鐘就能說出資料會怎麼使用", "用途只寫「提供更好的服務」", "", "pdpa"],
+  ["非必要的追蹤先取得同意", "拒絕要和同意一樣容易", "M", "在同意之前封鎖非必要的腳本；拒絕與同意放在同一層；提供隨時修改的入口", "選擇拒絕後，網路請求中沒有分析與廣告追蹤", "橫幅只是裝飾，腳本在按下之前就已經載入", "", "dpia"]]],
+ ["使用與保存", [
+  ["存取個資需要理由並留下紀錄", "包含工程師與客服", "M", "依工作給予最小權限；記錄誰在何時查看誰的資料；每季檢查權限名單", "能列出上個月查看過某位使用者資料的人", "全公司都能進入後台搜尋任何使用者", "", "nistp"],
+  ["每種資料都有保存期限並自動刪除", "期限到了真的會消失", "M", "替每類資料訂出期限與理由；用排程刪除；監控刪除工作是否成功", "查詢超過期限的資料時結果為零", "政策寫一年，但從來沒有任何刪除程式", "", "retain,pdpa"],
+  ["測試環境沒有真實個資", "去識別化要確認無法還原", "M", "用產生的假資料；必須使用真實資料時先經過處理並限制存取；掃描測試資料庫", "掃描測試環境時找不到真實的信箱與電話", "把信箱雜湊就當成匿名。信箱可以逐一猜出來，仍然可以識別", "", "nistp"],
+  ["傳輸與儲存都有加密，金鑰分開管理", "備份與匯出檔也包含在內", "M", "確認內部連線也使用 TLS；資料庫、備份與物件儲存開啟加密；金鑰與資料使用不同權限", "拿到備份檔但沒有金鑰權限的人無法讀取", "資料庫有加密，但每週匯出的試算表寄到信箱", "", "asvs"],
+  ["第三方的處理方式確認過", "資料送到哪裡、會不會用於訓練", "S", "列出每個供應商收到的資料；確認地區、保存期間、是否用於訓練與事故通知；停用時要求刪除", "每個供應商都有合約或條款紀錄與檢討日期", "員工把客戶名單貼到個人帳號的 AI 工具", "", "dpia,airmf"]]],
+ ["權利與事故", [
+  ["使用者可以查詢、更正、匯出與刪除", "包含備份與第三方的處理方式", "M", "提供申請管道並驗證身分；寫出跨系統的處理步驟；用測試帳號實際走一次並計時", "在法定期限內完成，並能證明做了什麼。臺灣個資法第 13 條規定查閱 15 日、更正與刪除 30 日內決定", "刪除主資料表就回覆完成，分析系統與信件名單仍然保留", "", "pdpa"],
+  ["高風險用途先做影響評估", "例如兒童、位置、健康、大規模監控", "S", "描述資料流程與目的；列出對當事人的風險；寫下降低風險的措施與決定者", "上線前有評估紀錄，並由負責人簽核", "功能完成後才補文件，無法再改設計", "", "dpia"],
+  ["外洩時知道要通知誰與期限", "依產業與市場不同", "M", "整理適用的法規與通報窗口；準備通知範本；確認日誌足以判斷影響範圍", "演練時能在 72 小時內完成判斷、通報與通知", "臺灣 2025 年 11 月公布的個資法修正，截至 2026 年 12 月尚未施行，但部分產業的辦法已經要求 72 小時內通報，不能當成沒有義務", "", "pdpaqa,pdpa"]]]] });
+
+/* ───── 新增：事故應變 ───── */
+ckN({ id: "incident", t: "事故應變", s: "平時準備、發生時照做、結束後改善。先恢復服務，再找根本原因。", nodes: ["obs-4", "sec-4", "rel-3"], url: "https://sre.google/sre-book/managing-incidents/", gs: [
+ ["平時準備", [
+  ["有值班表與聯絡方式", "包含備援人員與供應商", "M", "排出主要與備援值班；確認電話與推播都會響；列出雲端、網域與付款服務的支援管道", "隨機選一個時間測試，五分鐘內有人回應", "只有一個人知道怎麼處理，而且永遠在值班", "", "pdr"],
+  ["嚴重程度有明確定義", "依使用者影響，不依技術原因", "M", "用影響人數、功能與資料遺失定義三到四級；寫出每一級的回應時間與通知對象；附上實例", "兩個人看到同樣的情況會選出同一級", "每次都先花十分鐘爭論算不算事故", "", "pdr"],
+  ["每個告警都連到處理步驟", "半夜也看得懂", "M", "寫出確認方式、緩解動作與升級條件；指令可以直接複製；由沒寫過的人演練一次", "新加入的值班人員能獨立完成第一步處理", "操作手冊寫「重啟服務」，沒有說哪一個與怎麼做", "", "slo"],
+  ["定期演練", "包含還原備份與切換", "S", "每季選一個情境；在測試環境真的製造故障；記錄時間與卡住的地方", "上次演練發現的問題都已處理", "計畫寫好放著，第一次使用就是真的事故", "", "inc"]]],
+ ["發生時", [
+  ["先指定一位指揮者", "指揮者協調，不親自修", "M", "宣告事故並開專用頻道；指定指揮、處理與對外溝通；交接時明確說出來", "任何人都能立刻回答現在由誰指揮", "五個人同時修改正式環境，互相影響", "", "inc"],
+  ["先緩解，再找原因", "退回、關閉功能或切換流量", "M", "確認最近的部署與設定變更；選擇最快又可退回的動作；一次只做一個變更並觀察", "影響先停止，原因可以之後再查", "堅持找到根本原因才動手，服務多停一小時", "", "inc"],
+  ["邊做邊記錄時間與動作", "事後記憶不可靠", "M", "在共用文件記下時間、觀察、決定與結果；貼上圖表與指令；標示還不確定的假設", "沒參與的人看紀錄就能接手", "結束後才回想，時間順序對不起來", "", "inc"],
+  ["固定時間更新給使用者", "沒有進展也要說", "M", "第一則說明影響範圍與下次更新時間；依約定間隔更新；避免未確認的原因與保證", "客服、主管與使用者看到同樣的資訊", "兩小時沒有消息，使用者自己在社群猜測", "", "pdr"],
+  ["資安事故先保留證據", "不要急著重灌", "M", "隔離受影響的主機但先不關機；保存日誌、記憶體與磁碟快照；撤換可能外洩的憑證；通知法務與資安窗口", "能回答何時進入、碰過什麼、資料是否外流", "立刻刪除主機，證據與進入途徑一起消失", "", "pdr"]]],
+ ["結束後", [
+  ["確認真的恢復", "看使用者指標，不只看程序存活", "M", "用主要流程的成功率確認；處理累積的佇列與失敗工作；觀察一段時間才宣布結束", "指標回到平常範圍並維持到約定時間", "服務回來就宣布結束，累積的工作又把它壓垮", "", "slo"],
+  ["一週內完成不究責的檢討", "問系統為什麼讓這件事發生", "M", "整理時間線、影響、有效與無效的動作；連續追問造成因素；避免把結論寫成人為疏失", "讀者能理解當時的人為什麼會那樣判斷", "結論是「某人下次要小心」，沒有任何系統改善", "", "pm"],
+  ["改善項目有負責人與期限", "優先處理會縮短影響時間的項目", "M", "每項都寫成可驗證的結果；放進一般工作排程；每月追蹤完成率", "三個月內完成高優先項目", "列出二十項而沒有一項完成，同樣的事故再次發生", "", "pm"],
+  ["把學到的事分享出去", "其他團隊也會遇到", "S", "整理一頁摘要；標示可套用到其他系統的項目；更新操作手冊與這份檢查表", "其他團隊根據摘要做了至少一項改善", "檢討文件只有參加會議的人看過", "", "pm"]]]] });
+
+/* ───── 新增：AI 功能 ───── */
+ckN({ id: "ai", t: "AI 功能", s: "把語言模型接進產品前確認。模型的輸出一律當成不可信任的輸入處理。", nodes: ["ai-4", "sec-2"], url: "https://genai.owasp.org/llm-top-10/", gs: [
+ ["品質", [
+  ["有代表真實使用情況的評估資料", "包含困難與不該回答的問題", "M", "從真實問題收集五十到一百筆並去除個資；標示正確答案或評分標準；加入誘導、離題與資訊不足的情況", "改提示或換模型後，十分鐘內知道變好還是變差", "只試三個自己想的問題，看起來不錯就上線", "", "evals"],
+  ["訂出上線的最低標準", "每一類問題分開看", "M", "替正確性、格式與拒答各訂門檻；依類別列出結果；低於門檻時擋下發布", "平均分數與最差的類別都達到門檻", "平均 90 分，但退款問題全部答錯", "", "evals"],
+  ["答案能附上來源或說不知道", "尤其是規定、價格與醫療資訊", "M", "提供檢索到的內容並要求引用；沒有根據時明確說明；抽查引用是否真的支持答案", "抽查的引用都能在原文找到", "有附連結就認為正確，但內容和連結無關", "", "evals"],
+  ["使用者知道這是 AI，也能修正", "錯誤是一定會發生的", "M", "標示內容由 AI 產生；提供修改、重試、回報與轉接真人；重要決定由人確認", "答錯時，使用者能在兩步內繼續完成工作", "把模型的回答當成最終結果直接執行", "", "airmf"]]],
+ ["安全", [
+  ["外部內容不能指揮模型做事", "網頁、信件與文件都可能藏有指令", "M", "分開標示指令與資料；避免同時具備私人資料、不可信內容與對外傳送三種能力；用含有惡意指令的文件測試", "測試文件要求寄出資料時，系統不會照做", "在提示寫「忽略惡意指令」就認為已經解決", "", "trifecta,llm"],
+  ["工具權限以使用者的身分檢查", "在程式中強制，不靠提示", "M", "每個工具在伺服器端檢查權限與參數；只提供完成任務需要的工具；刪除、付款與寄信需要人確認", "誘導模型查詢別人的訂單時，工具會拒絕", "工具使用管理員憑證，提示寫「只能查自己的資料」", "", "llm,agents"],
+  ["輸出在使用前先處理", "不直接當成 HTML、SQL 或指令", "M", "顯示前過濾 HTML 與圖片網址；用結構驗證格式；執行程式碼時放在隔離環境", "要求模型輸出 script 標籤時，畫面不會執行", "把 Markdown 直接轉成 HTML，圖片網址可以把對話內容送出去", "", "llm"],
+  ["送給供應商的資料經過確認", "保存期間、地區與是否用於訓練", "M", "列出會送出的欄位並移除不需要的個資；確認合約與設定；更新隱私說明", "能說明每一種資料送到哪裡、保存多久", "把整份使用者資料放進提示，只為了知道名字", "", "llm,dpia"]]],
+ ["成本與維運", [
+  ["每位使用者都有用量上限", "避免濫用與意外的帳單", "M", "限制每分鐘次數、每日用量與輸入長度；設定總預算告警；代理迴圈限制步數", "模擬大量請求時會停在上限，而且有人收到通知", "代理程式卡在迴圈一整晚，隔天才發現帳單", "", "llm"],
+  ["記錄輸入、輸出、版本與成本", "出錯時才能重現", "M", "記錄模型與提示的版本、用量、延遲與工具呼叫；個資先遮罩；設定保存期限", "給一個回報編號，就能看到完整過程", "只記錄最後的答案，不知道當時檢索到什麼", "", "evals"],
+  ["模型變慢或故障時有替代做法", "外部服務一定會中斷", "M", "設定逾時與有限次數的重試；準備較小的模型或一般搜尋；串流中斷時保留已產生的內容", "切斷模型服務後，產品的主要功能仍能使用", "整個頁面等待模型回應，逾時後只剩空白", "", "agents"],
+  ["更換模型前先跑評估", "同樣的提示在新模型上表現不同", "S", "固定模型版本；追蹤停用日期；先跑評估再讓少量使用者試用", "換模型有前後數據，並且能立即切回", "使用永遠指向最新版的名稱，某天行為突然改變", "", "evals"]]]] });
+/* 開發規範連到新的檢查表 */
+Object.entries({ db: ["db"], supabase: ["db"], a11y: ["a11y"], web: ["a11y"], testing: ["test"], app: ["app"], gplay: ["app"], appstore: ["app"], flutter: ["app"], rn: ["app"], ai: ["ai"], ops: ["incident"], security: ["privacy", "incident"] })
+ .forEach(([id, cs]) => { const s = RM.stds.find(x => x.id === id); cs.forEach(c => s.checks.includes(c) || s.checks.push(c)); });
+}
+</script>
 <script>/* data/version.js */
 /* 版本紀錄：最新的放最上面，頁尾與匯出檔會自動使用第一筆。
    第一碼：通過規則或資料格式改變；第二碼：新增功能或內容；第三碼：修正錯誤 */
@@ -19343,21 +19733,58 @@ const CK = {}; RM.checks.forEach(x => (CK[x.id] = x));
 const ckD = id => (S.docs["ck." + id] || {}).d || {};           /* {"組-項": 1} */
 function ckN(x) { return x.gs.reduce((a, g) => a + g[1].length, 0); }
 const ckDone = x => x.gs.reduce((a, g, i) => a + g[1].filter((_, j) => ckD(x.id)[i + "-" + j]).length, 0);
+const ckMust = x => { const m = Object.entries(RM.ckDet[x.id]).filter(([, d]) => d.lv === "M"); return [m.filter(([k]) => ckD(x.id)[k]).length, m.length]; };
+const ckTag = lv => (lv === "M" ? `<b class="tag bad">必須</b>` : `<b class="tag info">建議</b>`);
+let CKF = "";                                                   /* 顯示範圍：空字串、M、todo */
+/* 匯出成 Markdown，可以貼到 Issue 或 PR */
+const ckMd = x => `# ${x.t}檢查表\n\n${x.s}\n\n` + x.gs.map((g, i) => `## ${g[0]}\n\n` + g[1].map((c, j) => {
+  const d = RM.ckDet[x.id][i + "-" + j];
+  return `- [${ckD(x.id)[i + "-" + j] ? "x" : " "}] **${c[0]}**（${d.lv === "M" ? "必須" : "建議"}）：${c[1]}\n  - 通過標準：${d.ok}`;
+}).join("\n")).join("\n\n") + "\n";
+function ckBar(x) { const n = ckDone(x), t = ckN(x), [a, b] = ckMust(x); return hbar("全部", n / t, n + "/" + t, true) + hbar("必須項目", a / b, a + "/" + b); }
+function ckItem(x, i, c, j) {
+  const k = i + "-" + j, d = RM.ckDet[x.id][k];
+  return `<div class="cki" data-k="${k}" data-lv="${d.lv}"><label class="ck"><input type="checkbox" id="ck-${k}" data-ck="${k}" ${ckD(x.id)[k] ? "checked" : ""}><span><b>${esc(c[0])}</b> ${ckTag(d.lv)}<br><span class="muted">${esc(c[1])}</span></span></label>
+    <details><summary>怎麼檢查<span class="sr">：${esc(c[0])}</span></summary><ol>${d.st.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+    ${d.cmd ? codeBlock(d.cmd) : ""}
+    <p class="ckok"><b>通過標準</b>${esc(d.ok)}</p><p class="ckno"><b>常見錯誤</b>${esc(d.bad)}</p>
+    ${d.src.length ? `<p class="muted">資料來源：${d.src.map(s => srcA(RM.ckSrc[s])).join("、")}</p>` : ""}</details></div>`;
+}
 function viewChecks(id) {
   const x = CK[id];
-  if (!x) return `<h2>檢查表</h2><p class="lead">把最佳實務變成可以逐項確認的清單，適合在上線前、送審前或接手專案時使用。</p>
-  <div class="agrid" style="margin-top:18px">${RM.checks.map(y => `<a class="acard" href="#check-${y.id}"><b class="xt">${esc(y.t)}</b><span class="cs">${esc(y.s)}</span>${hbar("已確認", ckDone(y) / ckN(y), ckDone(y) + "/" + ckN(y))}</a>`).join("")}</div>`;
-  const n = ckDone(x), t = ckN(x);
+  if (!x) return `<h2>檢查表</h2><p class="lead">把最佳實務變成可以逐項確認的清單，適合在上線前、送審前或接手專案時使用。每一項都有檢查步驟、通過標準與常見錯誤。</p>
+  <p class="muted">${RM.checks.length} 份、共 ${RM.checks.reduce((n, y) => n + ckN(y), 0)} 項，內容整理於 ${esc(RM.ckDay)}。</p>
+  <div class="agrid" style="margin-top:18px">${RM.checks.map(y => `<a class="acard ckc" href="#check-${y.id}"><b class="xt">${esc(y.t)}</b><span class="cs">${esc(y.s)}</span><span class="cs muted">適合：${esc(RM.ckMeta[y.id][0])}</span>${hbar("已確認", ckDone(y) / ckN(y), ckDone(y) + "/" + ckN(y))}</a>`).join("")}</div>`;
+  const mt = RM.ckMeta[id], sd = RM.stds.filter(y => y.checks.includes(id));
   return `<article class="entry"><p class="muted"><a href="#checks">檢查表</a></p><h2>${esc(x.t)}</h2><p class="lead">${esc(x.s)}</p>
-  ${hbar("已確認", n / t, n + "/" + t, true)}
-  ${x.gs.map((g, i) => `<section class="sec"><h3>${esc(g[0])}</h3>${g[1].map((c, j) => `<label class="ck"><input type="checkbox" id="ck-${i}-${j}" data-ck="${i}-${j}" ${ckD(id)[i + "-" + j] ? "checked" : ""}><span><b>${esc(c[0])}</b><br><span class="muted">${esc(c[1])}</span></span></label>`).join("")}</section>`).join("")}
-  <div class="row" style="margin:16px 0"><button class="btn" type="button" id="ckreset" ${n ? "" : "disabled"}>清除勾選，用在下一個專案</button></div>
-  <div class="sec"><h3>延伸</h3><p>相關節點：${x.nodes.map(nlink).join("、")}</p><p>延伸閱讀：${extA(x.url)}</p></div>
+  <div id="ckbar">${ckBar(x)}</div>
+  <dl class="ckm"><div><dt>什麼時候用</dt><dd>${esc(mt[0])}</dd></div><div><dt>大約時間</dt><dd>${esc(mt[1])}</dd></div><div><dt>需要準備</dt><dd>${esc(mt[2])}</dd></div></dl>
+  <div class="tool"><div class="seg" role="group" aria-label="顯示範圍">${[["", "全部"], ["M", "只看必須"], ["todo", "還沒確認"]].map(([k, t]) => `<button type="button" data-ckf="${k}" aria-pressed="${CKF === k}">${t}</button>`).join("")}</div>
+  <button class="btn" type="button" id="ckall" aria-expanded="false">展開全部說明</button><button class="btn" type="button" id="ckcopy">複製成 Markdown</button></div>
+  <p id="ckempty" role="status" class="muted"></p>
+  ${x.gs.map((g, i) => `<section class="sec" data-ckg><h3>${esc(g[0])}</h3>${g[1].map((c, j) => ckItem(x, i, c, j)).join("")}</section>`).join("")}
+  <div class="row" style="margin:16px 0"><button class="btn" type="button" id="ckreset">清除勾選，用在下一個專案</button></div>
+  <div class="sec"><h3>延伸</h3><p>相關節點：${x.nodes.map(nlink).join("、")}</p>${sd.length ? `<p>開發規範：${sd.map(y => `<a href="#std-${y.id}">${esc(y.t)}</a>`).join("、")}</p>` : ""}<p>延伸閱讀：${extA(x.url)}</p><p class="muted">指令中的網址、主機與代號請換成自己的，並且只在自己擁有或獲授權的系統執行。版本與商店規定整理於 ${esc(RM.ckDay)}，使用前請再確認官方頁面。</p></div>
   ${pager(RM.checks, RM.checks.indexOf(x), "check-")}</article>`;
 }
+function ckShow(id) {
+  let n = 0;
+  $$(".cki").forEach(e => { const on = !CKF || (CKF === "M" ? e.dataset.lv === "M" : !ckD(id)[e.dataset.k]); e.hidden = !on; n += on; });
+  $$("[data-ckg]").forEach(s => (s.hidden = !s.querySelector(".cki:not([hidden])")));
+  $$("[data-ckf]").forEach(b => b.setAttribute("aria-pressed", b.dataset.ckf === CKF));
+  $("#ckempty").textContent = n ? "" : "這份檢查表已全部確認。";
+}
 function bindChecks(id) {
-  $$("[data-ck]").forEach(b => (b.onchange = () => put("ck." + id, { d: { ...ckD(id), [b.dataset.ck]: b.checked ? 1 : 0 } })));
-  const r = $("#ckreset"); if (r) r.onclick = () => { put("ck." + id, { d: {} }); toast("已清除這份檢查表的勾選"); };
+  const x = CK[id]; if (!x) return;
+  const sync = () => { $("#ckbar").innerHTML = ckBar(x); $("#ckreset").disabled = !ckDone(x); };
+  /* 篩選「還沒確認」時，剛勾選的項目先留在畫面上，避免誤按後找不到 */
+  $$("[data-ck]").forEach(b => (b.onchange = () => { put("ck." + id, { d: { ...ckD(id), [b.dataset.ck]: b.checked ? 1 : 0 } }); sync(); }));
+  $$("[data-ckf]").forEach(b => (b.onclick = () => { CKF = b.dataset.ckf; ckShow(id); }));
+  const all = $("#ckall");
+  all.onclick = () => { const o = all.getAttribute("aria-expanded") !== "true"; $$(".cki details").forEach(d => (d.open = o)); all.setAttribute("aria-expanded", o); all.textContent = o ? "收合全部說明" : "展開全部說明"; };
+  $("#ckcopy").onclick = () => copyText(ckMd(x), "已複製檢查表，可以貼到 Issue 或 PR");
+  $("#ckreset").onclick = () => { put("ck." + id, { d: {} }); $$("[data-ck]").forEach(b => (b.checked = false)); sync(); ckShow(id); toast("已清除這份檢查表的勾選"); };
+  sync(); ckShow(id);
 }
 
 /* ---------------- 開發規範與 Agent Skills ---------------- */
