@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多執行緒與多行程｜高效能與並行計算｜軟體工程師學習地圖</title>
+<meta name="description" content="把工作分給多個核心：執行緒與行程的差別、同步工具、死結，以及何時該用哪一種。多執行緒與多行程的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-hpc-0.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="多執行緒與多行程｜高效能與並行計算｜軟體工程師學習地圖">
+<meta property="og:description" content="把工作分給多個核心：執行緒與行程的差別、同步工具、死結，以及何時該用哪一種。多執行緒與多行程的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-hpc-0.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"高效能與並行計算","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-hpc.html"},{"@type":"ListItem","position":5,"name":"多執行緒與多行程"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-hpc-0">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-hpc.html">高效能與並行計算</a></li><li><span aria-current="page">多執行緒與多行程</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-hpc.html">32 高效能與並行計算</a> · L0 先備知識</span></div>
+    <h1 class="ph1">多執行緒與多行程</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>把工作分給多個核心：執行緒與行程的差別、同步工具、死結，以及何時該用哪一種。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>執行緒與行程</b><p>共享位址空間，或各自獨立。</p><ul class="chips"><li>建立與切換成本</li><li>隔離性</li><li>資料交換成本</li></ul><p><span class="muted">練習：</span>用兩種方式計算質數並比較</p></li><li class=""><b>同步工具</b><p>讓共享資料保持正確。</p><ul class="chips"><li>互斥鎖</li><li>號誌</li><li>條件變數</li></ul><p><span class="muted">練習：</span>用條件變數實作阻塞佇列</p></li><li class=""><b>死結與活結</b><p>大家互相等待，永遠不動。</p><ul class="chips"><li>四個必要條件</li><li>固定順序</li><li>逾時嘗試</li></ul><p><span class="muted">練習：</span>分析哲學家用餐問題</p></li><li class=""><b>工作分配</b><p>讓每個核心都忙。</p><ul class="chips"><li>靜態與動態分配</li><li>工作竊取</li><li>粒度</li></ul><p><span class="muted">練習：</span>比較大小不均工作的兩種分配</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能為 CPU 密集與 I/O 密集工作選擇執行緒或行程</li><li>能正確使用互斥鎖、條件變數與佇列</li><li>能分析並避免死結</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>行程與執行緒</li><li>共享記憶體與訊息傳遞</li><li>互斥鎖、號誌、條件變數</li><li>生產者與消費者</li><li>死結四條件</li><li>GIL 與自由執行緒 Python</li><li>執行緒池</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-cs-2.html">電腦科學基礎・計算機組織與作業系統</a> </li><li><a href="n-perf-1.html">效能工程・CPU 效能：快取與分支預測</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>用多行程平行處理 1,000 張圖片縮圖，畫出行程數與時間曲線</span></p><p class="ckl"> <span>用 C++ 或 Rust 寫一個有界阻塞佇列</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>寫出一個會死結的程式，再以固定加鎖順序修正</span></p><p class="ckl"> <span>用生產者消費者模式計算多個檔案的字數</span></p><p class="ckl"> <span>量測建立 1,000 個執行緒與使用執行緒池的差別</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://docs.python.org/3/library/multiprocessing.html" target="_blank" rel="noopener">Python multiprocessing ↗</a><a href="https://doc.rust-lang.org/book/ch16-00-concurrency.html" target="_blank" rel="noopener">Rust Book：並行 ↗</a><a href="https://en.cppreference.com/w/cpp/thread" target="_blank" rel="noopener">C++ thread 參考 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說出死結的四個必要條件</li><li>說明行程間為什麼需要序列化資料</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並交出含加速比曲線的平行處理程式。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-hpc-1.html">高效能與並行計算・平行演算法</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-cs-4.html">電腦科學基礎・編譯器、並行與分散式基礎</a>、<a href="n-perf-3.html">效能工程・並行效能</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-hpc-1.html">高效能與並行計算・平行演算法</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-linux-2.html">Linux 與系統管理・系統管理</a>、<a href="n-ai-1.html">AI 與機器學習・資料分析</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-parallel-render">平行運算加速器</a>（Expert） · 本領域的代表作品</li></ul></div>
+  
+  
+  
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-32.html">三十二、AI / LLM 應用開發</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-hpc-0">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

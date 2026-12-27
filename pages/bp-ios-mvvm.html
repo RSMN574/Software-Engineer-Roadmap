@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iOS SwiftUI 加 MVVM｜架構與檔案樹・iOS｜軟體工程師學習地圖</title>
+<meta name="description" content="畫面用 SwiftUI，狀態放在 @Observable 的 ViewModel，資料存取抽成 Service。共用程式碼拆成本機 Swift Package。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bp-ios-mvvm.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="iOS SwiftUI 加 MVVM｜架構與檔案樹・iOS｜軟體工程師學習地圖">
+<meta property="og:description" content="畫面用 SwiftUI，狀態放在 @Observable 的 ViewModel，資料存取抽成 Service。共用程式碼拆成本機 Swift Package。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bp-ios-mvvm.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"架構與檔案樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bps.html"},{"@type":"ListItem","position":4,"name":"iOS SwiftUI 加 MVVM"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#bp-ios-mvvm">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="bps.html">架構與檔案樹</a></li><li><span aria-current="page">iOS SwiftUI 加 MVVM</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry">
+  <div class="ehead"><div><h1 class="ph1">iOS SwiftUI 加 MVVM</h1><p class="muted">SwiftUI + Observation · 難度 <span class="dots" role="img" aria-label="難度 2／3"><i class="on"></i><i class="on"></i><i class=""></i></span></p></div></div>
+  <p class="lead">畫面用 SwiftUI，狀態放在 @Observable 的 ViewModel，資料存取抽成 Service。共用程式碼拆成本機 Swift Package。</p>
+  <div class="two"><div class="card"><h3>適用</h3><p>大多數新的 iOS App。</p></div><div class="card"><h3>避免</h3><p>非常簡單的畫面，直接用 @State 就好。</p></div></div>
+  <div class="sec"><h3>資料流</h3><ol class="flow"><li><span>SwiftUI View</span></li><li><span>@Observable ViewModel</span></li><li><span>Service／Repository</span></li><li><span>URLSession／SwiftData</span></li></ol></div>
+  <div class="sec"><div class="row" style="justify-content:space-between"><h3>檔案樹</h3></div><div class="ftree" id="ftree"><div class="fl" style="--i:0"><em></em></div><div class="fl" style="--i:1"><span>MyApp.xcodeproj</span><em></em></div><div class="fl" style="--i:1"><em></em></div><div class="fl" style="--i:2"><em></em></div><div class="fl" style="--i:3"><span>MyApp.swift</span><em>@main</em></div><div class="fl" style="--i:3"><span>AppDelegate.swift</span><em>APNs 註冊、FCM</em></div><div class="fl" style="--i:3"><span>AppRouter.swift</span><em>NavigationStack 路徑</em></div><div class="fl" style="--i:2"><em></em></div><div class="fl" style="--i:3"><em></em></div><div class="fl" style="--i:4"><span>RecipeListView.swift</span><em></em></div><div class="fl" style="--i:4"><span>RecipeListViewModel.swift</span><em>@MainActor @Observable</em></div><div class="fl" style="--i:4"><span>RecipeDetailView.swift</span><em></em></div><div class="fl" style="--i:4"><span>Components/RecipeRow.swift</span><em></em></div><div class="fl" style="--i:2"><em></em></div><div class="fl" style="--i:3"><span>Assets.xcassets</span><em></em></div><div class="fl" style="--i:3"><span>Localizable.xcstrings</span><em></em></div><div class="fl" style="--i:3"><span>PrivacyInfo.xcprivacy</span><em>隱私權清單</em></div><div class="fl" style="--i:1"><em></em></div><div class="fl" style="--i:2"><em></em></div><div class="fl" style="--i:3"><span>Sources/Networking/APIClient.swift</span><em></em></div><div class="fl" style="--i:3"><b>Tests/NetworkingTests/</b><em></em></div><div class="fl" style="--i:2"><b>Persistence/</b><em>SwiftData 模型</em></div><div class="fl" style="--i:2"><b>DesignSystem/</b><em></em></div><div class="fl" style="--i:1"><span>Widgets/RecipeWidget.swift</span><em>WidgetKit</em></div><div class="fl" style="--i:1"><b>MyAppTests/</b><em></em></div><div class="fl" style="--i:1"><b>MyAppUITests/</b><em></em></div></div><p class="muted">名稱是範例，請換成自己的功能。</p></div>
+  <div class="sec"><h3>放檔案的規則</h3><ul><li>ViewModel 標上 @MainActor，網路工作用 async／await。</li><li>相依由初始化參數傳入，測試時換成假物件。</li><li>跨功能共用的程式碼放 Packages，編譯器會幫忙守邊界。</li></ul></div>
+  <div class="sec"><h3>延伸</h3><p>常搭配：<a href="../index.html#mind-sec-10-2.0.0">SwiftUI</a>、<a href="../index.html#mind-x-ios.0.2">SwiftData</a>、<a href="../index.html#mind-x-ios.0.7">WidgetKit</a>、<a href="../index.html#mind-x-ios.1.0">Swift Package Manager</a>、<a href="../index.html#mind-x-ios.0.5">APNs</a></p><p>相關設計模式：<a href="pat-mvvm.html">MVVM</a>、<a href="pat-di.html">相依注入</a>、<a href="pat-observer.html">觀察者</a></p><p>參考：<a href="https://developer.apple.com/documentation/swiftui/managing-model-data-in-your-app" target="_blank" rel="noopener">Apple：管理模型資料 ↗</a></p></div>
+  <div class="pager"><a class="btn" href="bp-flutter-bloc.html">← Flutter Bloc 加 Clean Architecture</a><a class="btn" href="bp-ios-tca.html">iOS TCA →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#bp-ios-mvvm">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

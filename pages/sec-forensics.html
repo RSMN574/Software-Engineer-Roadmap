@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>數位鑑識｜資安｜軟體工程師學習地圖</title>
+<meta name="description" content="在不破壞證據的前提下取得、保存並分析數位跡證，重建事件時間軸。原則：先取易失性資料、以雜湊值確保完整性、全程記錄證據保管鏈、只分析複本。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/sec-forensics.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="數位鑑識｜資安｜軟體工程師學習地圖">
+<meta property="og:description" content="在不破壞證據的前提下取得、保存並分析數位跡證，重建事件時間軸。原則：先取易失性資料、以雜湊值確保完整性、全程記錄證據保管鏈、只分析複本。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/sec-forensics.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"練習","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g2"},{"@type":"ListItem","position":3,"name":"資安","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/security.html"},{"@type":"ListItem","position":4,"name":"數位鑑識"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#sec-forensics">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g2">練習</a></li><li><a href="security.html">資安</a></li><li><span aria-current="page">數位鑑識</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><h1 class="ph1">數位鑑識</h1><p class="muted">資安模組</p>
+  <div class="note"><b>實作範圍：</b>只在自己擁有的系統、本機虛擬機、合法靶場（如 OWASP Juice Shop、DVWA、PortSwigger Academy、picoCTF）或取得書面授權的範圍內練習。未經授權存取他人系統違反刑法妨害電腦使用罪章。</div>
+  <div style="display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:24px" class="dsa">
+  <nav aria-label="主題"><ol style="list-style:none;padding:0;margin:0"><li><a href="sec-web.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">01</b><span>Web 安全</span></a></li><li><a href="sec-network.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">02</b><span>網路安全</span></a></li><li><a href="sec-appsec.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">03</b><span>應用程式安全</span></a></li><li><a href="sec-os.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">04</b><span>作業系統安全</span></a></li><li><a href="sec-crypto.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">05</b><span>密碼學</span></a></li><li><a href="sec-vuln.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">06</b><span>弱點分析</span></a></li><li><a href="sec-forensics.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;background:var(--ink);color:var(--bg)"><b style="width:26px">07</b><span>數位鑑識</span></a></li><li><a href="sec-secure-coding.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">08</b><span>安全程式設計</span></a></li><li><a href="sec-pentest.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">09</b><span>滲透測試（授權範圍）</span></a></li><li><a href="sec-threat-model.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">10</b><span>威脅建模</span></a></li><li><a href="sec-ir.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">11</b><span>事件應變</span></a></li><li><a href="sec-identity.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">12</b><span>身分與認證安全</span></a></li><li><a href="sec-cloud-sec.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">13</b><span>雲端安全</span></a></li><li><a href="sec-supply-chain.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">14</b><span>軟體供應鏈安全</span></a></li><li><a href="sec-ai-sec.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">15</b><span>AI 與 LLM 應用安全</span></a></li></ol></nav>
+  <article>
+    <div class="row" style="justify-content:space-between"><h2 style="font-size:30px">數位鑑識</h2></div>
+    <p class="muted">對應節點：<a href="n-sec-4.html">資訊安全・事件應變、數位鑑識與安全架構</a></p>
+    <div class="dsec"><h3>安全原理</h3><p>在不破壞證據的前提下取得、保存並分析數位跡證，重建事件時間軸。原則：先取易失性資料、以雜湊值確保完整性、全程記錄證據保管鏈、只分析複本。</p></div>
+    <div class="dsec"><h3>漏洞成因</h3><p>事件發生時沒有集中日誌、時鐘未同步、直接在受害主機上操作而破壞證據、日誌保存期太短。</p></div>
+    <div class="dsec"><h3>風險評估</h3><p>缺乏證據導致無法判斷外洩範圍，可能違反法定通報義務並影響法律程序。</p></div>
+    <div class="dsec"><h3>防禦方法</h3><ul><li>集中化日誌並設定保存期</li><li>所有主機 NTP 時間同步</li><li>事先準備鑑識工具與流程</li><li>取證時計算並記錄雜湊值</li><li>建立證據保管鏈表單</li></ul></div>
+    <div class="dsec"><h3>安全程式碼</h3><div class="grid2"><div><p class="muted">不安全寫法</p><div class="cb"><pre class="code bad"><code># 不良做法：直接在受害主機上反覆操作
+ssh victim "rm -rf /tmp/suspicious"   # 證據被破壞
+ssh victim "reboot"                    # 記憶體中的跡證消失</code></pre></div></div><div><p class="muted">安全寫法</p><div class="cb"><pre class="code "><code># 良好做法（在授權的練習環境中）
+# 1. 先保存易失性資料
+sudo date -u &gt; volatile.txt; sudo ss -tanp &gt;&gt; volatile.txt; sudo ps auxf &gt;&gt; volatile.txt
+# 2. 建立磁碟映像複本並記錄雜湊
+sudo dd if=/dev/sdb of=evidence.img bs=4M status=progress
+sha256sum evidence.img &gt; evidence.img.sha256
+# 3. 只在唯讀複本上分析（Autopsy、Volatility）</code></pre></div></div></div></div>
+    <div class="dsec"><h3>實驗環境</h3><p>使用 CyberDefenders 或 DFIR 社群公開的練習映像檔，以 Autopsy 與 Volatility 3 分析，不要使用任何真實他人的資料。</p></div>
+    <div class="dsec"><h3>測試案例</h3><ol><li>分析前後比對映像檔雜湊值必須一致</li><li>從日誌重建攻擊時間軸（初始存取 → 持久化 → 外洩）</li><li>列出入侵指標（IOC）並轉成偵測規則</li></ol></div>
+    <div class="dsec"><h3>修補驗證</h3><ol><li>以 IOC 搜尋其他主機確認沒有擴散</li><li>偵測規則在重播事件時能觸發</li><li>事件報告經第二人審查</li></ol></div>
+    <div class="dsec"><h3>參考資源</h3><div class="links"><a href="https://cyberdefenders.org/" target="_blank" rel="noopener">CyberDefenders ↗</a><a href="https://www.autopsy.com/" target="_blank" rel="noopener">Autopsy ↗</a><a href="https://volatilityfoundation.org/" target="_blank" rel="noopener">Volatility Foundation ↗</a></div></div>
+  </article></div>
+  <style>@media(max-width:760px){.dsa{grid-template-columns:minmax(0,1fr)!important}.dsa nav ol{display:flex;overflow-x:auto;gap:4px}.dsa nav li{flex:none}}</style><div class="pager"><a class="btn" href="sec-vuln.html">← 弱點分析</a><a class="btn" href="sec-secure-coding.html">安全程式設計 →</a></div></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#sec-forensics">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>產物管理與套件登錄庫｜軟體供應鏈｜軟體工程師學習地圖</title>
+<meta name="description" content="建置一次、處處使用：管理套件、映像與執行檔的發布、版本不可變、存取權限、保存與清理。產物管理與套件登錄庫的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-supply-3.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="產物管理與套件登錄庫｜軟體供應鏈｜軟體工程師學習地圖">
+<meta property="og:description" content="建置一次、處處使用：管理套件、映像與執行檔的發布、版本不可變、存取權限、保存與清理。產物管理與套件登錄庫的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-supply-3.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"軟體供應鏈","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-supply.html"},{"@type":"ListItem","position":5,"name":"產物管理與套件登錄庫"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-supply-3">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-supply.html">軟體供應鏈</a></li><li><span aria-current="page">產物管理與套件登錄庫</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-supply.html">28 軟體供應鏈</a> · L3 進階</span></div>
+    <h1 class="ph1">產物管理與套件登錄庫</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>建置一次、處處使用：管理套件、映像與執行檔的發布、版本不可變、存取權限、保存與清理。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>登錄庫種類</b><p>不同產物放在不同地方。</p><ul class="chips"><li>npm、PyPI、Maven Central、pub.dev</li><li>OCI 映像</li><li>通用產物庫</li></ul><p><span class="muted">練習：</span>列出專案會產生的所有產物</p></li><li class=""><b>不可變與摘要</b><p>同一個版本永遠是同一份內容。</p><ul class="chips"><li>標籤會移動</li><li>摘要不會</li><li>禁止覆寫</li></ul><p><span class="muted">練習：</span>把 Compose 檔改成以摘要指定映像</p></li><li class=""><b>晉升流程</b><p>同一份產物從測試走到正式。</p><ul class="chips"><li>建置一次</li><li>以標記晉升</li><li>不為各環境重建</li></ul><p><span class="muted">練習：</span>畫出產物晉升流程圖</p></li><li class=""><b>發布安全</b><p>發布權杖外洩等於所有使用者受害。</p><ul class="chips"><li>可信發布 OIDC</li><li>雙因素</li><li>發布內容檢查</li></ul><p><span class="muted">練習：</span>用 npm pack --dry-run 檢查會發布的檔案</p></li><li class=""><b>代理與保存</b><p>外部登錄庫斷線時仍可建置。</p><ul class="chips"><li>代理快取</li><li>清理策略</li><li>儲存成本</li></ul><p><span class="muted">練習：</span>設定一個拉取代理並模擬斷線</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能發布一個套件到公開或私有登錄庫</li><li>能設計不可變版本與晉升流程</li><li>能設定保存策略與代理快取</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>套件與映像登錄庫</li><li>不可變標籤與摘要</li><li>環境晉升</li><li>代理與鏡像</li><li>OIDC 可信發布</li><li>保存策略</li><li>存取控制</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-supply-2.html">軟體供應鏈・軟體物料清單 SBOM</a> </li><li><a href="n-devops-2.html">DevOps 與 CI/CD・CI/CD 管線</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>把一個工具函式庫自動發布到 npm 或 pub.dev，使用可信發布而非長期權杖</span></p><p class="ckl"> <span>建立映像保存策略：保留最近 10 版與所有正式版</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>用摘要（sha256）而不是標籤部署映像</span></p><p class="ckl"> <span>設定命名範圍只從私有登錄庫安裝</span></p><p class="ckl"> <span>寫出套件的 files 白名單，避免誤發機密</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://docs.github.com/en/packages" target="_blank" rel="noopener">GitHub Packages ↗</a><a href="https://docs.npmjs.com/trusted-publishers" target="_blank" rel="noopener">npm：可信發布 ↗</a><a href="https://opencontainers.org/" target="_blank" rel="noopener">OCI 規格 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明為什麼不該覆蓋已發布的版本</li><li>說明 latest 標籤的風險</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並以 CI 完成一次無長期權杖的自動發布。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-supply-4.html">軟體供應鏈・建置安全：可重現建置與簽章</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-git-3.html">Git 與版本控制・GitHub Actions 與自動化</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-supply-4.html">軟體供應鏈・建置安全：可重現建置與簽章</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-cloud-3.html">雲端運算・雲端架構與成本</a>、<a href="n-se-2.html">軟體工程實務・協作與敏捷</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-secure-pipeline">可信任的發布流程</a>（Hard） · 完成可作為本節點的實作驗收</li></ul></div>
+  
+  
+  
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-25.html">二十五、建置工具 / 套件管理 / Monorepo</a>、<a href="stack-ch-29.html">二十九、安全 / DevSecOps</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-supply-3">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

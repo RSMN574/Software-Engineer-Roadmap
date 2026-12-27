@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中間表示與 LLVM｜專有名詞・編譯與執行｜軟體工程師學習地圖</title>
+<meta name="description" content="介於原始碼與機器碼之間的格式。中間表示與 LLVM的說明、重點與相關主題，收錄在軟體工程師學習地圖的專有名詞。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/term-ir.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="中間表示與 LLVM｜專有名詞・編譯與執行｜軟體工程師學習地圖">
+<meta property="og:description" content="介於原始碼與機器碼之間的格式。中間表示與 LLVM的說明、重點與相關主題，收錄在軟體工程師學習地圖的專有名詞。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/term-ir.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"專有名詞","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/terms.html"},{"@type":"ListItem","position":4,"name":"中間表示與 LLVM"}]},{"@type":"DefinedTerm","name":"中間表示與 LLVM","description":"介於原始碼與機器碼之間的格式。","inDefinedTermSet":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/terms.html"}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#term-ir">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="terms.html">專有名詞</a></li><li><span aria-current="page">中間表示與 LLVM</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><h1 class="ph1">中間表示與 LLVM</h1><p class="muted ten2">Intermediate Representation <span class="tag ktag c1">軟體</span></p><p class="lead">介於原始碼與機器碼之間的格式。</p>
+  <dl class="tdl"><dt>怎麼運作</dt><dd>多種語言轉成同一種 IR，就能共用最佳化與後端。</dd><dt>在哪裡會看到</dt><dd>Rust、Swift、Clang、CUDA 編譯器。</dd><dt>別搞混</dt><dd>IR 不是給人長期維護的原始碼。</dd></dl>
+  
+  <div class="sec"><h3>相關名詞</h3><ul class="tlist"><li><a href="term-compiler.html"><b>編譯器</b><span class="tss">把原始碼轉成機器碼或中間碼的程式。</span></a></li><li><a href="term-ptx.html"><b>PTX 與 cubin</b><span class="tss">PTX 是 GPU 的中間組合語言；cubin 是特定世代的機器碼。</span></a></li><li><a href="term-jit.html"><b>即時編譯與預先編譯</b><span class="tss">JIT 在執行時編譯；AOT 在發布前就編譯完成。</span></a></li><li><a href="term-spirv.html"><b>SPIR-V</b><span class="tss">著色器與運算核心的中間格式。</span></a></li></ul></div>
+  <div class="sec"><h3>繼續學</h3><p>對應知識節點：<a href="n-cpu-1.html">CPU 底層開發・組合語言與呼叫慣例</a>、<a href="n-cpu-4.html">CPU 底層開發・開機程式、JIT 與處理器驗證</a></p><p>測驗：<a href="../index.html#tmq-lang">編譯與執行</a></p><p>延伸閱讀：<a href="https://llvm.org/docs/tutorial/" target="_blank" rel="noopener">LLVM 教學 ↗</a></p></div>
+  <div class="pager"><a class="btn" href="term-compiler.html">← 編譯器</a><a class="btn" href="term-jit.html">即時編譯與預先編譯 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#term-ir">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>系統設計與架構｜知識樹・核心領域｜軟體工程師學習地圖</title>
+<meta name="description" content="分層架構、SOLID、可擴展性、快取、分散式系統與架構治理。系統設計與架構的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-sd.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="系統設計與架構｜知識樹・核心領域｜軟體工程師學習地圖">
+<meta property="og:description" content="分層架構、SOLID、可擴展性、快取、分散式系統與架構治理。系統設計與架構的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-sd.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"系統設計與架構"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#d-sd">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><span aria-current="page">系統設計與架構</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="row" style="align-items:flex-end;gap:20px"><span class="big">12</span><div><h1 class="ph1">系統設計與架構</h1><p class="muted" style="margin:4px 0 0">System Design &amp; Architecture</p></div></div>
+  <p class="lead">分層架構、SOLID、可擴展性、快取、分散式系統與架構治理。</p>
+  <p class="muted">技術棧總覽相關章節：<a href="stack-ch-37.html">三十七、架構模式與選型方法</a>、<a href="stack-decision-tree.html">技術選型決策樹</a>、<a href="stack-diagrams.html">架構圖與流程圖（Mermaid）</a>、<a href="stack-stacks.html">推薦技術棧組合</a></p>
+  <p class="muted"><a href="../index.html#learn-sd">去哪裡學「系統設計與架構」：課程、練習平台與中文資源 →</a></p>
+  <p><b>語言：</b><a href="lang-elixir.html">Elixir</a></p><p><b>設計模式：</b><a href="pat-factory-method.html">工廠方法</a>、<a href="pat-adapter.html">轉接器</a>、<a href="pat-facade.html">外觀</a>、<a href="pat-mvc.html">MVC</a>、<a href="pat-mvvm.html">MVVM</a>、<a href="pat-layered.html">分層架構</a>、<a href="pat-hexagonal.html">六角架構</a>、<a href="pat-di.html">相依注入</a>、<a href="pat-ddd.html">領域驅動設計</a>、<a href="pat-modular-monolith.html">模組化單體</a>、<a href="pat-microservices.html">微服務</a>、<a href="pat-event-driven.html">事件驅動</a>、<a href="pat-circuit-breaker.html">斷路器</a>、<a href="pat-bulkhead.html">艙壁隔離</a>、<a href="pat-rate-limit.html">限流</a>、<a href="pat-saga.html">Saga</a>、<a href="pat-outbox.html">交易寄件匣</a>、<a href="pat-api-gateway.html">API 閘道與 BFF</a>、<a href="pat-strangler.html">絞殺榕</a>、<a href="pat-repository.html">儲存庫</a>、<a href="pat-cqrs.html">讀寫分離模型</a>、<a href="pat-event-sourcing.html">事件溯源</a>、<a href="pat-cache-aside.html">旁路快取</a>、<a href="pat-sharding.html">分片</a></p>
+  
+  <div class="sec"><h3>完整知識樹（L0 → L4）</h3>
+  <article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L0 先備知識 · Prerequisites · 必修 · 約 6 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-sd-0.html">軟體架構概念</a></h3>
+    <p style="margin:4px 0">架構是對難以改變的決策的取捨：模組、分層、介面，以及功能與非功能需求。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 需求</span> → <span style="">2. 模組化</span> → <span style="">3. 架構圖</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>模組化與封裝</li><li>高內聚低耦合</li><li>分層與 client-server</li><li>非功能需求：效能、可用性、安全</li><li>C4 模型圖</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能區分功能需求與非功能需求</li><li>能畫出簡單系統的元件圖</li><li>能說明高內聚、低耦合</li></ul>
+      <p><b>必備先修</b>：<a href="n-cs-1.html">電腦科學基礎・程式設計基礎</a></p>
+      <p><b>完成標準</b>：通過測驗，並提交 C4 圖。</p>
+      <p><b>下一階段</b>：<a href="n-sd-1.html">系統設計與架構・應用程式架構</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L1 基礎 · Beginner · 必修 · 約 30 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-sd-1.html">應用程式架構</a></h3>
+    <p style="margin:4px 0">MVC 與分層架構、SOLID、依賴反轉與 Clean Architecture，以及單體與模組化單體。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 分層架構</span> → <span style="">2. SOLID</span> → <span style="">3. Clean Architecture</span> → <span style="">4. 專案結構</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>MVC 與分層</li><li>SOLID</li><li>依賴反轉與依賴注入</li><li>Clean／Hexagonal Architecture</li><li>Feature-based 結構</li><li>模組化單體</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能用 Clean Architecture 分離領域邏輯與框架</li><li>能辨識違反 SOLID 的程式碼並重構</li><li>能設計 feature-based 專案結構</li></ul>
+      <p><b>必備先修</b>：<a href="n-sd-0.html">系統設計與架構・軟體架構概念</a>、<a href="n-be-1.html">後端開發・REST API 開發</a></p>
+      <p><b>完成標準</b>：通過測驗，並提交重構前後對照與測試。</p>
+      <p><b>下一階段</b>：<a href="n-be-3.html">後端開發・可擴展後端</a>、<a href="n-sd-2.html">系統設計與架構・可擴展系統基礎</a>、<a href="n-se-3.html">軟體工程實務・設計模式、重構與技術債</a>、<a href="n-rel-0.html">可靠性工程・容錯：故障隔離</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L2 中階 · Intermediate · 必修 · 約 40 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-sd-2.html">可擴展系統基礎</a></h3>
+    <p style="margin:4px 0">水平擴展的基本元件：負載平衡、快取、CDN、資料庫複寫與分片、訊息佇列，以及 CAP 與一致性。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 容量估算</span> → <span style="">2. 擴展與負載平衡</span> → <span style="">3. 快取與 CDN</span> → <span style="">4. 資料庫擴展</span> → <span style="">5. 一致性與 CAP</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>容量估算</li><li>垂直與水平擴展</li><li>負載平衡 L4／L7</li><li>快取層級與策略</li><li>CDN</li><li>資料庫複寫與分片</li><li>CAP 與一致性模型</li><li>非同步處理與佇列</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能估算 QPS、儲存量與頻寬</li><li>能在架構中正確放置快取與 CDN</li><li>能說明 CAP 與最終一致性的取捨</li></ul>
+      <p><b>必備先修</b>：<a href="n-sd-1.html">系統設計與架構・應用程式架構</a>、<a href="n-db-2.html">資料庫工程・資料庫設計與交易</a>、<a href="n-net-2.html">網路・TCP/IP 與網路分層</a></p>
+      <p><b>完成標準</b>：通過測驗，並提交一份完整系統設計文件。</p>
+      <p><b>下一階段</b>：<a href="n-cs-4.html">電腦科學基礎・編譯器、並行與分散式基礎</a>、<a href="n-fe-4.html">前端開發・前端架構與設計系統</a>、<a href="n-db-4.html">資料庫工程・資料庫擴展與可靠性</a>、<a href="n-sd-3.html">系統設計與架構・分散式系統設計</a>、<a href="n-mobile-4.html">行動 App 開發・行動架構與規模化</a>、<a href="n-perf-4.html">效能工程・系統最佳化：延遲、吞吐量與瓶頸</a>、<a href="n-rel-2.html">可靠性工程・高可用：冗餘與故障轉移</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L3 進階 · Advanced · 選修 · 約 60 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-sd-3.html">分散式系統設計</a></h3>
+    <p style="margin:4px 0">微服務、事件驅動、重試與冪等、分散式交易、限流，以及系統設計的完整流程。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 系統設計流程</span> → <span style="">2. 微服務與事件</span> → <span style="">3. 韌性模式</span> → <span style="">4. 分散式資料</span> → <span style="">5. 經典案例</span> → <span style="">6. CQRS</span> → <span style="">7. Saga 模式</span> → <span style="">8. 事件溯源 Event Sourcing</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>微服務與服務邊界</li><li>事件驅動與訊息保證（至少一次、恰好一次）</li><li>重試、退避、逾時、熔斷</li><li>分散式交易：Saga</li><li>限流與背壓</li><li>搜尋系統、通知系統、聊天系統設計</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能依「需求 → 估算 → 設計 → 深入 → 取捨」完成系統設計</li><li>能設計具重試、逾時、熔斷的服務呼叫</li><li>能說明事件驅動架構的優缺點</li></ul>
+      <p><b>必備先修</b>：<a href="n-sd-2.html">系統設計與架構・可擴展系統基礎</a>、<a href="n-be-3.html">後端開發・可擴展後端</a></p>
+      <p><b>完成標準</b>：通過測驗，並完成搜尋引擎專案與設計文件。</p>
+      <p><b>下一階段</b>：<a href="n-be-4.html">後端開發・分散式服務與平台工程</a>、<a href="n-devops-4.html">DevOps 與 CI/CD・SRE 與平台工程</a>、<a href="n-sd-4.html">系統設計與架構・架構治理與大規模系統</a>、<a href="n-qa-4.html">軟體測試與 QA・品質領導與可靠性</a>、<a href="n-se-4.html">軟體工程實務・工程領導</a></p>
+    </details></article><article class="card" style="margin-top:22px">
+    <div class="row" style="justify-content:space-between"><span class="muted">L4 專業 · Professional · 選修 · 約 80 小時</span></div>
+    <h3 style="font-size:22px;margin:4px 0"><a href="n-sd-4.html">架構治理與大規模系統</a></h3>
+    <p style="margin:4px 0">以 ADR、適應度函數與領域驅動設計治理架構演進，設計全球化、高可靠的大型系統。</p>
+    <p style="margin:6px 0"><b>子題：</b><span style="">1. 架構決策</span> → <span style="">2. 領域驅動設計</span> → <span style="">3. 架構治理</span> → <span style="">4. 技術策略</span></p>
+    <ul class="chips" aria-label="核心觀念"><li>架構決策紀錄（ADR）</li><li>架構適應度函數</li><li>領域驅動設計：戰略與戰術</li><li>全球化與資料在地化</li><li>可靠性設計</li><li>技術策略與遷移計畫</li></ul>
+    <details open=""><summary>學習目標、先修與完成標準</summary>
+      <p><b>學習目標</b></p><ul><li>能撰寫 ADR 並主持架構審查</li><li>能用 DDD 劃分 bounded context</li><li>能制定技術策略與演進路線</li></ul>
+      <p><b>必備先修</b>：<a href="n-sd-3.html">系統設計與架構・分散式系統設計</a></p>
+      <p><b>完成標準</b>：通過測驗，並提交 ADR 與領域地圖。</p>
+      <p><b>下一階段</b>：此為最高等級</p>
+    </details></article></div>
+  <div class="sec grid2">
+    <div><h3>跨領域先修（Prerequisite）</h3><ul><li><a href="n-cs-1.html">電腦科學基礎・程式設計基礎</a> </li><li><a href="n-be-1.html">後端開發・REST API 開發</a> </li><li><a href="n-db-2.html">資料庫工程・資料庫設計與交易</a> </li><li><a href="n-net-2.html">網路・TCP/IP 與網路分層</a> </li><li><a href="n-be-3.html">後端開發・可擴展後端</a> </li></ul></div>
+    <div><h3>以此領域為先修的其他領域</h3><ul><li><a href="n-be-3.html">後端開發・可擴展後端</a></li><li><a href="n-se-3.html">軟體工程實務・設計模式、重構與技術債</a></li><li><a href="n-rel-0.html">可靠性工程・容錯：故障隔離</a></li><li><a href="n-cs-4.html">電腦科學基礎・編譯器、並行與分散式基礎</a></li><li><a href="n-fe-4.html">前端開發・前端架構與設計系統</a></li><li><a href="n-db-4.html">資料庫工程・資料庫擴展與可靠性</a></li><li><a href="n-mobile-4.html">行動 App 開發・行動架構與規模化</a></li><li><a href="n-perf-4.html">效能工程・系統最佳化：延遲、吞吐量與瓶頸</a></li><li><a href="n-rel-2.html">可靠性工程・高可用：冗餘與故障轉移</a></li><li><a href="n-be-4.html">後端開發・分散式服務與平台工程</a></li><li><a href="n-devops-4.html">DevOps 與 CI/CD・SRE 與平台工程</a></li><li><a href="n-qa-4.html">軟體測試與 QA・品質領導與可靠性</a></li><li><a href="n-se-4.html">軟體工程實務・工程領導</a></li></ul></div>
+    <div><h3>跨領域應用（Cross-domain）</h3><ul><li><a href="n-fe-2.html">前端開發・TypeScript 與 React 元件化</a></li><li><a href="n-qa-1.html">軟體測試與 QA・單元測試與 TDD</a></li><li><a href="n-cs-4.html">電腦科學基礎・編譯器、並行與分散式基礎</a></li><li><a href="n-fe-4.html">前端開發・前端架構與設計系統</a></li><li><a href="n-db-4.html">資料庫工程・資料庫擴展與可靠性</a></li><li><a href="n-sec-3.html">資訊安全・威脅建模與授權滲透測試</a></li><li><a href="n-devops-4.html">DevOps 與 CI/CD・SRE 與平台工程</a></li><li><a href="n-qa-4.html">軟體測試與 QA・品質領導與可靠性</a></li><li><a href="n-se-4.html">軟體工程實務・工程領導</a></li><li><a href="n-cp-4.html">競技程式設計・專業競賽</a></li></ul></div>
+  </div>
+  <div class="sec"><h3>相關專案</h3><ul><li><a href="projects.html#p-search-engine">搜尋引擎</a> </li><li><a href="projects.html#p-fullstack">全端大型專案（學習地圖平台）</a> </li><li><a href="projects.html#p-chaos-lab">容錯與災難演練</a> </li></ul></div>
+  
+  <div class="sec"><h3>資安模組</h3><p><a href="sec-threat-model.html">威脅建模</a></p></div><div class="pager"><a class="btn" href="d-cloud.html">← 雲端運算</a><a class="btn" href="d-qa.html">軟體測試與 QA →</a></div></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#d-sd">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

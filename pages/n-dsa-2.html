@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>排序、搜尋、遞迴與樹｜資料結構與演算法｜軟體工程師學習地圖</title>
+<meta name="description" content="排序與二分搜尋、遞迴與分治、回溯，以及二元樹、二元搜尋樹與堆積。排序、搜尋、遞迴與樹的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-dsa-2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="排序、搜尋、遞迴與樹｜資料結構與演算法｜軟體工程師學習地圖">
+<meta property="og:description" content="排序與二分搜尋、遞迴與分治、回溯，以及二元樹、二元搜尋樹與堆積。排序、搜尋、遞迴與樹的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-dsa-2.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"資料結構與演算法","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-dsa.html"},{"@type":"ListItem","position":5,"name":"排序、搜尋、遞迴與樹"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-dsa-2">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-dsa.html">資料結構與演算法</a></li><li><span aria-current="page">排序、搜尋、遞迴與樹</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-dsa.html">05 資料結構與演算法</a> · L2 中階</span></div>
+    <h1 class="ph1">排序、搜尋、遞迴與樹</h1>
+    
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>排序與二分搜尋、遞迴與分治、回溯，以及二元樹、二元搜尋樹與堆積。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>排序</b><p>比較排序與穩定性。</p><ul class="chips"><li>合併排序</li><li>快速排序</li><li>堆積排序與計數排序</li></ul><p><span class="muted">練習：</span>實作並比較三種排序</p></li><li class=""><b>二分搜尋</b><p>每次排除一半。</p><ul class="chips"><li>邊界寫法</li><li>lower／upper bound</li><li>二分答案</li></ul><p><span class="muted">練習：</span>Koko Eating Bananas</p></li><li class=""><b>遞迴與回溯</b><p>嘗試所有可能。</p><ul class="chips"><li>分治</li><li>回溯與剪枝</li><li>排列、組合、子集</li></ul><p><span class="muted">練習：</span>N-Queens</p></li><li class=""><b>樹與 BST</b><p>階層資料。</p><ul class="chips"><li>走訪順序</li><li>BST 操作</li><li>平衡樹概念</li></ul><p><span class="muted">練習：</span>Validate Binary Search Tree</p></li><li class=""><b>堆積</b><p>優先佇列。</p><ul class="chips"><li>上浮與下沉</li><li>建堆 O(n)</li><li>Top-K 問題</li></ul><p><span class="muted">練習：</span>Kth Largest Element</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能實作並比較合併排序、快速排序、堆積排序</li><li>能在「答案單調」的問題上使用二分搜尋</li><li>能遞迴走訪樹並實作 BST 與堆積操作</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>比較排序與穩定性</li><li>二分搜尋與二分答案</li><li>遞迴、分治、主定理</li><li>回溯與剪枝</li><li>二元樹走訪</li><li>BST 與平衡樹概念</li><li>堆積與優先佇列</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-dsa-1.html">資料結構與演算法・線性資料結構</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>演算法視覺化：動畫呈現 5 種排序</span></p><p class="ckl"> <span>實作 BST（插入、刪除、中序走訪）並測試</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>實作合併排序並計算逆序數</span></p><p class="ckl"> <span>用回溯法解八皇后並印出所有解</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://visualgo.net/en/sorting" target="_blank" rel="noopener">VisuAlgo 排序 ↗</a><a href="https://cp-algorithms.com/" target="_blank" rel="noopener">cp-algorithms ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明快速排序最壞情況與避免方法</li><li>寫出 N-Queens 回溯解</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並完成排序視覺化或 BST 專案。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-cp-2.html">競技程式設計・中階演算法與比賽策略</a></li><li><a href="n-dsa-3.html">資料結構與演算法・圖論與動態規劃</a></li><li><a href="n-db-3.html">資料庫工程・索引與查詢最佳化</a></li><li><a href="n-hpc-1.html">高效能與並行計算・平行演算法</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-cp-1.html">競技程式設計・基礎題型與 STL</a>、<a href="n-cp-2.html">競技程式設計・中階演算法與比賽策略</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-dsa-3.html">資料結構與演算法・圖論與動態規劃</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-db-3.html">資料庫工程・索引與查詢最佳化</a>、<a href="n-fe-2.html">前端開發・TypeScript 與 React 元件化</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-algo-viz">演算法視覺化平台</a>（Medium） · 完成可作為本節點的實作驗收</li><li><a href="projects.html#p-judge">迷你線上評測系統</a>（Medium） · 建議先完成本節點</li></ul></div>
+  <div class="dsec"><h3>相關證照與檢定</h3><p><a href="certs.html#cert-apcs">APCS 大學程式設計先修檢測</a>、<a href="certs.html#cert-cpe">CPE 大學程式能力檢定</a></p></div>
+  <div class="dsec"><h3>相關語言與設計模式</h3><p><b>設計模式：</b><a href="pat-composite.html">組合</a></p></div>
+  <div class="dsec"><h3>實例拆解</h3><p><a href="arch-cpu.html">CPU 處理器</a>、<a href="arch-tra.html">台鐵訂票</a>、<a href="arch-google-search.html">Google 搜尋</a></p></div>
+  
+  <div class="dsec"><h3>延伸模組</h3><p><a href="dsa-sorting.html">排序與搜尋</a>（含 AlgoLab 互動視覺化）、<a href="dsa-binary-search.html">二分搜尋</a>（含 AlgoLab 互動視覺化）、<a href="dsa-tree.html">樹、二元搜尋樹與堆積</a>（含 AlgoLab 互動視覺化）、<a href="dsa-backtracking.html">回溯法</a></p></div></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-dsa-2">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

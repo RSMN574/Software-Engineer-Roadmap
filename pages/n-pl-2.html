@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>記憶體管理：Stack、Heap 與 GC｜程式語言原理｜軟體工程師學習地圖</title>
+<meta name="description" content="弄清楚值放在哪裡、活多久、誰負責釋放：呼叫堆疊、堆積、手動管理、所有權與各種垃圾回收策略。記憶體管理：Stack、Heap 與 GC的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-pl-2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="記憶體管理：Stack、Heap 與 GC｜程式語言原理｜軟體工程師學習地圖">
+<meta property="og:description" content="弄清楚值放在哪裡、活多久、誰負責釋放：呼叫堆疊、堆積、手動管理、所有權與各種垃圾回收策略。記憶體管理：Stack、Heap 與 GC的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-pl-2.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"程式語言原理","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-pl.html"},{"@type":"ListItem","position":5,"name":"記憶體管理：Stack、Heap 與 GC"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-pl-2">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-pl.html">程式語言原理</a></li><li><span aria-current="page">記憶體管理：Stack、Heap 與 GC</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-pl.html">24 程式語言原理</a> · L2 中階</span></div>
+    <h1 class="ph1">記憶體管理：Stack、Heap 與 GC</h1>
+    
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>弄清楚值放在哪裡、活多久、誰負責釋放：呼叫堆疊、堆積、手動管理、所有權與各種垃圾回收策略。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>Stack 堆疊</b><p>函式呼叫時自動配置與回收的連續空間。</p><ul class="chips"><li>區域變數與返回位址</li><li>後進先出</li><li>深遞迴造成溢位</li></ul><p><span class="muted">練習：</span>寫無終止條件的遞迴，觀察溢位訊息</p></li><li class=""><b>Heap 堆積</b><p>執行時動態配置、生命週期不受函式限制。</p><ul class="chips"><li>malloc 與 free</li><li>碎片化</li><li>逃逸分析</li></ul><p><span class="muted">練習：</span>用 go build -gcflags=-m 看哪些變數逃逸到 heap</p></li><li class=""><b>手動管理的錯誤</b><p>忘記釋放、釋放兩次、釋放後使用。</p><ul class="chips"><li>洩漏</li><li>重複釋放</li><li>懸空指標</li></ul><p><span class="muted">練習：</span>用 -fsanitize=address 編譯並讀懂報告</p></li><li class=""><b>垃圾回收 GC</b><p>執行環境自動找出不再可達的物件並回收。</p><ul class="chips"><li>標記清除</li><li>分代回收</li><li>停頓時間與吞吐量</li></ul><p><span class="muted">練習：</span>打開 JVM 的 -Xlog:gc 觀察回收次數</p></li><li class=""><b>參考計數與所有權</b><p>不靠追蹤式 GC 也能自動釋放。</p><ul class="chips"><li>循環參考與弱參考</li><li>Swift ARC</li><li>Rust 移動與借用</li></ul><p><span class="muted">練習：</span>用 Weak 解開雙向參考</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能畫出一段程式執行時的 stack 與 heap</li><li>能說明追蹤式 GC、參考計數與所有權三種方式的取捨</li><li>能找出並修正 GC 語言中的記憶體洩漏</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>呼叫堆疊與堆疊框</li><li>堆積配置與碎片化</li><li>懸空指標、重複釋放、洩漏</li><li>標記清除與複製式 GC</li><li>分代假說</li><li>參考計數與循環參考</li><li>所有權與借用</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-pl-1.html">程式語言原理・型別系統</a> </li><li><a href="n-cs-2.html">電腦科學基礎・計算機組織與作業系統</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>用 C 寫一段會洩漏的程式，以 AddressSanitizer 或 Valgrind 找出來</span></p><p class="ckl"> <span>用 Chrome DevTools 的 heap snapshot 找出未移除的事件監聽器造成的洩漏</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>畫出 fact(3) 執行到最深處時的堆疊框</span></p><p class="ckl"> <span>用 Python 建立循環參考，觀察 gc.collect() 的回傳值</span></p><p class="ckl"> <span>用 Rust 寫一段編譯不過的 use after move，並修正它</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html" target="_blank" rel="noopener">Rust Book：所有權 ↗</a><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management" target="_blank" rel="noopener">MDN：記憶體管理 ↗</a><a href="https://docs.python.org/3/library/gc.html" target="_blank" rel="noopener">Python gc 模組 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說出 stack overflow 與 heap 用盡的不同原因</li><li>解釋為什麼 GC 語言仍會洩漏記憶體</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並附上一次洩漏的前後 heap 比較圖。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-pl-3.html">程式語言原理・進階語言特性：泛型、反射與元程式設計</a></li><li><a href="n-perf-2.html">效能工程・記憶體效能：配置與洩漏</a></li><li><a href="n-rtos-3.html">即時系統與核心・作業系統記憶體管理</a></li><li><a href="n-gpu-1.html">GPU 開發與 CUDA・CUDA C++ 入門</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-perf-2.html">效能工程・記憶體效能：配置與洩漏</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-pl-3.html">程式語言原理・進階語言特性：泛型、反射與元程式設計</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-iot-1.html">嵌入式與 IoT・微控制器程式設計</a>、<a href="n-linux-4.html">Linux 與系統管理・核心與效能工程</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-tiny-lang">迷你程式語言與虛擬機</a>（Expert） · 建議先完成本節點</li></ul></div>
+  
+  
+  
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-01.html">一、基礎語言與 Web 標準</a>、<a href="stack-ch-03.html">三、JavaScript 執行環境</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-pl-2">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

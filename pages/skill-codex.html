@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex｜技能路線・AI 開發｜軟體工程師學習地圖</title>
+<meta name="description" content="OpenAI 的程式代理工具，可在本機儲存庫讀檔、修改並執行指令。Codex的說明、重點與相關主題，收錄在軟體工程師學習地圖的技能路線。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skill-codex.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Codex｜技能路線・AI 開發｜軟體工程師學習地圖">
+<meta property="og:description" content="OpenAI 的程式代理工具，可在本機儲存庫讀檔、修改並執行指令。Codex的說明、重點與相關主題，收錄在軟體工程師學習地圖的技能路線。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skill-codex.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"技能路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skills.html"},{"@type":"ListItem","position":4,"name":"Codex"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#skill-codex">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="skills.html">技能路線</a></li><li><span aria-current="page">Codex</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><h1 class="ph1">Codex</h1><p class="lead">OpenAI 的程式代理工具，可在本機儲存庫讀檔、修改並執行指令。</p>
+  
+  <p><b>先具備：</b><a href="n-git-1.html">Git 與版本控制・Git 基本操作</a>、<a href="n-linux-0.html">Linux 與系統管理・終端機與 Linux 初識</a></p>
+  <section class="sec" style="border-top-color:var(--red)"><h3 style="font-size:22px"><span style="color:var(--red)">1</span>　基本流程</h3>
+    <ul><li>在儲存庫中啟動</li><li>描述目標與驗收方式</li><li>檢查差異</li></ul><p><b>練習：</b>修一個小錯誤並要求附上測試。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">2</span>　權限</h3>
+    <ul><li>核准方式</li><li>沙盒範圍</li><li>可寫入目錄</li><li>網路存取</li></ul><p><b>練習：</b>比較唯讀與可寫入時的行為。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">3</span>　專案指示</h3>
+    <ul><li>AGENTS.md</li><li>建置與測試指令</li><li>模型與推理強度選擇</li></ul><p><b>練習：</b>把常被忽略的規則寫進指示檔。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">4</span>　自動化</h3>
+    <ul><li>codex exec</li><li>結構化輸出</li><li>CI 權限</li><li>失敗處理</li></ul><p><b>練習：</b>用腳本產生變更摘要供人審查。</p>
+    </section>
+  <div class="note"><b>學會的標準：</b>執行前就能說出它可以改哪些檔案、能不能連網。</div>
+  <div class="sec"><h3>延伸</h3><p>主要參考：<a href="https://developers.openai.com/codex/cli" target="_blank" rel="noopener">developers.openai.com ↗</a></p><p>相關圖鑑：<a href="fws.html#fw-mcp">Model Context Protocol</a>（<a href="../index.html#fwq-mcp">測驗</a>）、<a href="fws.html#fw-openai-agents">OpenAI Agents SDK</a>（<a href="../index.html#fwq-openai-agents">測驗</a>）</p><p>同類技能：<a href="skill-prompt-engineering.html">提示工程</a>、<a href="skill-ai-agents.html">AI Agent 與 RAG</a>、<a href="skill-ai-security.html">AI 紅隊與安全</a>、<a href="skill-ai-coding.html">AI 輔助開發</a>、<a href="skill-python-data.html">Python 資料分析</a>、<a href="skill-claude-code.html">Claude Code</a>、<a href="skill-grok-build.html">Grok Build</a>、<a href="skill-openclaw.html">OpenClaw</a>、<a href="skill-ai-product.html">用 AI 打造產品</a></p></div>
+  <div class="pager"><a class="btn" href="skill-claude-code.html">← Claude Code</a><a class="btn" href="skill-grok-build.html">Grok Build →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#skill-codex">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

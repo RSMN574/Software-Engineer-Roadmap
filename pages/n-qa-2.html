@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>整合與 E2E 測試｜軟體測試與 QA｜軟體工程師學習地圖</title>
+<meta name="description" content="測試金字塔、API 整合測試、元件測試與 Playwright 端對端測試，以及不穩定測試的處理。整合與 E2E 測試的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-qa-2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="整合與 E2E 測試｜軟體測試與 QA｜軟體工程師學習地圖">
+<meta property="og:description" content="測試金字塔、API 整合測試、元件測試與 Playwright 端對端測試，以及不穩定測試的處理。整合與 E2E 測試的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-qa-2.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"軟體測試與 QA","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-qa.html"},{"@type":"ListItem","position":5,"name":"整合與 E2E 測試"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-qa-2">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-qa.html">軟體測試與 QA</a></li><li><span aria-current="page">整合與 E2E 測試</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-qa.html">13 軟體測試與 QA</a> · L2 中階</span></div>
+    <h1 class="ph1">整合與 E2E 測試</h1>
+    
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>測試金字塔、API 整合測試、元件測試與 Playwright 端對端測試，以及不穩定測試的處理。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>測試策略</b><p>金字塔與獎盃。</p><ul class="chips"><li>各層比例</li><li>速度與信心</li><li>成本</li></ul><p><span class="muted">練習：</span>為專案決定測試比例</p></li><li class=""><b>API 整合測試</b><p>測試真實的資料流。</p><ul class="chips"><li>測試資料庫</li><li>資料隔離</li><li>合約</li></ul><p><span class="muted">練習：</span>為 API 寫整合測試</p></li><li class=""><b>元件測試</b><p>以使用者視角測試 UI。</p><ul class="chips"><li>Testing Library</li><li>可及性查詢</li><li>使用者事件</li></ul><p><span class="muted">練習：</span>測試表單互動</p></li><li class=""><b>E2E 測試</b><p>完整使用者流程。</p><ul class="chips"><li>Playwright 定位器</li><li>自動等待</li><li>trace 除錯</li></ul><p><span class="muted">練習：</span>寫 5 條關鍵流程</p></li><li class=""><b>不穩定測試</b><p>flaky 的成因與修正。</p><ul class="chips"><li>時間與順序依賴</li><li>共享狀態</li><li>重試的副作用</li></ul><p><span class="muted">練習：</span>修正一個 flaky 測試</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能用 Playwright 測試完整使用者流程</li><li>能以測試資料庫執行 API 整合測試</li><li>能找出並修正 flaky test</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>測試金字塔與測試獎盃</li><li>API 整合測試</li><li>Testing Library 以使用者視角查詢</li><li>Playwright：定位器、自動等待、trace</li><li>測試資料與隔離</li><li>Flaky test 成因</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-qa-1.html">軟體測試與 QA・單元測試與 TDD</a> </li><li><a href="n-fe-2.html">前端開發・TypeScript 與 React 元件化</a> </li><li><a href="n-be-1.html">後端開發・REST API 開發</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>為全端專案寫 5 條 Playwright 關鍵流程（註冊、登入、下單…）並在 CI 執行</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>用 Playwright 測試結帳流程，攔截付款 API</span></p><p class="ckl"> <span>修好一個不穩定的測試並說明原因</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://playwright.dev/docs/intro" target="_blank" rel="noopener">Playwright 文件 ↗</a><a href="https://testing-library.com/docs/" target="_blank" rel="noopener">Testing Library ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明為什麼避免使用固定 sleep 等待</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並讓 E2E 測試在 CI 連續 10 次全數通過。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-qa-3.html">軟體測試與 QA・品質工程</a></li><li><a href="n-mobile-3.html">行動 App 開發・裝置能力、效能與上架</a></li><li><a href="n-i18n-4.html">國際化與無障礙・包容性設計與無障礙互動</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-devops-1.html">DevOps 與 CI/CD・Docker 容器化</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-qa-3.html">軟體測試與 QA・品質工程</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-fe-1.html">前端開發・HTML、CSS 與 JavaScript 基礎</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-test-suite">替開源專案補齊測試</a>（Medium） · 完成可作為本節點的實作驗收</li></ul></div>
+  
+  
+  
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-27.html">二十七、測試工具</a>、<a href="stack-ch-26.html">二十六、程式碼品質工具</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-qa-2">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

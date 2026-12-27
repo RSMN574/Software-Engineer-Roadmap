@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分散式追蹤與 OpenTelemetry｜可觀測性與監控｜軟體工程師學習地圖</title>
+<meta name="description" content="跟著一個請求走過所有服務：trace、span、情境傳遞、取樣，並用 OpenTelemetry 統一三種訊號。分散式追蹤與 OpenTelemetry的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-obs-2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="分散式追蹤與 OpenTelemetry｜可觀測性與監控｜軟體工程師學習地圖">
+<meta property="og:description" content="跟著一個請求走過所有服務：trace、span、情境傳遞、取樣，並用 OpenTelemetry 統一三種訊號。分散式追蹤與 OpenTelemetry的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-obs-2.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"可觀測性與監控","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-obs.html"},{"@type":"ListItem","position":5,"name":"分散式追蹤與 OpenTelemetry"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-obs-2">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-obs.html">可觀測性與監控</a></li><li><span aria-current="page">分散式追蹤與 OpenTelemetry</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-obs.html">26 可觀測性與監控</a> · L2 中階</span></div>
+    <h1 class="ph1">分散式追蹤與 OpenTelemetry</h1>
+    
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>跟著一個請求走過所有服務：trace、span、情境傳遞、取樣，並用 OpenTelemetry 統一三種訊號。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>Trace 與 Span</b><p>一個請求是一條 trace，每段工作是一個 span。</p><ul class="chips"><li>開始與結束時間</li><li>父子關係</li><li>屬性與事件</li></ul><p><span class="muted">練習：</span>手繪一次結帳請求的 span 樹</p></li><li class=""><b>情境傳遞</b><p>讓下游知道自己屬於哪條 trace。</p><ul class="chips"><li>traceparent 標頭</li><li>HTTP 與佇列</li><li>baggage</li></ul><p><span class="muted">練習：</span>用 curl 送出自訂 traceparent</p></li><li class=""><b>OpenTelemetry</b><p>廠商中立的 API、SDK 與傳輸協定。</p><ul class="chips"><li>自動插樁</li><li>OTLP</li><li>Collector 管線</li></ul><p><span class="muted">練習：</span>用自動插樁讓專案在 10 分鐘內送出追蹤</p></li><li class=""><b>取樣</b><p>不可能也不需要全部保留。</p><ul class="chips"><li>頭部取樣便宜</li><li>尾部取樣可保留錯誤</li><li>一致取樣</li></ul><p><span class="muted">練習：</span>設定尾部取樣規則</p></li><li class=""><b>三種訊號整合</b><p>從指標跳到追蹤，再跳到日誌。</p><ul class="chips"><li>日誌帶 trace_id</li><li>exemplar</li><li>語意慣例</li></ul><p><span class="muted">練習：</span>在日誌加入 trace_id 並能點選跳轉</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能為兩個以上服務加上追蹤並看到完整瀑布圖</li><li>能說明 trace context 如何跨行程傳遞</li><li>能依成本選擇頭部或尾部取樣</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>Trace 與 Span</li><li>父子關係與瀑布圖</li><li>W3C traceparent</li><li>自動與手動插樁</li><li>OTLP 與 Collector</li><li>頭部取樣與尾部取樣</li><li>語意慣例</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-obs-1.html">可觀測性與監控・指標與 Prometheus</a> </li><li><a href="n-be-2.html">後端開發・資料庫整合與認證授權</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>用 OpenTelemetry 追蹤「前端 → API → 資料庫」，在 Jaeger 或 Tempo 查看</span></p><p class="ckl"> <span>用 trace 找出一個 N+1 查詢並修正</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>為一段商業邏輯加上手動 span 與兩個屬性</span></p><p class="ckl"> <span>讓 trace context 穿過訊息佇列</span></p><p class="ckl"> <span>設定 Collector：保留所有錯誤與 5% 正常追蹤</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://opentelemetry.io/docs/" target="_blank" rel="noopener">OpenTelemetry 文件 ↗</a><a href="https://www.w3.org/TR/trace-context/" target="_blank" rel="noopener">W3C Trace Context ↗</a><a href="https://www.jaegertracing.io/docs/latest/" target="_blank" rel="noopener">Jaeger 文件 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>畫出三個服務的 span 階層</li><li>說明日誌、指標、追蹤各回答什麼問題</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並附上一張跨兩個服務的追蹤瀑布圖與你的診斷。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-obs-3.html">可觀測性與監控・監控、儀表板與告警</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-be-4.html">後端開發・分散式服務與平台工程</a>、<a href="n-devops-4.html">DevOps 與 CI/CD・SRE 與平台工程</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-obs-3.html">可觀測性與監控・監控、儀表板與告警</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-sd-3.html">系統設計與架構・分散式系統設計</a>、<a href="n-net-1.html">網路・HTTP 與網頁協定</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-obs-stack">可觀測性平台</a>（Hard） · 完成可作為本節點的實作驗收</li></ul></div>
+  
+  
+  
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-28.html">二十八、可觀測性 / 監控 / 分析</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-obs-2">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

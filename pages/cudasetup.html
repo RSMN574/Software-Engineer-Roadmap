@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安裝 CUDA｜圖鑑｜軟體工程師學習地圖</title>
+<meta name="description" content="Windows、WSL 與 Linux 的安裝步驟和常見錯誤。安裝 CUDA的說明、重點與相關主題，收錄在軟體工程師學習地圖的圖鑑。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/cudasetup.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="安裝 CUDA｜圖鑑｜軟體工程師學習地圖">
+<meta property="og:description" content="Windows、WSL 與 Linux 的安裝步驟和常見錯誤。安裝 CUDA的說明、重點與相關主題，收錄在軟體工程師學習地圖的圖鑑。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/cudasetup.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"安裝 CUDA"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#cudasetup">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><span aria-current="page">安裝 CUDA</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><h1 class="ph1">安裝 CUDA</h1><p class="lead">先確認自己需要裝什麼，再依作業系統操作。多數人只用 Python，其實不需要安裝 CUDA Toolkit。</p>
+  <nav class="cats stick" aria-label="這一頁的段落"><a href="#cs-need">需要什麼</a><a href="#cs-win">Windows</a><a href="#cs-wsl">WSL 2</a><a href="#cs-linux">Linux</a><a href="#cs-py">Python</a><a href="#cs-ok">測試</a><a href="#cs-dk">Docker</a><a href="#cs-fix">常見錯誤</a></nav>
+  <div class="sec" id="cs-need"><h3>先看自己需要什麼</h3><table class="tbl combo bpc"><thead><tr><th>用途</th><th>要安裝</th><th>說明</th></tr></thead><tbody><tr><td><b>只用 PyTorch 或 CuPy</b></td><td>驅動程式</td><td>不必安裝 CUDA Toolkit，套件會帶自己的執行檔</td></tr><tr><td><b>用 Python 寫核心函式</b></td><td>驅動程式</td><td>Numba-CUDA 與 Triton 都能用 pip 安裝</td></tr><tr><td><b>用 C++ 寫 CUDA</b></td><td>驅動程式、CUDA Toolkit、C++ 編譯器</td><td>需要 nvcc 才能編譯</td></tr><tr><td><b>只執行別人做好的容器</b></td><td>驅動程式、Docker、NVIDIA Container Toolkit</td><td>Toolkit 已經在映像檔裡</td></tr><tr><td><b>沒有 NVIDIA 顯示卡</b></td><td>不能在本機執行</td><td>可以使用雲端筆記本，AMD 顯示卡改用 ROCm</td></tr></tbody></table></div>
+  <div class="sec" id="cs-win"><h3>Windows</h3><p>想用 Visual Studio 開發，或主要做 Windows 程式。</p><ol class="csol"><li><b>確認顯示卡與驅動程式</b><br>看得到型號與驅動版本就能繼續。CUDA 13 需要 580 以上的驅動程式，以及 Turing（GTX 16、RTX 20）或更新的顯示卡。<div class="cb"><pre class="code "><code>nvidia-smi</code></pre></div></li><li><b>安裝 Visual Studio</b><br>CUDA 13.5 支援 Visual Studio 2019、2022 與 2026。安裝時勾選「使用 C++ 的桌面開發」，並且要在安裝 CUDA 之前完成。</li><li><b>安裝 CUDA Toolkit</b><br>從 NVIDIA 下載頁選擇 Windows。新版安裝程式不含驅動程式，兩者要分開安裝。</li><li><b>開啟新的終端機確認</b><br>舊的終端機讀不到新的 PATH。<div class="cb"><pre class="code "><code>nvcc --version
+echo %CUDA_PATH%</code></pre></div></li></ol></div><div class="sec" id="cs-wsl"><h3>WSL 2</h3><p>使用 Windows 電腦，但想要 Linux 的開發環境。</p><ol class="csol"><li><b>在 Windows 安裝驅動程式</b><br>只裝 Windows 版。WSL 會自動使用它，不要在 Linux 裡面再安裝一次驅動程式。</li><li><b>安裝並更新 WSL</b><br>在 PowerShell 執行。建議使用 Windows 11。<div class="cb"><pre class="code "><code>wsl.exe --install
+wsl.exe --update
+wsl.exe --list --verbose</code></pre></div></li><li><b>在 Linux 中確認</b><br>找不到指令時，改用完整路徑。<div class="cb"><pre class="code "><code>nvidia-smi
+/usr/lib/wsl/lib/nvidia-smi</code></pre></div></li><li><b>安裝 CUDA Toolkit</b><br>先到下載頁選擇 Linux 與你的發行版，照指示加入 NVIDIA 的套件庫，再安裝。只需要 cuda-toolkit。<div class="cb"><pre class="code "><code>sudo apt install cuda-toolkit</code></pre></div></li></ol></div><div class="sec" id="cs-linux"><h3>Linux</h3><p>伺服器，或主要使用 Linux 的電腦。以 Ubuntu 為例。</p><ol class="csol"><li><b>確認顯示卡</b><div class="cb"><pre class="code "><code>lspci | grep -i nvidia</code></pre></div></li><li><b>安裝驅動程式並重新開機</b><br>使用發行版提供的套件，核心更新時會自動重建模組。不要和 .run 安裝檔混用。<div class="cb"><pre class="code "><code>sudo ubuntu-drivers install
+sudo reboot</code></pre></div></li><li><b>安裝 CUDA Toolkit</b><br>先到下載頁選擇發行版，加入 NVIDIA 的套件庫。CUDA 13.4 起，這個套件不會安裝驅動程式。<div class="cb"><pre class="code "><code>sudo apt install build-essential cuda-toolkit</code></pre></div></li><li><b>設定路徑</b><br>把這一行加到 ~/.bashrc，版本號改成你安裝的版本。<div class="cb"><pre class="code "><code>export PATH=/usr/local/cuda-13.5/bin${PATH:+:${PATH}}</code></pre></div></li><li><b>確認</b><div class="cb"><pre class="code "><code>nvidia-smi
+nvcc --version</code></pre></div></li></ol></div>
+  <div class="sec" id="cs-py"><h3>只用 Python</h3><p>先安裝驅動程式，再建立虛擬環境。</p><ul class="csol"><li><b>PyTorch（Linux）</b><br>PyTorch 2.16 預設使用 CUDA 13.2。<div class="cb"><pre class="code "><code>python -m venv .venv
+source .venv/bin/activate
+pip install torch</code></pre></div></li><li><b>PyTorch（Windows）</b><br>直接 pip install torch 會裝到只有 CPU 的版本，要指定來源。<div class="cb"><pre class="code "><code>py -m venv .venv
+.venv\Scripts\activate
+pip install torch --index-url https://download.pytorch.org/whl/cu132</code></pre></div></li><li><b>CuPy</b><br>ctk 選項會一起安裝需要的 CUDA 函式庫。<div class="cb"><pre class="code "><code>pip install "cupy-cuda13x[ctk]"</code></pre></div></li><li><b>Numba-CUDA</b><div class="cb"><pre class="code "><code>pip install "numba-cuda[cu13]"</code></pre></div></li></ul></div>
+  <div class="sec" id="cs-ok"><h3>第一個測試程式</h3><div class="cb"><pre class="code "><code>// hello.cu
+#include &lt;cstdio&gt;
+__global__ void hello() {
+  printf("block %d thread %d\n", blockIdx.x, threadIdx.x);
+}
+int main() {
+  hello&lt;&lt;&lt;2, 4&gt;&gt;&gt;();
+  cudaError_t e = cudaDeviceSynchronize();
+  if (e != cudaSuccess) { fprintf(stderr, "%s\n", cudaGetErrorString(e)); return 1; }
+}</code></pre></div><div class="cb"><pre class="code "><code>nvcc hello.cu -o hello
+./hello</code></pre></div><p>應該印出 8 行，順序每次可能不同。Windows 的執行檔是 hello.exe。</p><p>檢查 PyTorch，最後一項應該是 True：</p><div class="cb"><pre class="code "><code>python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())"</code></pre></div></div>
+  <div class="sec" id="cs-dk"><h3>在 Docker 中使用</h3><p>安裝 NVIDIA Container Toolkit 後，設定 Docker 並重新啟動，再用容器執行 nvidia-smi。</p><div class="cb"><pre class="code "><code>sudo nvidia-ctk runtime configure --runtime=docker
+sudo systemctl restart docker
+docker run --rm --gpus all ubuntu nvidia-smi</code></pre></div></div>
+  <div class="sec" id="cs-fix"><h3>常見錯誤</h3><table class="tbl combo bpc"><thead><tr><th>看到什麼</th><th>原因</th><th>怎麼處理</th></tr></thead><tbody><tr><td><b>nvidia-smi：找不到指令</b></td><td>沒有安裝驅動程式。WSL 中可能只是路徑沒有設定。</td><td>安裝驅動程式並重新開機。WSL 改用 /usr/lib/wsl/lib/nvidia-smi。</td></tr><tr><td><b>nvidia-smi 無法和驅動程式溝通</b></td><td>Linux 核心更新後，模組沒有重建，或安全開機拒絕載入未簽署的模組。</td><td>重新安裝驅動套件並重新開機。使用安全開機時，要登錄模組的簽署金鑰。</td></tr><tr><td><b>nvidia-smi 與 nvcc 的版本不同</b></td><td>這是正常的。前者是驅動程式最高支援的版本，後者是工具包的版本。</td><td>只要驅動程式支援的版本不低於工具包即可。</td></tr><tr><td><b>nvcc：No such file or directory</b></td><td>工具包的 bin 不在 PATH。</td><td>加入 /usr/local/cuda-版本/bin，再開啟新的終端機。</td></tr><tr><td><b>torch.cuda.is_available() 是 False</b></td><td>裝到 CPU 版、驅動程式太舊，或用錯虛擬環境。</td><td>先印出 torch.version.cuda。結果是 None 就代表 CPU 版，要指定來源重新安裝。</td></tr><tr><td><b>no kernel image is available</b></td><td>執行檔或套件沒有包含這張顯示卡的架構。</td><td>太舊的顯示卡改用較舊的套件版本；自己的程式則用 -gencode 加入對應的 sm_ 目標。</td></tr><tr><td><b>CUDA driver version is insufficient</b></td><td>驅動程式比程式需要的版本舊。</td><td>更新驅動程式。WSL 要更新的是 Windows 端。</td></tr><tr><td><b>unsupported Microsoft Visual Studio version</b></td><td>編譯器太新或太舊，不在這版 CUDA 的支援清單。</td><td>安裝支援的版本，或更新 CUDA。不建議強制略過檢查。</td></tr><tr><td><b>CUDA out of memory</b></td><td>顯示記憶體不足，或其他程式還沒釋放。</td><td>用 nvidia-smi 找出占用的行程，再減少批次大小、上下文長度或精度。</td></tr><tr><td><b>結果偶爾錯誤或突然中止</b></td><td>核心函式越界存取，或執行緒之間沒有同步。</td><td>用 compute-sanitizer ./程式 執行，並檢查每個 CUDA 呼叫的回傳值。</td></tr><tr><td><b>在 WSL 裝了 Linux 驅動程式之後壞掉</b></td><td>Linux 驅動程式蓋掉了 WSL 提供的檔案。</td><td>移除 nvidia-driver 與 cuda-drivers 套件，執行 wsl --shutdown 後再開啟。</td></tr><tr><td><b>Docker 找不到 GPU</b></td><td>沒有安裝或設定 NVIDIA Container Toolkit。</td><td>執行 nvidia-ctk runtime configure 並重新啟動 Docker，啟動容器時加上 --gpus all。</td></tr></tbody></table></div>
+  <div class="sec"><h3>接著學</h3><p><a href="n-gpu-1.html">GPU 開發與 CUDA・CUDA C++ 入門</a>、<a href="n-gpu-2.html">GPU 開發與 CUDA・CUDA 記憶體、同步與串流</a>、<a href="skill-cuda.html">CUDA 技能路線</a>、<a href="skill-python-gpu.html">用 Python 寫 GPU 程式</a></p><p>相關名詞：<a href="term-cudaw.html">CUDA</a>、<a href="term-cudatk.html">CUDA Toolkit 與驅動程式</a>、<a href="term-nvcc.html">NVCC</a>、<a href="term-cc.html">Compute Capability</a>、<a href="term-driver.html">驅動程式</a></p><p>來源：<a href="https://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/index.html" target="_blank" rel="noopener">NVIDIA：Windows 安裝指南 ↗</a>、<a href="https://docs.nvidia.com/cuda/wsl-user-guide/index.html" target="_blank" rel="noopener">NVIDIA：CUDA on WSL ↗</a>、<a href="https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html" target="_blank" rel="noopener">NVIDIA：Linux 安裝指南 ↗</a>、<a href="https://developer.nvidia.com/cuda-downloads" target="_blank" rel="noopener">CUDA Toolkit 下載 ↗</a>、<a href="https://github.com/pytorch/pytorch/releases/tag/v2.16.0" target="_blank" rel="noopener">PyTorch 2.16 發行說明 ↗</a>、<a href="https://docs.cupy.dev/en/latest/install.html" target="_blank" rel="noopener">CuPy 安裝 ↗</a>、<a href="https://nvidia.github.io/numba-cuda/user/installation.html" target="_blank" rel="noopener">Numba-CUDA 安裝 ↗</a>、<a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html" target="_blank" rel="noopener">NVIDIA Container Toolkit ↗</a></p></div>
+  <div class="note">依 CUDA 13.5 與 PyTorch 2.16 的官方文件整理，查核於 2026-12-26。指令沒有在實體顯示卡上逐一執行，版本不同時以官方文件為準。</div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#cudasetup">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

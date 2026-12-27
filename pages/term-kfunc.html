@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>核心函式｜專有名詞・CUDA 與 GPU 運算｜軟體工程師學習地圖</title>
+<meta name="description" content="在 GPU 上由大量執行緒同時執行的函式。核心函式的說明、重點與相關主題，收錄在軟體工程師學習地圖的專有名詞。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/term-kfunc.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="核心函式｜專有名詞・CUDA 與 GPU 運算｜軟體工程師學習地圖">
+<meta property="og:description" content="在 GPU 上由大量執行緒同時執行的函式。核心函式的說明、重點與相關主題，收錄在軟體工程師學習地圖的專有名詞。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/term-kfunc.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"專有名詞","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/terms.html"},{"@type":"ListItem","position":4,"name":"核心函式"}]},{"@type":"DefinedTerm","name":"核心函式","description":"在 GPU 上由大量執行緒同時執行的函式。","inDefinedTermSet":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/terms.html"}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#term-kfunc">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="terms.html">專有名詞</a></li><li><span aria-current="page">核心函式</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><h1 class="ph1">核心函式</h1><p class="muted ten2">Kernel (GPU) <span class="tag ktag c1">軟體</span></p><p class="lead">在 GPU 上由大量執行緒同時執行的函式。</p>
+  <dl class="tdl"><dt>怎麼運作</dt><dd>CPU 指定網格與區塊大小後啟動，不等它完成就繼續。</dd><dt>在哪裡會看到</dt><dd>CUDA 程式的 __global__ 函式。</dd><dt>別搞混</dt><dd>和作業系統核心、AI 的卷積核（kernel）都不同。</dd></dl>
+  
+  <div class="sec"><h3>相關名詞</h3><ul class="tlist"><li><a href="term-grid.html"><b>網格、區塊與執行緒</b><span class="tss">CUDA 分配工作的三個層次。</span></a></li><li><a href="term-cudaw.html"><b>CUDA</b><span class="tss">NVIDIA 的 GPU 運算平臺，包含語言擴充、函式庫與工具。</span></a></li><li><a href="term-stream.html"><b>串流</b><span class="tss">一條依序執行的 GPU 工作佇列。</span></a></li><li><a href="term-kernel.html"><b>作業系統核心</b><span class="tss">管理處理器、記憶體與裝置的最底層軟體。</span></a></li><li><a href="term-cublas.html"><b>cuBLAS、cuDNN 與 CUB</b><span class="tss">NVIDIA 調校好的矩陣、神經網路與平行演算法函式庫。</span></a></li></ul></div>
+  <div class="sec"><h3>繼續學</h3><p>對應知識節點：<a href="n-gpu-1.html">GPU 開發與 CUDA・CUDA C++ 入門</a>、<a href="n-gpu-2.html">GPU 開發與 CUDA・CUDA 記憶體、同步與串流</a>、<a href="n-gpu-3.html">GPU 開發與 CUDA・CUDA 效能調校與函式庫</a></p><p>測驗：<a href="../index.html#tmq-cuda">CUDA 與 GPU 運算</a></p><p>技術對比：<a href="vs-gpgpu.html">CUDA、HIP、SYCL 與 WebGPU</a></p><p>延伸閱讀：<a href="https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html" target="_blank" rel="noopener">NVIDIA：CUDA 程式模型 ↗</a></p></div>
+  <div class="pager"><a class="btn" href="term-cudatk.html">← CUDA Toolkit 與驅動程式</a><a class="btn" href="term-grid.html">網格、區塊與執行緒 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#term-kfunc">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

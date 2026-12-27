@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>線段樹｜競程｜軟體工程師學習地圖</title>
+<meta name="description" content="線段樹把陣列區間遞迴二分，每個節點儲存一段區間的彙總（和、最小值等），單點修改與區間查詢都是 O(log n)。加上懶標記（lazy propagation）可支援區間修改：修改時先把標記存在節點，需要往下走時再下推。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/dsa-segment-tree.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="線段樹｜競程｜軟體工程師學習地圖">
+<meta property="og:description" content="線段樹把陣列區間遞迴二分，每個節點儲存一段區間的彙總（和、最小值等），單點修改與區間查詢都是 O(log n)。加上懶標記（lazy propagation）可支援區間修改：修改時先把標記存在節點，需要往下走時再下推。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/dsa-segment-tree.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"練習","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g2"},{"@type":"ListItem","position":3,"name":"競程","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/dsa.html"},{"@type":"ListItem","position":4,"name":"線段樹"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#dsa-segment-tree">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g2">練習</a></li><li><a href="dsa.html">競程</a></li><li><span aria-current="page">線段樹</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><h1 class="ph1">線段樹</h1><p class="muted">競程與資料結構演算法</p>
+  <p class="lead">27 個主題，每個都有理論、圖解、偽程式碼、可編譯的 C++ 範例、常見錯誤、練習題與複雜度分析。範例以 g++ -std=c++17 編譯。標 <span style="color:var(--red)">▶</span> 的 18 個主題可直接在頁內操作 <a href="https://claude.ai/artifact/TWrdsGBK49UbvhHuRYcadS" target="_blank" rel="noopener">AlgoLab</a> 的互動視覺化。</p>
+  <div style="display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:24px" class="dsa">
+  <nav aria-label="主題"><ol style="list-style:none;padding:0;margin:0"><li><a href="dsa-complexity.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">01</b><span style="flex:1">時間與空間複雜度</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-array.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">02</b><span style="flex:1">陣列與字串</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-linked-list.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">03</b><span style="flex:1">鏈結串列</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-stack-queue.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">04</b><span style="flex:1">堆疊與佇列</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-hash.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">05</b><span style="flex:1">雜湊表</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-sorting.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">06</b><span style="flex:1">排序與搜尋</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-binary-search.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">07</b><span style="flex:1">二分搜尋</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-tree.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">08</b><span style="flex:1">樹、二元搜尋樹與堆積</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-graph.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">09</b><span style="flex:1">圖的表示</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-bfs-dfs.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">10</b><span style="flex:1">BFS 與 DFS</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-shortest-path.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">11</b><span style="flex:1">最短路徑：Dijkstra 與 Bellman-Ford</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-mst.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">12</b><span style="flex:1">最小生成樹</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-union-find.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">13</b><span style="flex:1">並查集</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-greedy.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">14</b><span style="flex:1">貪心演算法</span></a></li><li><a href="dsa-dp.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">15</b><span style="flex:1">動態規劃</span></a></li><li><a href="dsa-backtracking.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">16</b><span style="flex:1">回溯法</span></a></li><li><a href="dsa-segment-tree.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;background:var(--ink);color:var(--bg)"><b style="width:26px">17</b><span style="flex:1">線段樹</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-fenwick.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">18</b><span style="flex:1">Fenwick Tree（樹狀陣列）</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-trie.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">19</b><span style="flex:1">Trie（字典樹）</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-topo.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">20</b><span style="flex:1">拓撲排序</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-adv-graph.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">21</b><span style="flex:1">進階圖論</span><span title="有 AlgoLab 互動視覺化" aria-label="有互動視覺化" style="color:var(--red)">▶</span></a></li><li><a href="dsa-number-theory.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">22</b><span style="flex:1">數論與模運算</span></a></li><li><a href="dsa-string-algo.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">23</b><span style="flex:1">字串演算法</span></a></li><li><a href="dsa-bitmask-dp.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">24</b><span style="flex:1">位元運算與狀態壓縮 DP</span></a></li><li><a href="dsa-lca.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">25</b><span style="flex:1">最低共同祖先（倍增 LCA）</span></a></li><li><a href="dsa-sparse-table.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">26</b><span style="flex:1">稀疏表（Sparse Table）</span></a></li><li><a href="dsa-geometry.html" style="display:flex;gap:8px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;"><b style="width:26px">27</b><span style="flex:1">計算幾何</span></a></li></ol></nav>
+  <article>
+    <div class="row" style="justify-content:space-between"><h2 style="font-size:30px">線段樹</h2></div>
+    <p class="muted">先修主題：<a href="dsa-tree.html">樹、二元搜尋樹與堆積</a>、<a href="dsa-array.html">陣列與字串</a>　·　對應節點：<a href="n-dsa-4.html">資料結構與演算法・進階資料結構與演算法</a>、<a href="n-cp-3.html">競技程式設計・進階資料結構與技巧</a>（已完成 0/2）</p>
+    <div class="dsec"><h3>理論</h3><p>線段樹把陣列區間遞迴二分，每個節點儲存一段區間的彙總（和、最小值等），單點修改與區間查詢都是 O(log n)。加上懶標記（lazy propagation）可支援區間修改：修改時先把標記存在節點，需要往下走時再下推。</p></div>
+    <div class="dsec"><h3>圖解</h3><pre class="code" aria-label="圖解">陣列 [5, 8, 6, 3]，節點存區間和
+              [0,3]=22
+            /          \
+      [0,1]=13       [2,3]=9
+       /    \         /    \
+   [0]=5  [1]=8   [2]=6  [3]=3
+查詢 sum(1..2)：走訪 [1]=8 與 [2]=6 → 14</pre></div>
+    <div class="dsec"><h3>互動視覺化 · AlgoLab</h3>
+    <p class="muted" style="font-size:14px">選一個演算法，在下方直接逐步執行、調整輸入與速度。看不到畫面時，可用連結在新分頁開啟 AlgoLab。</p>
+    
+    <div id="al-embed" title="AlgoLab · 互動式演算法與資料結構實驗室" style="height:78vh;margin-top:12px"><p style="padding:16px 0">此處無法載入互動畫面。<a id="al-open" href="https://claude.ai/artifact/TWrdsGBK49UbvhHuRYcadS#/advanced-trees" target="_blank" rel="noopener">在 AlgoLab 開啟「進階樹（線段樹）」↗</a></p></div>
+  </div>
+    <div class="dsec"><h3>偽程式碼</h3><div class="cb"><pre class="code "><code>function update(node, l, r, pos, val):
+    if l == r: tree[node] = val; return
+    m = (l + r) / 2
+    if pos &lt;= m: update(左子, l, m, pos, val) else update(右子, m+1, r, pos, val)
+    tree[node] = tree[左子] + tree[右子]
+function query(node, l, r, ql, qr):
+    if qr &lt; l or r &lt; ql: return 0
+    if ql &lt;= l and r &lt;= qr: return tree[node]
+    return query(左子, …) + query(右子, …)</code></pre></div></div>
+    <div class="dsec"><h3>C++ 範例</h3><div class="cb"><pre class="code "><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+using ll = long long;
+struct Seg {  // 區間加值、區間求和（懶標記）
+    int n; vector&lt;ll&gt; t, lz;
+    Seg(int n) : n(n), t(4 * n), lz(4 * n) {}
+    void apply(int x, int l, int r, ll v) { t[x] += v * (r - l + 1); lz[x] += v; }
+    void push(int x, int l, int r) {
+        if (!lz[x]) return; int m = (l + r) / 2;
+        apply(2 * x, l, m, lz[x]); apply(2 * x + 1, m + 1, r, lz[x]); lz[x] = 0;
+    }
+    void add(int x, int l, int r, int ql, int qr, ll v) {
+        if (qr &lt; l || r &lt; ql) return;
+        if (ql &lt;= l &amp;&amp; r &lt;= qr) { apply(x, l, r, v); return; }
+        push(x, l, r); int m = (l + r) / 2;
+        add(2 * x, l, m, ql, qr, v); add(2 * x + 1, m + 1, r, ql, qr, v);
+        t[x] = t[2 * x] + t[2 * x + 1];
+    }
+    ll sum(int x, int l, int r, int ql, int qr) {
+        if (qr &lt; l || r &lt; ql) return 0;
+        if (ql &lt;= l &amp;&amp; r &lt;= qr) return t[x];
+        push(x, l, r); int m = (l + r) / 2;
+        return sum(2 * x, l, m, ql, qr) + sum(2 * x + 1, m + 1, r, ql, qr);
+    }
+};
+int main() {
+    Seg s(8);
+    s.add(1, 0, 7, 2, 5, 3);          // a[2..5] += 3
+    cout &lt;&lt; s.sum(1, 0, 7, 0, 3) &lt;&lt; "\n";   // 6
+}</code></pre></div></div>
+    <div class="dsec"><h3>常見錯誤</h3><ul><li>陣列大小只開 2n，應開 4n</li><li>查詢或修改走下層前忘記 push 懶標記</li><li>懶標記套用時沒乘上區間長度</li></ul></div>
+    <div class="dsec"><h3>複雜度分析</h3><div class="scroll"><table class="tbl"><thead><tr><th>操作</th><th>時間</th><th>空間</th></tr></thead><tbody><tr><td>建樹</td><td>O(n)</td><td>O(4n)</td></tr><tr><td>單點修改／區間查詢</td><td>O(log n)</td><td>—</td></tr><tr><td>區間修改（懶標記）</td><td>O(log n)</td><td>O(4n)</td></tr></tbody></table></div></div>
+    <div class="dsec"><h3>練習題</h3><div class="scroll"><table class="tbl"><thead><tr><th>題目</th><th>來源</th><th>難度</th></tr></thead><tbody><tr><td><a href="https://cses.fi/problemset/task/1648" target="_blank" rel="noopener">Dynamic Range Sum Queries ↗</a></td><td>CSES</td><td>中階</td></tr><tr><td><a href="https://cses.fi/problemset/task/1649" target="_blank" rel="noopener">Dynamic Range Minimum Queries ↗</a></td><td>CSES</td><td>中階</td></tr><tr><td><a href="https://cses.fi/problemset/task/1651" target="_blank" rel="noopener">Range Update Queries ↗</a></td><td>CSES</td><td>進階</td></tr><tr><td><a href="https://leetcode.com/problems/range-sum-query-mutable/" target="_blank" rel="noopener">Range Sum Query - Mutable ↗</a></td><td>LeetCode</td><td>中階</td></tr></tbody></table></div></div>
+    <div class="row" style="justify-content:space-between;margin-top:20px"><a class="btn" href="dsa-backtracking.html" style="text-decoration:none">← 回溯法</a><a class="btn" href="dsa-fenwick.html" style="text-decoration:none">Fenwick Tree（樹狀陣列） →</a></div>
+  </article></div>
+  <style>@media(max-width:760px){.dsa{grid-template-columns:minmax(0,1fr)!important}.dsa nav ol{display:flex;overflow-x:auto;gap:4px}.dsa nav li{flex:none}}</style></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#dsa-segment-tree">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資料庫整合與認證授權｜後端開發｜軟體工程師學習地圖</title>
+<meta name="description" content="知識鏈 REST API → Authentication → Backend Security：以 ORM 存取資料庫，實作安全的登入、權限與交易。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-be-2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="資料庫整合與認證授權｜後端開發｜軟體工程師學習地圖">
+<meta property="og:description" content="知識鏈 REST API → Authentication → Backend Security：以 ORM 存取資料庫，實作安全的登入、權限與交易。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-be-2.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"後端開發","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-be.html"},{"@type":"ListItem","position":5,"name":"資料庫整合與認證授權"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-be-2">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-be.html">後端開發</a></li><li><span aria-current="page">資料庫整合與認證授權</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-be.html">03 後端開發</a> · L2 中階</span></div>
+    <h1 class="ph1">資料庫整合與認證授權</h1>
+    
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>知識鏈 REST API → Authentication → Backend Security：以 ORM 存取資料庫，實作安全的登入、權限與交易。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>ORM 與遷移</b><p>以程式碼管理資料庫結構。</p><ul class="chips"><li>Prisma schema</li><li>遷移</li><li>種子資料</li></ul><p><span class="muted">練習：</span>建立使用者與文章資料表</p></li><li class=""><b>交易與一致性</b><p>多步驟寫入的正確性。</p><ul class="chips"><li>交易</li><li>唯一約束與競爭</li><li>樂觀鎖</li></ul><p><span class="muted">練習：</span>以交易實作轉帳並測試並行</p></li><li class=""><b>密碼與工作階段</b><p>安全的登入。</p><ul class="chips"><li>argon2／bcrypt</li><li>Session 與 Cookie 屬性</li><li>JWT 的取捨</li></ul><p><span class="muted">練習：</span>實作註冊與登入</p></li><li class=""><b>第三方登入</b><p>OAuth 2.0 與 OIDC。</p><ul class="chips"><li>授權碼流程與 PKCE</li><li>state 參數</li><li>帳號連結</li></ul><p><span class="muted">練習：</span>加入 GitHub 登入</p></li><li class=""><b>授權</b><p>誰能做什麼。</p><ul class="chips"><li>RBAC</li><li>物件層級授權</li><li>授權測試</li></ul><p><span class="muted">練習：</span>撰寫越權測試並修正</p></li><li class=""><b>檔案上傳</b><p>安全地接收檔案。</p><ul class="chips"><li>大小與類型限制</li><li>物件儲存</li><li>預簽章網址</li></ul><p><span class="muted">練習：</span>以預簽章網址上傳頭像</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能用 Prisma 建模並撰寫遷移</li><li>能實作 Session 或 JWT 認證並安全儲存密碼</li><li>能以 RBAC 控制資源存取，避免越權</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>ORM 與 schema 遷移</li><li>交易與一致性</li><li>密碼雜湊（argon2、bcrypt）</li><li>Session、Cookie 屬性、JWT</li><li>OAuth 2.0／OIDC 第三方登入</li><li>RBAC 與物件層級授權</li><li>檔案上傳與物件儲存</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-be-1.html">後端開發・REST API 開發</a> </li><li><a href="n-db-1.html">資料庫工程・SQL 基礎</a> </li><li><a href="n-sec-1.html">資訊安全・Web 與應用程式安全基礎</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>認證系統：註冊、登入、Email 驗證、忘記密碼、角色權限</span></p><p class="ckl"> <span>為每個 API 加上授權測試：別人的資料一定拿不到</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>實作註冊、登入、登出與變更密碼，並寫出 IDOR 測試</span></p><p class="ckl"> <span>用交易完成轉帳，並在中途丟出例外驗證回滾</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://www.prisma.io/docs" target="_blank" rel="noopener">Prisma 文件 ↗</a><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Authentication Cheat Sheet ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明 HttpOnly、Secure、SameSite 各防範什麼</li><li>解釋為什麼不能用 MD5 存密碼</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並完成通過越權測試的認證系統專案。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-be-3.html">後端開發・可擴展後端</a></li><li><a href="n-ai-4.html">AI 與機器學習・LLM 與 AI 工程</a></li><li><a href="n-obs-2.html">可觀測性與監控・分散式追蹤與 OpenTelemetry</a></li><li><a href="n-api-2.html">API 工程與整合・API 協定：GraphQL、gRPC、WebSocket</a></li><li><a href="n-rel-0.html">可靠性工程・容錯：故障隔離</a></li><li><a href="n-privacy-1.html">隱私與資料治理・資料生命週期</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-sec-2.html">資訊安全・安全開發與應用密碼學</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-be-3.html">後端開發・可擴展後端</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-ai-4.html">AI 與機器學習・LLM 與 AI 工程</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-auth">認證系統</a>（Medium） · 完成可作為本節點的實作驗收</li><li><a href="projects.html#p-chat">即時聊天系統</a>（Hard） · 建議先完成本節點</li><li><a href="projects.html#p-search-engine">搜尋引擎</a>（Hard） · 建議先完成本節點</li><li><a href="projects.html#p-sec-platform">資安分析平台</a>（Hard） · 建議先完成本節點</li><li><a href="projects.html#p-rag-qa">RAG 知識問答</a>（Hard） · 建議先完成本節點</li><li><a href="projects.html#p-api-platform">可對外開放的 API 平台</a>（Hard） · 建議先完成本節點</li><li><a href="projects.html#p-privacy-hub">個資管理與刪除中心</a>（Hard） · 建議先完成本節點</li></ul></div>
+  
+  <div class="dsec"><h3>相關語言與設計模式</h3><p><b>語言：</b><a href="lang-php.html">PHP</a></p><p><b>設計模式：</b><a href="pat-repository.html">儲存庫</a>、<a href="pat-unit-of-work.html">工作單元</a></p></div>
+  <div class="dsec"><h3>實例拆解</h3><p><a href="arch-instagram.html">Instagram</a></p></div>
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-12.html">十二、後端框架</a>、<a href="stack-ch-13.html">十三、API 風格與 API 工具</a>、<a href="stack-ch-19.html">十九、認證與授權</a>、<a href="stack-ch-20.html">二十、訊息佇列 / 事件流 / 背景任務</a>、<a href="../index.html#stack-deep-django">⭐ Django（Python）</a>、<a href="../index.html#stack-deep-laravel">⭐ Laravel（PHP）</a></p></div>
+  <div class="dsec"><h3>延伸模組</h3><p><a href="sec-appsec.html">應用程式安全</a>、<a href="sec-identity.html">身分與認證安全</a></p></div></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-be-2">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

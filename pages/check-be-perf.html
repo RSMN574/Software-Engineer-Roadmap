@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>後端效能｜檢查表｜軟體工程師學習地圖</title>
+<meta name="description" content="依序檢查量測、資料庫、快取與非同步，避免憑感覺優化。後端效能的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-be-perf.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="後端效能｜檢查表｜軟體工程師學習地圖">
+<meta property="og:description" content="依序檢查量測、資料庫、快取與非同步，避免憑感覺優化。後端效能的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-be-perf.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"檢查表","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/checks.html"},{"@type":"ListItem","position":4,"name":"後端效能"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#check-be-perf">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="checks.html">檢查表</a></li><li><span aria-current="page">後端效能</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><h1 class="ph1">後端效能</h1><p class="lead">依序檢查量測、資料庫、快取與非同步，避免憑感覺優化。</p>
+  
+  <section class="sec"><h3>先量測</h3><p class="ckl"><span><b>每個端點都有 p50、p95、p99</b><br><span class="muted">平均值會藏住最慢的使用者</span></span></p><p class="ckl"><span><b>追蹤能看出時間花在哪一段</b><br><span class="muted">應用、資料庫或外部服務</span></span></p><p class="ckl"><span><b>壓測資料量接近正式環境</b><br><span class="muted">百筆資料測不出缺索引</span></span></p></section><section class="sec"><h3>資料庫</h3><p class="ckl"><span><b>慢查詢有紀錄並定期檢視</b><br><span class="muted">先看總耗時最高的，不只看單次最慢</span></span></p><p class="ckl"><span><b>沒有 N+1 查詢</b><br><span class="muted">在測試中檢查查詢次數</span></span></p><p class="ckl"><span><b>所有清單都有分頁與上限</b><br><span class="muted">包含內部端點</span></span></p><p class="ckl"><span><b>連線池大小有計算過</b><br><span class="muted">所有實例加總不能超過資料庫上限</span></span></p><p class="ckl"><span><b>索引有對應的查詢</b><br><span class="muted">沒用到的索引會拖慢寫入</span></span></p></section><section class="sec"><h3>應用</h3><p class="ckl"><span><b>所有外部呼叫都有逾時</b><br><span class="muted">沒有逾時的呼叫會拖垮整個服務</span></span></p><p class="ckl"><span><b>重試有次數上限、退避與隨機延遲</b><br><span class="muted">避免故障時雪上加霜</span></span></p><p class="ckl"><span><b>快取有過期時間與失效方式</b><br><span class="muted">也處理大量請求同時回源</span></span></p><p class="ckl"><span><b>耗時工作移到佇列</b><br><span class="muted">消費者需可重複執行</span></span></p><p class="ckl"><span><b>回應已壓縮且沒有多餘欄位</b><br><span class="muted">檢查實際傳輸大小</span></span></p></section>
+  
+  <div class="sec"><h3>延伸</h3><p>相關節點：<a href="n-be-3.html">後端開發・可擴展後端</a>、<a href="n-db-3.html">資料庫工程・索引與查詢最佳化</a>、<a href="n-perf-4.html">效能工程・系統最佳化：延遲、吞吐量與瓶頸</a></p><p>延伸閱讀：<a href="https://use-the-index-luke.com/" target="_blank" rel="noopener">use-the-index-luke.com ↗</a></p></div>
+  <div class="pager"><a class="btn" href="check-fe-perf.html">← 前端效能</a><a class="btn" href="check-api-sec.html">API 安全 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#check-be-perf">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

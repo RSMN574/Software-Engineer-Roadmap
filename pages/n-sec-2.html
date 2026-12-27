@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安全開發與應用密碼學｜資訊安全｜軟體工程師學習地圖</title>
+<meta name="description" content="把安全放進開發流程：安全程式碼、正確使用密碼學、秘密管理與自動化掃描。安全開發與應用密碼學的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-sec-2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="安全開發與應用密碼學｜資訊安全｜軟體工程師學習地圖">
+<meta property="og:description" content="把安全放進開發流程：安全程式碼、正確使用密碼學、秘密管理與自動化掃描。安全開發與應用密碼學的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-sec-2.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"資訊安全","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-sec.html"},{"@type":"ListItem","position":5,"name":"安全開發與應用密碼學"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-sec-2">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-sec.html">資訊安全</a></li><li><span aria-current="page">安全開發與應用密碼學</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-sec.html">06 資訊安全</a> · L2 中階</span></div>
+    <h1 class="ph1">安全開發與應用密碼學</h1>
+    
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>把安全放進開發流程：安全程式碼、正確使用密碼學、秘密管理與自動化掃描。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>安全程式設計原則</b><p>預設安全。</p><ul class="chips"><li>最小權限</li><li>失敗時拒絕</li><li>深度防禦</li></ul><p><span class="muted">練習：</span>審查自己一段程式碼的安全性</p></li><li class=""><b>雜湊與密碼儲存</b><p>正確保存密碼。</p><ul class="chips"><li>雜湊與加鹽</li><li>argon2／bcrypt</li><li>HMAC</li></ul><p><span class="muted">練習：</span>把 MD5 密碼升級為 argon2id</p></li><li class=""><b>加密與簽章</b><p>保護資料與驗證來源。</p><ul class="chips"><li>AES-GCM</li><li>RSA／ECC</li><li>數位簽章</li></ul><p><span class="muted">練習：</span>用 Web Crypto 加解密一段文字</p></li><li class=""><b>秘密管理</b><p>金鑰不該出現在程式碼裡。</p><ul class="chips"><li>環境變數與秘密服務</li><li>輪替</li><li>外洩後的處理</li></ul><p><span class="muted">練習：</span>設定 Gitleaks 掃描</p></li><li class=""><b>自動化安全掃描</b><p>把安全放進 CI。</p><ul class="chips"><li>SAST</li><li>SCA 與 Dependabot</li><li>SBOM</li></ul><p><span class="muted">練習：</span>為專案加入 CodeQL 與相依掃描</p></li><li class=""><b>安全開發流程 Secure SDLC</b><p>把安全放進需求、設計、開發、測試、營運每一階段。</p><ul class="chips"><li>安全需求與濫用案例</li><li>設計審查</li><li>SAST、DAST、SCA 的位置</li></ul><p><span class="muted">練習：</span>為專案寫出每階段一項安全活動的檢查表</p></li><li class=""><b>身分與存取管理 IAM</b><p>管理誰是誰、能做什麼。</p><ul class="chips"><li>單一登入 SAML 與 OIDC</li><li>角色與最小權限</li><li>帳號生命週期</li></ul><p><span class="muted">練習：</span>為三種角色設計權限矩陣並寫測試</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能正確選擇雜湊、對稱、非對稱加密的用途</li><li>能在 CI 中加入 SAST、相依掃描與秘密掃描</li><li>能為程式碼審查列出安全檢查清單</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>輸入驗證與輸出編碼</li><li>雜湊、HMAC、加鹽與密碼雜湊</li><li>對稱（AES-GCM）與非對稱（RSA、ECC）</li><li>數位簽章與憑證</li><li>隨機數與金鑰管理</li><li>秘密管理與輪替</li><li>SAST、SCA、秘密掃描</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-sec-1.html">資訊安全・Web 與應用程式安全基礎</a> </li><li><a href="n-be-1.html">後端開發・REST API 開發</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>為專案設定 CodeQL／Semgrep、Dependabot 與 Gitleaks 並修正發現</span></p><p class="ckl"> <span>完成 Cryptopals 第一組挑戰</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>寫一支腳本，用 argon2 雜湊密碼並驗證</span></p><p class="ckl"> <span>為專案加上秘密掃描的 pre-commit 檢查</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener">OWASP ASVS ↗</a><a href="https://cryptopals.com/" target="_blank" rel="noopener">Cryptopals ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明為什麼不能自己發明加密演算法</li><li>比較 bcrypt 與 SHA-256 存密碼的差異</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並讓專案 CI 的安全掃描無高風險項目。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-sec-3.html">資訊安全・威脅建模與授權滲透測試</a></li><li><a href="n-iot-4.html">嵌入式與 IoT・IoT 安全與量產</a></li><li><a href="n-web3-4.html">區塊鏈與 Web3・合約安全與審計</a></li><li><a href="n-supply-4.html">軟體供應鏈・建置安全：可重現建置與簽章</a></li><li><a href="n-privacy-3.html">隱私與資料治理・存取控制與稽核</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-net-3.html">網路・TLS 與網路安全</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-sec-3.html">資訊安全・威脅建模與授權滲透測試</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-devops-2.html">DevOps 與 CI/CD・CI/CD 管線</a>、<a href="n-git-4.html">Git 與版本控制・進階 Git 與軟體供應鏈</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-sec-platform">資安分析平台</a>（Hard） · 建議先完成本節點</li></ul></div>
+  <div class="dsec"><h3>相關證照與檢定</h3><p><a href="certs.html#cert-ipas-sec">iPAS 資訊安全工程師能力鑑定</a>、<a href="certs.html#cert-secplus">CompTIA Security+</a></p></div>
+  <div class="dsec"><h3>相關語言與設計模式</h3><p><b>設計模式：</b><a href="pat-human-loop.html">人工審核</a></p></div>
+  <div class="dsec"><h3>實例拆解</h3><p><a href="arch-android-flash.html">安卓刷機</a>、<a href="arch-ios.html">iOS 系統架構</a>、<a href="arch-windows.html">Windows 系統架構</a>、<a href="arch-line.html">LINE</a>、<a href="arch-messenger.html">Messenger</a>、<a href="arch-linepay.html">LINE Pay（台灣）</a>、<a href="arch-applepay.html">Apple Pay</a>、<a href="arch-googlepay.html">Google Pay</a>、<a href="arch-gmail.html">Gmail</a></p></div>
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-29.html">二十九、安全 / DevSecOps</a>、<a href="stack-ch-19.html">十九、認證與授權</a></p></div>
+  <div class="dsec"><h3>延伸模組</h3><p><a href="sec-crypto.html">密碼學</a>、<a href="sec-vuln.html">弱點分析</a>、<a href="sec-secure-coding.html">安全程式設計</a>、<a href="sec-identity.html">身分與認證安全</a>、<a href="sec-supply-chain.html">軟體供應鏈安全</a>、<a href="sec-ai-sec.html">AI 與 LLM 應用安全</a></p></div></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-sec-2">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

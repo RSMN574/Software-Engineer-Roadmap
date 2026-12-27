@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUDA、HIP、SYCL 與 WebGPU｜技術對比｜軟體工程師學習地圖</title>
+<meta name="description" content="想用 GPU 做運算時的四種選擇。先看要在誰的電腦上執行，再看需要多少函式庫。CUDA、HIP、SYCL 與 WebGPU的說明、重點與相關主題，收錄在軟體工程師學習地圖的技術對比。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/vs-gpgpu.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="CUDA、HIP、SYCL 與 WebGPU｜技術對比｜軟體工程師學習地圖">
+<meta property="og:description" content="想用 GPU 做運算時的四種選擇。先看要在誰的電腦上執行，再看需要多少函式庫。CUDA、HIP、SYCL 與 WebGPU的說明、重點與相關主題，收錄在軟體工程師學習地圖的技術對比。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/vs-gpgpu.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"技術對比","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/vs.html"},{"@type":"ListItem","position":4,"name":"CUDA、HIP、SYCL 與 WebGPU"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#vs-gpgpu">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="vs.html">技術對比</a></li><li><span aria-current="page">CUDA、HIP、SYCL 與 WebGPU</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry vsp"><h1 class="ph1">CUDA、HIP、SYCL 與 WebGPU</h1><p class="lead">想用 GPU 做運算時的四種選擇。先看要在誰的電腦上執行，再看需要多少函式庫。</p>
+  <div class="sec"><h3>怎麼選</h3><div class="vpick"><div class="vp c0"><span class="cs">AI 或科學運算求職</span><b class="xt"><b class="ck c0" aria-hidden="true">A</b> CUDA</b><span class="cs">多數職缺、教學與函式庫都以 CUDA 為主</span></div><div class="vp c1"><span class="cs">已有 CUDA 程式，要支援 AMD</span><b class="xt"><b class="ck c1" aria-hidden="true">B</b> HIP（ROCm）</b><span class="cs">HIPIFY 可以轉換大部分呼叫，再手動調校</span></div><div class="vp c2"><span class="cs">同一套 C++ 要支援多家廠商</span><b class="xt"><b class="ck c2" aria-hidden="true">C</b> SYCL</b><span class="cs">開放標準，不綁定單一廠商</span></div><div class="vp c3"><span class="cs">讓使用者在瀏覽器直接使用</span><b class="xt"><b class="ck c3" aria-hidden="true">D</b> WebGPU</b><span class="cs">不用安裝，但要準備不支援時的替代方案</span></div></div></div>
+  <div class="sec"><h3 id="v-h">逐項比較</h3><p class="cs vsk"><span><b class="tag good">✓ 優勢</b> 這一項比較有利</span><span><b class="tag warn">！注意</b> 需要多做處理或有限制</span><span>沒有標示的是一般說明</span></p><div class="cwrap" role="region" aria-labelledby="v-h"><table class="cmpt" style="--n:4"><thead><tr><th scope="col">面向</th><th scope="col" class="c0"><b class="ck c0" aria-hidden="true">A</b> CUDA</th><th scope="col" class="c1"><b class="ck c1" aria-hidden="true">B</b> HIP（ROCm）</th><th scope="col" class="c2"><b class="ck c2" aria-hidden="true">C</b> SYCL</th><th scope="col" class="c3"><b class="ck c3" aria-hidden="true">D</b> WebGPU</th></tr></thead><tbody><tr><th scope="row">支援硬體</th><td class="c0"><b class="tag warn">！注意</b> 只限 NVIDIA</td><td class="c1">主要是 AMD，也能編譯給 NVIDIA</td><td class="c2"><b class="tag good">✓ 優勢</b> Intel、NVIDIA、AMD，依編譯器而定</td><td class="c3"><b class="tag good">✓ 優勢</b> 各廠牌，透過瀏覽器</td></tr><tr><th scope="row">語言</th><td class="c0">C++、Python、Fortran</td><td class="c1">C++，寫法接近 CUDA</td><td class="c2">標準 C++</td><td class="c3">WGSL 加上 JavaScript 或 Rust</td></tr><tr><th scope="row">函式庫</th><td class="c0"><b class="tag good">✓ 優勢</b> 最完整</td><td class="c1">rocBLAS、MIOpen 等對應函式庫</td><td class="c2">oneMKL、oneDNN</td><td class="c3"><b class="tag warn">！注意</b> 很少，多半要自己寫</td></tr><tr><th scope="row">分析工具</th><td class="c0"><b class="tag good">✓ 優勢</b> Nsight 系列</td><td class="c1">ROCm 分析工具</td><td class="c2">依廠商而定</td><td class="c3"><b class="tag warn">！注意</b> 瀏覽器工具有限</td></tr><tr><th scope="row">安裝</th><td class="c0">驅動程式與工具包</td><td class="c1"><b class="tag warn">！注意</b> 支援的系統與顯示卡較少</td><td class="c2">需要特定編譯器</td><td class="c3"><b class="tag good">✓ 優勢</b> 不必安裝</td></tr><tr><th scope="row">極限效能</th><td class="c0"><b class="tag good">✓ 優勢</b> 可使用全部硬體功能</td><td class="c1"><b class="tag good">✓ 優勢</b> 在 AMD 上可使用全部硬體功能</td><td class="c2">接近原生，需要分平臺調校</td><td class="c3"><b class="tag warn">！注意</b> 有安全限制，功能較少</td></tr></tbody></table></div></div>
+  
+  <div class="sec"><h3>延伸</h3><p>對應規範：<a href="std-cuda.html">CUDA</a>、<a href="std-web.html">網站前端</a></p><p>相關名詞：<a href="term-cudaw.html">CUDA</a>、<a href="term-cudatk.html">CUDA Toolkit 與驅動程式</a>、<a href="term-rocm.html">ROCm 與 HIP</a>、<a href="term-sycl.html">SYCL 與 oneAPI</a>、<a href="term-opencl.html">OpenCL</a>、<a href="term-webgpu.html">WebGPU</a>、<a href="term-kfunc.html">核心函式</a></p><p>來源：<a href="https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/cuda-platform.html" target="_blank" rel="noopener">NVIDIA：CUDA 平臺 ↗</a>、<a href="https://rocm.docs.amd.com/projects/HIP/en/latest/what_is_hip.html" target="_blank" rel="noopener">AMD：HIP 是什麼 ↗</a>、<a href="https://registry.khronos.org/SYCL" target="_blank" rel="noopener">Khronos：SYCL ↗</a>、<a href="https://github.com/gpuweb/gpuweb/wiki/Implementation-Status" target="_blank" rel="noopener">WebGPU 實作狀況 ↗</a></p></div>
+  <div class="note">優勢與注意是本站依官方文件與常見做法整理的判斷，會隨版本改變。查核於 2026-12-26。</div>
+  <div class="pager"><a class="btn" href="vs-upscalers.html">← DLSS、FSR、XeSS 與 MetalFX</a><a class="btn" href="vs-processors.html">CPU、GPU、NPU 與 FPGA →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#vs-gpgpu">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

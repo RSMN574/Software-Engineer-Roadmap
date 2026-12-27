@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TLS 與網路安全｜網路｜軟體工程師學習地圖</title>
+<meta name="description" content="知識鏈 TCP/IP → TLS → Network Security：TLS 握手、憑證鏈與 PKI、防火牆、VPN、DDoS 與 HTTP/2、HTTP/3。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-net-3.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="TLS 與網路安全｜網路｜軟體工程師學習地圖">
+<meta property="og:description" content="知識鏈 TCP/IP → TLS → Network Security：TLS 握手、憑證鏈與 PKI、防火牆、VPN、DDoS 與 HTTP/2、HTTP/3。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-net-3.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"網路","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-net.html"},{"@type":"ListItem","position":5,"name":"TLS 與網路安全"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-net-3">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-net.html">網路</a></li><li><span aria-current="page">TLS 與網路安全</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-net.html">15 網路</a> · L3 進階</span></div>
+    <h1 class="ph1">TLS 與網路安全</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>知識鏈 TCP/IP → TLS → Network Security：TLS 握手、憑證鏈與 PKI、防火牆、VPN、DDoS 與 HTTP/2、HTTP/3。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>TLS</b><p>加密的傳輸。</p><ul class="chips"><li>TLS 1.3 握手</li><li>金鑰交換</li><li>前向保密</li></ul><p><span class="muted">練習：</span>用 openssl s_client 觀察握手</p></li><li class=""><b>PKI 與憑證</b><p>信任從哪裡來。</p><ul class="chips"><li>CA 與憑證鏈</li><li>憑證透明度</li><li>HSTS</li></ul><p><span class="muted">練習：</span>解讀一張網站憑證</p></li><li class=""><b>網路防護</b><p>邊界與分段。</p><ul class="chips"><li>防火牆</li><li>VPN 與 WireGuard</li><li>DDoS 緩解</li></ul><p><span class="muted">練習：</span>架設 WireGuard VPN</p></li><li class=""><b>新一代 HTTP</b><p>更快的協定。</p><ul class="chips"><li>HTTP/2 多工</li><li>HTTP/3 與 QUIC</li><li>隊頭阻塞</li></ul><p><span class="muted">練習：</span>比較 HTTP/1.1 與 HTTP/2 的載入</p></li><li class=""><b>VPN 技術</b><p>在公開網路上建立加密通道。</p><ul class="chips"><li>IPsec、OpenVPN、WireGuard</li><li>站對站與遠端存取</li><li>與零信任網路存取的差別</li></ul><p><span class="muted">練習：</span>架設 WireGuard 並用抓包確認內容已加密</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能說明 TLS 1.3 握手與憑證驗證流程</li><li>能設定伺服器取得 A 級 TLS 評分</li><li>能說明常見網路攻擊與防禦</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>對稱與非對稱在 TLS 中的角色</li><li>TLS 1.3 握手</li><li>憑證鏈、CA、PKI</li><li>HSTS 與憑證透明度</li><li>防火牆與分段</li><li>VPN 與 WireGuard</li><li>DDoS 類型與緩解</li><li>HTTP/2、HTTP/3 與 QUIC</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-net-2.html">網路・TCP/IP 與網路分層</a> </li><li><a href="n-sec-1.html">資訊安全・Web 與應用程式安全基礎</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>為自己的伺服器設定 TLS 並以 SSL Labs 測試取得 A 以上</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>用 openssl 檢視網站憑證鏈與到期日</span></p><p class="ckl"> <span>用 WireGuard 連接兩台主機</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://www.cloudflare.com/learning/ssl/transport-layer-security-tls/" target="_blank" rel="noopener">Cloudflare：What is TLS ↗</a><a href="https://www.ssllabs.com/ssltest/" target="_blank" rel="noopener">SSL Labs 測試 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明瀏覽器如何確認憑證可信</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並提交 TLS 評分截圖。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-net-4.html">網路・網路工程</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-sec-2.html">資訊安全・安全開發與應用密碼學</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-net-4.html">網路・網路工程</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-be-3.html">後端開發・可擴展後端</a>、<a href="n-linux-3.html">Linux 與系統管理・伺服器維運與強化</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-net-monitor">網路監控系統</a>（Hard） · 本領域的代表作品</li></ul></div>
+  <div class="dsec"><h3>相關證照與檢定</h3><p><a href="certs.html#cert-secplus">CompTIA Security+</a>、<a href="certs.html#cert-netplus">CompTIA Network+</a></p></div>
+  
+  <div class="dsec"><h3>實例拆解</h3><p><a href="arch-line.html">LINE</a>、<a href="arch-applepay.html">Apple Pay</a>、<a href="arch-cloudflare.html">Cloudflare</a></p></div>
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-13.html">十三、API 風格與 API 工具</a>、<a href="stack-ch-36.html">三十六、SEO / 效能 / 無障礙 / 國際化</a></p></div>
+  <div class="dsec"><h3>延伸模組</h3><p><a href="sec-network.html">網路安全</a>、<a href="sec-crypto.html">密碼學</a></p></div></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-net-3">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

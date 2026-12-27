@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actor 模型｜設計模式・並行模式｜軟體工程師學習地圖</title>
+<meta name="description" content="多執行緒共用狀態，鎖越加越多。每個 actor 擁有自己的狀態，一次處理一則訊息，只能用訊息溝通。Actor 模型的說明、重點與相關主題，收錄在軟體工程師學習地圖的設計模式。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/pat-actor.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Actor 模型｜設計模式・並行模式｜軟體工程師學習地圖">
+<meta property="og:description" content="多執行緒共用狀態，鎖越加越多。每個 actor 擁有自己的狀態，一次處理一則訊息，只能用訊息溝通。Actor 模型的說明、重點與相關主題，收錄在軟體工程師學習地圖的設計模式。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/pat-actor.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"設計模式","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/pats.html"},{"@type":"ListItem","position":4,"name":"Actor 模型"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#pat-actor">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="pats.html">設計模式</a></li><li><span aria-current="page">Actor 模型</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry">
+  <div class="ehead"><div><h1 class="ph1">Actor 模型</h1><p class="muted">Actor Model · 難度 <span class="dots" role="img" aria-label="難度 3／3"><i class="on"></i><i class="on"></i><i class="on"></i></span></p></div></div>
+  <dl class="pdl"><dt>問題</dt><dd>多執行緒共用狀態，鎖越加越多。</dd><dt>做法</dt><dd>每個 actor 擁有自己的狀態，一次處理一則訊息，只能用訊息溝通。</dd></dl>
+  <div class="two"><div class="card"><h3>適用</h3><p>聊天室、遊戲房間、IoT 裝置。</p></div><div class="card"><h3>避免</h3><p>單純的平行運算。</p></div></div>
+  
+  <div class="sec"><h3>延伸</h3><p>實際例子：Erlang/Elixir、Akka、Cloudflare Durable Objects</p><p>相關模式：<a href="pat-pubsub.html">發布與訂閱</a></p><p>對應知識節點：<a href="n-cs-4.html">電腦科學基礎・編譯器、並行與分散式基礎</a>、<a href="n-game-4.html">遊戲開發・多人連線與發行</a></p></div>
+  <div class="pager"><a class="btn" href="pat-pubsub.html">← 發布與訂閱</a><a class="btn" href="pat-object-pool.html">物件池 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#pat-actor">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

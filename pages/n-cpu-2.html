@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用 Verilog 設計管線化 CPU｜CPU 底層開發｜軟體工程師學習地圖</title>
+<meta name="description" content="用硬體描述語言做出能執行真實程式的 RISC-V 處理器：從單週期開始，加上管線、資料轉送與危障處理，最後放上 FPGA。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-cpu-2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="用 Verilog 設計管線化 CPU｜CPU 底層開發｜軟體工程師學習地圖">
+<meta property="og:description" content="用硬體描述語言做出能執行真實程式的 RISC-V 處理器：從單週期開始，加上管線、資料轉送與危障處理，最後放上 FPGA。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-cpu-2.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"CPU 底層開發","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-cpu.html"},{"@type":"ListItem","position":5,"name":"用 Verilog 設計管線化 CPU"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-cpu-2">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-cpu.html">CPU 底層開發</a></li><li><span aria-current="page">用 Verilog 設計管線化 CPU</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-cpu.html">36 CPU 底層開發</a> · L2 中階</span></div>
+    <h1 class="ph1">用 Verilog 設計管線化 CPU</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>用硬體描述語言做出能執行真實程式的 RISC-V 處理器：從單週期開始，加上管線、資料轉送與危障處理，最後放上 FPGA。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>可合成的 RTL</b><p>寫的是電路，不是循序執行的程式。</p><ul class="chips"><li>always_ff 與 always_comb</li><li>阻塞與非阻塞指定</li><li>避免 latch</li></ul><p><span class="muted">練習：</span>寫一個 FIFO 與測試平台</p></li><li class=""><b>單週期 CPU</b><p>先求正確再求快。</p><ul class="chips"><li>資料路徑</li><li>控制訊號</li><li>記憶體介面</li></ul><p><span class="muted">練習：</span>先支援 8 條指令</p></li><li class=""><b>五級管線</b><p>讓指令重疊執行。</p><ul class="chips"><li>IF、ID、EX、MEM、WB</li><li>管線暫存器</li><li>吞吐量與延遲</li></ul><p><span class="muted">練習：</span>畫出 6 條指令的時空圖</p></li><li class=""><b>危障處理</b><p>重疊執行帶來的衝突。</p><ul class="chips"><li>資料轉送</li><li>load-use 暫停</li><li>分支清除</li></ul><p><span class="muted">練習：</span>寫出觸發每種危障的測試程式</p></li><li class=""><b>放上 FPGA</b><p>在真實硬體上驗證。</p><ul class="chips"><li>腳位限制</li><li>時序報告</li><li>序列埠輸出</li></ul><p><span class="muted">練習：</span>讓自己的 CPU 從 UART 印出文字</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能寫出可合成的 RTL 與自動化測試平台</li><li>能設計五級管線並正確處理危障</li><li>能讀懂時序報告並改善最長路徑</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>可合成的 Verilog／SystemVerilog</li><li>資料路徑與控制單元</li><li>單週期與管線化</li><li>資料、控制與結構危障</li><li>資料轉送與暫停</li><li>時序收斂</li><li>FPGA 實作流程</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-cpu-1.html">CPU 底層開發・組合語言與呼叫慣例</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>做出單週期 RV32I 核心，通過 riscv-tests 的整數測試</span></p><p class="ckl"> <span>改成五級管線，加上資料轉送，並在 FPGA 或模擬器執行 C 程式</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>寫一個計數器模組與會自動比對結果的測試平台</span></p><p class="ckl"> <span>列出一段程式中所有的資料危障，標出哪些能用轉送解決</span></p><p class="ckl"> <span>找出 always 區塊意外產生 latch 的原因並修正</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://github.com/riscv-software-src/riscv-tests" target="_blank" rel="noopener">riscv-tests ↗</a><a href="https://verilator.org/guide/latest/" target="_blank" rel="noopener">Verilator ↗</a><a href="https://hdlbits.01xz.net/wiki/Main_Page" target="_blank" rel="noopener">HDLBits 練習 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明 load-use 危障為什麼不能只靠資料轉送</li><li>說明阻塞與非阻塞指定的使用時機</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並交出通過 RV32I 整數測試的管線化核心與時序報告。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-cpu-3.html">CPU 底層開發・微架構：亂序執行與快取一致性</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-iot-1.html">嵌入式與 IoT・微控制器程式設計</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-cpu-3.html">CPU 底層開發・微架構：亂序執行與快取一致性</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-hpc-1.html">高效能與並行計算・平行演算法</a>、<a href="n-cs-3.html">電腦科學基礎・離散數學與計算理論</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-riscv-core">RISC-V 模擬器與處理器</a>（Expert） · 完成可作為本節點的實作驗收</li></ul></div>
+  
+  
+  
+  
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-cpu-2">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

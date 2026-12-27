@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可擴展系統基礎｜系統設計與架構｜軟體工程師學習地圖</title>
+<meta name="description" content="水平擴展的基本元件：負載平衡、快取、CDN、資料庫複寫與分片、訊息佇列，以及 CAP 與一致性。可擴展系統基礎的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-sd-2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="可擴展系統基礎｜系統設計與架構｜軟體工程師學習地圖">
+<meta property="og:description" content="水平擴展的基本元件：負載平衡、快取、CDN、資料庫複寫與分片、訊息佇列，以及 CAP 與一致性。可擴展系統基礎的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-sd-2.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"系統設計與架構","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-sd.html"},{"@type":"ListItem","position":5,"name":"可擴展系統基礎"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-sd-2">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-sd.html">系統設計與架構</a></li><li><span aria-current="page">可擴展系統基礎</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-sd.html">12 系統設計與架構</a> · L2 中階</span></div>
+    <h1 class="ph1">可擴展系統基礎</h1>
+    
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>水平擴展的基本元件：負載平衡、快取、CDN、資料庫複寫與分片、訊息佇列，以及 CAP 與一致性。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>容量估算</b><p>先算再設計。</p><ul class="chips"><li>QPS</li><li>儲存量</li><li>頻寬</li></ul><p><span class="muted">練習：</span>估算短網址服務的規模</p></li><li class=""><b>擴展與負載平衡</b><p>分散流量。</p><ul class="chips"><li>垂直與水平擴展</li><li>L4 與 L7</li><li>無狀態</li></ul><p><span class="muted">練習：</span>設計可水平擴展的 API</p></li><li class=""><b>快取與 CDN</b><p>就近、就快取。</p><ul class="chips"><li>快取層級</li><li>失效策略</li><li>CDN</li></ul><p><span class="muted">練習：</span>為系統加上快取層並估算命中率</p></li><li class=""><b>資料庫擴展</b><p>資料量與讀取量成長。</p><ul class="chips"><li>讀寫分離</li><li>分片</li><li>反正規化</li></ul><p><span class="muted">練習：</span>為短網址選擇分片鍵</p></li><li class=""><b>一致性與 CAP</b><p>分散式的取捨。</p><ul class="chips"><li>CAP</li><li>最終一致性</li><li>非同步處理</li></ul><p><span class="muted">練習：</span>說明系統哪些部分可接受最終一致</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能估算 QPS、儲存量與頻寬</li><li>能在架構中正確放置快取與 CDN</li><li>能說明 CAP 與最終一致性的取捨</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>容量估算</li><li>垂直與水平擴展</li><li>負載平衡 L4／L7</li><li>快取層級與策略</li><li>CDN</li><li>資料庫複寫與分片</li><li>CAP 與一致性模型</li><li>非同步處理與佇列</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-sd-1.html">系統設計與架構・應用程式架構</a> </li><li><a href="n-db-2.html">資料庫工程・資料庫設計與交易</a> </li><li><a href="n-net-2.html">網路・TCP/IP 與網路分層</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>設計短網址服務：估算、API、資料模型、快取、擴展方案</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>估算短網址服務一年的儲存量與尖峰 QPS</span></p><p class="ckl"> <span>為讀取量 100 倍於寫入的系統設計快取</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener">System Design Primer ↗</a><a href="https://bytebytego.com/" target="_blank" rel="noopener">ByteByteGo ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>估算每日 1 億次請求的平均 QPS</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並提交一份完整系統設計文件。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-cs-4.html">電腦科學基礎・編譯器、並行與分散式基礎</a></li><li><a href="n-fe-4.html">前端開發・前端架構與設計系統</a></li><li><a href="n-db-4.html">資料庫工程・資料庫擴展與可靠性</a></li><li><a href="n-sd-3.html">系統設計與架構・分散式系統設計</a></li><li><a href="n-mobile-4.html">行動 App 開發・行動架構與規模化</a></li><li><a href="n-perf-4.html">效能工程・系統最佳化：延遲、吞吐量與瓶頸</a></li><li><a href="n-rel-2.html">可靠性工程・高可用：冗餘與故障轉移</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-be-3.html">後端開發・可擴展後端</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-sd-3.html">系統設計與架構・分散式系統設計</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-cs-4.html">電腦科學基礎・編譯器、並行與分散式基礎</a>、<a href="n-fe-4.html">前端開發・前端架構與設計系統</a>、<a href="n-db-4.html">資料庫工程・資料庫擴展與可靠性</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-fullstack">全端大型專案（學習地圖平台）</a>（Expert） · 完成可作為本節點的實作驗收</li><li><a href="projects.html#p-chaos-lab">容錯與災難演練</a>（Hard） · 建議先完成本節點</li></ul></div>
+  <div class="dsec"><h3>相關證照與檢定</h3><p><a href="certs.html#cert-aws-saa">AWS Certified Solutions Architect – Associate</a></p></div>
+  <div class="dsec"><h3>相關語言與設計模式</h3><p><b>設計模式：</b><a href="pat-modular-monolith.html">模組化單體</a>、<a href="pat-rate-limit.html">限流</a>、<a href="pat-api-gateway.html">API 閘道與 BFF</a>、<a href="pat-cache-aside.html">旁路快取</a></p></div>
+  <div class="dsec"><h3>實例拆解</h3><p><a href="arch-instagram.html">Instagram</a>、<a href="arch-shopee.html">蝦皮購物</a></p></div>
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-37.html">三十七、架構模式與選型方法</a>、<a href="stack-decision-tree.html">技術選型決策樹</a>、<a href="stack-diagrams.html">架構圖與流程圖（Mermaid）</a>、<a href="stack-stacks.html">推薦技術棧組合</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-sd-2">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

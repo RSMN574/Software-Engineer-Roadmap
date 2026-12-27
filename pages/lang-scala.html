@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scala｜程式語言・函數式與高併發｜軟體工程師學習地圖</title>
+<meta name="description" content="在 JVM 上結合物件導向與函數式，Apache Spark 就是用 Scala 寫的。Scala的說明、重點與相關主題，收錄在軟體工程師學習地圖的程式語言。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/lang-scala.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Scala｜程式語言・函數式與高併發｜軟體工程師學習地圖">
+<meta property="og:description" content="在 JVM 上結合物件導向與函數式，Apache Spark 就是用 Scala 寫的。Scala的說明、重點與相關主題，收錄在軟體工程師學習地圖的程式語言。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/lang-scala.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"程式語言","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/langs.html"},{"@type":"ListItem","position":4,"name":"Scala"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#lang-scala">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="langs.html">程式語言</a></li><li><span aria-current="page">Scala</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry">
+  <div class="ehead"><div><h1 class="ph1">Scala</h1><p class="muted">2004 年發表 · 靜態、強型別 · 上手難度 <span class="dots" role="img" aria-label="難度 4／5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span></p></div></div>
+  <p class="lead">在 JVM 上結合物件導向與函數式，Apache Spark 就是用 Scala 寫的。</p>
+  <div class="two"><div class="card"><h3>適合</h3><p>Spark 資料平台或想在 JVM 上寫函數式。</p></div><div class="card"><h3>不適合</h3><p>團隊沒有函數式經驗、又需要快速招募。</p></div></div>
+  <div class="sec"><h3>建議學習順序</h3><ol class="pathline"><li>case class 與模式比對</li><li>不可變集合</li><li>Option、Either</li><li>given 與型別類別</li><li>Spark 或 Pekko</li></ol></div>
+  <div class="sec"><h3>範例：統計單字出現次數</h3><div class="cb"><pre class="code "><code>@main def run() =
+  val count = "to be or not to be".split(" ").groupMapReduce(identity)(_ =&gt; 1)(_ + _)
+  println(count)</code></pre></div></div>
+  <div class="sec"><h3>常用框架與工具</h3><div class="agrid"><a class="acard" href="fws.html#fw-spark"><b class="xt">Apache Spark</b><span class="cs">單機放不下的資料</span></a></div></div>
+  <div class="sec"><h3>延伸</h3><p>官方文件：<a href="https://docs.scala-lang.org/" target="_blank" rel="noopener">docs.scala-lang.org ↗</a></p><p>對應知識節點：<a href="n-data-3.html">資料工程・資料倉儲、串流與編排</a></p><p>同類語言：<a href="lang-elixir.html">Elixir</a>、<a href="lang-haskell.html">Haskell</a>、<a href="lang-clojure.html">Clojure</a></p></div>
+  <div class="pager"><a class="btn" href="lang-dart.html">← Dart</a><a class="btn" href="lang-elixir.html">Elixir →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#lang-scala">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

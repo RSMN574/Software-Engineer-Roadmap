@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API 規格：OpenAPI 與 Swagger｜API 工程與整合｜軟體工程師學習地圖</title>
+<meta name="description" content="讓規格成為唯一真實來源：用 OpenAPI 產生文件、型別、模擬伺服器與契約測試。API 規格：OpenAPI 與 Swagger的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-api-1.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="API 規格：OpenAPI 與 Swagger｜API 工程與整合｜軟體工程師學習地圖">
+<meta property="og:description" content="讓規格成為唯一真實來源：用 OpenAPI 產生文件、型別、模擬伺服器與契約測試。API 規格：OpenAPI 與 Swagger的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-api-1.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"API 工程與整合","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-api.html"},{"@type":"ListItem","position":5,"name":"API 規格：OpenAPI 與 Swagger"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-api-1">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-api.html">API 工程與整合</a></li><li><span aria-current="page">API 規格：OpenAPI 與 Swagger</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-api.html">27 API 工程與整合</a> · L1 基礎</span></div>
+    <h1 class="ph1">API 規格：OpenAPI 與 Swagger</h1>
+    
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>讓規格成為唯一真實來源：用 OpenAPI 產生文件、型別、模擬伺服器與契約測試。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>OpenAPI 結構</b><p>用 YAML 或 JSON 描述整個 API。</p><ul class="chips"><li>paths 與 operation</li><li>components 重用</li><li>securitySchemes</li></ul><p><span class="muted">練習：</span>為三個端點手寫規格</p></li><li class=""><b>Schema 設計</b><p>描述資料長什麼樣子。</p><ul class="chips"><li>必填與可空</li><li>列舉與格式</li><li>組合：allOf、oneOf</li></ul><p><span class="muted">練習：</span>為使用者資料寫出含範例的 schema</p></li><li class=""><b>工具鏈</b><p>一份規格，多種產物。</p><ul class="chips"><li>文件網站</li><li>型別與用戶端</li><li>模擬伺服器</li></ul><p><span class="muted">練習：</span>用 Prism 或類似工具啟動模擬伺服器</p></li><li class=""><b>規格治理</b><p>讓規格保持一致、不被改壞。</p><ul class="chips"><li>lint 規則</li><li>破壞性變更差異</li><li>審查流程</li></ul><p><span class="muted">練習：</span>在 PR 自動留言列出規格差異</p></li><li class=""><b>事件與其他規格</b><p>不只 REST 需要規格。</p><ul class="chips"><li>AsyncAPI</li><li>Protobuf</li><li>GraphQL SDL</li></ul><p><span class="muted">練習：</span>用 AsyncAPI 描述一個訂單事件</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能手寫一份通過檢查的 OpenAPI 3.1 規格</li><li>能從規格產生文件、型別與用戶端</li><li>能在 CI 擋下不相容的規格變更</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>OpenAPI 結構：paths、components、security</li><li>JSON Schema</li><li>規格優先與程式碼優先</li><li>程式碼產生</li><li>模擬伺服器</li><li>規格 lint 與差異檢查</li><li>AsyncAPI</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-api-0.html">API 工程與整合・API 設計：RESTful 與資源</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>以規格優先方式完成一個小 API：先寫 yaml，再實作，並驗證回應符合規格</span></p><p class="ckl"> <span>在 CI 加入規格 lint 與破壞性變更檢查</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>為分頁列表寫出可重用的 schema 與參數元件</span></p><p class="ckl"> <span>用 oneOf 與 discriminator 描述兩種付款方式</span></p><p class="ckl"> <span>用產生的 TypeScript 型別呼叫 API，並故意傳錯型別</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://spec.openapis.org/oas/latest.html" target="_blank" rel="noopener">OpenAPI 規格 ↗</a><a href="https://swagger.io/docs/" target="_blank" rel="noopener">Swagger 文件 ↗</a><a href="https://www.asyncapi.com/docs" target="_blank" rel="noopener">AsyncAPI 文件 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>比較規格優先與程式碼優先的優缺點</li><li>說明 Swagger 與 OpenAPI 的關係</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並讓一份規格同時產生文件、型別與模擬伺服器。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-api-2.html">API 工程與整合・API 協定：GraphQL、gRPC、WebSocket</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-devrel-2.html">技術寫作與 DevRel・文件工程與 API 文件</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-api-2.html">API 工程與整合・API 協定：GraphQL、gRPC、WebSocket</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-qa-3.html">軟體測試與 QA・品質工程</a>、<a href="n-pl-1.html">程式語言原理・型別系統</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-api-platform">可對外開放的 API 平台</a>（Hard） · 建議先完成本節點</li></ul></div>
+  
+  
+  <div class="dsec"><h3>實例拆解</h3><p><a href="arch-googlepay.html">Google Pay</a>、<a href="arch-stripe.html">Stripe</a></p></div>
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-13.html">十三、API 風格與 API 工具</a>、<a href="stack-ch-20.html">二十、訊息佇列 / 事件流 / 背景任務</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-api-1">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

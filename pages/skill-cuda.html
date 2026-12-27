@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUDA｜技能路線・底層與 GPU｜軟體工程師學習地圖</title>
+<meta name="description" content="用 C++ 或 Python 在 NVIDIA GPU 上執行大量平行運算。CUDA的說明、重點與相關主題，收錄在軟體工程師學習地圖的技能路線。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skill-cuda.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="CUDA｜技能路線・底層與 GPU｜軟體工程師學習地圖">
+<meta property="og:description" content="用 C++ 或 Python 在 NVIDIA GPU 上執行大量平行運算。CUDA的說明、重點與相關主題，收錄在軟體工程師學習地圖的技能路線。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skill-cuda.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"技能路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/skills.html"},{"@type":"ListItem","position":4,"name":"CUDA"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#skill-cuda">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="skills.html">技能路線</a></li><li><span aria-current="page">CUDA</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><h1 class="ph1">CUDA</h1><p class="lead">用 C++ 或 Python 在 NVIDIA GPU 上執行大量平行運算。</p>
+  
+  <p><b>先具備：</b><a href="n-gpu-0.html">GPU 開發與 CUDA・GPU 架構與圖形管線</a>、<a href="n-pl-2.html">程式語言原理・記憶體管理：Stack、Heap 與 GC</a></p>
+  <section class="sec" style="border-top-color:var(--red)"><h3 style="font-size:22px"><span style="color:var(--red)">1</span>　第一個核心函式</h3>
+    <ul><li>host 與 device</li><li>網格與區塊</li><li>全域索引</li><li>錯誤檢查</li></ul><p><b>練習：</b>寫出 SAXPY 並和 CPU 結果比對。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">2</span>　記憶體</h3>
+    <ul><li>全域與共享記憶體</li><li>固定記憶體</li><li>統一記憶體</li><li>SoA</li></ul><p><b>練習：</b>用共享記憶體改寫一維卷積。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">3</span>　同步與串流</h3>
+    <ul><li>__syncthreads</li><li>原子操作</li><li>串流</li><li>事件</li></ul><p><b>練習：</b>讓複製與運算重疊，並附時間軸。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">4</span>　函式庫</h3>
+    <ul><li>cuBLAS</li><li>Thrust</li><li>CUB</li><li>CuPy 與 Numba</li></ul><p><b>練習：</b>把自製的加總換成 CUB 並比較。</p>
+    </section><section class="sec"><h3 style="font-size:22px"><span style="color:var(--red)">5</span>　分析與調校</h3>
+    <ul><li>Nsight Systems</li><li>Nsight Compute</li><li>占用率</li><li>分歧</li></ul><p><b>練習：</b>完成兩輪有數據的改善。</p>
+    </section>
+  <div class="note"><b>學會的標準：</b>能說明程式的瓶頸在傳輸、記憶體頻寬或運算，並拿得出分析數據。</div>
+  <div class="sec"><h3>延伸</h3><p>主要參考：<a href="https://docs.nvidia.com/cuda/cuda-programming-guide/" target="_blank" rel="noopener">docs.nvidia.com ↗</a></p><p>相關圖鑑：<a href="lang-cpp.html">C++</a>、<a href="lang-python.html">Python</a></p><p>同類技能：<a href="skill-assembly.html">組合語言</a>、<a href="skill-verilog.html">Verilog 與 SystemVerilog</a>、<a href="skill-vulkan.html">Vulkan</a>、<a href="skill-embedded-c.html">嵌入式 C 與 RTOS</a>、<a href="skill-reversing.html">除錯與逆向工程</a>、<a href="skill-linux-driver.html">Linux 驅動程式與 eBPF</a>、<a href="skill-python-gpu.html">用 Python 寫 GPU 程式</a>、<a href="skill-shaders.html">著色器與 WebGPU</a></p></div>
+  <div class="pager"><a class="btn" href="skill-verilog.html">← Verilog 與 SystemVerilog</a><a class="btn" href="skill-vulkan.html">Vulkan →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#skill-cuda">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

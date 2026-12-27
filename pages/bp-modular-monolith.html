@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模組化單體（NestJS）｜架構與檔案樹・後端與系統｜軟體工程師學習地圖</title>
+<meta name="description" content="只部署一個程式，但內部依業務切成邊界清楚的模組，彼此只透過公開介面或事件溝通。寫入複雜的模組可以再加上 CQRS。模組化單體（NestJS）的說明、重點與相關主題，收錄在軟體工程師學習地圖的架構與檔案樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bp-modular-monolith.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="模組化單體（NestJS）｜架構與檔案樹・後端與系統｜軟體工程師學習地圖">
+<meta property="og:description" content="只部署一個程式，但內部依業務切成邊界清楚的模組，彼此只透過公開介面或事件溝通。寫入複雜的模組可以再加上 CQRS。模組化單體（NestJS）的說明、重點與相關主題，收錄在軟體工程師學習地圖的架構與檔案樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bp-modular-monolith.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"架構與檔案樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/bps.html"},{"@type":"ListItem","position":4,"name":"模組化單體（NestJS）"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#bp-modular-monolith">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="bps.html">架構與檔案樹</a></li><li><span aria-current="page">模組化單體（NestJS）</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry">
+  <div class="ehead"><div><h1 class="ph1">模組化單體（NestJS）</h1><p class="muted">Modular Monolith · 難度 <span class="dots" role="img" aria-label="難度 2／3"><i class="on"></i><i class="on"></i><i class=""></i></span></p></div></div>
+  <p class="lead">只部署一個程式，但內部依業務切成邊界清楚的模組，彼此只透過公開介面或事件溝通。寫入複雜的模組可以再加上 CQRS。</p>
+  <div class="two"><div class="card"><h3>適用</h3><p>成長中的產品、一到三個團隊。</p></div><div class="card"><h3>避免</h3><p>很小的專案，直接用三層式。</p></div></div>
+  <div class="sec"><h3>資料流</h3><ol class="flow"><li><span>HTTP</span></li><li><span>模組 Controller</span></li><li><span>Command／Query Handler</span></li><li><span>領域</span></li><li><span>模組自己的資料表</span></li></ol></div>
+  <div class="sec"><div class="row" style="justify-content:space-between"><h3>檔案樹</h3></div><div class="ftree" id="ftree"><div class="fl" style="--i:0"><em></em></div><div class="fl" style="--i:1"><em></em></div><div class="fl" style="--i:2"><span>main.ts</span><em></em></div><div class="fl" style="--i:2"><span>app.module.ts</span><em></em></div><div class="fl" style="--i:2"><em></em></div><div class="fl" style="--i:3"><em></em></div><div class="fl" style="--i:4"><span>orders.module.ts</span><em></em></div><div class="fl" style="--i:4"><span>orders.facade.ts</span><em>其他模組只能用這個</em></div><div class="fl" style="--i:4"><span>api/orders.controller.ts</span><em></em></div><div class="fl" style="--i:4"><em>寫入（CQRS）</em></div><div class="fl" style="--i:5"><span>place-order.command.ts</span><em></em></div><div class="fl" style="--i:5"><span>place-order.handler.ts</span><em></em></div><div class="fl" style="--i:4"><em>讀取，可以直接查資料庫</em></div><div class="fl" style="--i:5"><span>get-order.query.ts</span><em></em></div><div class="fl" style="--i:5"><span>get-order.handler.ts</span><em></em></div><div class="fl" style="--i:4"><span>domain/order.ts</span><em></em></div><div class="fl" style="--i:4"><span>events/order-placed.event.ts</span><em></em></div><div class="fl" style="--i:4"><span>infra/order.repository.ts</span><em></em></div><div class="fl" style="--i:3"><em></em></div><div class="fl" style="--i:4"><span>inventory.module.ts</span><em></em></div><div class="fl" style="--i:4"><span>inventory.facade.ts</span><em></em></div><div class="fl" style="--i:4"><span>listeners/on-order-placed.ts</span><em></em></div><div class="fl" style="--i:3"><b>payments/</b><em></em></div><div class="fl" style="--i:2"><em></em></div><div class="fl" style="--i:3"><b>database/</b><em></em></div><div class="fl" style="--i:3"><b>outbox/</b><em>事件與資料在同一筆交易寫入</em></div><div class="fl" style="--i:1"><b>test/</b><em></em></div><div class="fl" style="--i:1"><span>docker-compose.yml</span><em></em></div></div><p class="muted">名稱是範例，請換成自己的功能。</p></div>
+  <div class="sec"><h3>放檔案的規則</h3><ul><li>模組不能查詢別人的資料表，只能呼叫 facade 或聽事件。</li><li>每個模組使用自己的 schema，之後要拆成服務比較容易。</li><li>CQRS 只用在讀寫差異大的模組。</li></ul></div>
+  <div class="sec"><h3>延伸</h3><p>常搭配：<a href="../index.html#mind-sec-12-1.2">NestJS</a>、<a href="../index.html#mind-sec-16-1.0">Prisma</a>、<a href="../index.html#mind-sec-14-1.0">PostgreSQL</a></p><p>相關設計模式：<a href="pat-modular-monolith.html">模組化單體</a>、<a href="pat-cqrs.html">讀寫分離模型</a>、<a href="pat-outbox.html">交易寄件匣</a>、<a href="pat-facade.html">外觀</a>、<a href="pat-event-driven.html">事件驅動</a></p><p>參考：<a href="https://docs.nestjs.com/modules" target="_blank" rel="noopener">NestJS 模組 ↗</a>、<a href="https://docs.nestjs.com/recipes/cqrs" target="_blank" rel="noopener">NestJS CQRS ↗</a></p></div>
+  <div class="pager"><a class="btn" href="bp-hexagonal.html">← 六角架構（Clean Architecture）</a><a class="btn" href="bp-microservices.html">微服務與 BFF →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#bp-modular-monolith">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

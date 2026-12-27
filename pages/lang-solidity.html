@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solidity｜程式語言・區塊鏈｜軟體工程師學習地圖</title>
+<meta name="description" content="以太坊與 EVM 相容鏈的智慧合約語言。部署後很難修改，安全審計是必要步驟。Solidity的說明、重點與相關主題，收錄在軟體工程師學習地圖的程式語言。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/lang-solidity.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Solidity｜程式語言・區塊鏈｜軟體工程師學習地圖">
+<meta property="og:description" content="以太坊與 EVM 相容鏈的智慧合約語言。部署後很難修改，安全審計是必要步驟。Solidity的說明、重點與相關主題，收錄在軟體工程師學習地圖的程式語言。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/lang-solidity.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"程式語言","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/langs.html"},{"@type":"ListItem","position":4,"name":"Solidity"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#lang-solidity">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="langs.html">程式語言</a></li><li><span aria-current="page">Solidity</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry">
+  <div class="ehead"><div><h1 class="ph1">Solidity</h1><p class="muted">2015 年發表 · 靜態 · 上手難度 <span class="dots" role="img" aria-label="難度 4／5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span></p></div></div>
+  <p class="lead">以太坊與 EVM 相容鏈的智慧合約語言。部署後很難修改，安全審計是必要步驟。</p>
+  <div class="two"><div class="card"><h3>適合</h3><p>開發 EVM 鏈上應用。</p></div><div class="card"><h3>不適合</h3><p>不需要去中心化的一般應用。</p></div></div>
+  <div class="sec"><h3>建議學習順序</h3><ol class="pathline"><li>狀態變數與函式</li><li>mapping、event、modifier</li><li>ERC-20 與 ERC-721</li><li>Foundry 測試</li><li>重入攻擊與審計</li></ol></div>
+  <div class="sec"><h3>範例：鏈上計數</h3><div class="cb"><pre class="code "><code>// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Counter {
+    mapping(string =&gt; uint256) public count;
+    event Counted(string word, uint256 total);
+
+    function add(string calldata word) external {
+        count[word] += 1;
+        emit Counted(word, count[word]);
+    }
+}</code></pre></div></div>
+  
+  <div class="sec"><h3>延伸</h3><p>官方文件：<a href="https://docs.soliditylang.org/" target="_blank" rel="noopener">docs.soliditylang.org ↗</a></p><p>對應知識節點：<a href="n-web3-2.html">區塊鏈與 Web3・智慧合約開發</a>、<a href="n-web3-4.html">區塊鏈與 Web3・合約安全與審計</a></p></div>
+  <div class="pager"><a class="btn" href="lang-lua.html">← Lua</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#lang-solidity">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

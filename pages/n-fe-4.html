@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>前端架構與設計系統｜前端開發｜軟體工程師學習地圖</title>
+<meta name="description" content="大型前端的組織方式：設計系統與 token、monorepo、效能預算、真實使用者監測、國際化與微前端的取捨。前端架構與設計系統的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-fe-4.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="前端架構與設計系統｜前端開發｜軟體工程師學習地圖">
+<meta property="og:description" content="大型前端的組織方式：設計系統與 token、monorepo、效能預算、真實使用者監測、國際化與微前端的取捨。前端架構與設計系統的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-fe-4.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"前端開發","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-fe.html"},{"@type":"ListItem","position":5,"name":"前端架構與設計系統"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-fe-4">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-fe.html">前端開發</a></li><li><span aria-current="page">前端架構與設計系統</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-fe.html">02 前端開發</a> · L4 專業</span></div>
+    <h1 class="ph1">前端架構與設計系統</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>大型前端的組織方式：設計系統與 token、monorepo、效能預算、真實使用者監測、國際化與微前端的取捨。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>設計系統</b><p>以 token 與元件統一介面。</p><ul class="chips"><li>設計 token</li><li>主題與深淺色</li><li>元件 API 設計</li></ul><p><span class="muted">練習：</span>建立 10 個元件的設計系統</p></li><li class=""><b>元件庫與 Storybook</b><p>元件的開發與文件。</p><ul class="chips"><li>Storybook</li><li>視覺回歸測試</li><li>版本發布</li></ul><p><span class="muted">練習：</span>為元件寫 story 並發布套件</p></li><li class=""><b>Monorepo 與建置</b><p>多個應用共用程式碼。</p><ul class="chips"><li>pnpm workspaces</li><li>Turborepo 快取</li><li>相依邊界</li></ul><p><span class="muted">練習：</span>建立含兩個 App 與一個元件庫的 monorepo</p></li><li class=""><b>效能預算與監控</b><p>持續守住體驗。</p><ul class="chips"><li>bundle 分析</li><li>效能預算 CI</li><li>RUM 與錯誤監控</li></ul><p><span class="muted">練習：</span>在 CI 加入 bundle 大小門檻</p></li><li class=""><b>大型前端架構</b><p>多團隊的前端組織。</p><ul class="chips"><li>微前端取捨</li><li>國際化</li><li>架構決策紀錄</li></ul><p><span class="muted">練習：</span>寫一份是否採用微前端的 ADR</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能建立可共用的元件庫與設計 token</li><li>能制定效能預算並在 CI 中強制檢查</li><li>能評估微前端是否適用並說明代價</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>設計 token 與主題</li><li>元件庫與 Storybook</li><li>Monorepo（pnpm workspaces、Turborepo）</li><li>效能預算與 bundle 分析</li><li>RUM 與錯誤監控</li><li>國際化與在地化</li><li>微前端與模組聯邦</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-fe-3.html">前端開發・Next.js 全端、效能與無障礙</a> </li><li><a href="n-sd-2.html">系統設計與架構・可擴展系統基礎</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>建立含 10 個元件、深淺色主題與 Storybook 的元件庫</span></p><p class="ckl"> <span>在 CI 加入 bundle size 檢查，超出預算即失敗</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>為按鈕元件寫三種尺寸、四種狀態的 Storybook 故事</span></p><p class="ckl"> <span>設定 CI：首頁 JavaScript 超過預算就失敗</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://storybook.js.org/docs" target="_blank" rel="noopener">Storybook 文件 ↗</a><a href="https://turborepo.com/docs" target="_blank" rel="noopener">Turborepo 文件 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>比較 CSS-in-JS 執行期方案與原子化 CSS 的效能差異</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並發布一個被兩個應用共用的元件庫。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><p>這是本路線最高等級。</p></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-se-3.html">軟體工程實務・設計模式、重構與技術債</a></p>
+    <p><b>Advanced 進階延伸：</b>—</p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-devops-2.html">DevOps 與 CI/CD・CI/CD 管線</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-personal-site">個人網站</a>（Easy） · 本領域的代表作品</li><li><a href="projects.html#p-fullstack">全端大型專案（學習地圖平台）</a>（Expert） · 本領域的代表作品</li></ul></div>
+  
+  <div class="dsec"><h3>相關語言與設計模式</h3><p><b>設計模式：</b><a href="pat-observer.html">觀察者</a>、<a href="pat-compound.html">複合元件</a>、<a href="pat-flux.html">單向資料流</a>、<a href="pat-signals.html">訊號</a></p></div>
+  <div class="dsec"><h3>實例拆解</h3><p><a href="arch-spotify.html">Spotify</a>、<a href="arch-notion.html">Notion</a></p></div>
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-01.html">一、基礎語言與 Web 標準</a>、<a href="stack-ch-02.html">二、CSS 方案與樣式工具</a>、<a href="stack-ch-04.html">四、Web 前端框架</a>、<a href="stack-ch-05.html">五、全端元框架與渲染模式</a>、<a href="stack-ch-06.html">六、UI 元件庫</a>、<a href="stack-ch-07.html">七、前端狀態管理與資料請求</a>、<a href="stack-ch-08.html">八、表單與資料驗證</a>、<a href="stack-ch-09.html">九、動畫、圖表與 3D</a>、<a href="../index.html#stack-deep-nextjs">⭐ Next.js</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-fe-4">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

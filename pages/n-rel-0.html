@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>容錯：故障隔離｜可靠性工程｜軟體工程師學習地圖</title>
+<meta name="description" content="假設一切都會壞。學會分析失敗模式、限制影響範圍，讓單一元件故障不拖垮整個系統。容錯：故障隔離的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-rel-0.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="容錯：故障隔離｜可靠性工程｜軟體工程師學習地圖">
+<meta property="og:description" content="假設一切都會壞。學會分析失敗模式、限制影響範圍，讓單一元件故障不拖垮整個系統。容錯：故障隔離的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-rel-0.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"可靠性工程","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-rel.html"},{"@type":"ListItem","position":5,"name":"容錯：故障隔離"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-rel-0">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-rel.html">可靠性工程</a></li><li><span aria-current="page">容錯：故障隔離</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-rel.html">29 可靠性工程</a> · L0 先備知識</span></div>
+    <h1 class="ph1">容錯：故障隔離</h1>
+    
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>假設一切都會壞。學會分析失敗模式、限制影響範圍，讓單一元件故障不拖垮整個系統。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>失敗模式</b><p>先想清楚會怎麼壞。</p><ul class="chips"><li>當機、變慢、回傳錯誤資料</li><li>部分失敗</li><li>變慢常比當機更糟</li></ul><p><span class="muted">練習：</span>列出資料庫的五種失敗方式</p></li><li class=""><b>相依分級</b><p>不是每個相依都該讓你倒下。</p><ul class="chips"><li>硬相依</li><li>軟相依</li><li>啟動相依</li></ul><p><span class="muted">練習：</span>為商品頁的八個相依分級</p></li><li class=""><b>艙壁隔離</b><p>一個艙進水，整艘船不沉。</p><ul class="chips"><li>獨立連線池</li><li>獨立執行緒池</li><li>租戶分艙</li></ul><p><span class="muted">練習：</span>為兩個下游設定各自的連線池</p></li><li class=""><b>優雅降級</b><p>功能變少，但仍可用。</p><ul class="chips"><li>快取舊資料</li><li>預設內容</li><li>關閉非必要功能</li></ul><p><span class="muted">練習：</span>設計搜尋服務故障時的畫面</p></li><li class=""><b>消除單點</b><p>找出壞一個就全倒的地方。</p><ul class="chips"><li>資料庫、DNS、設定中心</li><li>人也可能是單點</li><li>成本取捨</li></ul><p><span class="muted">練習：</span>為專案列出單點並排序處理</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能為系統列出失敗模式與影響範圍</li><li>能用艙壁與相依分級隔離故障</li><li>能設計優雅降級的使用者體驗</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>故障、錯誤、失效</li><li>失敗模式與影響分析 FMEA</li><li>爆炸半徑</li><li>艙壁隔離</li><li>硬相依與軟相依</li><li>優雅降級</li><li>單點故障</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-sd-1.html">系統設計與架構・應用程式架構</a> </li><li><a href="n-be-2.html">後端開發・資料庫整合與認證授權</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>為自己的專案畫相依圖，標出每個相依失敗時的行為</span></p><p class="ckl"> <span>讓推薦服務當機時，商品頁仍能正常結帳</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>為五個元件填寫 FMEA：失敗模式、影響、偵測、緩解</span></p><p class="ckl"> <span>把同步呼叫的非必要功能改成失敗時顯示預設內容</span></p><p class="ckl"> <span>找出架構圖中的三個單點故障</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://aws.amazon.com/builders-library/" target="_blank" rel="noopener">AWS Builders Library ↗</a><a href="https://sre.google/sre-book/table-of-contents/" target="_blank" rel="noopener">Google SRE Book ↗</a><a href="https://learn.microsoft.com/en-us/azure/well-architected/reliability/" target="_blank" rel="noopener">Azure：可靠性設計 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>分辨 fault、error、failure</li><li>說出三種縮小爆炸半徑的方法</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並示範關掉一個非關鍵服務後核心流程仍可用。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-rel-1.html">可靠性工程・韌性模式：重試與熔斷</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-sd-3.html">系統設計與架構・分散式系統設計</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-rel-1.html">可靠性工程・韌性模式：重試與熔斷</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-obs-0.html">可觀測性與監控・日誌：結構化日誌與等級</a>、<a href="n-qa-4.html">軟體測試與 QA・品質領導與可靠性</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-chaos-lab">容錯與災難演練</a>（Hard） · 本領域的代表作品</li></ul></div>
+  
+  
+  <div class="dsec"><h3>實例拆解</h3><p><a href="arch-shopify.html">Shopify</a></p></div>
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-28.html">二十八、可觀測性 / 監控 / 分析</a>、<a href="stack-ch-37.html">三十七、架構模式與選型方法</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-rel-0">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

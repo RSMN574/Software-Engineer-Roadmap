@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>平行演算法｜高效能與並行計算｜軟體工程師學習地圖</title>
+<meta name="description" content="重新設計演算法讓它能被切開：分解、歸約、前綴和、工作與深度分析，以及加速比的極限。平行演算法的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-hpc-1.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="平行演算法｜高效能與並行計算｜軟體工程師學習地圖">
+<meta property="og:description" content="重新設計演算法讓它能被切開：分解、歸約、前綴和、工作與深度分析，以及加速比的極限。平行演算法的說明、重點與相關主題，收錄在軟體工程師學習地圖的知識樹。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/n-hpc-1.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"知識樹","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#p-map"},{"@type":"ListItem","position":4,"name":"高效能與並行計算","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/d-hpc.html"},{"@type":"ListItem","position":5,"name":"平行演算法"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#n-hpc-1">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="index.html#p-map">知識樹</a></li><li><a href="d-hpc.html">高效能與並行計算</a></li><li><span aria-current="page">平行演算法</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><div class="dhead"><div class="row"><span class="muted"><a href="d-hpc.html">32 高效能與並行計算</a> · L1 基礎</span></div>
+    <h1 class="ph1">平行演算法</h1>
+    <div class="row" style="margin-top:8px"><span class="pill opt">選修</span></div>
+    </div>
+  
+  <div class="dsec"><h3>知識說明</h3><p>重新設計演算法讓它能被切開：分解、歸約、前綴和、工作與深度分析，以及加速比的極限。</p></div>
+  <div class="dsec" id="dn-sub"><h3>知識樹子節點（依序學習）</h3>
+    <ol class="subs"><li class=""><b>分解</b><p>找出能同時進行的部分。</p><ul class="chips"><li>資料分解</li><li>工作分解</li><li>相依分析</li></ul><p><span class="muted">練習：</span>為影像模糊設計切割方式</p></li><li class=""><b>平行模式</b><p>多數問題可由幾種積木組成。</p><ul class="chips"><li>map</li><li>reduce</li><li>scan 前綴和</li></ul><p><span class="muted">練習：</span>用 scan 實作平行過濾</p></li><li class=""><b>工作與跨度</b><p>總運算量與最長相依鏈。</p><ul class="chips"><li>平行度 = 工作 ÷ 跨度</li><li>Brent 定理</li><li>關鍵路徑</li></ul><p><span class="muted">練習：</span>分析平行合併排序</p></li><li class=""><b>擴展定律</b><p>加再多核心也有極限。</p><ul class="chips"><li>Amdahl：固定問題大小</li><li>Gustafson：問題隨核心變大</li><li>效率</li></ul><p><span class="muted">練習：</span>畫出不同循序比例的加速曲線</p></li><li class=""><b>OpenMP</b><p>用編譯指示平行化 C／C++。</p><ul class="chips"><li>parallel for</li><li>reduction</li><li>schedule</li></ul><p><span class="muted">練習：</span>比較 static 與 dynamic 排程</p></li></ol>
+    <p class="muted" style="font-size:14px">勾選子題只追蹤學習進度，節點仍需通過測驗才算完成。</p></div>
+  <div class="dsec" id="dn-goal"><h3>學習目標</h3><ul><li>能用工作與跨度分析平行演算法</li><li>能把循序迴圈改寫成平行 map、reduce、scan</li><li>能以 Amdahl 與 Gustafson 定律評估擴展性</li></ul></div>
+  <div class="dsec" id="dn-key"><h3>關鍵概念（必須掌握）</h3><ul class="chips"><li>資料平行與工作平行</li><li>map、reduce、scan</li><li>分治平行</li><li>工作與跨度</li><li>強擴展與弱擴展</li><li>OpenMP</li><li>浮點加總的不確定性</li></ul></div>
+  <div class="dsec" id="dn-pre"><h3>必備先修（Prerequisite）</h3><ul><li><a href="n-hpc-0.html">高效能與並行計算・多執行緒與多行程</a> </li><li><a href="n-dsa-2.html">資料結構與演算法・排序、搜尋、遞迴與樹</a> </li></ul><p class="note">尚有先修未完成，建議先完成上面的節點。</p></div>
+  <div class="dsec" id="dn-lab"><h3>實作練習</h3>
+    <p class="ckl"> <span>用 OpenMP 平行化矩陣乘法與合併排序，畫出加速比</span></p><p class="ckl"> <span>實作平行前綴和並解釋步驟</span></p>
+    
+    
+  </div>
+  <div class="dsec" id="dn-ex"><h3>程式練習</h3><p class="muted">小題目，每題大約 20 到 60 分鐘。先自己寫，再找參考解法。</p><p class="ckl"> <span>判斷三個迴圈能否平行化，指出迴圈間相依</span></p><p class="ckl"> <span>用 OpenMP reduction 修正錯誤的平行加總</span></p><p class="ckl"> <span>計算 5% 循序部分在 64 核的最大加速比</span></p></div>
+  <div class="dsec" id="dn-res"><h3>推薦學習資源</h3><div class="links"><a href="https://hpc.llnl.gov/documentation/tutorials/introduction-parallel-computing-tutorial" target="_blank" rel="noopener">LLNL：平行計算導論 ↗</a><a href="https://www.openmp.org/" target="_blank" rel="noopener">OpenMP ↗</a><a href="https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/" target="_blank" rel="noopener">MIT 6.172 效能工程 ↗</a></div></div>
+  <div class="dsec"><h3>能力檢測（自我檢核題）</h3><ul><li>說明 scan 為什麼看似循序卻能平行</li><li>分辨強擴展與弱擴展</li></ul></div>
+  <div class="dsec"><h3>完成標準</h3><p>通過測驗，並交出兩個演算法的平行版本與擴展性分析。</p></div>
+  
+  
+  
+  
+  <div class="dsec"><h3>下一階段學習方向</h3><ul><li><a href="n-hpc-2.html">高效能與並行計算・SIMD 向量化</a></li></ul></div>
+  <div class="dsec"><h3>知識關聯</h3>
+    <p><b>Related 相關：</b><a href="n-perf-3.html">效能工程・並行效能</a></p>
+    <p><b>Advanced 進階延伸：</b><a href="n-hpc-2.html">高效能與並行計算・SIMD 向量化</a></p>
+    <p><b>Cross-domain 跨領域應用：</b><a href="n-cp-3.html">競技程式設計・進階資料結構與技巧</a>、<a href="n-data-3.html">資料工程・資料倉儲、串流與編排</a></p></div>
+  <div class="dsec" id="dn-proj"><h3>實作專案</h3><ul><li><a href="projects.html#p-parallel-render">平行運算加速器</a>（Expert） · 建議先完成本節點</li></ul></div>
+  
+  
+  
+  <div class="dsec"><h3>技術棧總覽</h3><p><a href="stack-ch-32.html">三十二、AI / LLM 應用開發</a></p></div>
+  </main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#n-hpc-1">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>
