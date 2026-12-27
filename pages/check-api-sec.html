@@ -22,11 +22,96 @@
 <a class="skip" href="#view">跳到主要內容</a>
 <header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#check-api-sec">開啟互動版</a></div></header>
 <nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="checks.html">檢查表</a></li><li><span aria-current="page">API 安全</span></li></ol></nav>
-<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><h1 class="ph1">API 安全</h1><p class="lead">公開任何端點前逐項確認。只在自己擁有或獲授權的系統測試。</p>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="26" y="6" width="56" height="68" rx="3" class="bx"></rect><path d="M34 20l5 5l9 -10" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 20)" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 40)" class="red"></path><polyline points="54 21 74 21" class="ln "></polyline><polyline points="54 41 74 41" class="ln "></polyline><polyline points="54 61 74 61" class="ln "></polyline><circle cx="90" cy="54" r="12" class="bx"></circle><polyline points="98 64 108 74" class="ln "></polyline></svg></span><h1 class="ph1">API 安全</h1><p class="lead">公開任何端點前逐項確認。只在自己擁有或獲授權的系統測試。</p>
+  <div id="ckbar"></div>
+  <dl class="ckm"><div><dt>什麼時候用</dt><dd>公開新端點前、修改權限邏輯後，每半年完整檢查一次</dd></div><div><dt>大約時間</dt><dd>半天</dd></div><div><dt>需要準備</dt><dd>兩個不同權限的測試帳號、curl、相依套件掃描工具</dd></div></dl>
   
-  <section class="sec"><h3>身分與權限</h3><p class="ckl"><span><b>每個端點預設拒絕</b><br><span class="muted">公開端點要明確標示</span></span></p><p class="ckl"><span><b>每次讀寫都檢查物件擁有者</b><br><span class="muted">改網址中的編號不能看到別人的資料</span></span></p><p class="ckl"><span><b>管理功能在伺服器檢查角色</b><br><span class="muted">隱藏按鈕不算權限</span></span></p><p class="ckl"><span><b>權杖有期限並驗證簽章、發行者與受眾</b><br><span class="muted">拒絕未簽章的權杖</span></span></p><p class="ckl"><span><b>登入與重設密碼有速率限制</b><br><span class="muted">同時依帳號與來源計算</span></span></p></section><section class="sec"><h3>輸入與輸出</h3><p class="ckl"><span><b>以白名單結構驗證輸入</b><br><span class="muted">多出的欄位拒絕或忽略</span></span></p><p class="ckl"><span><b>資料庫查詢全部參數化</b><br><span class="muted">包含排序欄位也用白名單</span></span></p><p class="ckl"><span><b>回應只回傳允許的欄位</b><br><span class="muted">不要直接輸出整個資料列</span></span></p><p class="ckl"><span><b>上傳檔案檢查類型與大小</b><br><span class="muted">並存放在不會執行的位置</span></span></p><p class="ckl"><span><b>由伺服器抓取的網址有限制</b><br><span class="muted">擋下內部位址，避免 SSRF</span></span></p></section><section class="sec"><h3>營運</h3><p class="ckl"><span><b>全程 TLS，CORS 只允許需要的來源</b><br><span class="muted">帶憑證時不可用萬用字元</span></span></p><p class="ckl"><span><b>錯誤訊息不含堆疊與內部路徑</b><br><span class="muted">用追蹤編號對應日誌</span></span></p><p class="ckl"><span><b>日誌沒有密碼、權杖與個資</b><br><span class="muted">抽查實際日誌</span></span></p><p class="ckl"><span><b>機密可在不停機下輪替</b><br><span class="muted">實際演練一次</span></span></p><p class="ckl"><span><b>舊版端點有清單與下線日期</b><br><span class="muted">被遺忘的端點最危險</span></span></p></section>
+  <p id="ckempty" role="status" class="muted"></p>
+  <section class="sec"><h3>身分與權限</h3><div class="cki"><p class="ckl"><span><b>每個端點預設拒絕</b> <b class="tag bad">必須</b><br><span class="muted">公開端點要明確標示</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：每個端點預設拒絕</span></summary><ol><li>在路由最外層統一要求登入</li><li>公開端點用明確的標記列出</li><li>寫一個測試，掃描所有路由並比對公開清單</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>新增端點而沒有設定權限時，測試會失敗</p><p class="ckno"><b>常見錯誤</b>每個處理函式自己檢查登入，漏掉一個就公開了</p>
+    <p class="muted">資料來源：<a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener">OWASP API Security Top 10 2023 ↗</a>、<a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener">OWASP ASVS ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>每次讀寫都檢查物件擁有者</b> <b class="tag bad">必須</b><br><span class="muted">改網址中的編號不能看到別人的資料</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：每次讀寫都檢查物件擁有者</span></summary><ol><li>準備兩個一般帳號，各建立一筆資料</li><li>用甲的權杖讀取、修改、刪除乙的編號</li><li>清單、匯出與檔案下載也要測</li></ol>
+    <div class="cb"><pre class="code "><code>curl -i -H "Authorization: Bearer $TOKEN_A" https://你的網址/api/orders/$ORDER_OF_B</code></pre></div>
+    <p class="ckok"><b>通過標準</b>全部回傳 403 或 404，而且資料沒有改變</p><p class="ckno"><b>常見錯誤</b>只檢查有沒有登入，沒有檢查這筆資料是不是他的。這是 API 最常見的漏洞</p>
+    <p class="muted">資料來源：<a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener">OWASP API Security Top 10 2023 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>管理功能在伺服器檢查角色</b> <b class="tag bad">必須</b><br><span class="muted">隱藏按鈕不算權限</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：管理功能在伺服器檢查角色</span></summary><ol><li>列出所有管理功能</li><li>用一般使用者的權杖直接呼叫</li><li>確認改角色與改價格等欄位無法經由一般端點寫入</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>一般使用者呼叫管理端點時全部被拒絕，並留下紀錄</p><p class="ckno"><b>常見錯誤</b>前端隱藏按鈕就認為安全，端點本身沒有檢查</p>
+    <p class="muted">資料來源：<a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener">OWASP API Security Top 10 2023 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>權杖有期限並驗證簽章、發行者與受眾</b> <b class="tag bad">必須</b><br><span class="muted">拒絕未簽章的權杖</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：權杖有期限並驗證簽章、發行者與受眾</span></summary><ol><li>確認驗證時固定允許的演算法</li><li>檢查簽章、exp、iss 與 aud</li><li>存取權杖設定短期限，更新權杖每次使用就換新</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>修改內容、過期、或發給其他服務的權杖都會被拒絕</p><p class="ckno"><b>常見錯誤</b>只解碼 JWT 就相信內容，沒有驗證簽章</p>
+    <p class="muted">資料來源：<a href="https://www.rfc-editor.org/rfc/rfc9700" target="_blank" rel="noopener">RFC 9700：OAuth 2.0 安全實務 ↗</a>、<a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener">OWASP ASVS ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>登入與重設密碼有速率限制</b> <b class="tag bad">必須</b><br><span class="muted">同時依帳號與來源計算</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：登入與重設密碼有速率限制</span></summary><ol><li>分別依帳號與來源 IP 計算</li><li>失敗次數增加時延長等待</li><li>登入、註冊、驗證碼與重設密碼都要包含</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>連續嘗試一百次時會被限制，正常使用者不受影響</p><p class="ckno"><b>常見錯誤</b>只依 IP 限制，攻擊者換 IP 就繞過；或直接鎖帳號，讓人可以惡意鎖住別人</p>
+    <p class="muted">資料來源：<a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener">OWASP API Security Top 10 2023 ↗</a>、<a href="https://www.rfc-editor.org/rfc/rfc6585.html" target="_blank" rel="noopener">RFC 6585：429 狀態碼 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>敏感操作要求重新驗證</b> <b class="tag info">建議</b><br><span class="muted">改密碼、改信箱、匯出資料與付款設定</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：敏感操作要求重新驗證</span></summary><ol><li>列出敏感操作</li><li>要求最近一次驗證在短時間內</li><li>完成後通知使用者原本的信箱</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>拿到一個舊的登入狀態時，無法直接改掉帳號的信箱</p><p class="ckno"><b>常見錯誤</b>改信箱後只通知新信箱，原本的擁有者完全不知情</p>
+    <p class="muted">資料來源：<a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener">OWASP ASVS ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>登出與停權會立即生效</b> <b class="tag bad">必須</b><br><span class="muted">權杖撤銷後不能再使用</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：登出與停權會立即生效</span></summary><ol><li>登出後用原本的權杖再呼叫一次</li><li>停用帳號後測試既有的登入</li><li>確認更新權杖也失效</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>停權後最多在存取權杖的短期限內完全失效</p><p class="ckno"><b>常見錯誤</b>登出只刪除瀏覽器中的權杖，伺服器端仍然接受</p>
+    <p class="muted">資料來源：<a href="https://www.rfc-editor.org/rfc/rfc9700" target="_blank" rel="noopener">RFC 9700：OAuth 2.0 安全實務 ↗</a></p></details></div></section><section class="sec"><h3>輸入與輸出</h3><div class="cki"><p class="ckl"><span><b>以白名單結構驗證輸入</b> <b class="tag bad">必須</b><br><span class="muted">多出的欄位拒絕或忽略</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：以白名單結構驗證輸入</span></summary><ol><li>用結構驗證函式庫定義每個端點的輸入</li><li>限制型別、長度、範圍與列舉值</li><li>多出的欄位一律拒絕</li></ol>
+    <div class="cb"><pre class="code "><code>const Body = z.strictObject({ title: z.string().min(1).max(200), qty: z.int().min(1).max(99) });
+const data = Body.parse(await req.json());</code></pre></div>
+    <p class="ckok"><b>通過標準</b>送出多餘的 role 或 isAdmin 欄位時不會被寫入</p><p class="ckno"><b>常見錯誤</b>把整個請求物件直接存進資料庫，使用者能改任何欄位</p>
+    <p class="muted">資料來源：<a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener">OWASP API Security Top 10 2023 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>資料庫查詢全部參數化</b> <b class="tag bad">必須</b><br><span class="muted">包含排序欄位也用白名單</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：資料庫查詢全部參數化</span></summary><ol><li>搜尋程式中用字串組合的 SQL</li><li>全部改成參數</li><li>排序欄位與方向用固定清單對應</li></ol>
+    <div class="cb"><pre class="code "><code>const col = { price: 'price', date: 'created_at' }[req.query.sort] ?? 'created_at';</code></pre></div>
+    <p class="ckok"><b>通過標準</b>輸入單引號或 SQL 片段時，查詢結果正常且沒有錯誤</p><p class="ckno"><b>常見錯誤</b>欄位值用了參數，但 ORDER BY 直接接上使用者輸入</p>
+    <p class="muted">資料來源：<a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener">OWASP ASVS ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>回應只回傳允許的欄位</b> <b class="tag bad">必須</b><br><span class="muted">不要直接輸出整個資料列</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：回應只回傳允許的欄位</span></summary><ol><li>替每個端點定義輸出結構</li><li>比對實際回應，找出沒有列出的欄位</li><li>錯誤回應也要檢查</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>資料表新增敏感欄位時，API 回應不會自動多出那個欄位</p><p class="ckno"><b>常見錯誤</b>前端沒有顯示就以為安全，但開發者工具看得到密碼雜湊與內部備註</p>
+    <p class="muted">資料來源：<a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener">OWASP API Security Top 10 2023 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>上傳檔案檢查類型與大小</b> <b class="tag bad">必須</b><br><span class="muted">並存放在不會執行的位置</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：上傳檔案檢查類型與大小</span></summary><ol><li>以檔案內容判斷類型，不只看副檔名</li><li>限制大小與數量</li><li>存到物件儲存並改用隨機檔名，由另一個網域提供下載</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>上傳改名成 .png 的 HTML 或指令檔時會被拒絕，也不會被執行</p><p class="ckno"><b>常見錯誤</b>使用原始檔名存到網站目錄，造成覆蓋或執行惡意檔案</p>
+    <p class="muted">資料來源：<a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener">OWASP ASVS ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>由伺服器抓取的網址有限制</b> <b class="tag bad">必須</b><br><span class="muted">擋下內部位址，避免 SSRF</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：由伺服器抓取的網址有限制</span></summary><ol><li>只允許 https 與白名單網域</li><li>解析後檢查 IP 不是內部或本機位址</li><li>限制轉址次數，並對每次轉址重新檢查</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>輸入 http://169.254.169.254/ 或內部主機名稱時會被擋下</p><p class="ckno"><b>常見錯誤</b>只檢查輸入的網址，沒有檢查轉址後與 DNS 解析後的位址</p>
+    <p class="muted">資料來源：<a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener">OWASP API Security Top 10 2023 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>重複送出不會造成重複扣款或建立</b> <b class="tag info">建議</b><br><span class="muted">使用冪等鍵</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：重複送出不會造成重複扣款或建立</span></summary><ol><li>要求建立訂單與付款帶上唯一鍵</li><li>伺服器保存鍵與結果</li><li>同時送出兩個相同請求做測試</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>相同的鍵只產生一筆資料，第二次回傳同樣的結果</p><p class="ckno"><b>常見錯誤</b>先查詢再新增而沒有唯一限制，兩個同時的請求都通過檢查</p>
+    </details></div></section><section class="sec"><h3>營運</h3><div class="cki"><p class="ckl"><span><b>全程 TLS，CORS 只允許需要的來源</b> <b class="tag bad">必須</b><br><span class="muted">帶憑證時不可用萬用字元</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：全程 TLS，CORS 只允許需要的來源</span></summary><ol><li>確認 HTTP 會轉到 HTTPS 並設定 HSTS</li><li>CORS 列出明確的來源</li><li>用不允許的來源測試預檢請求</li></ol>
+    <div class="cb"><pre class="code "><code>curl -sI -H 'Origin: https://evil.example' https://你的網址/api/me | grep -i access-control</code></pre></div>
+    <p class="ckok"><b>通過標準</b>未列出的來源無法讀取帶有登入狀態的回應</p><p class="ckno"><b>常見錯誤</b>直接把請求的 Origin 原樣放進允許清單，等於全部開放</p>
+    <p class="muted">資料來源：<a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener">OWASP API Security Top 10 2023 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>錯誤訊息不含堆疊與內部路徑</b> <b class="tag bad">必須</b><br><span class="muted">用追蹤編號對應日誌</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：錯誤訊息不含堆疊與內部路徑</span></summary><ol><li>在正式環境觸發一個例外</li><li>確認回應只有代碼、訊息與追蹤編號</li><li>用編號在日誌找到完整細節</li></ol>
+    <div class="cb"><pre class="code "><code>{ "type": "about:blank", "title": "無法處理請求", "status": 500, "traceId": "4bf92f35" }</code></pre></div>
+    <p class="ckok"><b>通過標準</b>錯誤回應不包含堆疊、SQL、檔案路徑或套件版本</p><p class="ckno"><b>常見錯誤</b>正式環境忘了關閉除錯模式</p>
+    <p class="muted">資料來源：<a href="https://www.rfc-editor.org/rfc/rfc9457.html" target="_blank" rel="noopener">RFC 9457：錯誤回應格式 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>日誌沒有密碼、權杖與個資</b> <b class="tag bad">必須</b><br><span class="muted">抽查實際日誌</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：日誌沒有密碼、權杖與個資</span></summary><ol><li>列出會進入日誌的欄位</li><li>替權杖、密碼、信用卡與身分證字號設定遮罩</li><li>搜尋最近一天的日誌做抽查</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>搜尋 Bearer、password 與測試帳號的個資時沒有結果</p><p class="ckno"><b>常見錯誤</b>記錄整個請求標頭或本文，權杖就留在日誌系統裡</p>
+    <p class="muted">資料來源：<a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener">OWASP ASVS ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>機密可在不停機下輪替</b> <b class="tag bad">必須</b><br><span class="muted">實際演練一次</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：機密可在不停機下輪替</span></summary><ol><li>機密集中放在密鑰管理服務</li><li>同時支援新舊兩組</li><li>實際輪替一次並記錄步驟</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>能在一小時內更換任何一把金鑰，而且服務不中斷</p><p class="ckno"><b>常見錯誤</b>金鑰散落在程式碼、CI 設定與同事的電腦中，外洩時不知道要換哪些</p>
+    <p class="muted">資料來源：<a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener">OWASP ASVS ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>舊版端點有清單與下線日期</b> <b class="tag bad">必須</b><br><span class="muted">被遺忘的端點最危險</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：舊版端點有清單與下線日期</span></summary><ol><li>列出所有版本、網域與環境</li><li>替舊版設定下線日期並觀察剩餘流量</li><li>關閉公開的測試環境</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>清單與實際對外開放的端點一致</p><p class="ckno"><b>常見錯誤</b>測試環境接到正式資料庫，而且沒有登入保護</p>
+    <p class="muted">資料來源：<a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener">OWASP API Security Top 10 2023 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>相依套件會自動掃描已知漏洞</b> <b class="tag bad">必須</b><br><span class="muted">高風險漏洞有處理期限</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：相依套件會自動掃描已知漏洞</span></summary><ol><li>在 CI 與每日排程執行掃描</li><li>依可利用性決定處理順序</li><li>鎖定版本並提交鎖定檔</li></ol>
+    <div class="cb"><pre class="code "><code>npm audit --omit=dev
+osv-scanner scan source -r .</code></pre></div>
+    <p class="ckok"><b>通過標準</b>沒有超過期限的高風險漏洞，例外都有理由與到期日</p><p class="ckno"><b>常見錯誤</b>掃描結果幾百筆而沒有人分類，最後全部忽略</p>
+    <p class="muted">資料來源：<a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener">OWASP ASVS ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>異常存取會觸發告警</b> <b class="tag info">建議</b><br><span class="muted">例如短時間讀取大量不同的資料</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：異常存取會觸發告警</span></summary><ol><li>定義幾個異常樣態，例如大量 403 或連續編號</li><li>設定告警並指定接收人</li><li>用測試帳號觸發一次</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>測試觸發後，有人在約定時間內收到並知道怎麼處理</p><p class="ckno"><b>常見錯誤</b>只監控服務是否存活，資料被慢慢抓走也不會發現</p>
+    <p class="muted">資料來源：<a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener">OWASP API Security Top 10 2023 ↗</a></p></details></div></section>
   
-  <div class="sec"><h3>延伸</h3><p>相關節點：<a href="n-sec-1.html">資訊安全・Web 與應用程式安全基礎</a>、<a href="n-sec-2.html">資訊安全・安全開發與應用密碼學</a>、<a href="n-api-3.html">API 工程與整合・API 管理：速率限制與閘道</a></p><p>延伸閱讀：<a href="https://owasp.org/API-Security/" target="_blank" rel="noopener">owasp.org ↗</a></p></div>
+  <div class="sec"><h3>延伸</h3><p>相關節點：<a href="n-sec-1.html">資訊安全・Web 與應用程式安全基礎</a>、<a href="n-sec-2.html">資訊安全・安全開發與應用密碼學</a>、<a href="n-api-3.html">API 工程與整合・API 管理：速率限制與閘道</a></p><p>開發規範：<a href="std-api.html">API 設計</a>、<a href="std-security.html">應用程式安全</a>、<a href="std-ai.html">AI 應用</a>、<a href="std-supabase.html">Supabase</a>、<a href="std-cloudflare.html">Cloudflare</a>、<a href="std-next.html">Next.js</a>、<a href="std-nuxt.html">Nuxt</a></p><p>延伸閱讀：<a href="https://owasp.org/API-Security/" target="_blank" rel="noopener">owasp.org ↗</a></p><p class="muted">指令中的網址、主機與代號請換成自己的，並且只在自己擁有或獲授權的系統執行。版本與商店規定整理於 2026-12-27，使用前請再確認官方頁面。</p></div>
   <div class="pager"><a class="btn" href="check-be-perf.html">← 後端效能</a><a class="btn" href="check-review.html">Code Review →</a></div></article></main></div>
 <footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#check-api-sec">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
 </body>

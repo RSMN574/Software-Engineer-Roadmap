@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隱私與個資｜檢查表｜軟體工程師學習地圖</title>
+<meta name="description" content="整理工程上要做到的事，並附上臺灣個資法的現況。這不是法律意見，實際義務請詢問專業人員。隱私與個資的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-privacy.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="隱私與個資｜檢查表｜軟體工程師學習地圖">
+<meta property="og:description" content="整理工程上要做到的事，並附上臺灣個資法的現況。這不是法律意見，實際義務請詢問專業人員。隱私與個資的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-privacy.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"檢查表","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/checks.html"},{"@type":"ListItem","position":4,"name":"隱私與個資"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#check-privacy">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="checks.html">檢查表</a></li><li><span aria-current="page">隱私與個資</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="26" y="6" width="56" height="68" rx="3" class="bx"></rect><path d="M34 20l5 5l9 -10" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 20)" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 40)" class="red"></path><polyline points="54 21 74 21" class="ln "></polyline><polyline points="54 41 74 41" class="ln "></polyline><polyline points="54 61 74 61" class="ln "></polyline><circle cx="90" cy="54" r="12" class="bx"></circle><polyline points="98 64 108 74" class="ln "></polyline></svg></span><h1 class="ph1">隱私與個資</h1><p class="lead">整理工程上要做到的事，並附上臺灣個資法的現況。這不是法律意見，實際義務請詢問專業人員。</p>
+  <div id="ckbar"></div>
+  <dl class="ckm"><div><dt>什麼時候用</dt><dd>開始蒐集新資料、加入第三方工具，或進入新市場前</dd></div><div><dt>大約時間</dt><dd>半天</dd></div><div><dt>需要準備</dt><dd>資料流程圖、隱私權政策、法務或顧問</dd></div></dl>
+  
+  <p id="ckempty" role="status" class="muted"></p>
+  <section class="sec"><h3>蒐集</h3><div class="cki"><p class="ckl"><span><b>有一份個資清單</b> <b class="tag bad">必須</b><br><span class="muted">知道有什麼、在哪裡、誰能看</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：有一份個資清單</span></summary><ol><li>列出所有欄位、檔案、日誌與第三方</li><li>標示用途、保存期限與負責人</li><li>每次新增功能時更新</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>任選一個使用者，能說出他的資料存在哪些系統</p><p class="ckno"><b>常見錯誤</b>只列主要資料庫，漏掉日誌、試算表與客服系統</p>
+    <p class="muted">資料來源：<a href="https://www.nist.gov/privacy-framework" target="_blank" rel="noopener">NIST Privacy Framework ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>每個欄位都有明確用途</b> <b class="tag bad">必須</b><br><span class="muted">沒有用途就不要蒐集</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：每個欄位都有明確用途</span></summary><ol><li>逐一詢問「少了它會怎樣」</li><li>移除答不出來的欄位</li><li>精確資料改成範圍，例如生日改成年齡層</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>註冊表單的每個必填欄位都能說明原因</p><p class="ckno"><b>常見錯誤</b>先蒐集起來，以後也許用得到</p>
+    <p class="muted">資料來源：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021" target="_blank" rel="noopener">全國法規資料庫：個人資料保護法 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>告知內容清楚且在蒐集之前</b> <b class="tag bad">必須</b><br><span class="muted">目的、類別、期間、對象與權利</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：告知內容清楚且在蒐集之前</span></summary><ol><li>在蒐集當下說明用途</li><li>用白話寫，並連到完整內容</li><li>用途改變時重新告知</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>一般人讀一分鐘就能說出資料會怎麼使用</p><p class="ckno"><b>常見錯誤</b>用途只寫「提供更好的服務」</p>
+    <p class="muted">資料來源：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021" target="_blank" rel="noopener">全國法規資料庫：個人資料保護法 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>非必要的追蹤先取得同意</b> <b class="tag bad">必須</b><br><span class="muted">拒絕要和同意一樣容易</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：非必要的追蹤先取得同意</span></summary><ol><li>在同意之前封鎖非必要的腳本</li><li>拒絕與同意放在同一層</li><li>提供隨時修改的入口</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>選擇拒絕後，網路請求中沒有分析與廣告追蹤</p><p class="ckno"><b>常見錯誤</b>橫幅只是裝飾，腳本在按下之前就已經載入</p>
+    <p class="muted">資料來源：<a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/" target="_blank" rel="noopener">ICO：資料保護影響評估 ↗</a></p></details></div></section><section class="sec"><h3>使用與保存</h3><div class="cki"><p class="ckl"><span><b>存取個資需要理由並留下紀錄</b> <b class="tag bad">必須</b><br><span class="muted">包含工程師與客服</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：存取個資需要理由並留下紀錄</span></summary><ol><li>依工作給予最小權限</li><li>記錄誰在何時查看誰的資料</li><li>每季檢查權限名單</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>能列出上個月查看過某位使用者資料的人</p><p class="ckno"><b>常見錯誤</b>全公司都能進入後台搜尋任何使用者</p>
+    <p class="muted">資料來源：<a href="https://www.nist.gov/privacy-framework" target="_blank" rel="noopener">NIST Privacy Framework ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>每種資料都有保存期限並自動刪除</b> <b class="tag bad">必須</b><br><span class="muted">期限到了真的會消失</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：每種資料都有保存期限並自動刪除</span></summary><ol><li>替每類資料訂出期限與理由</li><li>用排程刪除</li><li>監控刪除工作是否成功</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>查詢超過期限的資料時結果為零</p><p class="ckno"><b>常見錯誤</b>政策寫一年，但從來沒有任何刪除程式</p>
+    <p class="muted">資料來源：<a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/" target="_blank" rel="noopener">ICO：保存期限原則 ↗</a>、<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021" target="_blank" rel="noopener">全國法規資料庫：個人資料保護法 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>測試環境沒有真實個資</b> <b class="tag bad">必須</b><br><span class="muted">去識別化要確認無法還原</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：測試環境沒有真實個資</span></summary><ol><li>用產生的假資料</li><li>必須使用真實資料時先經過處理並限制存取</li><li>掃描測試資料庫</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>掃描測試環境時找不到真實的信箱與電話</p><p class="ckno"><b>常見錯誤</b>把信箱雜湊就當成匿名。信箱可以逐一猜出來，仍然可以識別</p>
+    <p class="muted">資料來源：<a href="https://www.nist.gov/privacy-framework" target="_blank" rel="noopener">NIST Privacy Framework ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>傳輸與儲存都有加密，金鑰分開管理</b> <b class="tag bad">必須</b><br><span class="muted">備份與匯出檔也包含在內</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：傳輸與儲存都有加密，金鑰分開管理</span></summary><ol><li>確認內部連線也使用 TLS</li><li>資料庫、備份與物件儲存開啟加密</li><li>金鑰與資料使用不同權限</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>拿到備份檔但沒有金鑰權限的人無法讀取</p><p class="ckno"><b>常見錯誤</b>資料庫有加密，但每週匯出的試算表寄到信箱</p>
+    <p class="muted">資料來源：<a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener">OWASP ASVS ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>第三方的處理方式確認過</b> <b class="tag info">建議</b><br><span class="muted">資料送到哪裡、會不會用於訓練</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：第三方的處理方式確認過</span></summary><ol><li>列出每個供應商收到的資料</li><li>確認地區、保存期間、是否用於訓練與事故通知</li><li>停用時要求刪除</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>每個供應商都有合約或條款紀錄與檢討日期</p><p class="ckno"><b>常見錯誤</b>員工把客戶名單貼到個人帳號的 AI 工具</p>
+    <p class="muted">資料來源：<a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/" target="_blank" rel="noopener">ICO：資料保護影響評估 ↗</a>、<a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST AI RMF ↗</a></p></details></div></section><section class="sec"><h3>權利與事故</h3><div class="cki"><p class="ckl"><span><b>使用者可以查詢、更正、匯出與刪除</b> <b class="tag bad">必須</b><br><span class="muted">包含備份與第三方的處理方式</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：使用者可以查詢、更正、匯出與刪除</span></summary><ol><li>提供申請管道並驗證身分</li><li>寫出跨系統的處理步驟</li><li>用測試帳號實際走一次並計時</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>在法定期限內完成，並能證明做了什麼。臺灣個資法第 13 條規定查閱 15 日、更正與刪除 30 日內決定</p><p class="ckno"><b>常見錯誤</b>刪除主資料表就回覆完成，分析系統與信件名單仍然保留</p>
+    <p class="muted">資料來源：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021" target="_blank" rel="noopener">全國法規資料庫：個人資料保護法 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>高風險用途先做影響評估</b> <b class="tag info">建議</b><br><span class="muted">例如兒童、位置、健康、大規模監控</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：高風險用途先做影響評估</span></summary><ol><li>描述資料流程與目的</li><li>列出對當事人的風險</li><li>寫下降低風險的措施與決定者</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>上線前有評估紀錄，並由負責人簽核</p><p class="ckno"><b>常見錯誤</b>功能完成後才補文件，無法再改設計</p>
+    <p class="muted">資料來源：<a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/" target="_blank" rel="noopener">ICO：資料保護影響評估 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>外洩時知道要通知誰與期限</b> <b class="tag bad">必須</b><br><span class="muted">依產業與市場不同</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：外洩時知道要通知誰與期限</span></summary><ol><li>整理適用的法規與通報窗口</li><li>準備通知範本</li><li>確認日誌足以判斷影響範圍</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>演練時能在 72 小時內完成判斷、通報與通知</p><p class="ckno"><b>常見錯誤</b>臺灣 2025 年 11 月公布的個資法修正，截至 2026 年 12 月尚未施行，但部分產業的辦法已經要求 72 小時內通報，不能當成沒有義務</p>
+    <p class="muted">資料來源：<a href="https://ws.pdpc.gov.tw/FS01/FilePath/3/relfile/30/1072/9f4f5187-09dc-4906-8d97-34917349331f.pdf" target="_blank" rel="noopener">個資會籌備處：修法問答集 ↗</a>、<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021" target="_blank" rel="noopener">全國法規資料庫：個人資料保護法 ↗</a></p></details></div></section>
+  
+  <div class="sec"><h3>延伸</h3><p>相關節點：<a href="n-privacy-0.html">隱私與資料治理・資料隱私基礎</a>、<a href="n-privacy-1.html">隱私與資料治理・資料生命週期</a>、<a href="n-privacy-4.html">隱私與資料治理・資料治理與隱私設計</a></p><p>開發規範：<a href="std-security.html">應用程式安全</a></p><p>延伸閱讀：<a href="https://www.nist.gov/privacy-framework" target="_blank" rel="noopener">www.nist.gov ↗</a></p><p class="muted">指令中的網址、主機與代號請換成自己的，並且只在自己擁有或獲授權的系統執行。版本與商店規定整理於 2026-12-27，使用前請再確認官方頁面。</p></div>
+  <div class="pager"><a class="btn" href="check-app.html">← App 上架</a><a class="btn" href="check-incident.html">事故應變 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#check-privacy">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

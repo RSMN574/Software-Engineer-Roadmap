@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>競態條件｜專有名詞・非同步與並行｜軟體工程師學習地圖</title>
+<meta name="description" content="結果取決於誰先執行完，因此時好時壞。競態條件的說明、重點與相關主題，收錄在軟體工程師學習地圖的專有名詞。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/term-racecond.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="競態條件｜專有名詞・非同步與並行｜軟體工程師學習地圖">
+<meta property="og:description" content="結果取決於誰先執行完，因此時好時壞。競態條件的說明、重點與相關主題，收錄在軟體工程師學習地圖的專有名詞。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/term-racecond.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"專有名詞","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/terms.html"},{"@type":"ListItem","position":4,"name":"競態條件"}]},{"@type":"DefinedTerm","name":"競態條件","description":"結果取決於誰先執行完，因此時好時壞。","inDefinedTermSet":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/terms.html"}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#term-racecond">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="terms.html">專有名詞</a></li><li><span aria-current="page">競態條件</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><path d="M16 16c16 -8 32 -6 44 4c12 -10 28 -12 44 -4v48c-16 -8 -32 -6 -44 4c-12 -10 -28 -12 -44 -4z" class="bx"></path><polyline points="60 20 60 68" class="ln "></polyline><polyline points="26 26 50 29" class="ln "></polyline><polyline points="26 37 50 40" class="ln "></polyline><polyline points="26 48 50 51" class="ln "></polyline><polyline points="70 29 94 26" class="ln red"></polyline><polyline points="70 40 94 37" class="ln "></polyline></svg></span><h1 class="ph1">競態條件</h1><p class="muted ten2">Race condition <span class="tag ktag c3">程式開發</span></p><p class="lead">結果取決於誰先執行完，因此時好時壞。</p>
+  <dl class="tdl"><dt>怎麼運作</dt><dd>兩邊都讀到舊值再寫回，就會遺失一次更新。</dd><dt>在哪裡會看到</dt><dd>同時搶最後一張票、連點兩次送出。</dd><dt>別搞混</dt><dd>單執行緒的 JavaScript 也會發生，因為 await 之間狀態可能已改變。</dd></dl>
+  <div class="sec"><h3>程式碼範例</h3><p>兩個請求同時讀到 1，就會多賣一件</p><div class="cb"><pre class="code "><code>-- 錯誤：先讀再寫
+SELECT qty FROM stock WHERE id = 7;
+UPDATE stock SET qty = 0 WHERE id = 7;
+
+-- 正確：一次完成，再檢查影響的列數
+UPDATE stock SET qty = qty - 1 WHERE id = 7 AND qty &gt; 0;</code></pre></div></div>
+  
+  <div class="sec"><h3>相關名詞</h3><ul class="tlist"><li><a href="term-mutexlock.html"><b>鎖與互斥</b><span class="tss">同一時間只允許一個執行者進入某段程式。</span></a></li><li><a href="term-atomicop.html"><b>原子性操作</b><span class="tss">不會被打斷，看起來一步完成的操作。</span></a></li><li><a href="term-deadlock.html"><b>死結</b><span class="tss">互相等待對方釋放資源，永遠無法繼續。</span></a></li><li><a href="term-conpar.html"><b>並行與平行</b><span class="tss">並行是交替處理多件事，平行是真的同時執行。</span></a></li><li><a href="term-isolation.html"><b>隔離等級</b><span class="tss">同時進行的交易能看到彼此多少。</span></a></li><li><a href="term-flaky.html"><b>不穩定測試</b><span class="tss">程式沒變，結果卻時好時壞。</span></a></li></ul></div>
+  <div class="sec"><h3>繼續學</h3><p>對應知識節點：<a href="n-cs-4.html">電腦科學基礎・編譯器、並行與分散式基礎</a>、<a href="n-perf-3.html">效能工程・並行效能</a></p><p>測驗：<a href="../index.html#tmq-conc">非同步與並行</a></p></div>
+  <div class="pager"><a class="btn" href="term-evloop.html">← 事件迴圈</a><a class="btn" href="term-mutexlock.html">鎖與互斥 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#term-racecond">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

@@ -22,11 +22,88 @@
 <a class="skip" href="#view">跳到主要內容</a>
 <header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#check-be-perf">開啟互動版</a></div></header>
 <nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="checks.html">檢查表</a></li><li><span aria-current="page">後端效能</span></li></ol></nav>
-<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><h1 class="ph1">後端效能</h1><p class="lead">依序檢查量測、資料庫、快取與非同步，避免憑感覺優化。</p>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="26" y="6" width="56" height="68" rx="3" class="bx"></rect><path d="M34 20l5 5l9 -10" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 20)" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 40)" class="red"></path><polyline points="54 21 74 21" class="ln "></polyline><polyline points="54 41 74 41" class="ln "></polyline><polyline points="54 61 74 61" class="ln "></polyline><circle cx="90" cy="54" r="12" class="bx"></circle><polyline points="98 64 108 74" class="ln "></polyline></svg></span><h1 class="ph1">後端效能</h1><p class="lead">依序檢查量測、資料庫、快取與非同步，避免憑感覺優化。</p>
+  <div id="ckbar"></div>
+  <dl class="ckm"><div><dt>什麼時候用</dt><dd>端點變慢、流量成長前，以及資料量明顯增加時</dd></div><div><dt>大約時間</dt><dd>半天</dd></div><div><dt>需要準備</dt><dd>APM 或 OpenTelemetry、資料庫慢查詢紀錄、壓力測試工具</dd></div></dl>
   
-  <section class="sec"><h3>先量測</h3><p class="ckl"><span><b>每個端點都有 p50、p95、p99</b><br><span class="muted">平均值會藏住最慢的使用者</span></span></p><p class="ckl"><span><b>追蹤能看出時間花在哪一段</b><br><span class="muted">應用、資料庫或外部服務</span></span></p><p class="ckl"><span><b>壓測資料量接近正式環境</b><br><span class="muted">百筆資料測不出缺索引</span></span></p></section><section class="sec"><h3>資料庫</h3><p class="ckl"><span><b>慢查詢有紀錄並定期檢視</b><br><span class="muted">先看總耗時最高的，不只看單次最慢</span></span></p><p class="ckl"><span><b>沒有 N+1 查詢</b><br><span class="muted">在測試中檢查查詢次數</span></span></p><p class="ckl"><span><b>所有清單都有分頁與上限</b><br><span class="muted">包含內部端點</span></span></p><p class="ckl"><span><b>連線池大小有計算過</b><br><span class="muted">所有實例加總不能超過資料庫上限</span></span></p><p class="ckl"><span><b>索引有對應的查詢</b><br><span class="muted">沒用到的索引會拖慢寫入</span></span></p></section><section class="sec"><h3>應用</h3><p class="ckl"><span><b>所有外部呼叫都有逾時</b><br><span class="muted">沒有逾時的呼叫會拖垮整個服務</span></span></p><p class="ckl"><span><b>重試有次數上限、退避與隨機延遲</b><br><span class="muted">避免故障時雪上加霜</span></span></p><p class="ckl"><span><b>快取有過期時間與失效方式</b><br><span class="muted">也處理大量請求同時回源</span></span></p><p class="ckl"><span><b>耗時工作移到佇列</b><br><span class="muted">消費者需可重複執行</span></span></p><p class="ckl"><span><b>回應已壓縮且沒有多餘欄位</b><br><span class="muted">檢查實際傳輸大小</span></span></p></section>
+  <p id="ckempty" role="status" class="muted"></p>
+  <section class="sec"><h3>先量測</h3><div class="cki"><p class="ckl"><span><b>每個端點都有 p50、p95、p99</b> <b class="tag bad">必須</b><br><span class="muted">平均值會藏住最慢的使用者</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：每個端點都有 p50、p95、p99</span></summary><ol><li>替每個端點記錄延遲分布，而不是平均</li><li>用路由樣板當標籤，不用完整網址</li><li>把成功與失敗分開統計</li></ol>
+    <div class="cb"><pre class="code "><code>histogram_quantile(0.99, sum by (le, route) (rate(http_request_duration_seconds_bucket[5m])))</code></pre></div>
+    <p class="ckok"><b>通過標準</b>能在一分鐘內說出最慢的三個端點與它們的 p99</p><p class="ckno"><b>常見錯誤</b>把使用者編號放進指標標籤，造成時間序列數量爆炸</p>
+    <p class="muted">資料來源：<a href="https://sre.google/workbook/alerting-on-slos/" target="_blank" rel="noopener">Google SRE：依 SLO 告警 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>追蹤能看出時間花在哪一段</b> <b class="tag bad">必須</b><br><span class="muted">應用、資料庫或外部服務</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：追蹤能看出時間花在哪一段</span></summary><ol><li>導入 OpenTelemetry，自動追蹤 HTTP 與資料庫呼叫</li><li>替重要的商業步驟加上自訂區段</li><li>從最慢的請求反查追蹤</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>任何一個慢請求都能看出時間花在哪一段</p><p class="ckno"><b>常見錯誤</b>取樣時隨機丟棄，剛好把慢的與失敗的請求都丟掉</p>
+    </details></div><div class="cki"><p class="ckl"><span><b>壓測資料量接近正式環境</b> <b class="tag bad">必須</b><br><span class="muted">百筆資料測不出缺索引</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：壓測資料量接近正式環境</span></summary><ol><li>用接近正式環境的資料量與分布建立測試資料</li><li>同時測試平均與尖峰流量</li><li>記錄瓶頸先出現在 CPU、連線數或磁碟</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>知道目前的容量上限，以及達到上限時最先壞掉的是什麼</p><p class="ckno"><b>常見錯誤</b>在自己的電腦上對空資料庫壓測，結論完全無法參考</p>
+    </details></div><div class="cki"><p class="ckl"><span><b>替關鍵流程訂出延遲目標</b> <b class="tag info">建議</b><br><span class="muted">沒有目標就無法判斷夠不夠快</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：替關鍵流程訂出延遲目標</span></summary><ol><li>選出三個最重要的使用者流程</li><li>各訂一個百分位與毫秒數</li><li>放進儀表板並檢視達成率</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>每個流程都有目標、目前數值與負責人</p><p class="ckno"><b>常見錯誤</b>所有端點套用同一個目標，結果不是太鬆就是太嚴</p>
+    <p class="muted">資料來源：<a href="https://sre.google/workbook/alerting-on-slos/" target="_blank" rel="noopener">Google SRE：依 SLO 告警 ↗</a></p></details></div></section><section class="sec"><h3>資料庫</h3><div class="cki"><p class="ckl"><span><b>慢查詢有紀錄並定期檢視</b> <b class="tag bad">必須</b><br><span class="muted">先看總耗時最高的，不只看單次最慢</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：慢查詢有紀錄並定期檢視</span></summary><ol><li>開啟慢查詢紀錄或 pg_stat_statements</li><li>依總耗時排序，每週檢視前十名</li><li>替每一個記錄決定與後續</li></ol>
+    <div class="cb"><pre class="code "><code>SELECT calls, round(total_exec_time) AS ms, query
+FROM pg_stat_statements
+ORDER BY total_exec_time DESC LIMIT 10;</code></pre></div>
+    <p class="ckok"><b>通過標準</b>前十名的查詢都有人看過，並知道原因</p><p class="ckno"><b>常見錯誤</b>只看單次最慢的報表，忽略每秒執行一千次、每次 20 毫秒的查詢</p>
+    <p class="muted">資料來源：<a href="https://use-the-index-luke.com/" target="_blank" rel="noopener">Use The Index, Luke ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>沒有 N+1 查詢</b> <b class="tag bad">必須</b><br><span class="muted">在測試中檢查查詢次數</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：沒有 N+1 查詢</span></summary><ol><li>在整合測試中計算每個請求的查詢次數</li><li>資料從 1 筆增加到 50 筆時，次數應該不變</li><li>改用一次查詢或批次載入</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>清單端點的查詢次數不隨筆數增加</p><p class="ckno"><b>常見錯誤</b>開發時只有三筆資料，看不出每列都多查一次</p>
+    <p class="muted">資料來源：<a href="https://use-the-index-luke.com/" target="_blank" rel="noopener">Use The Index, Luke ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>所有清單都有分頁與上限</b> <b class="tag bad">必須</b><br><span class="muted">包含內部端點</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：所有清單都有分頁與上限</span></summary><ol><li>列出所有回傳陣列的端點</li><li>在伺服器設定每頁上限</li><li>資料量大或持續新增時改用游標分頁</li></ol>
+    <div class="cb"><pre class="code "><code>SELECT * FROM orders
+WHERE (created_at, id) &lt; ($1, $2)
+ORDER BY created_at DESC, id DESC LIMIT 50;</code></pre></div>
+    <p class="ckok"><b>通過標準</b>要求 100 萬筆時，伺服器仍只回傳上限筆數</p><p class="ckno"><b>常見錯誤</b>用很大的 OFFSET 翻頁，越後面越慢</p>
+    <p class="muted">資料來源：<a href="https://use-the-index-luke.com/" target="_blank" rel="noopener">Use The Index, Luke ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>連線池大小有計算過</b> <b class="tag bad">必須</b><br><span class="muted">所有實例加總不能超過資料庫上限</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：連線池大小有計算過</span></summary><ol><li>算出實例數乘上每個實例的連線上限</li><li>加上排程工作與管理工具</li><li>總和要低於資料庫上限並保留餘裕</li></ol>
+    <div class="cb"><pre class="code "><code>SHOW max_connections;
+SELECT state, count(*) FROM pg_stat_activity GROUP BY state;</code></pre></div>
+    <p class="ckok"><b>通過標準</b>擴展到最大實例數時，連線仍不超過上限</p><p class="ckno"><b>常見錯誤</b>Serverless 函式各自開連線，流量一高就把資料庫連線用完</p>
+    </details></div><div class="cki"><p class="ckl"><span><b>索引有對應的查詢</b> <b class="tag info">建議</b><br><span class="muted">沒用到的索引會拖慢寫入</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：索引有對應的查詢</span></summary><ol><li>用 EXPLAIN ANALYZE 確認索引真的被使用</li><li>找出長期沒有使用的索引</li><li>移除前先確認唯讀副本也沒有用到</li></ol>
+    <div class="cb"><pre class="code "><code>SELECT relname, indexrelname, idx_scan
+FROM pg_stat_user_indexes ORDER BY idx_scan LIMIT 20;</code></pre></div>
+    <p class="ckok"><b>通過標準</b>每個索引都能對應到至少一個查詢或限制</p><p class="ckno"><b>常見錯誤</b>看到慢就加索引，同一張表累積十幾個，寫入越來越慢</p>
+    <p class="muted">資料來源：<a href="https://www.postgresql.org/docs/current/indexes.html" target="_blank" rel="noopener">PostgreSQL：索引 ↗</a>、<a href="https://use-the-index-luke.com/" target="_blank" rel="noopener">Use The Index, Luke ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>交易維持在短時間內</b> <b class="tag bad">必須</b><br><span class="muted">交易中不要呼叫外部服務</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：交易維持在短時間內</span></summary><ol><li>搜尋交易區塊內的 HTTP 呼叫與檔案操作</li><li>把它們移到交易之外</li><li>設定交易閒置逾時</li></ol>
+    <div class="cb"><pre class="code "><code>SET idle_in_transaction_session_timeout = '30s';</code></pre></div>
+    <p class="ckok"><b>通過標準</b>沒有長時間停在 idle in transaction 的連線</p><p class="ckno"><b>常見錯誤</b>在交易中等待付款服務回應，鎖住的資料列讓其他請求排隊</p>
+    <p class="muted">資料來源：<a href="https://www.postgresql.org/docs/current/transaction-iso.html" target="_blank" rel="noopener">PostgreSQL：交易隔離 ↗</a></p></details></div></section><section class="sec"><h3>應用</h3><div class="cki"><p class="ckl"><span><b>所有外部呼叫都有逾時</b> <b class="tag bad">必須</b><br><span class="muted">沒有逾時的呼叫會拖垮整個服務</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：所有外部呼叫都有逾時</span></summary><ol><li>列出所有外部呼叫</li><li>設定連線與讀取逾時</li><li>確認總逾時比上游願意等待的時間短</li></ol>
+    <div class="cb"><pre class="code "><code>const res = await fetch(url, { signal: AbortSignal.timeout(2000) });</code></pre></div>
+    <p class="ckok"><b>通過標準</b>把外部服務改成永遠不回應時，自己的服務仍能在期限內回覆錯誤</p><p class="ckno"><b>常見錯誤</b>使用 HTTP 函式庫的預設值，有些預設是永遠等待</p>
+    </details></div><div class="cki"><p class="ckl"><span><b>重試有次數上限、退避與隨機延遲</b> <b class="tag bad">必須</b><br><span class="muted">避免故障時雪上加霜</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：重試有次數上限、退避與隨機延遲</span></summary><ol><li>只重試可以安全重複的操作</li><li>設定次數上限、指數退避與隨機延遲</li><li>只在一層重試</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>下游故障時，送出的請求量不會變成平常的數倍</p><p class="ckno"><b>常見錯誤</b>三層服務各自重試三次，一個失敗變成 27 個請求</p>
+    </details></div><div class="cki"><p class="ckl"><span><b>快取有過期時間與失效方式</b> <b class="tag info">建議</b><br><span class="muted">也處理大量請求同時回源</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：快取有過期時間與失效方式</span></summary><ol><li>寫下每個快取的鍵、期限與失效時機</li><li>同一個鍵同時失效時，只讓一個請求回源</li><li>監控命中率</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>清空快取後服務仍能承受，只是變慢</p><p class="ckno"><b>常見錯誤</b>快取鍵忘了包含使用者或語言，造成資料外洩或錯誤內容</p>
+    <p class="muted">資料來源：<a href="https://web.dev/articles/http-cache" target="_blank" rel="noopener">web.dev：HTTP 快取 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>耗時工作移到佇列</b> <b class="tag bad">必須</b><br><span class="muted">消費者需可重複執行</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：耗時工作移到佇列</span></summary><ol><li>把寄信、影像處理與報表移到佇列</li><li>消費者用唯一編號防止重複處理</li><li>設定失敗佇列與告警</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>同一則訊息處理兩次時，結果和處理一次相同</p><p class="ckno"><b>常見錯誤</b>假設佇列只會送一次，結果使用者收到兩封信或被扣款兩次</p>
+    </details></div><div class="cki"><p class="ckl"><span><b>回應已壓縮且沒有多餘欄位</b> <b class="tag info">建議</b><br><span class="muted">檢查實際傳輸大小</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：回應已壓縮且沒有多餘欄位</span></summary><ol><li>查看回應的實際傳輸大小</li><li>開啟 Brotli 或 gzip</li><li>移除畫面沒有使用的欄位</li></ol>
+    <div class="cb"><pre class="code "><code>curl -s -o /dev/null -H 'Accept-Encoding: br, gzip' -w '%{size_download}\n' https://你的網址/api/items</code></pre></div>
+    <p class="ckok"><b>通過標準</b>一般清單回應壓縮後在數十 KB 以內</p><p class="ckno"><b>常見錯誤</b>直接輸出整個資料庫物件，包含不該公開的欄位</p>
+    </details></div><div class="cki"><p class="ckl"><span><b>過載時會拒絕請求，而不是全部變慢</b> <b class="tag info">建議</b><br><span class="muted">先保護已經在處理的工作</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：過載時會拒絕請求，而不是全部變慢</span></summary><ol><li>設定同時處理數量與佇列長度上限</li><li>超過時回傳 429 或 503，並附上 Retry-After</li><li>壓測到超過容量，確認能自行恢復</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>流量降回正常後，服務不需要重啟就能恢復</p><p class="ckno"><b>常見錯誤</b>佇列沒有上限，請求等到使用者早已離開才被處理</p>
+    <p class="muted">資料來源：<a href="https://www.rfc-editor.org/rfc/rfc6585.html" target="_blank" rel="noopener">RFC 6585：429 狀態碼 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>每個請求的工作量都有上限</b> <b class="tag info">建議</b><br><span class="muted">避免單一請求用掉全部資源</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：每個請求的工作量都有上限</span></summary><ol><li>限制本文大小、陣列長度與查詢時間</li><li>大量匯出改成背景工作</li><li>測試一個刻意過大的請求</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>過大的請求在早期就被拒絕，並回傳清楚的錯誤</p><p class="ckno"><b>常見錯誤</b>允許使用者一次查詢五年的資料，單一報表拖慢所有人</p>
+    <p class="muted">資料來源：<a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener">OWASP API Security Top 10 2023 ↗</a></p></details></div></section>
   
-  <div class="sec"><h3>延伸</h3><p>相關節點：<a href="n-be-3.html">後端開發・可擴展後端</a>、<a href="n-db-3.html">資料庫工程・索引與查詢最佳化</a>、<a href="n-perf-4.html">效能工程・系統最佳化：延遲、吞吐量與瓶頸</a></p><p>延伸閱讀：<a href="https://use-the-index-luke.com/" target="_blank" rel="noopener">use-the-index-luke.com ↗</a></p></div>
+  <div class="sec"><h3>延伸</h3><p>相關節點：<a href="n-be-3.html">後端開發・可擴展後端</a>、<a href="n-db-3.html">資料庫工程・索引與查詢最佳化</a>、<a href="n-perf-4.html">效能工程・系統最佳化：延遲、吞吐量與瓶頸</a></p><p>開發規範：<a href="std-backend.html">後端服務</a>、<a href="std-db.html">資料庫</a>、<a href="std-cuda.html">CUDA</a></p><p>延伸閱讀：<a href="https://use-the-index-luke.com/" target="_blank" rel="noopener">use-the-index-luke.com ↗</a></p><p class="muted">指令中的網址、主機與代號請換成自己的，並且只在自己擁有或獲授權的系統執行。版本與商店規定整理於 2026-12-27，使用前請再確認官方頁面。</p></div>
   <div class="pager"><a class="btn" href="check-fe-perf.html">← 前端效能</a><a class="btn" href="check-api-sec.html">API 安全 →</a></div></article></main></div>
 <footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#check-be-perf">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
 </body>

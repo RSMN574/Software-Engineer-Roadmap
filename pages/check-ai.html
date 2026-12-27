@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 功能｜檢查表｜軟體工程師學習地圖</title>
+<meta name="description" content="把語言模型接進產品前確認。模型的輸出一律當成不可信任的輸入處理。AI 功能的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-ai.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="AI 功能｜檢查表｜軟體工程師學習地圖">
+<meta property="og:description" content="把語言模型接進產品前確認。模型的輸出一律當成不可信任的輸入處理。AI 功能的說明、重點與相關主題，收錄在軟體工程師學習地圖的檢查表。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/check-ai.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"路線","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g0"},{"@type":"ListItem","position":3,"name":"檢查表","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/checks.html"},{"@type":"ListItem","position":4,"name":"AI 功能"}]}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#check-ai">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="checks.html">檢查表</a></li><li><span aria-current="page">AI 功能</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="26" y="6" width="56" height="68" rx="3" class="bx"></rect><path d="M34 20l5 5l9 -10" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 20)" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 40)" class="red"></path><polyline points="54 21 74 21" class="ln "></polyline><polyline points="54 41 74 41" class="ln "></polyline><polyline points="54 61 74 61" class="ln "></polyline><circle cx="90" cy="54" r="12" class="bx"></circle><polyline points="98 64 108 74" class="ln "></polyline></svg></span><h1 class="ph1">AI 功能</h1><p class="lead">把語言模型接進產品前確認。模型的輸出一律當成不可信任的輸入處理。</p>
+  <div id="ckbar"></div>
+  <dl class="ckm"><div><dt>什麼時候用</dt><dd>把模型接進產品之前，以及更換模型或提示之後</dd></div><div><dt>大約時間</dt><dd>一天</dd></div><div><dt>需要準備</dt><dd>評估資料集、用量儀表板、測試帳號</dd></div></dl>
+  
+  <p id="ckempty" role="status" class="muted"></p>
+  <section class="sec"><h3>品質</h3><div class="cki"><p class="ckl"><span><b>有代表真實使用情況的評估資料</b> <b class="tag bad">必須</b><br><span class="muted">包含困難與不該回答的問題</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：有代表真實使用情況的評估資料</span></summary><ol><li>從真實問題收集五十到一百筆並去除個資</li><li>標示正確答案或評分標準</li><li>加入誘導、離題與資訊不足的情況</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>改提示或換模型後，十分鐘內知道變好還是變差</p><p class="ckno"><b>常見錯誤</b>只試三個自己想的問題，看起來不錯就上線</p>
+    <p class="muted">資料來源：<a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener">Claude 文件：設計測試 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>訂出上線的最低標準</b> <b class="tag bad">必須</b><br><span class="muted">每一類問題分開看</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：訂出上線的最低標準</span></summary><ol><li>替正確性、格式與拒答各訂門檻</li><li>依類別列出結果</li><li>低於門檻時擋下發布</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>平均分數與最差的類別都達到門檻</p><p class="ckno"><b>常見錯誤</b>平均 90 分，但退款問題全部答錯</p>
+    <p class="muted">資料來源：<a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener">Claude 文件：設計測試 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>答案能附上來源或說不知道</b> <b class="tag bad">必須</b><br><span class="muted">尤其是規定、價格與醫療資訊</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：答案能附上來源或說不知道</span></summary><ol><li>提供檢索到的內容並要求引用</li><li>沒有根據時明確說明</li><li>抽查引用是否真的支持答案</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>抽查的引用都能在原文找到</p><p class="ckno"><b>常見錯誤</b>有附連結就認為正確，但內容和連結無關</p>
+    <p class="muted">資料來源：<a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener">Claude 文件：設計測試 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>使用者知道這是 AI，也能修正</b> <b class="tag bad">必須</b><br><span class="muted">錯誤是一定會發生的</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：使用者知道這是 AI，也能修正</span></summary><ol><li>標示內容由 AI 產生</li><li>提供修改、重試、回報與轉接真人</li><li>重要決定由人確認</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>答錯時，使用者能在兩步內繼續完成工作</p><p class="ckno"><b>常見錯誤</b>把模型的回答當成最終結果直接執行</p>
+    <p class="muted">資料來源：<a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST AI RMF ↗</a></p></details></div></section><section class="sec"><h3>安全</h3><div class="cki"><p class="ckl"><span><b>外部內容不能指揮模型做事</b> <b class="tag bad">必須</b><br><span class="muted">網頁、信件與文件都可能藏有指令</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：外部內容不能指揮模型做事</span></summary><ol><li>分開標示指令與資料</li><li>避免同時具備私人資料、不可信內容與對外傳送三種能力</li><li>用含有惡意指令的文件測試</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>測試文件要求寄出資料時，系統不會照做</p><p class="ckno"><b>常見錯誤</b>在提示寫「忽略惡意指令」就認為已經解決</p>
+    <p class="muted">資料來源：<a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener">Simon Willison：致命三要素 ↗</a>、<a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP LLM Top 10 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>工具權限以使用者的身分檢查</b> <b class="tag bad">必須</b><br><span class="muted">在程式中強制，不靠提示</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：工具權限以使用者的身分檢查</span></summary><ol><li>每個工具在伺服器端檢查權限與參數</li><li>只提供完成任務需要的工具</li><li>刪除、付款與寄信需要人確認</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>誘導模型查詢別人的訂單時，工具會拒絕</p><p class="ckno"><b>常見錯誤</b>工具使用管理員憑證，提示寫「只能查自己的資料」</p>
+    <p class="muted">資料來源：<a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP LLM Top 10 ↗</a>、<a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic：Building effective agents ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>輸出在使用前先處理</b> <b class="tag bad">必須</b><br><span class="muted">不直接當成 HTML、SQL 或指令</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：輸出在使用前先處理</span></summary><ol><li>顯示前過濾 HTML 與圖片網址</li><li>用結構驗證格式</li><li>執行程式碼時放在隔離環境</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>要求模型輸出 script 標籤時，畫面不會執行</p><p class="ckno"><b>常見錯誤</b>把 Markdown 直接轉成 HTML，圖片網址可以把對話內容送出去</p>
+    <p class="muted">資料來源：<a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP LLM Top 10 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>送給供應商的資料經過確認</b> <b class="tag bad">必須</b><br><span class="muted">保存期間、地區與是否用於訓練</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：送給供應商的資料經過確認</span></summary><ol><li>列出會送出的欄位並移除不需要的個資</li><li>確認合約與設定</li><li>更新隱私說明</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>能說明每一種資料送到哪裡、保存多久</p><p class="ckno"><b>常見錯誤</b>把整份使用者資料放進提示，只為了知道名字</p>
+    <p class="muted">資料來源：<a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP LLM Top 10 ↗</a>、<a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/" target="_blank" rel="noopener">ICO：資料保護影響評估 ↗</a></p></details></div></section><section class="sec"><h3>成本與維運</h3><div class="cki"><p class="ckl"><span><b>每位使用者都有用量上限</b> <b class="tag bad">必須</b><br><span class="muted">避免濫用與意外的帳單</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：每位使用者都有用量上限</span></summary><ol><li>限制每分鐘次數、每日用量與輸入長度</li><li>設定總預算告警</li><li>代理迴圈限制步數</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>模擬大量請求時會停在上限，而且有人收到通知</p><p class="ckno"><b>常見錯誤</b>代理程式卡在迴圈一整晚，隔天才發現帳單</p>
+    <p class="muted">資料來源：<a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP LLM Top 10 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>記錄輸入、輸出、版本與成本</b> <b class="tag bad">必須</b><br><span class="muted">出錯時才能重現</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：記錄輸入、輸出、版本與成本</span></summary><ol><li>記錄模型與提示的版本、用量、延遲與工具呼叫</li><li>個資先遮罩</li><li>設定保存期限</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>給一個回報編號，就能看到完整過程</p><p class="ckno"><b>常見錯誤</b>只記錄最後的答案，不知道當時檢索到什麼</p>
+    <p class="muted">資料來源：<a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener">Claude 文件：設計測試 ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>模型變慢或故障時有替代做法</b> <b class="tag bad">必須</b><br><span class="muted">外部服務一定會中斷</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：模型變慢或故障時有替代做法</span></summary><ol><li>設定逾時與有限次數的重試</li><li>準備較小的模型或一般搜尋</li><li>串流中斷時保留已產生的內容</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>切斷模型服務後，產品的主要功能仍能使用</p><p class="ckno"><b>常見錯誤</b>整個頁面等待模型回應，逾時後只剩空白</p>
+    <p class="muted">資料來源：<a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic：Building effective agents ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>更換模型前先跑評估</b> <b class="tag info">建議</b><br><span class="muted">同樣的提示在新模型上表現不同</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：更換模型前先跑評估</span></summary><ol><li>固定模型版本</li><li>追蹤停用日期</li><li>先跑評估再讓少量使用者試用</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>換模型有前後數據，並且能立即切回</p><p class="ckno"><b>常見錯誤</b>使用永遠指向最新版的名稱，某天行為突然改變</p>
+    <p class="muted">資料來源：<a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener">Claude 文件：設計測試 ↗</a></p></details></div></section>
+  
+  <div class="sec"><h3>延伸</h3><p>相關節點：<a href="n-ai-4.html">AI 與機器學習・LLM 與 AI 工程</a>、<a href="n-sec-2.html">資訊安全・安全開發與應用密碼學</a></p><p>開發規範：<a href="std-ai.html">AI 應用</a></p><p>延伸閱讀：<a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">genai.owasp.org ↗</a></p><p class="muted">指令中的網址、主機與代號請換成自己的，並且只在自己擁有或獲授權的系統執行。版本與商店規定整理於 2026-12-27，使用前請再確認官方頁面。</p></div>
+  <div class="pager"><a class="btn" href="check-incident.html">← 事故應變</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#check-ai">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

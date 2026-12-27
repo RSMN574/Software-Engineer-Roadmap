@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資料庫遷移｜專有名詞・資料庫｜軟體工程師學習地圖</title>
+<meta name="description" content="用有順序的檔案記錄結構變更。資料庫遷移的說明、重點與相關主題，收錄在軟體工程師學習地圖的專有名詞。">
+<link rel="canonical" href="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/term-migration.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="軟體工程師學習地圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="資料庫遷移｜專有名詞・資料庫｜軟體工程師學習地圖">
+<meta property="og:description" content="用有順序的檔案記錄結構變更。資料庫遷移的說明、重點與相關主題，收錄在軟體工程師學習地圖的專有名詞。">
+<meta property="og:url" content="https://rsmn574.github.io/Software-Engineer-Roadmap/pages/term-migration.html">
+<meta property="og:image" content="https://rsmn574.github.io/Software-Engineer-Roadmap/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/index.html"},{"@type":"ListItem","position":2,"name":"圖鑑","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/index.html#g1"},{"@type":"ListItem","position":3,"name":"專有名詞","item":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/terms.html"},{"@type":"ListItem","position":4,"name":"資料庫遷移"}]},{"@type":"DefinedTerm","name":"資料庫遷移","description":"用有順序的檔案記錄結構變更。","inDefinedTermSet":"https://rsmn574.github.io/Software-Engineer-Roadmap/pages/terms.html"}]}</script>
+</head>
+<body data-view="page">
+<a class="skip" href="#view">跳到主要內容</a>
+<header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#term-migration">開啟互動版</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g1">圖鑑</a></li><li><a href="terms.html">專有名詞</a></li><li><span aria-current="page">資料庫遷移</span></li></ol></nav>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><path d="M16 16c16 -8 32 -6 44 4c12 -10 28 -12 44 -4v48c-16 -8 -32 -6 -44 4c-12 -10 -28 -12 -44 -4z" class="bx"></path><polyline points="60 20 60 68" class="ln "></polyline><polyline points="26 26 50 29" class="ln "></polyline><polyline points="26 37 50 40" class="ln "></polyline><polyline points="26 48 50 51" class="ln "></polyline><polyline points="70 29 94 26" class="ln red"></polyline><polyline points="70 40 94 37" class="ln "></polyline></svg></span><h1 class="ph1">資料庫遷移</h1><p class="muted ten2">Schema migration <span class="tag ktag c3">程式開發</span></p><p class="lead">用有順序的檔案記錄結構變更。</p>
+  <dl class="tdl"><dt>怎麼運作</dt><dd>每個環境依序執行，保持結構一致。</dd><dt>在哪裡會看到</dt><dd>Prisma Migrate、Flyway、Alembic。</dd><dt>別搞混</dt><dd>刪除欄位要分階段：先停止使用，確認後再刪除，否則舊版程式會壞掉。</dd></dl>
+  
+  
+  <div class="sec"><h3>相關名詞</h3><ul class="tlist"><li><a href="term-orm.html"><b>ORM</b><span class="tss">用物件操作資料庫，由工具產生 SQL。</span></a></li><li><a href="term-bluegreen.html"><b>藍綠、金絲雀與滾動部署</b><span class="tss">降低上線風險的三種方式。</span></a></li><li><a href="term-rollback.html"><b>回滾</b><span class="tss">出問題時回到上一個正常版本。</span></a></li></ul></div>
+  <div class="sec"><h3>繼續學</h3><p>對應知識節點：<a href="n-db-1.html">資料庫工程・SQL 基礎</a>、<a href="n-db-2.html">資料庫工程・資料庫設計與交易</a>、<a href="n-db-3.html">資料庫工程・索引與查詢最佳化</a></p><p>測驗：<a href="../index.html#tmq-dbs">資料庫</a></p></div>
+  <div class="pager"><a class="btn" href="term-nplus1.html">← N+1 查詢</a><a class="btn" href="term-shard.html">複寫與分片 →</a></div></article></main></div>
+<footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#term-migration">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
+</body>
+</html>

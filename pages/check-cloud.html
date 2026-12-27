@@ -22,11 +22,87 @@
 <a class="skip" href="#view">跳到主要內容</a>
 <header class="top"><div class="topin sthead"><a class="logo" href="../index.html">軟體工程師學習地圖</a><nav aria-label="主要導覽"><a href="index.html#g0">路線</a><a href="index.html#g1">圖鑑</a><a href="index.html#g2">練習</a><a href="index.html#g3">進度</a><a href="index.html#g4">資源</a></nav><a class="btn pri" href="../index.html#check-cloud">開啟互動版</a></div></header>
 <nav class="crumbs" aria-label="目前位置"><ol><li><a href="../index.html">首頁</a></li><li><a href="index.html#g0">路線</a></li><li><a href="checks.html">檢查表</a></li><li><span aria-current="page">雲端帳號與部署</span></li></ol></nav>
-<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><h1 class="ph1">雲端帳號與部署</h1><p class="lead">以 AWS 為例，其他雲端也有對應功能。</p>
+<div class="stbody"><main id="view" tabindex="-1"><article class="entry"><span class="pgart"><svg class="art " viewBox="-2 -2 124 84" aria-hidden="true"><rect x="26" y="6" width="56" height="68" rx="3" class="bx"></rect><path d="M34 20l5 5l9 -10" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 20)" class="red"></path><path d="M34 20l5 5l9 -10" transform="translate(0 40)" class="red"></path><polyline points="54 21 74 21" class="ln "></polyline><polyline points="54 41 74 41" class="ln "></polyline><polyline points="54 61 74 61" class="ln "></polyline><circle cx="90" cy="54" r="12" class="bx"></circle><polyline points="98 64 108 74" class="ln "></polyline></svg></span><h1 class="ph1">雲端帳號與部署</h1><p class="lead">以 AWS 為例，其他雲端也有對應功能。</p>
+  <div id="ckbar"></div>
+  <dl class="ckm"><div><dt>什麼時候用</dt><dd>開新帳號、上線前，以及每季檢查</dd></div><div><dt>大約時間</dt><dd>半天到一天</dd></div><div><dt>需要準備</dt><dd>雲端主控台、CLI、基礎設施程式碼</dd></div></dl>
   
-  <section class="sec"><h3>帳號</h3><p class="ckl"><span><b>根帳號啟用 MFA 且沒有存取金鑰</b><br><span class="muted">平常不使用</span></span></p><p class="ckl"><span><b>人員透過單一登入取得短期憑證</b><br><span class="muted">離職時一處停用</span></span></p><p class="ckl"><span><b>正式與測試環境分開帳號</b><br><span class="muted">限制錯誤影響範圍</span></span></p><p class="ckl"><span><b>設定預算與異常費用警示</b><br><span class="muted">確認通知真的會收到</span></span></p></section><section class="sec"><h3>資源</h3><p class="ckl"><span><b>應用使用角色而非固定金鑰</b><br><span class="muted">包含 CI，改用 OIDC</span></span></p><p class="ckl"><span><b>政策只給需要的動作與資源</b><br><span class="muted">避免萬用字元</span></span></p><p class="ckl"><span><b>資料庫不對公網開放</b><br><span class="muted">檢查子網路與安全群組</span></span></p><p class="ckl"><span><b>物件儲存預設封鎖公開存取</b><br><span class="muted">需要公開時透過 CDN</span></span></p><p class="ckl"><span><b>資源都有負責人與環境標籤</b><br><span class="muted">否則找不到誰能刪</span></span></p></section><section class="sec"><h3>可靠性</h3><p class="ckl"><span><b>跨多個可用區部署</b><br><span class="muted">實際關掉一個驗證</span></span></p><p class="ckl"><span><b>備份有加密並放在另一個帳號</b><br><span class="muted">防止被一起刪除</span></span></p><p class="ckl"><span><b>還原演練過並記錄時間</b><br><span class="muted">對照可接受的停機時間</span></span></p><p class="ckl"><span><b>稽核日誌集中保存且不可竄改</b><br><span class="muted">事故時才查得到</span></span></p><p class="ckl"><span><b>所有資源由程式建立</b><br><span class="muted">能在新環境重建</span></span></p></section>
+  <p id="ckempty" role="status" class="muted"></p>
+  <section class="sec"><h3>帳號</h3><div class="cki"><p class="ckl"><span><b>根帳號啟用 MFA 且沒有存取金鑰</b> <b class="tag bad">必須</b><br><span class="muted">平常不使用</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：根帳號啟用 MFA 且沒有存取金鑰</span></summary><ol><li>登入根帳號，啟用硬體金鑰或通行密鑰並登記備援</li><li>刪除根帳號的存取金鑰</li><li>設定根帳號登入時的告警</li></ol>
+    <div class="cb"><pre class="code "><code>aws iam get-account-summary --query 'SummaryMap.[AccountMFAEnabled,AccountAccessKeysPresent]'</code></pre></div>
+    <p class="ckok"><b>通過標準</b>帳號摘要顯示根帳號有 MFA 且沒有存取金鑰</p><p class="ckno"><b>常見錯誤</b>日常工作都用根帳號，權限無法限制，也分不出是誰做的</p>
+    <p class="muted">資料來源：<a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" target="_blank" rel="noopener">AWS Well-Architected ↗</a>、<a href="https://www.cisecurity.org/cis-benchmarks" target="_blank" rel="noopener">CIS Benchmarks ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>人員透過單一登入取得短期憑證</b> <b class="tag bad">必須</b><br><span class="muted">離職時一處停用</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：人員透過單一登入取得短期憑證</span></summary><ol><li>設定單一登入並對應群組權限</li><li>移除個人的長期存取金鑰</li><li>用離職清單演練一次停權</li></ol>
+    <div class="cb"><pre class="code "><code>aws configure sso
+aws sts get-caller-identity</code></pre></div>
+    <p class="ckok"><b>通過標準</b>停用一個人的登入後，所有雲端存取同時失效</p><p class="ckno"><b>常見錯誤</b>人員離職後，金鑰仍留在個人筆電中而且有效</p>
+    <p class="muted">資料來源：<a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" target="_blank" rel="noopener">AWS Well-Architected ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>正式與測試環境分開帳號</b> <b class="tag bad">必須</b><br><span class="muted">限制錯誤影響範圍</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：正式與測試環境分開帳號</span></summary><ol><li>正式、測試與共用服務各用一個帳號或專案</li><li>限制誰能進入正式環境</li><li>確認測試環境沒有真實個資</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>在測試帳號中無法讀取或修改正式環境的資源</p><p class="ckno"><b>常見錯誤</b>用名稱前綴區分環境，一個寫錯的指令就刪掉正式資料</p>
+    <p class="muted">資料來源：<a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" target="_blank" rel="noopener">AWS Well-Architected ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>設定預算與異常費用警示</b> <b class="tag bad">必須</b><br><span class="muted">確認通知真的會收到</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：設定預算與異常費用警示</span></summary><ol><li>設定月預算與 50%、80%、100% 通知</li><li>開啟異常費用偵測</li><li>確認通知寄到有人看的地方</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>用很低的金額建立測試預算，確實收到通知</p><p class="ckno"><b>常見錯誤</b>以為預算會自動停止服務。大多數雲端只會通知，不會關閉資源</p>
+    <p class="muted">資料來源：<a href="https://www.finops.org/" target="_blank" rel="noopener">FinOps Foundation ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>有緊急存取的方式</b> <b class="tag info">建議</b><br><span class="muted">單一登入故障時仍能進入</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：有緊急存取的方式</span></summary><ol><li>建立一組平常不使用的緊急帳號</li><li>憑證分開保管</li><li>每次使用都觸發告警，每半年測試一次</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>測試時能在約定時間內登入，而且有人收到告警</p><p class="ckno"><b>常見錯誤</b>緊急帳號的密碼只有一個人知道，那個人剛好休假</p>
+    <p class="muted">資料來源：<a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" target="_blank" rel="noopener">AWS Well-Architected ↗</a></p></details></div></section><section class="sec"><h3>資源</h3><div class="cki"><p class="ckl"><span><b>應用使用角色而非固定金鑰</b> <b class="tag bad">必須</b><br><span class="muted">包含 CI，改用 OIDC</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：應用使用角色而非固定金鑰</span></summary><ol><li>搜尋程式碼與 CI 設定中的固定金鑰</li><li>執行環境改用角色</li><li>CI 改用 OIDC，並限制儲存庫與分支</li></ol>
+    <div class="cb"><pre class="code "><code>aws iam list-users --query 'Users[].UserName' --output text | xargs -n1 aws iam list-access-keys --user-name</code></pre></div>
+    <p class="ckok"><b>通過標準</b>全部環境中沒有長期金鑰，或每一把都有理由與到期日</p><p class="ckno"><b>常見錯誤</b>OIDC 信任條件只寫組織名稱，組織內任何儲存庫都能部署</p>
+    <p class="muted">資料來源：<a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" target="_blank" rel="noopener">AWS Well-Architected ↗</a>、<a href="https://www.cisecurity.org/cis-benchmarks" target="_blank" rel="noopener">CIS Benchmarks ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>政策只給需要的動作與資源</b> <b class="tag bad">必須</b><br><span class="muted">避免萬用字元</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：政策只給需要的動作與資源</span></summary><ol><li>從實際使用紀錄產生權限建議</li><li>動作與資源都寫明</li><li>移除 90 天沒有使用的權限</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>應用角色無法存取其他服務的資料或修改權限</p><p class="ckno"><b>常見錯誤</b>為了先跑起來給了管理員權限，之後沒有收回</p>
+    <p class="muted">資料來源：<a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" target="_blank" rel="noopener">AWS Well-Architected ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>資料庫不對公網開放</b> <b class="tag bad">必須</b><br><span class="muted">檢查子網路與安全群組</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：資料庫不對公網開放</span></summary><ol><li>確認資料庫在私有子網路</li><li>安全群組只允許應用的群組</li><li>從外部網路嘗試連線驗證</li></ol>
+    <div class="cb"><pre class="code "><code>nc -vz -w 3 你的資料庫主機 5432</code></pre></div>
+    <p class="ckok"><b>通過標準</b>從公司外的網路連線會逾時</p><p class="ckno"><b>常見錯誤</b>為了方便用工具連線，把 5432 對全世界開放</p>
+    <p class="muted">資料來源：<a href="https://www.cisecurity.org/cis-benchmarks" target="_blank" rel="noopener">CIS Benchmarks ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>物件儲存預設封鎖公開存取</b> <b class="tag bad">必須</b><br><span class="muted">需要公開時透過 CDN</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：物件儲存預設封鎖公開存取</span></summary><ol><li>在帳號層級開啟封鎖公開存取</li><li>需要公開的檔案透過 CDN</li><li>用未登入的瀏覽器測試檔案網址</li></ol>
+    <div class="cb"><pre class="code "><code>aws s3control get-public-access-block --account-id $ACCOUNT_ID</code></pre></div>
+    <p class="ckok"><b>通過標準</b>未登入時直接開啟物件網址會被拒絕</p><p class="ckno"><b>常見錯誤</b>單一儲存桶政策設為公開，之後放進備份檔也一起公開</p>
+    <p class="muted">資料來源：<a href="https://www.cisecurity.org/cis-benchmarks" target="_blank" rel="noopener">CIS Benchmarks ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>資源都有負責人與環境標籤</b> <b class="tag info">建議</b><br><span class="muted">否則找不到誰能刪</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：資源都有負責人與環境標籤</span></summary><ol><li>訂出必填標籤：負責人、環境、專案</li><li>用政策或 CI 擋下缺少標籤的資源</li><li>每月列出沒有標籤的資源</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>每一筆費用都能對應到負責的團隊</p><p class="ckno"><b>常見錯誤</b>標籤的寫法不一致，Prod、prod 與 production 各算一筆</p>
+    <p class="muted">資料來源：<a href="https://www.finops.org/" target="_blank" rel="noopener">FinOps Foundation ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>對外開放的項目有清單</b> <b class="tag info">建議</b><br><span class="muted">包含網域、負載平衡器與公開 IP</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：對外開放的項目有清單</span></summary><ol><li>列出所有公開 IP 與 DNS 紀錄</li><li>移除指向已刪除資源的紀錄</li><li>確認每一項都有負責人</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>清單與外部掃描自己網域的結果一致</p><p class="ckno"><b>常見錯誤</b>刪除服務後忘了移除 DNS，別人可以接管那個子網域</p>
+    <p class="muted">資料來源：<a href="https://www.cisecurity.org/cis-benchmarks" target="_blank" rel="noopener">CIS Benchmarks ↗</a></p></details></div></section><section class="sec"><h3>可靠性</h3><div class="cki"><p class="ckl"><span><b>跨多個可用區部署</b> <b class="tag bad">必須</b><br><span class="muted">實際關掉一個驗證</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：跨多個可用區部署</span></summary><ol><li>應用至少在兩個可用區執行</li><li>資料庫啟用跨區備援</li><li>在測試環境關閉一區並觀察</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>關閉一個可用區後，服務在約定時間內恢復</p><p class="ckno"><b>常見錯誤</b>應用跨區，但 NAT、快取或排程只有一份，仍然是單點故障</p>
+    <p class="muted">資料來源：<a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" target="_blank" rel="noopener">AWS Well-Architected ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>備份有加密並放在另一個帳號</b> <b class="tag bad">必須</b><br><span class="muted">防止被一起刪除</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：備份有加密並放在另一個帳號</span></summary><ol><li>備份複製到另一個帳號，並設定不可刪除的保存期間</li><li>加密金鑰也要能在該帳號使用</li><li>監控備份是否成功</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>正式帳號的管理員無法刪除備份</p><p class="ckno"><b>常見錯誤</b>備份和資料庫放在同一個帳號，帳號被入侵時一起消失</p>
+    <p class="muted">資料來源：<a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" target="_blank" rel="noopener">AWS Well-Architected ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>還原演練過並記錄時間</b> <b class="tag bad">必須</b><br><span class="muted">對照可接受的停機時間</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：還原演練過並記錄時間</span></summary><ol><li>在全新環境還原最近的備份</li><li>計時並核對筆數</li><li>把實際步驟寫進操作手冊</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>還原時間與資料遺失量都低於事先訂的目標</p><p class="ckno"><b>常見錯誤</b>只確認備份檔存在，真的需要時才發現無法還原</p>
+    <p class="muted">資料來源：<a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" target="_blank" rel="noopener">AWS Well-Architected ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>稽核日誌集中保存且不可竄改</b> <b class="tag bad">必須</b><br><span class="muted">事故時才查得到</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：稽核日誌集中保存且不可竄改</span></summary><ol><li>所有區域開啟稽核紀錄</li><li>送到獨立帳號並設定保存期間</li><li>實際查詢一次「誰刪除了這個資源」</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>五分鐘內查得到指定操作的時間、身分與來源</p><p class="ckno"><b>常見錯誤</b>只在主要區域開啟紀錄，攻擊者在其他區域建立資源</p>
+    <p class="muted">資料來源：<a href="https://www.cisecurity.org/cis-benchmarks" target="_blank" rel="noopener">CIS Benchmarks ↗</a>、<a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" target="_blank" rel="noopener">AWS Well-Architected ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>所有資源由程式建立</b> <b class="tag info">建議</b><br><span class="muted">能在新環境重建</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：所有資源由程式建立</span></summary><ol><li>所有資源寫成程式並經過審查</li><li>狀態檔集中保存並加鎖</li><li>定期執行計畫，找出手動修改</li></ol>
+    <div class="cb"><pre class="code "><code>terraform plan -detailed-exitcode</code></pre></div>
+    <p class="ckok"><b>通過標準</b>計畫顯示沒有差異，並能在新帳號重建環境</p><p class="ckno"><b>常見錯誤</b>緊急時手動修改而沒有補回程式，下次部署被蓋掉</p>
+    <p class="muted">資料來源：<a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" target="_blank" rel="noopener">AWS Well-Architected ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>知道服務配額與距離</b> <b class="tag info">建議</b><br><span class="muted">擴展時常先碰到配額</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：知道服務配額與距離</span></summary><ol><li>列出關鍵配額，例如同時執行數、連線數與 IP 數量</li><li>在八成時告警</li><li>提早申請提高</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>尖峰預估量低於所有配額的八成</p><p class="ckno"><b>常見錯誤</b>活動當天自動擴展失敗，才發現需要幾天才能提高配額</p>
+    <p class="muted">資料來源：<a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" target="_blank" rel="noopener">AWS Well-Architected ↗</a></p></details></div><div class="cki"><p class="ckl"><span><b>閒置資源會定期清理</b> <b class="tag info">建議</b><br><span class="muted">未掛載的磁碟、舊快照與測試環境</span></span></p>
+    <details open=""><summary>怎麼檢查<span class="sr">：閒置資源會定期清理</span></summary><ol><li>每月列出閒置資源</li><li>測試環境設定下班關閉</li><li>替快照與日誌設定保存期限</li></ol>
+    
+    <p class="ckok"><b>通過標準</b>每月費用報告中的閒置項目持續減少</p><p class="ckno"><b>常見錯誤</b>日誌預設永久保存，兩年後比運算費用還高</p>
+    <p class="muted">資料來源：<a href="https://www.finops.org/" target="_blank" rel="noopener">FinOps Foundation ↗</a></p></details></div></section>
   
-  <div class="sec"><h3>延伸</h3><p>相關節點：<a href="n-cloud-2.html">雲端運算・核心雲端服務</a>、<a href="n-cloud-3.html">雲端運算・雲端架構與成本</a>、<a href="n-sec-2.html">資訊安全・安全開發與應用密碼學</a></p><p>延伸閱讀：<a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" target="_blank" rel="noopener">docs.aws.amazon.com ↗</a></p></div>
+  <div class="sec"><h3>延伸</h3><p>相關節點：<a href="n-cloud-2.html">雲端運算・核心雲端服務</a>、<a href="n-cloud-3.html">雲端運算・雲端架構與成本</a>、<a href="n-sec-2.html">資訊安全・安全開發與應用密碼學</a></p><p>開發規範：<a href="std-security.html">應用程式安全</a>、<a href="std-ops.html">部署與維運</a>、<a href="std-firebase.html">Firebase</a>、<a href="std-supabase.html">Supabase</a>、<a href="std-vercel.html">Vercel</a>、<a href="std-cloudflare.html">Cloudflare</a>、<a href="std-gcloud.html">Google Cloud 主控台</a></p><p>延伸閱讀：<a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" target="_blank" rel="noopener">docs.aws.amazon.com ↗</a></p><p class="muted">指令中的網址、主機與代號請換成自己的，並且只在自己擁有或獲授權的系統執行。版本與商店規定整理於 2026-12-27，使用前請再確認官方頁面。</p></div>
   <div class="pager"><a class="btn" href="check-review.html">← Code Review</a><a class="btn" href="check-launch.html">產品上線 →</a></div></article></main></div>
 <footer class="foot"><span>這是文字版。測驗、進度與搜尋請用<a href="../index.html#check-cloud">互動版</a>。</span><a href="index.html">全站目錄</a><a href="https://github.com/RSMN574/Software-Engineer-Roadmap">GitHub 原始碼</a></footer>
 </body>
