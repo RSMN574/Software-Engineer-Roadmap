@@ -38,7 +38,7 @@ async function grab(list) {
 
 (async () => {
   const browser = await chromium.launch(), app = "file://" + path.join(ROOT, "index.html");
-  const open = async () => { const c = await browser.newContext({ viewport: { width: 1280, height: 800 } }), p = await c.newPage(); await p.route(/^https?:/, r => r.abort()); await p.goto(app, { waitUntil: "domcontentloaded" }); await p.waitForFunction(() => window.RM && RM.site, null, { polling: 100 }); return p; };
+  const open = async () => { const c = await browser.newContext({ viewport: { width: 1280, height: 800 } }), p = await c.newPage(); p.on("pageerror", e => { console.error("index.html 執行錯誤，停止產生：\n" + e.stack); process.exit(1); }); await p.route(/^https?:/, r => r.abort()); await p.goto(app, { waitUntil: "domcontentloaded" }); await p.waitForFunction(() => window.RM && RM.site, null, { polling: 100 }); return p; };
   const p0 = await open();
   const { pages, nodes } = await p0.evaluate(() => RM.site());
   const strip = h => h.replace(/^#/, "");
