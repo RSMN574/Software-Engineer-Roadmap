@@ -19,6 +19,8 @@ async function grab(list) {
     const el = document.createElement("main"); el.innerHTML = src.innerHTML; el.id = "view";
     if (node) { el.className = "stat-node"; el.querySelectorAll("#qbox,.dnav,#dn-rub").forEach(x => x.remove()); el.querySelectorAll(".dsec").forEach(x => { if (/^(學習狀態與驗收|我的筆記|間隔複習)/.test((x.querySelector("h3") || {}).textContent || "")) x.remove(); }); }
     el.querySelectorAll('p a[href^="#graph"]').forEach(x => x.closest("p").remove());
+    el.querySelectorAll(".amst button").forEach(b => { const d = document.createElement("div"); d.append(...b.childNodes); b.replaceWith(d); });   /* 架構圖的步驟：靜態頁保留文字 */
+    el.querySelectorAll("p").forEach(p => { p.innerHTML.includes("點一個步驟，只看那一步經過的元件。") && (p.innerHTML = p.innerHTML.replace("點一個步驟，只看那一步經過的元件。", "")); });
     el.querySelectorAll("script,style.app,button,select,textarea,form,.field,.tool,.seg,.hbar,.pill:not(.opt),[hidden],[data-reset]").forEach(x => x.remove());
         el.querySelectorAll("label.ck").forEach(x => { if (/^\s*(我?已學完|我完成了|我?已學會|我?已完成|勾選)/.test(x.textContent) || !x.textContent.trim()) { x.remove(); return; } const d = document.createElement("p"); d.className = "ckl"; d.innerHTML = x.innerHTML; d.querySelectorAll("input").forEach(y => y.remove()); x.replaceWith(d); });
     el.querySelectorAll("label").forEach(x => { if (x.htmlFor || x.querySelector("input")) x.remove(); });

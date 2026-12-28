@@ -22,6 +22,12 @@
 - `riscv.webp`：MangoPi MQ1PH 開發板。原檔「MangoPI-MQ1PH-1GB.jpg」，作者 Popolon，CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0），https://commons.wikimedia.org/wiki/File:MangoPI-MQ1PH-1GB.jpg
 - `cpu.webp`：處理器底部的針腳（PGA 封裝）。原檔「Pin Grid Array.JPG」，作者 DLKS，Public domain（https://commons.wikimedia.org/wiki/Help:Public_domain），https://commons.wikimedia.org/wiki/File:Pin_Grid_Array.JPG
 - `ram.webp`：DDR5 UDIMM 記憶體模組的兩面。原檔「SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg」，作者 ITEagle Europe - Sebastiaan Broekhoven，CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0），https://commons.wikimedia.org/wiki/File:SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg
+- `arch-steamdeck.webp`：Steam Deck 掌機正面。原檔「Steam Deck (front).jpg」，作者 Liam Dawe/GamingOnLinux，CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0），https://commons.wikimedia.org/wiki/File:Steam_Deck_%28front%29.jpg
+- `jetson.webp`：NVIDIA Jetson Nano 開發套件。原檔「NVIDIA Jetson Nano Developer Kit (40790261993).jpg」，作者 Thomas Amberg，CC BY-SA 2.0（https://creativecommons.org/licenses/by-sa/2.0），https://commons.wikimedia.org/wiki/File:NVIDIA_Jetson_Nano_Developer_Kit_%2840790261993%29.jpg
+- `gpu.webp`：Gigabyte GeForce RTX 3050 顯示卡。原檔「Gigabyte GeForce RTX 3050 Eagle OC 6GB GV-N3050EAGLE OC-6GD Rev. 1.0 - front view.jpg」，作者 ITEagle Europe - Sebastiaan Broekhoven，CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0），https://commons.wikimedia.org/wiki/File:Gigabyte_GeForce_RTX_3050_Eagle_OC_6GB_GV-N3050EAGLE_OC-6GD_Rev._1.0_-_front_view.jpg
+- `ecc.webp`：Samsung 32 GB DDR4 ECC 伺服器記憶體。原檔「Samsung 32GB DDR4-2133 ECC LRDIMM M386A4G40DM0-CPB - front view.jpg」，作者 ITEagle Europe - Sebastiaan Broekhoven，CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0），https://commons.wikimedia.org/wiki/File:Samsung_32GB_DDR4-2133_ECC_LRDIMM_M386A4G40DM0-CPB_-_front_view.jpg
+- `nvme.webp`：Plextor M8Pe(Y)，裝在 PCIe 轉接卡上的 NVMe 固態硬碟。原檔「2017 Dysk SSD Plextor M8Pe(Y) 256GB.jpg」，作者 Jacek Halicki，CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0），https://commons.wikimedia.org/wiki/File:2017_Dysk_SSD_Plextor_M8Pe%28Y%29_256GB.jpg
+- `hdd.webp`：打開外殼的硬碟內部。原檔「HDD inside.jpg」，作者 Takobou，CC BY-SA 3.0（http://creativecommons.org/licenses/by-sa/3.0/），https://commons.wikimedia.org/wiki/File:HDD_inside.jpg
 
 ## Devicon 授權全文
 

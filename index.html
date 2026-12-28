@@ -231,9 +231,7 @@ body.mfull{overflow:hidden}
 .cats.stick{position:sticky;top:66px;z-index:5;background:var(--bg);flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:8px 0}.cats.stick~.sec{scroll-margin-top:60px}
 @media (max-width:900px){.fl[data-dir]{min-height:36px;align-items:center}}
 .fl b,.fl span{overflow-wrap:anywhere}.fl span{font-weight:400}.fl em{font-style:normal;font-family:var(--f);color:var(--grey)}
-.flow{list-style:none;margin:10px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 0}
-.flow li{display:flex;align-items:center;font-weight:600;font-size:15px}.flow li span{border:2px solid var(--ink);padding:6px 10px}
-.flow li+li::before{content:"→";color:var(--red);font-weight:800;padding:0 8px}
+
 @media (max-width:700px){.fl{grid-template-columns:minmax(0,1fr);padding-left:calc(12px + var(--i)*14px);background-size:calc(var(--i)*14px) 100%;background-image:repeating-linear-gradient(90deg,var(--soft2) 0 1px,transparent 1px 14px);background-position:18px 0}.ftree{font-size:13px}.fl em{font-size:13px}}
 @media (max-width:700px){.combo.bpc td{padding-left:5.6em}}
 .rub{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:6px 16px;padding:10px 0;border-top:1px solid var(--soft2);align-items:center}
@@ -369,12 +367,17 @@ a.theme{display:inline-flex;align-items:center;text-decoration:none}
 .anav h3{font-size:13px;text-transform:none;margin:16px 0 4px}.anav ol{list-style:none;padding:0;margin:0}
 .anav a{display:flex;justify-content:space-between;gap:6px;padding:6px 4px;border-top:1px solid var(--soft2);text-decoration:none;min-height:36px;align-items:center}
 .anav a[aria-current]{background:var(--ink);color:var(--bg)}.anav a[aria-current] .muted{color:var(--bg)}
-.adiag{border:3px solid var(--ink);padding:10px}
-.arow{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:10px;align-items:center}
-.alab{font-weight:700;font-size:14px;border-left:4px solid var(--red);padding-left:8px}
-.aboxes{display:flex;flex-wrap:wrap;gap:6px}
-.abox{border:2px solid var(--ink);padding:5px 9px;font-size:14px;background:var(--bg)}
-.aarrow{text-align:center;color:var(--red);font-weight:700;line-height:1.2}
+.alay{list-style:none;margin:10px 0 0;padding:0;border:2px solid var(--ink)}.alay>li{display:grid;grid-template-columns:minmax(0,108px) minmax(0,1fr)}.alay>li+li{border-top:2px solid var(--ink)}
+.alay>li>b{background:var(--soft);border-right:2px solid var(--ink);padding:12px 10px;font-size:14px;line-height:1.4}
+.alay ul{list-style:none;margin:0;padding:10px;display:flex;flex-wrap:wrap;gap:6px}.alay ul li{border:1.5px solid var(--grey);padding:4px 9px;font-size:14px}
+.amw{border:2px solid var(--ink);padding:12px 8px 10px;margin-top:10px}.amt{margin:0}.amap{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
+.amap .am-s{fill:var(--bg);stroke:var(--ink);stroke-width:2}.amap .am-c{fill:var(--red);stroke:var(--red);stroke-width:2}.amap path.am-c{stroke:var(--ink)}.amap .am-u{fill:var(--ink);stroke:var(--ink);stroke-width:2}.amap .am-d{fill:var(--soft);stroke:var(--ink);stroke-width:2}.amap .am-x{fill:var(--bg);stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4}
+.amap text{font-weight:600}.amap .am-u~text.on{fill:var(--bg)}.amap .am-c~text.on{fill:var(--on-red)}
+.amap .nb rect{fill:var(--bg);stroke:var(--red);stroke-width:2}.amap .nb text{fill:var(--ink);font-weight:800}
+.amap.sel [data-s]:not(.hit){opacity:.14}.amap.sel .hit .ln{stroke-width:3}
+.amk{list-style:none;margin:10px 0 0;padding:10px 4px 0;border-top:1px solid var(--soft2);display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}.amk li{display:flex;align-items:center;gap:6px}.amk i{width:18px;height:12px;border:2px solid var(--ink);flex:none}.amk .k-u{background:var(--ink);border-radius:5px}.amk .k-c{background:var(--red);border-color:var(--red)}.amk .k-d{background:var(--soft2);border-radius:9px/4px}.amk .k-x{border-style:dashed}.amk .k-da{height:0;border:0;border-top:2px dashed var(--ink)}
+.amst{list-style:none;margin:12px 0 0;padding:0}.amst button,.amst li>div{display:flex;gap:10px;width:100%;text-align:start;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--soft2);padding:10px 6px;min-height:44px;cursor:pointer}.amst button[aria-pressed=true]{background:var(--soft);box-shadow:inset 4px 0 var(--red)}.amst .n{flex:none;width:24px;height:24px;border:2px solid var(--red);border-radius:50%;font-weight:800;font-size:13px;display:grid;place-items:center}
+.bpfl{list-style:none;margin:10px 0;padding:0;max-width:420px}.bpfl li{font-weight:600;font-size:15px}.bpfl li span{display:block;border:2px solid var(--ink);padding:9px 12px}.bpfl li+li::before{content:"↓";display:block;text-align:center;color:var(--red);font-weight:800;line-height:1.5}
 .adoc{overflow-wrap:anywhere;min-width:0}
 .styd{border:2px solid var(--ink);margin-top:10px;padding:0 14px;scroll-margin-top:130px}.styd summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px}.styd[open]{padding-bottom:14px}.styd .row{align-items:center}
 .btree .ftree{border-style:dashed}
@@ -499,6 +502,7 @@ html:has(#menu[open]){overflow:hidden}
 .fig{margin:16px 0;border:2px solid var(--ink);padding:16px;max-width:600px;background:var(--bg)}.fig .art{max-height:420px;margin:0 auto}.fig figcaption{font-size:13px;color:var(--grey);margin-top:12px;border-top:1px solid var(--soft2);padding-top:8px}
 .fig .ph{display:block;width:100%;height:auto;background:var(--soft)}.fcard .fig{margin:4px 0 0;padding:0;border:0}.fcard .fig figcaption{margin-top:6px;padding:0;border:0;font-size:12px}
 .lg{width:40px;height:40px;object-fit:contain;background:#fff;border:1px solid var(--soft2);padding:5px;flex:none}.lg.big{width:72px;height:72px;padding:8px}.lg.xs{width:22px;height:22px;padding:2px;vertical-align:-5px;margin-left:6px}
+.lga{white-space:nowrap}.lga .lg.xs{margin:0 5px 0 0}.lg.pt{padding:0;object-fit:cover}.lg.pt:not(.xs):not(.big){width:56px;height:56px}.cbh{display:flex;align-items:center}.cbh .ic{flex:none}.acat h4>.lg{display:inline-grid;vertical-align:middle;margin-right:10px}
 .lg.mono{display:grid;place-items:center;background:var(--ink);color:var(--bg);font-weight:800;font-size:20px;line-height:1;padding:0}.lg.big.mono{font-size:34px}
 .acard>.th,.fcard>.th{height:110px;width:auto;max-width:100%;align-self:flex-start;margin-bottom:4px}.acard>.th.ic,.fcard>.th.ic{height:44px;width:66px;margin:0 0 0 -8px}
 .pgart{float:right;width:132px;margin:0 0 8px 16px}.pgart .lg{float:right}.pgart.sm{width:72px;margin-top:10px}.pgart.fx{float:none;flex:0 0 auto;width:110px;margin:0 0 0 auto}.ehead>.pgart.fx{order:1}.ehead>.seg{order:2}.ehead>.pgart.fx:has(.lg){width:auto}.sec h3>.lg,.sec h4>.lg{vertical-align:middle;margin-right:10px}.ic.sm{display:inline-block;width:54px;height:36px;vertical-align:middle;margin-right:10px}
@@ -5166,7 +5170,7 @@ RM.stackMap = {
 <script>/* data/arch-os.js */
 /* 系統與架構：作業系統（Android 系統／分區／刷機、iOS、Windows、Linux、macOS）
    欄位：id｜g 群組 os/hw/app｜t 名稱｜en 英文｜s 摘要｜conf 可信度 official(官方文件)/public(公開工程文章)/partial(部分公開，含推論)
-         layers 分層架構圖 [[層名, [元件...]], ...]（由上到下）｜parts 元件說明｜flow 實例流程｜keys 關鍵原理
+         layers 分層組成 [[層名, [元件...]], ...]（由上到下）｜parts 元件說明｜flow 實例流程｜keys 關鍵原理
          facts 公開數據 [[數據, 來源名稱, 網址]]｜labs 動手練習｜warn 安全提醒｜nodes 對應知識節點｜stack 技術棧章節
          src 延伸閱讀｜q 自我檢查 [題目, 選項, 正解索引, 解析] */
 RM.arch = RM.arch || [];
@@ -20959,7 +20963,214 @@ RM.artF = {
 "term-virt": "h 硬體 0,2;y 虛擬機管理器 0,1;v 虛擬機^各有核心 0,0 *;h2 硬體 2,2;k 共用核心 2,1;c 容器^只隔離程序 2,0 *;;h-y;y-v;h2-k;k-c",
 "term-moe": "a Token 0,1;r 路由 1,1 *;x 專家1 2,0;y 專家2 2,1 ~;z 專家3 2,2;;a>r;r>x 選中;r.>y;r>z 選中",
 "term-distill": "d 資料 0,0.5;t 老師模型^大 1,0;s 學生模型^小 1,1 *;r 學習^老師的輸出 2,0.5;;d>t;d>s;t>r;r>s",
-"term-routerap": "a 光纖線路 0,0;m 數據機 1,0;r 路由器 2,0 *;w 無線_AP 2,1;p 手機 1,1;;a>m;m>r;r>w;w>p Wi-Fi"
+"term-routerap": "a 光纖線路 0,0;m 數據機 1,0;r 路由器 2,0 *;w 無線_AP 2,1;p 手機 1,1;;a>m;m>r;r>w;w>p Wi-Fi",
+"term-variable": "a 名稱^count 0,0;b 值^3 1,0 *;c 值^4 2,0;;a>b 指向;b>c 改變",
+"term-scope": "g 全域^到處都能用 1,0;f 函式內^函式才看得到 1,1 *;b 區塊內^大括號才看得到 1,2 ~;x 找變數 0,1 o;;x>b 先找;b>f 再往外;f>g",
+"term-funcp": "a 呼叫^add(2,3) 0,0;b 引數^2_和_3 1,0 ~;c 參數^a_和_b 2,0 *;d 回傳^5 2,1 o;;a>b;b>c 放進;c>d",
+"term-passby": "a 傳值^複製一份 0,0;b 函式改自己的 1,0;c 原本不變 2,0 o;d 傳參考^給同一份 0,1 *;e 函式改同一份 1,1;f 原本也變 2,1 o;;a>b;b>c;d>e;e>f",
+"term-mutable": "a 可變清單 0,0;b 原地加入 1,0 *;c 同一個物件 2,0 o;d 不可變字串 0,1;e 接上文字 1,1 *;f 產生新物件 2,1 o;;a>b;b>c;d>e;e>f",
+"term-copydeep": "a 原物件 0,0;b 淺拷貝 0,1 *;n 內層資料 1.4,0.5 ~;c 深拷貝 2.8,0;m 另一份內層 2.8,1;;a>n;b>n 共用;c>m 各自一份",
+"term-exception": "a 執行程式 0,0;b 發生錯誤 1,0 *;c catch^處理錯誤 2,0;d finally^一定會執行 2,1;e 繼續或結束 1,1 o;;a>b;b>c 丟出;c>d;d>e",
+"term-callstack": "a main() 0,2;b pay() 0,1;c check() 0,0 *;d 執行完^先離開 1.3,0 o;;a>b 呼叫;b>c 呼叫;c>d",
+"term-stackheap": "s 堆疊^自動管理 0,0;a 區域變數 0,1;p 參考 0,2;h 堆積^執行時配置 2,0 *;o 物件 2,2;;s-a;a-p;h-o;p>o 指向",
+"term-pointer": "p 指標^存放位址 0,0 *;a 位址^0x7f20 1,0 ~;v 資料^42 2,0;;p>a;a>v 找到",
+"term-gc": "r 起點^變數與堆疊 0,0.5;a 物件A 1,0;b 物件B 2,0;c 物件C 1,1 ~;g 垃圾回收 2,1 *;;r>a;a>b 找得到;g>c 清掉",
+"term-memleak": "a 開啟頁面 0,0;b 註冊監聽 1,0;c 離開頁面 2,0;d 忘記取消 2,1 *;e 記憶體^越用越多 1,1 *;;a>b;b>c;c>d;d>e;e>a 重複",
+"term-recursion": "a fact(3) 0,0;b fact(2) 1,0;c fact(1)^終止條件 2,0 *;d 回傳_1 2,1 o;e 2_×_1 1,1 o;f 3_×_2_=_6 0,1 o;;a>b;b>c;c>d;d>e;e>f",
+"term-closure": "a 外層函式^count_=_0 0,0;b 內層函式 1,0 *;c 之後才呼叫 2,0;d 仍記得^count 1,1 ~;;a>b 回傳;b>c;b-d",
+"term-hofn": "a 清單^1,2,3 0,0;m map 1,0 *;r 結果^2,4,6 2,0;f 傳入的函式^x_→_x×2 1,1;;a>m;m>r;f>m 當作參數",
+"term-purefn": "a 相同輸入 0,0;p 純函式 1,0 *;b 相同輸出 2,0 o;c 輸入 0,1;q 有副作用 1,1;d 改資料庫^寫檔、發信 2,1 ~;;a>p;p>b;c>q;q>d",
+"term-regex": "a 文字 0,0;r 規則^\\d{4} 1,0 *;b 比對到^2026 2,0 o;;a>r;r>b",
+"term-encoding": "a 字元^中 0,0;b 碼位^U+4E2D 1,0 *;c UTF-8^E4_B8_AD 2,0;d 用錯編碼 1,1 ~;e 亂碼 0,1;;a>b;b>c 編碼;c>d 讀取;d>e",
+"term-parsing": "a 1_+_2_×_3 0,1;p 解析器 1,1 *;n 加號 2,0;x 數字_1 3,0;m 乘號 2.5,1;y 數字_2 2.1,2;z 數字_3 3,2;;a>p;p>n;n>x;n>m;m>y;m>z",
+"term-floaterr": "a 0.1_+_0.2 0,0;b 二進位^無法剛好表示 1,0 *;c 0.30000^000000000004 2,0;d 金額改用整數^10_+_20_分 1,1 o;;a>b;b>c;a>d 改法",
+"term-typing": "s 靜態型別 0,0 *;a 編譯時檢查 1,0;b 執行前^就知道錯 2,0 o;d 動態型別 0,1;c 執行時檢查 1,1;e 跑到那行^才出錯 2,1 ~;;s>a;a>b;d>c;c>e",
+"term-generic": "g Box<T> 0,1 *;a Box<數字> 2,0;b Box<文字> 2,1;c Box<使用者> 2,2;;g>a;g>b 填入型別;g>c",
+"term-enumt": "e 訂單狀態 0,1 *;a 待付款 2,0;b 已付款 2,1;c 已取消 2,2;;e>a;e>b 只能選一;e>c",
+"term-classo": "c 類別^設計圖 0,1 *;a 物件^小明的帳戶 2,0;b 物件^小美的帳戶 2,1;d 物件^公司的帳戶 2,2;;c>a;c>b 建立;c>d",
+"term-encaps": "u 外部程式 0,0.5;m 公開方法^deposit() 1,0.5 *;p 私有資料^balance 2,0 ~;q 檢查規則 2,1 ~;;u>m;m>p;m>q",
+"term-inherit": "p 動物 0,0;c 狗 0,1 *;x 車子 1.6,0 *;e 引擎 1.2,1;w 輪子 2.2,1;;c>p 是一種;x>e;x>w 擁有",
+"term-poly": "a draw() 0,1 *;b 圓形^畫圓 2,0;c 方形^畫方 2,1;d 文字^畫字 2,2;;a>b;a>c 同一呼叫;a>d",
+"term-interface": "i 介面^付款() 1,0 *;a 信用卡 0,1;b 行動支付 1,1;c 轉帳 2,1;;a>i 實作;b>i;c>i",
+"term-dto": "d 資料庫實體^含密碼雜湊 0,0 ~;m 轉換 1,0 *;t DTO^只有名稱與頭像 2,0;a API_回應 2,1 o;;d>m;m>t;t>a",
+"term-syncasync": "a 同步^等檔案讀完 0,0;b 才做下一件 1,0;c 非同步^先送出請求 0,1 *;d 繼續做別的 1,1;e 完成再通知 2,1 o;;a>b;c>d;d>e",
+"term-blocking": "t 執行緒 0,0;w 等待網路^什麼都不做 1,0 ~;d 收到資料 2,0 o;n 執行緒 0,1;x 服務其他請求 1,1 *;e 有資料再回來 2,1 o;;t>w 阻塞;w>d;n>x;x>e",
+"term-promise": "p 等待中 0,0.5 o;a 完成^then 1.4,0 *;b 失敗^catch 1.4,1;f 結束^finally 2.8,0.5 o;;p>a 成功;p>b 失敗;a>f;b>f",
+"term-evloop": "s 呼叫堆疊 0,0;l 事件迴圈 1,0.5 *;m 微任務^Promise 2,0;t 任務^計時器、點擊 2,1;;l>s 空了;m>l 先;t>l 後",
+"term-racecond": "a 執行緒A^讀到_10 0,0;b 執行緒B^讀到_10 0,1;c A_寫回_11 1,0;d B_寫回_11 1,1;e 結果_11^應該是_12 2,0.5 *;;a>c;b>d;c>e;d>e",
+"term-mutexlock": "a 執行緒A 0,0;b 執行緒B 0,1;l 鎖 1,0 *;r 共用資料 2,0;w 排隊等待 1,1 ~;;a>l 取得;l>r;b>w;w>l 換人",
+"term-deadlock": "a 執行緒A 0,0;x 鎖_1 1.6,0 *;b 執行緒B 1.6,1;y 鎖_2 0,1 *;;x>a 已持有;a>y 等待;y>b 已持有;b>x 等待",
+"term-atomicop": "a 扣款 0,0;b 加款 1,0;c 全部完成 2,0 *;x 中途失敗 1,1 ~;d 全部不算 2,1 o;;a>b;b>c;a>x;x>d 復原",
+"term-threadpool": "a 工作佇列 0,1;p 池子^固定_3_條 1,1 *;b 執行緒1 2,0;c 執行緒2 2,1;d 執行緒3 2,2;;a>p;p>b;p>c 分派;p>d",
+"term-pubsub": "p 發布者 0,1;t 主題^訂單成立 1,1 *;a 寄信 2,0;b 扣庫存 2,1;c 記點數 2,2;;p>t 發布;t>a;t>b;t>c",
+"term-arraylist": "a 陣列^第_0_格 0,0 *;b 第_1_格 0.66,0;c 第_2_格 1.32,0;d 節點A 0,1;e 節點B^在別處 1.2,1;f 節點C^在別處 2.4,1;;d>e 下一個;e>f 下一個",
+"term-hashmap": "k 鍵^apple 0,0;h 雜湊函式 1,0 *;i 第_3_格 2,0;v 值^30_元 2,1 o;;k>h;h>i 算位置;i>v",
+"term-stackq": "a 堆疊^放入 0,0 *;b 最上面 1,0;c 最後進先出 2,0 o;d 佇列^排到隊尾 0,1 *;e 隊伍前端 1,1;f 最先進先出 2,1 o;;a>b;b>c;d>e;e>f",
+"term-tree": "a 8 1.5,0 *;b 3 0.7,1;c 10 2.3,1;d 1 0,2;e 6 1.4,2;f 14 2.8,2;;a>b 較小;a>c 較大;b>d;b>e;c>f",
+"term-graphs": "a 台北 0,0;b 桃園 1.4,0;c 台中 0.7,1 *;d 花蓮 2.4,1;;a-b 40;b-c;a-c;b-d;c-d",
+"term-heapq": "a 1^最優先 1.5,0 *;b 3 0.7,1;c 2 2.3,1;d 7 0,2;e 5 1.4,2;o 先取出 2.9,0 o;;a>o;a-b;a-c;b-d;b-e",
+"term-binsearch": "a 找_37^範圍_1–100 0,0;b 看中間_50^太大 1,0 *;c 範圍_1–49 2,0;d 看中間_25^太小 2,1 *;e 範圍_26–49 1,1;f 每次少一半 0,1 o;;a>b;b>c;c>d;d>e;e>f",
+"term-dynprog": "a f(5) 1.5,0;b f(4) 0.7,1;c f(3) 2.3,1 *;d f(3) 0,2 ~;e f(2) 1.5,2 ~;m 記住結果^不重算 3.2,2 o;;a>b;a>c;b>d;b>e;c>m",
+"term-topo": "a 買食材 0,0;b 切菜 1,0;c 煮水 0,1;d 下鍋 2,0.5 *;e 上菜 3,0.5 o;;a>b;b>d;c>d;d>e",
+"term-hashing": "a 任意長度^的資料 0,0;h SHA-256 1,0 *;b 固定_256_位元 2,0;c 改一個字 0,1;d 結果完全不同 2,1;x 無法反推 1,1 ~;;a>h;h>b;c>h;h>d",
+"term-domt": "d document 1.2,0;h html 1.2,1;b body 1.2,2 *;a h1 0.4,3;c p 2,3;t 文字 2,4 ~;;d>h;h>b;b>a;b>c;c>t",
+"term-vdom": "s 狀態改變 0,0;n 新的虛擬樹 1,0 *;o 舊的虛擬樹 1,1 ~;d 比較差異 2,0.5;r 只更新^有變的_DOM 3,0.5 o;;s>n;n>d;o>d;d>r",
+"term-reflow": "s 樣式 0,0;l 版面^重排 1,0 *;p 繪製^重繪 2,0;c 合成 3,0 o;a 改寬高 1,1 ~;b 改顏色 2,1 ~;;s>l;l>p;p>c;a>l;b>p",
+"term-component": "p 父元件^狀態_items 1,0 *;a 清單 0,1;b 計數 2,1;u 畫面 1,2 o;;p>a props;p>b props;a>u;b>u",
+"term-statemgmt": "u 使用者操作 0,0;a 動作 1,0;s 狀態倉庫 2,0 *;v 畫面 1,1 o;;u>a;a>s 更新;s>v 通知;v>u 再操作",
+"term-hydrate": "a 伺服器^產生_HTML 0,0;b 先看到畫面 1,0;c 下載_JS 2,0 ~;d 接上事件 2,1 *;e 可以點擊 1,1 o;;a>b;b>c;c>d;d>e",
+"term-renderm": "a CSR 0,0 *;b 瀏覽器執行_JS^再產生畫面 1.2,0;c SSR 0,1 *;d 每次請求^伺服器產生 1.2,1;e SSG 0,2 *;f 建置時^先產生好 1.2,2;;a>b;c>d;e>f",
+"term-bundle": "a a.js 0,0;b b.js 0,1;c 沒用到的_c.js 0,2 ~;p 打包工具 1,1 *;o bundle.js^較小 2,1 o;;a>p;b>p;p>o;c-p 移除",
+"term-codesplit": "h 首頁 0,0;m main.js 1,0 *;s 設定頁 0,1;t settings.js 1,1;c 圖表頁 0,2;d chart.js 1,2;;h>m 立刻;s>t 打開才載;c>d 打開才載",
+"term-transpile": "a 新語法^TypeScript 0,0;b 轉譯器 1,0 *;c 舊語法_JS 2,0;p Polyfill^補上缺的功能 1,1 ~;d 舊瀏覽器^也能執行 2,1 o;;a>b;b>c;c>d;p>d",
+"term-cookiest": "b 瀏覽器 0,0.5;c Cookie^約_4_KB 1.2,0 *;l Local_Storage^約_5_MB 1.2,1;s 伺服器 2.6,0;;b-c;b-l;c>s 每次附上",
+"term-cors": "a 網頁^a.com 0,0;b 瀏覽器 1,0 *;s API^b.com 2,0;h 回應標頭^允許_a.com 2,1;r 網頁^才讀得到 1,1 o;;a>b;b>s 跨來源;s>h;h>r",
+"term-pwat": "p 網頁 0,0;w Service^Worker 1,0 *;n 網路 2,0;c 快取 2,1;o 離線也能開 1,1 o;;p>w 請求;w>n 有網路;w>c 沒網路;c>o",
+"term-apiw": "a 手機_App 0,0;b 網站 0,1;c 合作夥伴 0,2;p API^約定好的格式 1.2,1 *;s 伺服器 2.4,1;;a>p;b>p;c>p;p<>s",
+"term-frameworkt": "a 你的程式 0,0;l 函式庫 1.6,0;f 框架 0,1 *;c 你的程式 1.6,1;;a>l 你呼叫它;f>c 它呼叫你",
+"term-restapi": "g GET 0,0 *;a 讀取 1,0;p POST 0,1 *;b 新增 1,1;u PUT/PATCH 0,2 *;c 更新 1,2;d DELETE 0,3 *;e 刪除 1,3;r /books/1 2.3,1.5 o;;g>a;p>b;u>c;d>e;a>r;b>r;c>r;e>r",
+"term-httpstatus": "r 請求 0,1.5;a 2xx^成功 1.6,0;b 3xx^轉到別處 1.6,1;c 4xx^請求有問題 1.6,2 *;d 5xx^伺服器出錯 1.6,3 *;;r>a;r>b;r>c;r>d",
+"term-idempotent": "a 付款^編號_A1 0,0;b 沒收到回應 1,0 ~;c 再送一次^編號_A1 2,0;s 伺服器^A1_做過了 2,1 *;d 只扣一次 1,1 o;;a>b;b>c 重試;c>s;s>d",
+"term-serial": "a 記憶體中的^物件 0,0;b 序列化 1,0 *;c JSON_文字 2,0;d 反序列化 2,1 *;e 另一端的^物件 1,1;;a>b;b>c;c>d 傳送;d>e",
+"term-graphqlt": "c 客戶端^只要名稱、頭像 0,0.5;g GraphQL^一個端點 1.2,0.5 *;u 使用者服務 2.4,0;p 圖片服務 2.4,1;;c>g 查詢;g>u;g>p",
+"term-grpct": "a 用戶端^getUser(1) 0,0;b 產生的程式 1,0 *;c HTTP/2^二進位資料 2,0 ~;d 產生的程式 2,1 *;e 伺服器^執行_getUser 1,1;;a>b;b>c;c>d;d>e",
+"term-websock": "a 瀏覽器 0,0;s 伺服器 2,0;b 瀏覽器 0,1;t 伺服器 2,1;;a<>s WebSocket_雙向;t>b SSE_只有伺服器推送",
+"term-webhook": "a 你的系統^先登記網址 0,0;b 金流公司 2,0;c 你的網址^/webhook 0,1 *;d 事件發生^付款成功 2,1;;a>b 登記;b>d;d>c 主動通知",
+"term-middleware": "r 請求 0,0 o;a 記錄 1,0 *;b 驗證 2,0 *;c 限流 2,1 *;h 處理函式 1,1;o 回應 0,1 o;;r>a;a>b;b>c;c>h;h>o",
+"term-pagination": "a 第一次^取_20_筆 0,0;b 回傳游標^id_=_20 1,0 *;c 下一次^從_20_之後 2,0;d 新資料插入^也不會重複 2,1 o;;a>b;b>c;c>d",
+"term-ratelimit": "a 請求 0,0.5;l 每分鐘_60_次 1,0.5 *;s 處理 2,0 o;r 429^稍後再試 2,1 ~;;a>l;l>s 額度內;l>r 超過",
+"term-openapit": "a openapi.yaml^描述_API 0,1 *;b 說明文件 1.6,0;c 客戶端程式碼 1.6,1;d 測試與模擬 1.6,2;;a>b 產生;a>c;a>d",
+"term-keys": "u 使用者表 0,0;i id^主鍵 0,1 *;o 訂單表 2,0;f userId^外鍵 2,1 *;;u-i;o-f;f>i 指向",
+"term-joint": "a 使用者^1_小明 0,0;b 訂單^1_NT$300 0,1;j JOIN^編號相同 1,0.5 *;r 小明^NT$300 2,0.5 o;;a>j;b>j;j>r",
+"term-dbindex": "q 找^email_=_a 0,0.5;x 沒有索引^一列一列看 1.4,0 ~;i 有索引^先查目錄 1.4,1 *;r 那一列 2.8,0.5 o;;q>x;q>i;x>r 慢;i>r 快",
+"term-btree": "a 30_|_60 1,0 *;b 10_|_20 0,1;c 40_|_50 1,1;d 70_|_80 2,1;r 資料列 1,2 o;;a>b;a>c;a>d;c>r 找_40",
+"term-dbtx": "a 開始 0,0 o;b 扣_A_100 1,0;c 加_B_100 2,0;d 提交^一起生效 2,1 *;e 回滾^當作沒發生 1,1 ~;;a>b;b>c;c>d 成功;b>e 失敗",
+"term-acid": "a 原子性^全做或全不做 0,0 *;b 一致性^規則不被破壞 1.2,0 *;c 隔離性^互不干擾 0,1 *;d 持久性^存了就不會丟 1.2,1 *",
+"term-normalize": "a 一張大表^姓名重複很多次 0,0.5 ~;b 顧客表 1.4,0 *;c 訂單表 1.4,1 *;d 查詢時^再合起來 2.8,0.5;;a>b 拆開;a>c;b>d;c>d",
+"term-orm": "a 程式物件^user.name 0,0;o ORM 1,0 *;s SQL^SELECT_name 2,0;d 資料庫 2,1;;a>o;o>s 轉換;s>d;d>o 結果",
+"term-nplus1": "a 查_1_次^取_100_篇 0,0.5;b 每篇再查作者^多_100_次 1.4,0 ~;c 一次查完^所有作者 1.4,1 *;d 共_101_次 2.8,0;e 共_2_次 2.8,1 o;;a>b;a>c;b>d;c>e",
+"term-migration": "a 001^建立使用者表 0,0;b 002^加上_email 1,0;c 003^加上索引 2,0 *;d 每個環境^依序執行 1,1 o;;a>b;b>c;c>d",
+"term-shard": "w 寫入 0,0;m 主要資料庫 1,0 *;r 複本^分擔讀取 2.2,0;k 使用者編號 0,1;a 分片1^1–100_萬 1,1;b 分片2^101–200_萬 2.2,1;;w>m;m>r 複寫;k>a;a-b",
+"term-monolith": "a 一個程式 1,0 *;b 會員 0,1;c 訂單 1,1;d 付款 2,1;e 一個資料庫 1,2 ~;;a-b;a-c;a-d;b>e;c>e;d>e",
+"term-microsvc": "g API_閘道 1,0;a 會員服務 0,1 *;b 訂單服務 1,1 *;c 付款服務 2,1 *;x 資料庫 0,2 ~;y 資料庫 1,2 ~;z 資料庫 2,2 ~;;g>a;g>b;g>c;a>x;b>y;c>z",
+"term-layered": "a 畫面層 0,0;b 商業邏輯層 1.1,0 *;c 資料層 2.2,0;d 資料庫 2.2,1 ~;;a>b 只往下;b>c;c>d",
+"term-coupling": "a 模組A 0,0;b 模組B 1.4,0;c 模組C 0,1;d 模組D 1.4,1;i 介面 2.8,1 *;e 模組E 2.8,0;f 模組F 2.8,2;;a-b;a-c;b-d;c-d;a-d 耦合高;e>i 耦合低;f>i",
+"term-dip": "a 訂單邏輯 0,0;i 儲存介面 1.4,0 *;b MySQL_實作 0.8,1;c 測試用實作 2,1;;a>i 只認識;b>i 實作;c>i",
+"term-di": "m 組裝處 1,0;e 寄信服務 0,1 ~;u 註冊功能 2,1 *;f 測試時^換成假的 1,2;;m>e 建立;m>u 建立;e>u 傳進來;f>u",
+"term-statem": "a 未付款 0,0 o;b 已付款 1,0 o*;c 已出貨 2,0 o;d 已取消 0,1 o;e 已退款 1,1 o;;a>b 付款;b>c 出貨;a>d 逾時;b>e 退款",
+"term-eventdriven": "a 訂單服務 0,1;e 事件^訂單成立 1,1 *;b 庫存 2,0;c 通知 2,1;d 報表 2,2;;a>e;e>b;e>c 各自反應;e>d",
+"term-msgqueue": "a 網站 0,0;q 訊息佇列^先排隊 1,0 *;w 工作程式 2,0;d 完成 2,1 o;x 失敗多次^進死信佇列 1,1 ~;;a>q 放入;q>w 取出;w>d;w>x",
+"term-cachepat": "a 程式 0,0;c 快取 1,0 *;d 資料庫 2,0;r 存入快取 2,1;o 回傳 1,1 o;;a>c 先查;c>d 沒有;d>r;r>c;c>o 有",
+"term-capth": "p 網路中斷^節點連不上 0,0.5;c 選一致性^拒絕服務 1.6,0 *;a 選可用性^回傳舊資料 1.6,1 *;;p>c;p>a 二選一",
+"term-consistency": "w 寫入_新值 0,0;a 節點A^新 1,0 *;b 節點B^還是舊的 2,0 ~;c 稍後同步 2,1;d 全部一致 1,1 o;;w>a;a>b 傳送中;b>c;c>d",
+"term-saga": "a 訂位 0,0 *;b 付款 1,0 *;c 開票失敗 2,0 ~;d 退款 1,1;e 取消訂位 0,1;;a>b;b>c;c>d 補償;d>e",
+"term-scaleud": "a 小機器 0,0;b 大機器 1.2,0 *;c 一台 0,1;d 兩台 1.2,1 *;e 三台 2.4,1 *;f 有上限 2.4,0 ~;;a>b 垂直;b>f;c>d 水平;d>e",
+"term-repo": "a 工作目錄^正在改的檔案 0,0;b 暫存區 1.2,0 *;c 本機儲存庫 2.4,0;d 遠端儲存庫 2.4,1;;a>b add;b>c commit;c>d push;d>a pull",
+"term-branch": "a C1 0,0 o;b C2 0.9,0 o;c C3 1.8,0 o;d C6 2.7,0 o;e C4^功能分支 1.1,1 o*;f C5 2,1 o*;;a>b;b>c;c>d main;b>e;e>f;f>d 合併",
+"term-mergereb": "a A 0,0 o;b B 0.8,0 o;m 合併提交 2.2,0 *;c C 0.8,1 o;x A 0,2 o;y B 0.8,2 o;z C'^接在後面 2.2,2 o*;;a>b;b>m merge;a>c;c>m;x>y;y>z rebase",
+"term-conflict": "o 原本^顏色=紅 0,0.5;a 你改成藍 1.1,0;b 同事改成綠 1.1,1;c 衝突^Git_無法決定 2.2,0.5 *;d 人工選擇 3.3,0.5 o;;o>a;o>b;a>c;b>c;c>d",
+"term-pullreq": "a 分支推上去 0,0;b 開_PR 1,0 *;c 自動測試 2,0;d 同事審查 2,1;e 合併 1,1 *;f 部署 0,1 o;;a>b;b>c;c>d;d>e;e>f",
+"term-semvert": "v 2.4.1 0,1 *;a 主版本_2^不相容的改變 1.6,0;b 次版本_4^新增功能 1.6,1;c 修訂號_1^修正錯誤 1.6,2;;v>a;v>b;v>c",
+"term-lockf": "a package.json^可接受_1.x 0,0;b 鎖定檔^確定是_1.2.7 1.2,0 *;c 你的電腦 2.4,0 o;d 同事的電腦 2.4,1 o;e 測試主機 1.2,1 o;;a>b;b>c 同版本;b>d;b>e",
+"term-monorepo": "r 一個儲存庫 1,0 *;a 網站 0,1;b App 1,1;c 後端 2,1;s 共用套件 1,2 ~;;r-a;r-b;r-c;a>s;b>s;c>s",
+"term-agile": "a 待辦清單 0,0;b 這次要做的 1,0 *;c 開發與測試 2,0;d 展示成果 2,1;e 檢討改進 1,1;;a>b;b>c 1–4_週;c>d;d>e;e>a 下一輪",
+"term-mvp": "a 想法 0,0;b 最小版本 1,0 *;c 真的使用者 2,0;d 收集回饋 2,1;e 調整或放棄 1,1;;a>b;b>c;c>d;d>e;e>b",
+"term-unittest": "a E2E^少、慢、最真實 1,0 ~;b 整合測試^數量中等 1,1;c 單元測試^多、快、範圍小 1,2 *;;a-b;b-c",
+"term-tdd": "a 寫測試^先失敗 0,0 *;b 寫最少程式^讓它通過 1.2,0;c 重構^保持通過 0.6,1.4 o;;a>b;b>c;c>a 再一輪",
+"term-mockt": "t 測試 0,0;c 結帳功能 1.2,0 *;r 真的金流 2.4,0 ~;m 假的金流^固定回成功 2.4,1;;t>c;c.>r 不呼叫;c>m 改用",
+"term-coverage": "a 全部_100_行 0,0;b 執行到_80_行 1.2,0 *;c 沒執行_20_行 1.2,1 ~;d 80%^不代表沒有錯 2.4,0 o;;a>b;a>c;b>d",
+"term-breakpoint": "a 執行程式 0,0;b 中斷點^停在第_12_行 1,0 *;c 看變數的值 2,0;d 逐行執行 2,1;e 找到原因 1,1 o;;a>b;b>c;c>d;d>e",
+"term-bisect": "a 舊版^正常 0,0 o;m 中間版^測試一次 1.2,0 *;b 新版^有錯 2.4,0 ~;c 縮小一半^再測 1.2,1;d 找到那次提交 2.4,1 o;;a-m;m-b;m>c;c>d",
+"term-cicd": "a 推送程式 0,0;b 建置 1,0;c 測試 2,0 *;d 部署測試站 2,1;e 核准 1,1;f 正式上線 0,1 *;;a>b;b>c;c>d 通過;d>e;e>f",
+"term-artifact": "a 原始碼 0,0;b 建置一次 1,0 *;p 產物^v1.4.0 2,0;t 測試環境 1,1;r 正式環境 2,1 o;;a>b;b>p;p>t;p>r 同一份",
+"term-envs": "a 開發環境^自己的電腦 0,0;b 測試環境^假資料 1.2,0 *;c 正式環境^真的使用者 2.4,0;;a>b 測過;b>c 核准",
+"term-envvar": "s 機密管理服務 0,0 *;a 執行中的程式 1.4,0;c 原始碼 0,1 ~;g GitHub 1.4,1;x 不要放密碼 2.8,1 *;;s>a 啟動時;c>g;g>x",
+"term-containerd": "f Dockerfile 0,1;i 映像檔^唯讀範本 1.1,1 *;a 容器1 2.2,0;b 容器2 2.2,1;c 容器3 2.2,2;;f>i 建置;i>a;i>b 啟動;i>c",
+"term-k8st": "y 設定^要_3_份 0,1;k Kubernetes 1.1,1 *;a Pod_1 2.2,0;b Pod_2 2.2,1;c Pod_3^壞了就補 2.2,2 ~;;y>k;k>a;k>b 維持;k>c",
+"term-iac": "a 設定檔 0,0;b 放進_Git 1,0;c 預覽差異 2,0 *;d 套用 2,1;e 雲端資源 1,1 o;;a>b;b>c;c>d 確認;d>e",
+"term-serverlesst": "a 沒有請求^沒有執行 0,0 ~;b 請求進來 1,0;c 啟動環境^冷啟動 2,0 *;d 執行函式 2,1;e 一段時間後^關閉 1,1;;a>b;b>c;c>d;d>e;e>a",
+"term-bluegreen": "u 使用者 0,0.5;r 流量切換 1.1,0.5 *;a 舊版 2.4,0 ~;b 新版 2.4,1;;u>r;r>a 95%;r>b 5%",
+"term-featflag": "a 程式已上線 0,0.5;f 開關 1.1,0.5 *;b 關^舊畫面 2.4,0;c 開^新畫面 2.4,1;;a>f;f>b 一般人;f>c 測試者",
+"term-rollback": "a v1^正常 0,0 o;b v2^上線 1.2,0 *;c 錯誤率上升 2.4,0 ~;d 切回_v1 1.2,1;;a>b;b>c;c>d;d>a",
+"term-loadbal": "u 使用者 0,1;l 負載平衡器 1.1,1 *;a 主機1 2.3,0;b 主機2 2.3,1;c 主機3^故障 2.3,2 ~;;u>l;l>a;l>b 分配;l.>c 略過",
+"term-cdnt": "o 原始伺服器^美國 0,1;a 節點^台北 1.3,0 *;b 節點^東京 1.3,1 *;c 節點^倫敦 1.3,2 *;u 台灣使用者 2.6,0 o;;o>a 複製;o>b;o>c;a>u 最近",
+"term-httpcache": "b 瀏覽器 0,0;c 本機快取 1.2,0 *;s 伺服器 2.4,0;r 304^沒有改變 2.4,1;o 沿用舊檔 1.2,1 o;;b>c 先看;c>s 過期;s>r;r>o",
+"term-observ": "a 服務 0,1;l 日誌^發生什麼 1.4,0 *;m 指標^多少、多快 1.4,1 *;t 追蹤^慢在哪一段 1.4,2 *;q 找出原因 2.8,1 o;;a>l;a>m;a>t;l>q;m>q;t>q",
+"term-slo": "a SLI^量到_99.95% 0,0;b SLO^內部目標_99.9% 1.3,0 *;c SLA^合約保證_99.5% 2.6,0;d 沒達到要賠償 2.6,1 ~;;a>b 比較;b>c 較寬鬆;c>d",
+"term-retry": "a 呼叫失敗 0,0;b 等_1_秒 1,0;c 等_2_秒 2,0;d 等_4_秒 2,1;e 熔斷^先不再呼叫 1,1 *;;a>b;b>c;c>d;d>e 仍失敗",
+"term-authnz": "a 登入 0,0;b 認證^你是誰 1.1,0 *;c 授權^你能做什麼 2.2,0 *;d 可以看訂單 2.2,1 o;e 不能刪除 1.1,1 ~;;a>b;b>c 身分;c>d;c>e",
+"term-sessiont": "a Session 0,0 *;b 瀏覽器^只存編號 1.3,0;c 伺服器^存登入資料 2.6,0;d JWT 0,1 *;e 瀏覽器^存簽章的資料 1.3,1;f 伺服器^只驗簽章 2.6,1;;a-b;b>c 查;d-e;e>f 送出",
+"term-oauthl": "u 使用者 0,0;a 你的網站 1.3,0;g Google 2.6,0 *;t 權杖^代表同意 2.6,1;p 取得名稱^與信箱 1.3,1 o;;u>a 按登入;a>g 轉過去;g>t 同意;t>p",
+"term-sso": "u 登入一次 0,1;i 公司身分^提供者 1.2,1 *;a 信箱 2.5,0;b 會計系統 2.5,1;c 文件系統 2.5,2;;u>i;i>a;i>b 不用再登入;i>c",
+"term-mfa": "a 知道的^密碼 0,0;b 擁有的^手機、金鑰 0,1;c 本身的^指紋、臉 0,2;m 至少兩種 1.3,1 *;o 登入成功 2.5,1 o;;a>m;b>m;c>m;m>o",
+"term-rbac": "u 小明 0,0.5;r 角色^客服 1.1,0.5 *;a 查看訂單 2.4,0 o;b 刪除帳號 2.4,1 ~;;u>r 指派;r>a 允許;r.>b 不允許",
+"term-pwhash": "p 密碼 0,0;s 隨機的鹽 0,1 ~;h 慢速雜湊^Argon2id 1.2,0.5 *;d 資料庫^只存結果與鹽 2.4,0.5;;p>h;s>h;h>d",
+"term-publickey": "a 對稱加密 0,0 *;b 同一把鑰匙^加密與解密 1.4,0;c 非對稱加密 0,1 *;d 公鑰加密 1.4,1;e 私鑰才能解開 2.7,1 o;;a>b;c>d;d>e",
+"term-tlst": "a 瀏覽器 0,0;b 伺服器 2,0;c 憑證 2,1 ~;d 確認身分 1,1;e 加密連線 0,1 *;;a>b 打招呼;b>c 出示;c>d;d>e",
+"term-xss": "a 攻擊者留言^含有指令碼 0,0 ~;b 網站沒有轉義 1.2,0;c 別人打開頁面 2.4,0;d 指令碼被執行 2.4,1 *;e 防護^輸出時轉義 1.2,1 o;;a>b;b>c;c>d;e>b",
+"term-csrf": "u 已登入銀行 0,0;m 點開惡意網站 1.2,0 ~;r 自動送出^轉帳請求 2.4,0 *;b 銀行檢查^CSRF_權杖 2.4,1;x 拒絕 1.2,1 o;;u>m;m>r;r>b Cookie;b>x 沒有權杖",
+"term-sqli": "a 輸入^'_OR_1=1 0,0.5 ~;b 直接拼成_SQL 1.3,0;c 參數化查詢 1.3,1 *;d 全部資料外洩 2.6,0 *;e 只當成文字 2.6,1 o;;a>b;a>c;b>d;c>e",
+"term-ssrf": "a 攻擊者^給一個網址 0,0 ~;s 你的伺服器^幫忙抓取 1.2,0;i 內部服務 2.4,0 *;f 只允許^名單內的網域 1.2,1 o;;a>s;s>i 被騙;f>s 防護",
+"term-promptinj": "w 網頁或信件^藏著指令 0,0 ~;m 模型 1.2,0 *;t 寄信、刪檔^等工具 2.4,0;h 重要動作^由人確認 2.4,1 o;;w>m 讀到;m>t 照做;h>t 防護",
+"term-supplychain": "a 被動手腳^的套件 0,0 ~;b 你的專案 1.2,0;c 正式環境 2.4,0 *;d SBOM^成分清單 1.2,1;e 掃描與鎖定版本 2.4,1 o;;a>b 安裝;b>c 部署;b>d;d>e",
+"term-cve": "a 發現漏洞 0,0;b 還沒有修正^零時差 1.2,0 *;c 公布_CVE_編號 2.4,0;d 發布修正 2.4,1;e 盡快更新 1.2,1 o;;a>b;b>c;c>d;d>e",
+"term-csp": "p 網頁 0,0.5;c CSP^允許的來源 1.1,0.5 *;a 自己的_JS 2.4,0 o;b 外來的_JS 2.4,1 ~;;p>c;c>a 執行;c.>b 擋下",
+"term-debounce": "a 連續輸入 0,0;b 防抖^停下來才執行 1.2,0 *;c 執行_1_次 2.4,0 o;d 連續捲動 0,1;e 節流^每_0.2_秒一次 1.2,1 *;f 固定次數 2.4,1 o;;a>b;b>c;d>e;e>f",
+"term-conpar": "a 並行 0,0 *;b 一個核心^輪流做兩件 1.3,0;c 平行 0,1 *;d 兩個核心^同時各做一件 1.3,1;;a>b;c>d",
+"term-kernel": "a 應用程式 1,0;s 系統呼叫 1,1 ~;k 核心 1,2 *;c 處理器 0,3;m 記憶體 1,3;d 裝置 2,3;;a>s;s>k;k>c;k>m;k>d",
+"term-driver": "a 遊戲 0,0;b 作業系統 1,0;c 驅動程式 2,0 *;d 顯示卡 2,1;;a>b;b>c 通用;c>d 專用指令",
+"term-proc": "p 行程^自己的記憶體 0,1 *;a 執行緒1 1.4,0;b 執行緒2 1.4,1;c 執行緒3 1.4,2;m 共用行程的^記憶體 2.8,1 ~;;p-a;p-b;p-c;a>m;b>m;c>m",
+"term-paging": "a 程式要一頁 0,0;b 記憶體裡^沒有 1.1,0 *;c 從_SSD_讀回 2.2,0;d 放進記憶體 2.2,1;e 繼續執行 1.1,1 o;;a>b;b>c 分頁錯誤;c>d;d>e",
+"term-tlb": "a 虛擬位址 0,0.5;t TLB 1.1,0.5 *;p 實體位址 2.4,0 o;w 查頁表^多次讀記憶體 2.4,1 ~;;a>t;t>p 命中;t>w 沒有",
+"term-compiler": "a 原始碼 0,0;b 語法分析 1,0;c 中間表示 2,0;d 最佳化 2,1 *;e 機器碼 1,1 o;;a>b;b>c;c>d;d>e",
+"term-asm": "a a_=_b_+_c 0,0;b ADD_x0,_x1,_x2 1.2,0 *;c 8B020020 2.4,0;d 處理器執行 2.4,1 o;;a>b 編譯;b>c 組譯;c>d",
+"term-wasm": "a Rust、C++ 0,0;b .wasm 1.1,0 *;c 瀏覽器 2.2,0;d 接近原生的速度 2.2,1 o;;a>b 編譯;b>c;c>d",
+"term-abi": "a 原始碼 0,0;b API^函式名稱與參數 1.2,0 *;c 編譯後的檔案 0,1;d ABI^暫存器怎麼用 1.2,1 *;e 函式庫 2.5,0.5;;a>b;c>d;b>e;d>e",
+"term-mesi": "a 核心1^快取_X=5 0,0;b 核心2^快取_X=5 0,1;c 核心1_寫入^X=6 1.2,0 *;d 核心2_的副本^變成失效 1.2,1 ~;e 再讀時^拿到_6 2.4,1 o;;a>c;b>d;c>d 通知;d>e",
+"term-locality": "a 時間區域性 0,0 *;b 剛用過的^很快再用 1.4,0;c 空間區域性 0,1 *;d 旁邊的資料^很快會用 1.4,1;e 所以快取有效 2.8,0.5 o;;a>b;c>d;b>e;d>e",
+"term-gpio": "m 微控制器 0,1 *;g GPIO^開或關 1.4,0;i I2C^2_條線、多裝置 1.4,1;s SPI^4_條線、較快 1.4,2;u UART^2_條線、一對一 1.4,3;;m>g;m>i;m>s;m>u",
+"term-cxl": "a CPU 0,0.5 *;b 本機記憶體 1.3,0;c CXL_記憶體^較大、較慢 1.3,1;;a-b DDR;a-c PCIe",
+"term-uma": "a CPU 0,0;b 系統記憶體 1.2,0;c 顯示記憶體 2.4,0;d GPU 3.6,0;e CPU 0.6,1;m 統一記憶體 1.8,1 *;g GPU 3,1;;a-b;b>c 複製;c-d;e-m;m-g 共用",
+"term-secboot": "a 韌體 0,0;b 開機載入程式 1.1,0;c 核心 2.2,0;t TPM^保存金鑰與紀錄 1.1,1 *;x 簽章不符^停止開機 2.2,1 ~;;a>b 驗簽章;b>c 驗簽章;b>t;c>x",
+"term-infer": "d 大量資料 0,0;t 訓練^調整參數 1.1,0 *;m 模型 2.2,0;q 你的問題 0,1;i 推論^參數不變 1.1,1 *;a 答案 2.2,1 o;;d>t;t>m;m>i;q>i;i>a",
+"term-quant": "a 原本的權重^FP16、14_GB 0,0;b 量化 1.2,0 *;c INT4^約_4_GB 2.4,0;d 可放進^一般顯示卡 2.4,1 o;;a>b;b>c;c>d",
+"term-offload": "m 模型_40_層 0,0.5;g GPU^30_層 1.3,0 *;c CPU^10_層 1.3,1 ~;r 放越多到_GPU^越快 2.6,0.5 o;;m>g;m>c;g>r;c>r",
+"term-lora": "b 原模型^不更動 0,0 ~;l LoRA^小小的一份調整 0,1 *;s 相加 1.2,0.5;o 學會新風格^的模型 2.4,0.5 o;;b>s;l>s;s>o",
+"term-prefill": "q 你的提示^1,000_個_token 0,0;p 預填^一次讀完 1.2,0 *;f 第一個字 2.4,0;d 解碼^一次一個字 2.4,1 *;o 完整回答 1.2,1 o;;q>p;p>f;f>d;d>o",
+"term-bottleneck": "a CPU^每秒_90_張 0,0 *;b GPU^每秒_160_張 1.2,0;c 實際^每秒_90_張 2.4,0 o;;a>b;b>c 看最慢的",
+"term-psu": "w 插座^交流電 0,0;p 電源供應器 1.1,0 *;a CPU 2.3,0;b 顯示卡 2.3,1;h 損失變成熱 1.1,1 ~;;w>p;p>a 直流電;p>b;p>h",
+"term-ipv6": "a IPv4^203.0.113.5 0,0;b 約_43_億個^早就不夠用 1.3,0 ~;c IPv6^2001:db8::5 0,1 *;d 2_的_128_次方個 1.3,1 o;;a>b;c>d",
+"term-esim": "a 掃描_QR_碼 0,0;b 下載電信設定 1.2,0;c 手機裡的^eSIM_晶片 2.4,0 *;d 連上電信網路 2.4,1 o;;a>b;b>c 寫入;c>d",
+"term-anc": "n 外面的噪音 0,0;m 麥克風 1.1,0;c 晶片^產生反相聲波 2.2,0 *;s 喇叭播放 2.2,1;q 互相抵消 1.1,1 o;;n>m;m>c;c>s;s>q",
+"if-usb-pd": "c 充電器 0,0;d 手機或筆電 2,0;l 充電器^列出能給的電壓 0,1;r 裝置^選一種 2,1 *;o 改成那個電壓^開始供電 1,2 o;;c-d CC_線;c>l;l>r 5、9、15、20_V;r>o",
+"if-cec": "r 電視遙控器 0,0;t 電視 1.2,0;b 遊戲機、播放器 2.4,0 *;x 一起開機^切換輸入 2.4,1 o;;r>t;t<>b HDMI;b>x",
+"if-leaudio": "p 手機或電視 0,1;b Auracast^廣播 1.2,1 *;u 你的耳機 2.4,0;v 朋友的耳機 2.4,1;w 助聽器 2.4,2;;p>b;b>u;b>v 不限人數;b>w",
+"if-ftms": "m 跑步機、飛輪 0,0 *;a 運動_App 2,0;d 速度、心率 1,1 ~;;m<>a 藍牙;m>d;d>a 固定格式",
+"if-matter": "a Apple_家庭 0,0;g Google_Home 0,1;x Alexa 0,2;m Matter^同一種語言 1.3,1 *;l 燈 2.6,0;k 門鎖 2.6,1;s 感測器 2.6,2;;a>m;g>m;x>m;m>l;m>k;m>s",
+"if-thread": "n 網際網路 0,0.5;b 邊界路由器 1.2,0.5 *;r 插座^會幫忙轉送 2.4,0;l 燈^會幫忙轉送 2.4,1;s 感測器^用電池 3.6,0.5 ~;;n-b;b-r;b-l;r-l;r-s;l-s",
+"if-zigbee": "c 協調器^閘道器 0,0.5 *;r 路由節點^插座 1.2,0;q 路由節點^燈 1.2,1;s 終端^門窗感測 2.4,0 ~;t 終端^按鈕 2.4,1 ~;;c-r;c-q;r-q;r-s;q-t",
+"if-cast": "p 手機 0,0;t 電視 2,0 *;s 影音伺服器 2,1;;p>t 傳網址;t<>s 直接串流",
+"if-airplay": "p iPhone 0,0;t Apple_TV^或支援的電視 2,0 *;h HomePod^多房間播放 2,1;;p>t 影像與聲音;p>h 聲音",
+"if-matter-casting": "p 手機_App 0,0;t 電視上的^同一個_App 2,0 *;c 遙控與選片 1,1 ~;;p>t Matter;p>c;c>t",
+"if-i2c": "m 控制器 0,0 *;a 溫度^0x48 1.2,1;b 螢幕^0x3C 2.4,1;c 時鐘^0x68 3.6,1;l SDA、SCL^兩條線共用 2,0;;m-l;l>a;l>b 用位址選;l>c",
+"if-spi": "m 控制器 0,0.5 *;a 記憶體晶片 2.2,0;b 螢幕 2.2,1;;m<>a CS1;m<>b CS2",
+"if-uart": "a 開發板^TX 0,0 *;b 電腦^RX 2,0;c 開發板^RX 0,1 *;d 電腦^TX 2,1;;a>b 傳送、交叉接;d>c 兩邊鮑率要相同",
+"if-can": "a 引擎 0,0;b 煞車 1.2,0;c 儀表板 2.4,0;l CAN_匯流排^編號小的先送 1.2,1 *;;a<>l;b<>l;c<>l",
+"if-nfc": "r 刷卡機^產生磁場 0,0 *;c 卡片或手機 2,0;e 卡片不用電池 2,1 ~;;r<>c 4_公分內;c-e",
+"if-uwb": "a 手機 0,0;b 追蹤器 2,0 *;t 量來回時間^算出距離 1,1;d 多支天線^算出方向 2,1 o;;a<>b 脈衝;b>t;t>d",
+"if-qi": "w 插座 0,0;t 充電板線圈^產生磁場 1.2,0 *;r 手機線圈^變回電流 2.4,0;b 電池 2.4,1 o;;w>t;t>r 磁場;r>b",
+"if-nvme": "c CPU 0,1 *;a 佇列1 1.2,0;b 佇列2 1.2,1;d 佇列3 1.2,2;s NVMe_SSD 2.4,1;;c>a;c>b;c>d;a>s;b>s 同時進行;d>s",
+"if-ufs": "p 手機處理器 0,0 *;u UFS^讀寫同時 2,0;e eMMC^讀寫輪流 2,1 ~;;p<>u 序列;p-e 並列_較舊",
+"if-usb": "h 電腦^主機 0,0.5 *;u 集線器 1.2,0.5;a 鍵盤 2.4,0;b 隨身碟 2.4,1;;h>u;u>a;u>b",
+"if-thunderbolt": "p PCIe_資料 0,0;d DisplayPort^畫面 0,1;u USB_資料 0,2;t 一條線^包在一起傳 1.3,1 *;k 擴充座^再拆開 2.6,1 o;;p>t;d>t;u>t;t>k",
+"if-hdmi": "a 遊戲機、播放器 0,0 *;t 電視 2,0;s 音響 2,1;;a>t 影像與聲音;t>s eARC",
+"if-dp": "p 電腦 0,0 *;a 螢幕1 1.2,0;b 螢幕2 2.4,0;n 一個接頭^接兩台螢幕 1.2,1 ~;;p>a;a>b MST;p-n",
+"if-eth": "a 電腦 0,0;s 交換器^看_MAC_轉送 1.2,0.5 *;b 印表機 0,1;r 路由器 2.4,0.5;;a<>s;b<>s;s<>r",
+"if-pcie": "c CPU 0,1 *;g 顯示卡^x16 1.4,0;s SSD^x4 1.4,1;n 網路卡^x1 1.4,2;t 通道越多^同時傳越多 2.8,1 o;;c-g;c-s;c-n;g-t;s-t;n-t",
+"if-sd": "c SD_記憶卡 0,0.5;u 匯流排標示^UHS-I、UHS-II 1.4,0;v 影像速度等級^V30、V60 1.4,1 *;a 最高傳輸速度 2.8,0;b 最低持續寫入 2.8,1 o;;c>u;c>v;u>a;v>b 錄影",
+"if-wifi": "a 手機 0,0;b 筆電 0,1;p 無線基地台 1.2,0.5 *;r 路由器 2.4,0.5;w 網際網路 3.6,0.5;;a<>p;b<>p;p<>r 網路線;r<>w",
+"if-bt": "p 手機 0,0.5 *;c 傳統藍牙^持續傳聲音 1.4,0;l 低功耗藍牙^偶爾傳一點 1.4,1;h 耳機、喇叭 2.8,0 o;w 手環、感測器 2.8,1 o;;p>c;p>l;c>h;l>w",
+"if-ant": "s 心率帶 0,1 *;w 手錶 1.4,0;b 車錶 1.4,1;p 健身器材 1.4,2;;s>w 廣播;s>b;s>p"
 };
 </script>
 <script>/* data/art-draw.js：自繪圖形（本站繪製）。第一段是畫布大小；r 矩形、c 圓、l 線、a 箭頭、p 路徑、t 文字；*次數,dx,dy 重複；!後面是樣式 */
@@ -21112,6 +21323,8 @@ RM.artD = {
 };
 /* 領域、頁面與分類的圖示對應 */
 RM.artMap = {
+/* 起步組合的圖示，依 RM.combos 的順序 */
+combo: "fe be sd mobile ai datasci game cloud fe devrel be product product fe net fe fe sd perf be cloud mobile mobile mobile se ai gpu ai devops data data data datasci game net game iot linux gpu pl cpu sec qa obs net cs pl dsa sec git".split(" "),
   page: { world: "api", ifs: "iot", prices: "product", map: "cs", careers: "se", route: "devops", graph: "dsa", paths: "git", skills: "pl", checks: "qa", stds: "qa", claudemd: "linux", langs: "pl", fws: "fe", pats: "sd", repos: "git", oses: "linux", hws: "cpu", terms: "devrel", calc: "perf", cudasetup: "gpu", arch: "sd", cmp: "data", vs: "rel", stack: "supply", mind: "dsa", bps: "sd", agskills: "ai", quiz: "qa", fwquiz: "fe", tmquiz: "devrel", wrong: "rel", assess: "perf", cards: "i18n", dsa: "cp", security: "sec", projects: "product", plan: "rtos", progress: "datasci", analytics: "obs", certs: "cp", proof: "privacy", learn: "devrel", guide: "search", changelog: "git", spec: "devrel", account: "privacy", pics: "fe" },
   career: { fullstack: "fe", security: "sec", devops: "devops", ai: "ai", iot: "iot", data: "data", architect: "sd", frontend: "fe", backend: "be", android: "mobile", ios: "mobile", qa: "qa", dba: "db", mlops: "ai", analyst: "datasci", bi: "datasci", datascientist: "datasci", gamedev: "game", gameserver: "be", blockchain: "web3", uxdesign: "i18n", productmanager: "product", manager: "se", techwriter: "devrel", advocate: "devrel", network: "net", devsecops: "supply", inference: "gpu", fde: "cloud", productdesign: "product", seo: "search", lowlevel: "cpu", gpu: "gpu", icdesign: "cpu", graphics: "game" },
   skill: { sql: "db", "system-design": "sd", "api-design": "api", "design-patterns": "sd", "prompt-engineering": "ai", "ai-agents": "ai", "ai-security": "sec", "ai-coding": "ai", dsa: "dsa", "design-system": "i18n", "ai-product": "product", assembly: "cpu" },
@@ -21124,14 +21337,162 @@ RM.artMap = {
 <script>/* data/logos.js：標誌檔名（images/logo/）。鍵是頁面代號，例如 lang-go、fw-react；l- 來自 gilbarbara/logos、d- 來自 Devicon、s- 來自 Simple Icons */
 RM.logos = {"arch-aws":"l-aws.svg","arch-azure":"l-azure.svg","arch-gcp":"l-google-cloud.svg","arch-steam":"l-steam.svg","arch-steamdeck":"l-steam.svg","arch-deepseek":"l-deepseek.svg","arch-googlemaps":"l-google.svg","arch-googlehome":"l-google.svg","arch-googletvstreamer":"l-google.svg","arch-raspberrypi":"l-raspberry-pi.svg","arch-jetson":"l-nvidia.svg","lang-javascript":"l-javascript.svg","lang-typescript":"l-typescript.svg","lang-php":"l-php.svg","lang-ruby":"l-ruby.svg","lang-python":"l-python.svg","lang-r":"d-r.svg","lang-julia":"l-julia.svg","lang-c":"l-c.svg","lang-cpp":"l-c-plusplus.svg","lang-rust":"l-rust.svg","lang-go":"l-go.svg","lang-zig":"l-zig.svg","lang-java":"l-java.svg","lang-csharp":"l-c-sharp.svg","lang-kotlin":"l-kotlin.svg","lang-swift":"l-swift.svg","lang-dart":"l-dart.svg","lang-scala":"l-scala.svg","lang-elixir":"l-elixir.svg","lang-haskell":"l-haskell.svg","lang-clojure":"l-clojure.svg","lang-bash":"l-bash.svg","lang-powershell":"d-powershell.svg","lang-lua":"l-lua.svg","lang-solidity":"l-solidity.svg","fw-react":"l-react.svg","fw-vue":"l-vue.svg","fw-angular":"l-angular.svg","fw-svelte":"l-svelte.svg","fw-solid":"l-solid.svg","fw-qwik":"l-qwik.svg","fw-lit":"l-lit.svg","fw-alpine":"l-alpinejs.svg","fw-htmx":"l-htmx.svg","fw-nextjs":"l-nextjs.svg","fw-react-router":"l-react-router.svg","fw-tanstack-start":"s-tanstack.svg","fw-nuxt":"l-nuxt.svg","fw-sveltekit":"l-svelte-kit.svg","fw-astro":"l-astro.svg","fw-docusaurus":"l-docusaurus.svg","fw-vitepress":"s-vitepress.svg","fw-hugo":"l-hugo.webp","fw-tailwind":"l-tailwindcss.svg","fw-shadcn":"d-shadcn.svg","fw-mui":"s-mui.svg","fw-antd":"l-ant-design.svg","fw-radix":"l-radix.svg","fw-bootstrap":"l-bootstrap.svg","fw-tanstack-query":"l-react-query.svg","fw-zustand":"d-zustand.webp","fw-redux-toolkit":"l-redux.svg","fw-pinia":"l-pinia.svg","fw-zod":"l-zod.svg","fw-express":"l-express.svg","fw-nestjs":"l-nestjs.svg","fw-fastify":"l-fastify.svg","fw-hono":"l-hono.svg","fw-trpc":"l-trpc.svg","fw-prisma":"l-prisma.svg","fw-drizzle":"l-drizzle.svg","fw-fastapi":"l-fastapi.svg","fw-django":"l-django.svg","fw-flask":"l-flask.webp","fw-sqlalchemy":"d-sqlalchemy.svg","fw-spring-boot":"s-springboot.svg","fw-quarkus":"l-quarkus.svg","fw-ktor":"l-ktor.svg","fw-aspnet":"l-dotnet.svg","fw-laravel":"l-laravel.svg","fw-symfony":"l-symfony.svg","fw-rails":"l-rails.svg","fw-gin":"l-gin.webp","fw-fiber":"d-fiber.svg","fw-actix":"s-actix.svg","fw-phoenix":"l-phoenix.svg","fw-react-native":"d-reactnative.svg","fw-expo":"l-expo.svg","fw-flutter":"l-flutter.svg","fw-compose":"d-jetpackcompose.svg","fw-swiftui":"l-swift.svg","fw-maui":"l-dotnet.svg","fw-electron":"l-electron.svg","fw-tauri":"l-tauri.svg","fw-pytorch":"l-pytorch.svg","fw-tensorflow":"l-tensorflow.svg","fw-keras":"d-keras.svg","fw-jax":"l-jax.svg","fw-sklearn":"d-scikitlearn.svg","fw-transformers":"l-hugging-face.webp","fw-polars":"s-polars.svg","fw-langgraph":"s-langgraph.svg","fw-llamaindex":"l-llama-index.svg","fw-openai-agents":"l-openai.svg","fw-claude-agent-sdk":"l-claude.svg","fw-google-adk":"l-google.svg","fw-ms-agent":"l-microsoft.svg","fw-crewai":"l-crewai.webp","fw-pydantic-ai":"l-pydantic.svg","fw-ai-sdk":"l-vercel-ai-sdk.svg","fw-mcp":"l-model-context-protocol.svg","fw-spark":"l-apache-spark.svg","fw-flink":"l-apache-flink.webp","fw-kafka":"l-kafka.svg","fw-airflow":"l-airflow.svg","fw-dbt":"l-dbt.svg","fw-vitest":"l-vitest.svg","fw-jest":"l-jest.svg","fw-playwright":"l-playwright.svg","fw-cypress":"l-cypress.svg","fw-testing-library":"l-testing-library.webp","fw-pytest":"d-pytest.svg","fw-junit":"d-junit.svg","fw-k6":"d-k6.svg","fw-unity":"l-unity.svg","fw-unreal":"l-unrealengine.svg","fw-godot":"l-godot.svg","fw-bevy":"s-bevy.svg","fw-threejs":"l-threejs.svg","fw-docker":"l-docker.svg","fw-kubernetes":"l-kubernetes.svg","fw-helm":"l-helm.svg","fw-terraform":"l-terraform.svg","fw-pulumi":"l-pulumi.svg","fw-ansible":"l-ansible.svg","fw-argocd":"d-argocd.svg","fw-prometheus":"l-prometheus.svg","fw-opentelemetry":"l-opentelemetry.svg","os-win11":"d-windows11.svg","os-macos":"l-macos.svg","os-ubuntu":"l-ubuntu.svg","os-debian":"l-debian.svg","os-fedora":"l-fedora.svg","os-arch":"l-archlinux.svg","os-mint":"l-linux-mint.svg","os-nixos":"d-nixos.svg","os-chromeos":"l-chrome.svg","os-rhel":"l-redhat.svg","os-rocky":"l-rocky-linux.svg","os-alpine":"s-alpinelinux.svg","os-winserver":"l-microsoft-windows.svg","os-freebsd":"l-freebsd.svg","os-openbsd":"s-openbsd.svg","os-proxmox":"d-proxmox.svg","os-android":"l-android.svg","os-ios":"l-ios.svg","os-harmony":"s-harmonyos.svg","os-wear":"l-wearos.svg","os-rpios":"l-raspberry-pi.svg","os-kali":"d-kalilinux.svg","os-tails":"s-tails.svg","os-qubes":"s-qubesos.svg","os-steamos":"l-steam.svg","os-fuchsia":"l-fuchsia.svg","os-redox":"s-redox.svg","gh-thealgorithms-python":"d-thealgorithms.svg","gh-trekhleb-javascript-algorithms":"l-javascript.svg","gh-jackfrued-python-100-days":"l-python.svg","gh-getify-you-dont-know-js":"l-javascript.svg","gh-jlevy-the-art-of-command-line":"l-bash.svg","gh-snailclimb-javaguide":"l-java.svg","gh-airbnb-javascript":"l-javascript.svg","gh-sindresorhus-awesome":"l-awesome.svg","gh-vinta-awesome-python":"l-python.svg","gh-avelino-awesome-go":"l-go.svg","gh-openclaw-openclaw":"l-openclaw.svg","gh-deepseek-ai-deepseek-harness":"l-deepseek.svg","gh-nousresearch-hermes-agent":"l-hermes-agent.webp","gh-anomalyco-opencode":"l-opencode.svg","gh-firecrawl-firecrawl":"l-firecrawl.svg","gh-n8n-io-n8n":"l-n8n.svg","gh-anthropics-skills":"l-anthropic.svg","gh-microsoft-markitdown":"l-microsoft.svg","gh-tensorflow-tensorflow":"l-tensorflow.svg","gh-ollama-ollama":"l-ollama.svg","gh-huggingface-transformers":"l-hugging-face.webp","gh-langgenius-dify":"l-dify.svg","gh-anthropics-claude-code":"l-claude-code.svg","gh-langflow-ai-langflow":"s-langflow.svg","gh-github-spec-kit":"l-github.svg","gh-langchain-ai-langchain":"l-langchain.svg","gh-openai-codex":"l-codex.svg","gh-pytorch-pytorch":"l-pytorch.svg","gh-vllm-project-vllm":"s-vllm.svg","gh-modelcontextprotocol-servers":"l-model-context-protocol.svg","gh-cloudflare-security-audit-skill":"l-cloudflare.svg","gh-react-react":"l-react.svg","gh-vuejs-vue":"l-vue.svg","gh-twbs-bootstrap":"l-bootstrap.svg","gh-vercel-next-js":"l-nextjs.svg","gh-shadcn-ui-ui":"s-shadcnui.svg","gh-tailwindlabs-tailwindcss":"l-tailwindcss.svg","gh-sveltejs-svelte":"l-svelte.svg","gh-vitejs-vite":"l-vite.svg","gh-excalidraw-excalidraw":"s-excalidraw.svg","gh-mermaid-js-mermaid":"l-mermaid.svg","gh-supabase-supabase":"l-supabase.svg","gh-fastapi-fastapi":"l-fastapi.svg","gh-django-django":"l-django.svg","gh-gin-gonic-gin":"l-gin.webp","gh-spring-projects-spring-boot":"s-springboot.svg","gh-kubernetes-kubernetes":"l-kubernetes.svg","gh-moby-moby":"l-docker.svg","gh-ansible-ansible":"l-ansible.svg","gh-opentofu-opentofu":"s-opentofu.svg","gh-caddyserver-caddy":"s-caddy.svg","gh-traefik-traefik":"l-traefik-proxy.svg","gh-redis-redis":"l-redis.svg","gh-postgres-postgres":"l-postgresql.svg","gh-duckdb-duckdb":"l-duckdb.svg","gh-elastic-elasticsearch":"l-elasticsearch.svg","gh-meilisearch-meilisearch":"l-meilisearch.svg","gh-apache-kafka":"l-kafka.svg","gh-apache-spark":"l-apache-spark.svg","gh-apache-airflow":"l-airflow.svg","gh-prometheus-prometheus":"l-prometheus.svg","gh-grafana-grafana":"l-grafana.svg","gh-sigstore-cosign":"l-sigstore.svg","gh-torvalds-linux":"d-linux.webp","gh-microsoft-vscode":"l-microsoft.svg","gh-ohmyzsh-ohmyzsh":"d-ohmyzsh.webp","gh-flutter-flutter":"l-flutter.svg","gh-genymobile-scrcpy":"l-android.svg","gh-microsoft-powertoys":"l-microsoft.svg","gh-golang-go":"l-go.svg","gh-rustdesk-rustdesk":"s-rustdesk.svg","gh-facebook-react-native":"d-reactnative.svg","gh-electron-electron":"l-electron.svg","gh-godotengine-godot":"l-godot.svg","gh-rust-lang-rust":"l-rust.svg","gh-immich-app-immich":"s-immich.svg","gh-tauri-apps-tauri":"l-tauri.svg","gh-denoland-deno":"l-deno.svg","gh-neovim-neovim":"l-neovim.svg","gh-microsoft-playwright":"l-playwright.svg","gh-oven-sh-bun":"l-bun.svg","gh-home-assistant-core":"s-homeassistant.svg","gh-bitcoin-bitcoin":"l-bitcoin.svg","gh-syncthing-syncthing":"s-syncthing.svg","gh-python-cpython":"l-python.svg","gh-owasp-cheatsheetseries":"s-owasp.svg","arch-line":"s-line.svg","arch-wechat":"s-wechat.svg","arch-messenger":"l-messenger.svg","arch-discord":"l-discord.svg","arch-facebook":"l-facebook.svg","arch-instagram":"l-instagram.svg","arch-threads":"l-threads.svg","arch-x":"l-x.svg","arch-youtube":"l-youtube.svg","arch-tiktok":"l-tiktok.svg","arch-spotify":"l-spotify.svg","arch-ytmusic":"s-youtubemusic.svg","arch-netease":"s-neteasecloudmusic.svg","arch-alipay":"s-alipay.svg","arch-applepay":"l-apple-pay.svg","arch-googlepay":"l-google-pay.svg","arch-paypal":"l-paypal.svg","arch-stripe":"l-stripe.svg","arch-shopee":"s-shopee.svg","arch-taobao":"s-taobao.svg","arch-shopify":"l-shopify.svg","arch-chatgpt":"l-openai.svg","arch-claude":"l-claude.svg","arch-gemini":"l-google-gemini.svg","arch-gmail":"s-gmail.svg","arch-gdrive":"l-google-drive.svg","arch-gphotos":"l-google.svg","arch-notion":"l-notion.svg","arch-pubg":"s-pubg.svg","arch-google-search":"l-google.svg","arch-cloudflare":"l-cloudflare.svg","arch-strava":"s-strava.svg","skill-html":"l-html-5.svg","skill-css":"l-css.svg","skill-javascript":"l-javascript.svg","skill-typescript":"l-typescript.svg","skill-python":"l-python.svg","skill-java":"l-java.svg","skill-go":"l-go.svg","skill-rust":"l-rust.svg","skill-cpp":"l-c-plusplus.svg","skill-kotlin":"l-kotlin.svg","skill-swift":"l-swift.svg","skill-php":"l-php.svg","skill-bash":"l-bash.svg","skill-react":"l-react.svg","skill-vue":"l-vue.svg","skill-angular":"l-angular.svg","skill-nextjs":"l-nextjs.svg","skill-flutter":"l-flutter.svg","skill-react-native":"d-reactnative.svg","skill-nodejs":"l-nodejs.svg","skill-spring-boot":"s-springboot.svg","skill-laravel":"l-laravel.svg","skill-aspnet":"l-dotnet.svg","skill-graphql":"l-graphql.svg","skill-postgresql":"l-postgresql.svg","skill-mongodb":"l-mongodb.svg","skill-redis":"l-redis.svg","skill-elasticsearch":"l-elasticsearch.svg","skill-docker":"l-docker.svg","skill-kubernetes":"l-kubernetes.svg","skill-terraform":"l-terraform.svg","skill-aws":"l-aws.svg","skill-cloudflare":"l-cloudflare.svg","skill-linux":"d-linux.webp","skill-git":"l-git.svg","skill-c":"l-c.svg","skill-r":"d-r.svg","skill-ruby":"l-ruby.svg","skill-scala":"l-scala.svg","skill-django":"l-django.svg","skill-rails":"l-rails.svg","skill-wordpress":"l-wordpress.svg","skill-swiftui":"l-swift.svg","skill-python-data":"l-python.svg","skill-power-bi":"l-microsoft-power-bi.svg","skill-claude-code":"l-claude-code.svg","skill-codex":"l-codex.svg","skill-grok-build":"l-grok.svg","skill-openclaw":"l-openclaw.svg","skill-verilog":"d-verilog.svg","skill-cuda":"l-nvidia.svg","skill-vulkan":"l-vulkan.svg","skill-embedded-c":"d-embeddedc.svg","skill-reversing":"d-ghidra.webp","skill-linux-driver":"d-linux.webp","skill-python-gpu":"l-nvidia.svg","skill-shaders":"d-webgl.svg","std-git":"l-git.svg","std-firebase":"l-firebase.svg","std-supabase":"l-supabase.svg","std-vercel":"l-vercel.svg","std-cloudflare":"l-cloudflare.svg","std-gcloud":"l-google-cloud.svg","std-gsc":"l-google-search-console.svg","std-gplay":"l-google-play-console.svg","std-appstore":"s-appstore.svg","std-vue":"l-vue.svg","std-pinia":"l-pinia.svg","std-vite":"l-vite.svg","std-react":"l-react.svg","std-next":"l-nextjs.svg","std-nuxt":"l-nuxt.svg","std-typescript":"l-typescript.svg","std-flutter":"l-flutter.svg","std-getx":"s-getx.svg","std-rn":"d-reactnative.svg","std-cuda":"l-nvidia.svg","ag-vercel":"l-vercel.svg","ag-angular":"l-angular.svg","ag-android":"l-android.svg","ag-swiftui":"l-swift.svg","ag-flutter":"l-flutter.svg","ag-dart":"l-dart.svg","ag-expo":"l-expo.svg","ag-dotnet":"l-dotnet.svg","ag-golang":"l-go.svg","ag-fastapi":"l-fastapi.svg","ag-laravel":"l-laravel.svg","ag-nestjs":"l-nestjs.svg","ag-supabase":"l-supabase.svg","ag-pgaiguide":"s-timescale.svg","ag-planetscale":"l-planetscale.svg","ag-redis":"l-redis.svg","ag-mongodb":"l-mongodb.svg","ag-clickhouse":"l-clickhouse.svg","ag-prisma":"l-prisma.svg","ag-sentry":"l-sentry.svg","ag-playwright":"l-playwright.svg","ag-webtest":"l-anthropic.svg","ag-agentscan":"l-snyk.svg","ag-hashicorp":"l-hashicorp.svg","ag-otel":"l-opentelemetry.svg","ag-cloudflare":"l-cloudflare.svg","ag-google":"l-google.svg","ag-microsoft":"l-microsoft.svg","cert-aws-ccp":"l-aws.svg","cert-aws-saa":"l-aws.svg","cert-aws-mla":"l-aws.svg","cert-gcp-ace":"l-google-cloud.svg","cert-az-900":"l-azure.svg","cert-cka":"l-kubernetes.svg","cert-ckad":"l-kubernetes.svg","cert-terraform":"l-terraform.svg","cert-lfcs":"s-linuxfoundation.svg","cert-lpic1":"d-linux.webp","cert-secplus":"s-comptia.svg","cert-netplus":"s-comptia.svg","cert-isc2-cc":"s-isc2.svg","cert-oscp":"d-kalilinux.svg","cert-pcep":"l-python.svg","cert-gh-foundations":"l-github.svg","cert-databricks-de":"l-databricks.svg","cert-unity-user":"l-unity.svg"};
 RM.logoSrc = [["gilbarbara/logos", "https://github.com/gilbarbara/logos", "CC0 1.0", 192], ["Devicon", "https://github.com/devicons/devicon", "MIT", 25], ["Simple Icons", "https://github.com/simple-icons/simple-icons", "CC0 1.0", 41]];
-RM.photos = {"hw-uno":{"f":"uno.webp","alt":"Arduino Uno Rev3 開發板","w":800,"h":600,"by":"HonCode","lic":"CC0","lu":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","url":"https://commons.wikimedia.org/wiki/File:Arduino_Uno_Rev3_with_Atmega328P.jpg"},"hw-esp32":{"f":"esp32.webp","alt":"開發板上的 ESP32 晶片","w":800,"h":561,"by":"Ubahnverleih","lic":"CC0","lu":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","url":"https://commons.wikimedia.org/wiki/File:ESP32_on_Lolin32_Lite_clone_board_cropped.jpg"},"hw-stm32":{"f":"stm32.webp","alt":"STM32 Nucleo-F401RE 開發板","w":714,"h":800,"by":"Ordercrazy","lic":"CC0","lu":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","url":"https://commons.wikimedia.org/wiki/File:Embedded_World_2016,_STM_Nucleo_401.jpg"},"hw-pico":{"f":"pico.webp","alt":"Raspberry Pi Pico 正面","w":800,"h":608,"by":"Laserlicht","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","url":"https://commons.wikimedia.org/wiki/File:Raspberry_pi_pico_oben_(cropped).jpg"},"hw-rpi5":{"f":"rpi5.webp","alt":"Raspberry Pi 5（8 GB）","w":800,"h":800,"by":"SparkFun Electronics","lic":"CC BY 2.0","lu":"https://creativecommons.org/licenses/by/2.0","url":"https://commons.wikimedia.org/wiki/File:23551-Raspberry-Pi-5-8G.jpg"},"hw-microbit":{"f":"microbit.webp","alt":"micro:bit V2 背面與包裝盒","w":800,"h":562,"by":"Crash48 at English Wikipedia","lic":"CC0","lu":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","url":"https://commons.wikimedia.org/wiki/File:Micro-bit_v2.JPG"},"hw-fpga":{"f":"fpga.webp","alt":"Sipeed Tang Nano 9K FPGA 開發板","w":800,"h":308,"by":"Popolon","lic":"CC0","lu":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","url":"https://commons.wikimedia.org/wiki/File:Sipeed_Tang_Nano_9K_FPGA.jpg"},"hw-riscv":{"f":"riscv.webp","alt":"MangoPi MQ1PH 開發板","w":800,"h":600,"by":"Popolon","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","url":"https://commons.wikimedia.org/wiki/File:MangoPI-MQ1PH-1GB.jpg"},"hw-cpu":{"f":"cpu.webp","alt":"處理器底部的針腳（PGA 封裝）","w":800,"h":603,"by":"DLKS","lic":"Public domain","lu":"https://commons.wikimedia.org/wiki/Help:Public_domain","url":"https://commons.wikimedia.org/wiki/File:Pin_Grid_Array.JPG"},"hw-ram":{"f":"ram.webp","alt":"DDR5 UDIMM 記憶體模組的兩面","w":800,"h":448,"by":"ITEagle Europe - Sebastiaan Broekhoven","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","url":"https://commons.wikimedia.org/wiki/File:SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg"}};
+RM.photos = {"hw-uno":{"f":"uno.webp","alt":"Arduino Uno Rev3 開發板","w":800,"h":600,"by":"HonCode","lic":"CC0","lu":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","url":"https://commons.wikimedia.org/wiki/File:Arduino_Uno_Rev3_with_Atmega328P.jpg"},"hw-esp32":{"f":"esp32.webp","alt":"開發板上的 ESP32 晶片","w":800,"h":561,"by":"Ubahnverleih","lic":"CC0","lu":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","url":"https://commons.wikimedia.org/wiki/File:ESP32_on_Lolin32_Lite_clone_board_cropped.jpg"},"hw-stm32":{"f":"stm32.webp","alt":"STM32 Nucleo-F401RE 開發板","w":714,"h":800,"by":"Ordercrazy","lic":"CC0","lu":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","url":"https://commons.wikimedia.org/wiki/File:Embedded_World_2016,_STM_Nucleo_401.jpg"},"hw-pico":{"f":"pico.webp","alt":"Raspberry Pi Pico 正面","w":800,"h":608,"by":"Laserlicht","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","url":"https://commons.wikimedia.org/wiki/File:Raspberry_pi_pico_oben_(cropped).jpg"},"hw-rpi5":{"f":"rpi5.webp","alt":"Raspberry Pi 5（8 GB）","w":800,"h":800,"by":"SparkFun Electronics","lic":"CC BY 2.0","lu":"https://creativecommons.org/licenses/by/2.0","url":"https://commons.wikimedia.org/wiki/File:23551-Raspberry-Pi-5-8G.jpg"},"hw-microbit":{"f":"microbit.webp","alt":"micro:bit V2 背面與包裝盒","w":800,"h":562,"by":"Crash48 at English Wikipedia","lic":"CC0","lu":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","url":"https://commons.wikimedia.org/wiki/File:Micro-bit_v2.JPG"},"hw-fpga":{"f":"fpga.webp","alt":"Sipeed Tang Nano 9K FPGA 開發板","w":800,"h":308,"by":"Popolon","lic":"CC0","lu":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","url":"https://commons.wikimedia.org/wiki/File:Sipeed_Tang_Nano_9K_FPGA.jpg"},"hw-riscv":{"f":"riscv.webp","alt":"MangoPi MQ1PH 開發板","w":800,"h":600,"by":"Popolon","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","url":"https://commons.wikimedia.org/wiki/File:MangoPI-MQ1PH-1GB.jpg"},"hw-cpu":{"f":"cpu.webp","alt":"處理器底部的針腳（PGA 封裝）","w":800,"h":603,"by":"DLKS","lic":"Public domain","lu":"https://commons.wikimedia.org/wiki/Help:Public_domain","url":"https://commons.wikimedia.org/wiki/File:Pin_Grid_Array.JPG"},"hw-ram":{"f":"ram.webp","alt":"DDR5 UDIMM 記憶體模組的兩面","w":800,"h":448,"by":"ITEagle Europe - Sebastiaan Broekhoven","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","url":"https://commons.wikimedia.org/wiki/File:SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg"},"arch-steamdeck":{"f":"arch-steamdeck.webp","alt":"Steam Deck 掌機正面","w":500,"h":198,"by":"Liam Dawe/GamingOnLinux","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","url":"https://commons.wikimedia.org/wiki/File:Steam_Deck_%28front%29.jpg"},"hw-jetson":{"f":"jetson.webp","alt":"NVIDIA Jetson Nano 開發套件","w":500,"h":281,"by":"Thomas Amberg","lic":"CC BY-SA 2.0","lu":"https://creativecommons.org/licenses/by-sa/2.0","url":"https://commons.wikimedia.org/wiki/File:NVIDIA_Jetson_Nano_Developer_Kit_%2840790261993%29.jpg"},"hw-gpu":{"f":"gpu.webp","alt":"Gigabyte GeForce RTX 3050 顯示卡","w":500,"h":500,"by":"ITEagle Europe - Sebastiaan Broekhoven","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","url":"https://commons.wikimedia.org/wiki/File:Gigabyte_GeForce_RTX_3050_Eagle_OC_6GB_GV-N3050EAGLE_OC-6GD_Rev._1.0_-_front_view.jpg"},"hw-ecc":{"f":"ecc.webp","alt":"Samsung 32 GB DDR4 ECC 伺服器記憶體","w":500,"h":500,"by":"ITEagle Europe - Sebastiaan Broekhoven","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","url":"https://commons.wikimedia.org/wiki/File:Samsung_32GB_DDR4-2133_ECC_LRDIMM_M386A4G40DM0-CPB_-_front_view.jpg"},"hw-nvme":{"f":"nvme.webp","alt":"Plextor M8Pe(Y)，裝在 PCIe 轉接卡上的 NVMe 固態硬碟","w":500,"h":299,"by":"Jacek Halicki","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","url":"https://commons.wikimedia.org/wiki/File:2017_Dysk_SSD_Plextor_M8Pe%28Y%29_256GB.jpg"},"hw-hdd":{"f":"hdd.webp","alt":"打開外殼的硬碟內部","w":500,"h":363,"by":"Takobou","lic":"CC BY-SA 3.0","lu":"http://creativecommons.org/licenses/by-sa/3.0/","url":"https://commons.wikimedia.org/wiki/File:HDD_inside.jpg"},"arch-esp32":{"f":"esp32.webp","alt":"開發板上的 ESP32 晶片","w":800,"h":561,"by":"Ubahnverleih","lic":"CC0","lu":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","url":"https://commons.wikimedia.org/wiki/File:ESP32_on_Lolin32_Lite_clone_board_cropped.jpg"},"arch-raspberrypi":{"f":"rpi5.webp","alt":"Raspberry Pi 5（8 GB）","w":800,"h":800,"by":"SparkFun Electronics","lic":"CC BY 2.0","lu":"https://creativecommons.org/licenses/by/2.0","url":"https://commons.wikimedia.org/wiki/File:23551-Raspberry-Pi-5-8G.jpg"},"arch-jetson":{"f":"jetson.webp","alt":"NVIDIA Jetson Nano 開發套件","w":500,"h":281,"by":"Thomas Amberg","lic":"CC BY-SA 2.0","lu":"https://creativecommons.org/licenses/by-sa/2.0","url":"https://commons.wikimedia.org/wiki/File:NVIDIA_Jetson_Nano_Developer_Kit_%2840790261993%29.jpg"}};
 </script>
 <script>/* data/version.js */
 /* 版本紀錄：最新的放最上面，頁尾、命令列與匯出檔會自動使用第一筆。
    每一版都要寫詳細說明：s 這一版的摘要、pr 合併請求編號（沒有就省略），
    add 新增、chg 改進、fix 修正、note 使用上的影響與限制；每項是 [標題, 說明, 站內頁面（可省略）]。
    只寫查得到的內容（合併請求、提交紀錄與資料差異），不要推測。 */
+/* 架構圖：「代號 文字 欄,列 樣式 #步驟;…;;起點>終點 步驟;…」。步驟編號對應該主題的實例流程。樣式：u 用戶端、d 資料、x 外部、* 核心；連線：> 單向、<> 雙向、~ 回傳、.> 背景 */
+RM.archMap = {"android-sys":"a 桌面^Launcher 0,0 u;s system__server^活動管理 1,0 * #2;z Zygote 2,0;p App_程序^專屬_UID 2,1 #3;t ActivityThread^建立_Activity 1,1 #4;v View_系統^量測與繪製 0,1;f SurfaceFlinger^合成 0,2;d 螢幕 1,2 x;;a>s 1;s>z 2;z>p 3;p>t 4;t>v 5;v>f 5;f>d 5",
+"android-part":"u 更新伺服器 0,0 x;e update__engine^背景更新 1,0 *;a 槽位_A^目前執行 0,1 d #1;b 槽位_B^寫入新版 1,1 d;l bootloader 1,2 #5;m vbmeta^驗證資料 2,2 d;v 雜湊驗證 2,0;s 標記成功^合併快照 0,2;;u>e 2;e>b 2;e>v 3;b>l 4;l>m 4;l>s 5",
+"android-flash":"p 電腦^adb、fastboot 0,0 u #1;s Android^開啟_OEM_解鎖 1,0 #2;b Bootloader^解鎖會清資料 1,1 *;r Recovery 1,2;w LineageOS^安裝包 0,2 d;n 新系統開機 2,2 #6;v AVB_驗證 2,1;;p>s 2;p>b 3;p>r 4;b>r 4;w>r 5;r>n 6;b>v 6",
+"ios":"b Boot_ROM^不可修改 0,0 * #1;i iBoot 1,0;k XNU_核心 2,0;l launchd 2,1;s 系統服務 1,1;h 主畫面 1,2 u;d 復原或_DFU^停止開機 0,1 x;;b>i 2;i>k 3;k>l 4;l>s 4;l>h 4;b>d 5;i>d 5",
+"windows":"u UEFI^安全開機 0,0 #1;m 開機管理程式^bootmgfw 1,0;w winload 2,0;k ntoskrnl^核心與驅動 2,1 *;t TPM^保存雜湊 1,1 d;s smss^csrss、services 2,2;l winlogon^登入畫面 1,2;e explorer^桌面 0,2 u;;u>m 1;m>w 2;w>k 2;m.>t 3;k.>t 3;k>s 4;s>l 5;l>e 5",
+"linux":"s Shell 0,0 u;c 子程序^ls 1,0;t 終端機 2,0 u;k 系統呼叫介面 1,1 *;v VFS 1,2;e ext4 0,2;p 頁快取 2,2 d;d 磁碟 0,3 d;;s>c 1;c>k 2;c>t 4;k>v 3;v>e 3;v>p 3;e>d 3;c~s 5",
+"macos":"n 瀏覽器下載 0,0 u;q 隔離屬性^quarantine 1,0;g Gatekeeper^開發者簽章 2,0 *;x 公證與^XProtect 2,1;c 使用者確認 1,1 u;a App_執行 0,1;s SIP_與^檔案授權 0,2;f 使用者檔案 1,2 d;;n>q 1;q>g 2;g>x 3;x>c 4;c>a 4;a>s 5;s>f 5",
+"pc":"p 電源供應器 0,0;m 主機板 1,0;c CPU 2,0 *;u UEFI^開機自我測試 2,1 #2;r RAM 1,1 d;e PCIe、USB_裝置 0,1;s SSD^EFI_分區 1,2 d;o 作業系統^驅動與桌面 0,2 #5;;p>m 1;m>c 1;c>u 1;u>r 2;u>s 3;s>r 4;r>o 4;o>e 5",
+"phone-hw":"s 感光元件 0,0;b 影格暫存^LPDDR 1,0 d #1;i ISP^去馬賽克、降噪 2,0 *;n NPU^場景辨識 2,1;h HDR_合成 1,1;e 硬體編碼器 0,1;u UFS_儲存 0,2 d;a 相簿_App 1,2 u;;s>b 1;b>i 2;i>h 3;n<>h 3;h>e 4;e>u 5;u>a 5",
+"cpu":"r RAM 0,0 d;l3 L3_快取 1,0 d;l2 L2_快取 2,0 d;i L1_指令快取 0,1 d;d L1_資料快取 2,1 d;f 前端^擷取與解碼 0,2 #1;o 亂序引擎^ROB 1,2 * #4;x 執行單元 2,2;c 依序提交 1,1;;r<>l3 3;l3<>l2 3;l2<>d 3;i>f 2;f>o 2;d>x 3;o>x 4;x>c 5;c>d 5",
+"gpu":"e 遊戲引擎^CPU_端 0,0 u;a 圖形_API 1,0;v 頂點著色器^座標轉換 2,0;r 光柵化器 2,1;f 片段著色器^平行計算 1,1 *;t 材質^顯示記憶體 0,1 d;z 深度測試 1,2;b 畫面緩衝區 0,2 d;s 螢幕 0,3 x;;e>a 1;a>v 2;v>r 3;r>f 4;t>f 4;f>z 5;z>b 5;b>s 5",
+"memory":"p 程式緩衝區 0,0 u;c 作業系統^頁快取 1,0 d;f SSD_控制器^FTL 2,0 *;n 空白頁^NAND 2,1 d;t 對應表 1,1 d;o 舊頁^標記無效 0,1 d;g 垃圾回收^背景 1,2;;p>c 1;c>f 2;p>c 3;c>f 3;f>n 4;f>t 4;t>o 4;o>g 5;g>n 5",
+"chip":"r RTL^Verilog 0,0 u;v 測試平台^隨機輸入 1,0;s 邏輯合成^標準元件網表 2,0 *;p 擺放與繞線 2,1;g GDSII^設計規則檢查 1,1 d;m 光罩 0,1;f 晶圓製造^微影、蝕刻、沉積 0,2;t 晶圓測試 1,2;k 切割與封裝 2,2;;r<>v 1;v>s 2;s>p 3;p>g 3;g>m 4;m>f 4;f>t 5;t>k 5",
+"mcu":"b 按鈕 0,0 u;g GPIO^下降緣中斷 1,0 #1;n NVIC 2,0;i ISR^設旗標 2,1 *;t 計時器^去彈跳 2,2;f 旗標^SRAM 1,1 d;m 主迴圈^睡眠等待 0,1 #2;l LED 0,2 x;;b>g 3;g>n 3;n>i 3;i>f 4;i>t 4;f>m 5;m>l 5",
+"devboard":"c 相機模組 0,0;r Raspberry_Pi^OpenCV 1,0 *;h MediaPipe^手部偵測 2,0;a 角度換算 2,1;p PWM_驅動板^I²C 1,1;s 兩顆伺服馬達 0,1 x;w 獨立電源^與_Pi_共地 0,2;;c>r 1;r>h 2;h>a 3;a>p 4;p>s 4;w>s 5",
+"line":"a 你的_App^Letter_Sealing 0,0 u #1;l LEGY^API_閘道 1,0;t talk-server 1,1 *;h Redis_與_HBase 0,1 d;p APNs／FCM^推播 2,1 x;b 朋友的_App^解密 2,0 u;;a>l 2;l>t 2;t>h 3;l>b 4;t>p 4;p>b 4;b~l 5",
+"wechat":"a 寄件者 0,0 u;c 接入層^長連線 1,0;l 邏輯層^好友與垃圾訊息 1,1 * #2;s seqsvr^取新序號 2,1 d;i 收件箱^PaxosStore 0,1 d;b 收件人^帶最大序號 2,0 u;;a>c 1;c>l 1;l>s 3;l>i 4;c>b 5;b~c 6",
+"messenger":"a 寄件_App 0,0 u;s 本機_SQLite 0,1 d;m MQTT^長連線 1,0;q Iris^有序佇列 1,1 *;d MyRocks 1,2 d;p 推播通知 2,1 x;b 收件_App^解密 2,0 u;;a>s 1;a>m 2;m>q 3;q>d 3;m>b 4;q>p 4;p>b 4;b~m 5;m~a 6",
+"discord":"a 發訊息的人 0,0 u;p API_單體^驗證權限 1,0;r Rust_資料服務^合併查詢 1,1;s ScyllaDB 1,2 d;g guild_程序^Elixir 2,0 *;w Gateway^WebSocket 2,1;m 其他成員 2,2 u;e Elasticsearch 0,1 d;;a>p 1;p>r 1;r>s 1;p>g 2;g>w 3;w>m 3;m>r 4;p.>e 5",
+"whatsapp":"a 寄件裝置^分別加密 0,0 u #2,3;k 公鑰目錄 0,1 d;c 長連線伺服器^Erlang 1,0 *;q 離線暫存^密文 1,1 d;b 收件人手機 2,0 u;d 附加裝置^最多四台 2,1 u;;a<>k 1;a>c 3;c>b 4;c>d 4;c>q 4;b~c 5",
+"telegram":"a 用戶端 0,0 u;l 本機資料庫^保存_pts 0,1 d;c 所屬資料中心^MTProto 1,0 *;m 雲端聊天 2,0;d 訊息與變更 2,1 d;;a>c 1;l>a 2;c>m 3;m>d 3;c~a 4;a>l 5",
+"kakaotalk":"a 寄件人 0,0 u;f 轉送伺服器^長連線 1,0 *;b 後端^驗證聊天室 1,1;d 訊息資料庫^加密 0,1 d;r Redis^工作階段 2,1 d;o 收件人 2,0 u;p 手機通知 2,2 x;;a>f 1;f>b 2;b>d 3;b>r 4;f>o 5;b>p 5",
+"zoom":"a Zoom_App 0,0 u;q 查詢服務^可用區域 1,0;z 區域控制器 1,1;m 多媒體路由器^MMR 0,1 * #6;t HTTP_Tunnel^443 0,2;o 其他與會者 1,2 u;;a<>q 1;a>z 2;z>m 3;a<>m 4;a>m 5;m>t 5;m<>o 6",
+"facebook":"a App^GraphQL 0,0 u;w Web_層^Hack／HHVM 1,0;m Multifeed^收集候選 2,0 *;r 排名模型 2,1;t TAO 1,1 d;q MySQL_分片 1,2 d;c CDN^照片與影片 0,1 x;;a>w 1;w>m 2;m>r 3;w>t 4;t>q 4;a>c 5",
+"instagram":"a 發布者_App 0,0 u;o 媒體服務^物件儲存 0,1 d;d Django 1,0 *;p PostgreSQL^分片 2,0 d;m memcache^失效 2,1 d;t 背景任務^縮圖、通知 1,1;r 動態排名 1,2;c CDN 0,2 x;f 追蹤者 0,3 u;;a>o 1;a>d 2;d>p 2;d>m 2;d.>t 3;r>f 4;o>c 5;c>f 5;t>r 4",
+"threads":"a 使用者 0,0 u;g Instagram_後端^Django 1,0;q 等待中的追蹤 1,1 d;n 名人加入 0,2 u;x Async^XFaaS_分批 1,2 *;t 圖儲存^TAO／MySQL 2,1 d;;a>g 1;g>t 2;g>q 3;n>x 4;q>x 5;x>t 6",
+"x":"a App 0,0 u;h Home_Mixer 1,0 * #6;u 使用者資料^互動與追蹤 2,0 d;t Thunder^追蹤對象候選 0,1;g 全站候選 1,1;p Phoenix^排序模型 2,1;f 補內容與過濾 1,2;d 貼文儲存 0,2 d;;a>h 1;h>u 2;h>t 3;h>g 3;g>f 4;d>f 4;f>p 5;p>h 6",
+"youtube":"u 創作者 0,0 u;s 上傳服務 1,0;t 轉碼_VCU^平行切段 2,0 *;c 版權與內容審核 2,1;o 影片儲存 1,1 d;e 邊緣快取 0,1 x;v 觀眾播放器^自動換畫質 0,2 u;;u>s 1;s>t 2;t>c 3;t>o 4;o>e 4;e>v 5",
+"tiktok":"a App_播放器^本機緩衝 1,0 u #3;c CDN 0,0 x;r 推薦服務 2,0 *;k 事件佇列 1,1 d;f Flink^特徵與樣本 1,2;m Monolith^線上訓練 2,1;;r>a 1;c>a 2;a>k 4;k>f 5;f>m 5;m>r 5;a~r 6",
+"spotify":"a 用戶端 0,0 u;l 本機快取^與播放紀錄 0,1 d;b 後端^播放授權 1,0 *;c CDN^加密音檔 1,1 x;p Pub／Sub 0,2;d Dataflow 1,2;q BigQuery^版稅與推薦 2,2 d;;a>l 1;a>b 2;c>a 3;c>l 4;l.>p 5;p>d 6;d>q 6",
+"ytmusic":"a App 0,0 u;r 召回^數百首候選 1,0;d 曲庫 2,0 d;t Transformer^讀動作序列 1,1 *;s 排序模型 2,1;f 過濾^重複與地區 1,2;m 媒體伺服器 0,2 x;;a>r 1;d>r 2;r>t 3;t>s 4;s>f 5;f>a 6;m>a 6",
+"kkbox":"a App 0,0 u;b 後端^會員方案 1,0;c CDN 0,1 x;q 快取儲存桶 1,1 d;l Lambda^即時轉檔 1,2 *;o S3_原始檔 2,2 d;;a>b 1;b~a 2;c>q 3;q>l 4;o>l 4;l~q 5;c>a 6",
+"netease":"a App 0,0 u;s 評論服務 1,0 *;m1 第一級快取 2,0 d;m2 第二級快取 2,1 d;d 資料庫 1,1 d;j 背景重新載入 2,2;b binlog_監聽 1,2;w 發表評論的人 0,1 u;;a>s 1;s>m1 2;s>m2 3;s>d 3;j.>m2 4;w>d 5;d>b 6;b>m2 6",
+"linepay":"u 買家瀏覽器 0,0 u;l LINE_Pay^驗證身分 1,0 *;b 商家後端 0,1;r 交易與帳務 1,1 d;s 資金來源^卡、帳戶、餘額 2,0 x;o 出貨 0,2;;b>l 1;u>l 2;l>s 2;u>b 3;l~b 4;l>r 4;b>r 5;b>o 6",
+"jkopay":"s 店家^TWQR_條碼 0,0 x;a 街口_App 1,0 u;c 街口支付核心 1,1 *;b 餘額或^銀行帳戶 0,1 d;f 財金公司^共用平台 2,1 x;p 店家的^收款機構 2,2 x;k 清算檔案 1,2 d;;s>a 1;a>c 2;c>b 3;c>f 4;f<>p 5;c.>k 6;p.>k 6",
+"wechatpay":"m 商家後端 0,0;w 微信支付_API 1,0;u 小程式^使用者 0,1 u #3;p Proxy^路由 1,1;s 訂單條帶 2,1 *;d 帳務^MySQL 2,2 d;n 支付通知^加密 2,0;;m>w 1;m>u 2;w>p 3;u>p 4;p>s 4;s>d 4;s>n 5;n~w 5;w~m 6",
+"alipay":"a 甲的_App 0,0 u;r 入口^依使用者_ID 1,0;z 甲的單元^RZone 1,1 * #2;y 乙的單元 2,1;d OceanBase^多數副本 1,2 d;e OceanBase^乙的資料 2,2 d;n 通知、帳單^對帳 0,1;;a>r 1;r>z 1;z<>y 3;z<>y 4;z>d 5;y>e 5;z.>n 6",
+"applepay":"b 瀏覽器 0,0 u;f Face_ID^或_Touch_ID 1,0;e Secure^Element 2,0 *;a Apple_伺服器^重新加密 2,1;m 商家後端 0,1;g 金流服務^授權 0,2 x;;b>m 1;m>a 2;b>f 3;f>e 3;e>a 4;a~m 5;m>g 6",
+"googlepay":"p 使用者解鎖 0,0 u;w Google_錢包^動態密碼 1,0 * #3;h HCE 1,1;r 讀卡機 0,1 x;q 收單機構 0,2 x;n 卡組織 1,2 x;t TSP^換回卡號 2,1 x;i 發卡銀行 2,2 x;;p>w 1;r>h 2;h>w 2;h~r 3;r>q 4;q>n 4;n>t 5;n>i 6;q~r 6",
+"paypal":"m 商家頁面 0,0;u 買家 1,0 u;g GraphQL_層 1,1 *;s 帳戶、錢包^與風控 2,1;b 商家後端 0,1;j 冪等鍵^JunoDB 0,2 d;t 付款服務 1,2;d 交易資料庫 2,2 d;k Kafka^對帳與通知 1,3;;m>b 1;u>g 2;g>s 3;b>t 4;t>j 5;t>d 5;t.>k 6",
+"stripe":"m 商家後端 0,0;a Stripe_API^冪等鍵 1,0 *;f 前端元件^收卡號 0,1 u;r 風險評估 2,0;c 卡組織^3D_驗證 2,1 x;l 資料庫與_Ledger 1,1 d;w Webhook^有簽名 1,2;o 商家出貨 0,2;;m>a 1;f>a 2;a>r 3;r>c 3;a>l 4;l>w 5;w>o 6",
+"upi":"u 付款_App^輸入_PIN 0,0 u;q 店家_QR_Code 0,1 x;p 付款服務商^PSP 1,0;n NPCI_UPI 1,1 *;b 付款銀行 2,0 x;c 收款銀行 2,1 x;;q>u 1;u>p 2;p>n 2;n>b 3;n>c 4;n~p 5;p~u 5",
+"pix":"u 付款_App 0,0 u;p 付款機構 1,0;d DICT^金鑰目錄 2,0 d;s SPI^央行結算 1,1 *;r 收款機構 0,1;a 央行帳戶餘額 2,1 d;v 收款人 0,2 u;;p>d 1;p~u 2;u>p 3;p>s 3;s<>r 4;s>a 5;r>v 6",
+"paypay":"a PayPay_App 0,0 u;q 店家_QR_Code 0,1 x;g 閘道^驗證與限流 1,0;p 付款服務 2,0 *;r 風險服務 1,1;b 餘額服務 2,1;d 帳務^TiDB 2,2 d;k Kafka 1,2;o 店家與點數 0,2;;q>a 1;a>g 2;g>p 2;p>r 3;p>b 4;b>d 4;b.>k 5;k>o 5",
+"mpesa":"w 網站 0,0;d Daraja_API 1,0;c 核心系統^Fintech_2.0 1,1 *;u 使用者手機 0,1 u;l 帳務 2,1 d;s 簡訊收據 1,2 x;;w>d 1;d>c 1;c>u 2;u~c 3;c>l 4;d~w 5;c>s 6",
+"shopee":"u 買家 0,0 u;g 限流與排隊 1,0;r Redis^庫存 2,0 d;p 活動預熱 2,1;o 下單服務 1,1 *;q 訊息佇列 1,2;w 背景程式 0,2;d MySQL^訂單 0,1 d;;p>r 1;u>g 2;g>r 3;g>o 3;o>q 4;q>w 4;w>d 4;o>r 5",
+"momo":"m 行銷人員 0,0 u;l 地端資料庫^會員名單 0,1 d;s SNS_推播 1,0;u 使用者 2,0 u;e 活動網站^EC2 2,1 * #2;g MongoDB^登記與領券 1,1 d;c 核心系統^訂單與付款 2,2;;m>l 1;l>s 1;s>u 3;u>e 4;e>g 5;e>c 6",
+"pchome":"u 使用者 0,0 u #1;a Cloud_Armor 1,0;l 負載平衡 2,0;g GKE_微服務^自動擴充 2,1 * #4;t 壓力測試 1,1;i 庫存服務^與_Firestore 1,2;m 監控資料 2,2 d;;t>g 2;l>g 5;u>a 5;a>l 5;g>i 3;g.>m 6",
+"taobao":"u 使用者 0,0 u;c 接入層^依_ID_路由 1,0;s Sentinel^限流 2,0;o 下單服務^所屬單元 2,1 *;i 庫存、優惠^風控 1,1;d MySQL^分庫分表 2,2 d;q RocketMQ 1,2;w 物流、通知^積分 0,2;p 支付寶 0,1 x;;u>c 1;c>s 2;s>o 2;o>i 3;o>d 4;d.>q 4;q>w 4;u>p 5",
+"jd":"w 倉庫與司機 0,0 u;d 主要資料庫 1,0 d;q JMQ 2,0;c 消費者 2,1 *;r Redis 1,1 d #6;e Elasticsearch 1,2 d;h HBase 2,2 d;u 買家 0,1 u;k 客服 0,2 u;;w>d 1;d>q 2;q>c 2;c>r 3;c>e 3;c>h 3;u>r 4;k>e 5;e>h 5",
+"pdd":"a 開團的人 0,0 u;g 拼團服務^等待中 1,0 * #2;b 朋友 2,0 u;p 支付 0,1;o 訂單 1,1 d;t 延遲工作^退款 2,1;m 商家系統 1,2 x;;a>g 1;a>p 1;b>g 3;g>o 4;g.>t 5;o.>m 6",
+"amazon":"u 買家 0,0 u;c CloudFront 0,1 x;b 購物車服務 1,0;k DynamoDB 2,0 d;o 訂單服務 1,1 * #3;q SQS 2,1;p 付款與庫存 2,2;f 配送系統^選倉庫 1,2;n 進度通知 0,2;;c>u 1;u>b 2;b>k 2;b>o 3;o>q 4;q>p 4;p>f 5;f>n 6",
+"shopify":"u 買家 0,0 u;c CDN 1,0 x;s Sorting_Hat^依網域 2,0;r Rails^所屬_pod 2,1 *;m Memcached 1,1 d;d MySQL_分片 1,2 d;j 背景工作^通知與庫存 2,2;k Kafka 0,2;;u>c 1;c>s 2;s>r 2;r>m 3;r>d 4;r.>j 5;d.>k 6",
+"coupang":"u App 0,0 u;c 核心服務層 1,0 * #3;a 讀取快取 0,1 d;r 即時快取 1,1 d;s 共用儲存^NoSQL 2,1 d;e 次要元件 2,0;q Vitamin_MQ 2,2;b 商品、價格^庫存服務 1,2;;u>c 1;c>a 2;c>r 2;c>s 4;c>e 5;b>q 3;q>s 3",
+"meli":"d 開發者 0,0 u;f Fury_平台 1,0 *;r 程式庫^與映像檔 2,0 d;b 資料庫^或佇列 1,1 d;p 自動部署 2,1;k Amazon_EKS 2,2;o 觀測工具 1,2;;d>f 1;f>r 2;f>b 3;r>p 4;p>k 4;k>o 5;o>d 5",
+"flipkart":"u 使用者 0,0 u;s 搜尋與商品頁 1,0;a 鍵值儲存^Aerospike 2,0 d;p 到貨承諾^庫存 0,1;o 訂單服務 1,1 *;t TiDB 2,1 d;q 訊息佇列 1,2;w 付款、倉庫^物流 2,2;;u>s 1;s>a 1;u>p 2;p>o 3;o>t 3;o>q 4;q>w 4;w~q 5;o~p 5",
+"rakuten":"r 活動紀錄 0,0 d;t 營運團隊 1,0 u #4;f 新功能^負載檢查 2,0;l 深夜壓力測試 0,1;p 正式環境^購物車、訂單 1,1 *;m 監看與降級 2,1;s 店舖出貨系統 1,2;;r>t 1;t>f 2;t>l 3;l>p 3;p>m 5;p>s 6",
+"chatgpt":"u 用戶端 0,0 u;g 入口^登入、額度、安全 1,0;c 對話服務^組上下文 1,1 *;h 對話歷史^PostgreSQL 0,1 d;q 推論排程^批次 2,1;m 模型伺服器^GPU 2,0;t 工具 2,2;v Valkey_快取 1,2 d;;u>g 1;g>c 1;c<>h 2;c>q 3;q>m 3;m>g 4;c>t 5;c>h 6;c>v 6",
+"claude":"p 你的程式 0,0 u;a Messages_API^無狀態 1,0;m Claude_模型 2,0 *;c 提示快取 2,1 d;t 真正的^天氣_API 0,1 x;;p>a 1;a>m 2;a~p 2;p>t 3;m~a 4;a>c 5",
+"gemini":"u App^麥克風與喇叭 0,0 u;b 你的後端^短期權杖 0,1;l Live_API^WebSocket 1,0 *;m Gemini_模型^判斷插話 2,0 #4;t 搜尋與工具 1,1;;u<>b 1;u>l 2;u>l 3;l>m 3;m~l 5;l~u 5;l>t 6",
+"deepseek":"u 用戶端^完整歷史 0,0 u;l 負載平衡^比對前綴 1,0;s 硬碟快取 2,0 d;p Prefill_叢集 1,1;k KV_快取^GPU_記憶體 2,1 d;d Decode_叢集^逐字產生 1,2 *;;u>l 1;l>s 2;s>k 3;l>p 4;p>k 5;k>d 5;d>u 5;k~s 6",
+"doubao":"u App^鏡頭與麥克風 0,0 u;e 回音消除 1,0;q QUIC^語音優先 2,0;g 閘道^挑選畫面 2,1;m 語音與視覺模型 1,1 *;s 喇叭 0,1 x;;u>e 1;e>q 2;q>g 2;g>m 3;m>s 4;u.>s 5;u>m 5",
+"perplexity":"u 提問的人 0,0 u;c 小模型^問題分類 1,0;s Photon^關鍵字與語意 2,0;d 索引^Pillar、CobbleDB 2,1 d;r 多階段重新排序 1,1;p 相關段落 0,1 d;m 模型^附出處 0,2 *;;u>c 1;c>s 2;s>d 2;s>r 3;r>p 4;p>m 5",
+"lechat":"u 使用者 0,0 u;r 選擇模型^與硬體 1,0;d 草稿模型^先猜幾個字 2,0;m 大型模型^一次檢查 2,1 *;f 重新產生錯處 1,1;s 串流輸出 0,1;;u>r 1;r>d 2;d>m 3;m>f 4;f>s 5;s>u 5",
+"gmail":"s 寄件伺服器^查_MX 0,0 x;i SMTP_收信 1,0;a 網域簽章^與信譽 2,0 #2;v 惡意附件^與垃圾信 2,1;b 信箱^Spanner 1,1 * d;c 附件^Colossus 0,1 d;x 全文索引^historyId 1,2 d;p 手機與_App 0,2 u;;s>i 1;i>a 2;a>v 3;v>b 4;b>c 4;b>x 5;x>p 6",
+"gdrive":"a 小明^插入「你好」 0,0 u #1;b 小華^刪除一個字 2,0 u #1;s 協作伺服器^排順序與轉換 1,1 * #3;v 版本紀錄 1,2 d;;a>s 2;b>s 2;s~a 4;s~b 4;s>v 5",
+"gphotos":"p 手機_App^計算雜湊 0,0 u #1;d 去重檢查 1,0;u 可續傳上傳 1,1;o 物件儲存^原檔 0,1 d;m 中繼資料^Spanner 2,1 d;b 背景分析^人物與物件 1,2 *;e 其他裝置 2,0 u;;p>d 2;p>u 3;u>o 3;u>m 4;o>b 5;b>m 5;m>e 6",
+"notion":"a 甲的用戶端 0,0 u #1;p API^檢查權限 1,0 *;g Postgres_分片 1,1 d;m MessageStore^WebSocket 2,1;b 乙的用戶端^寫入快取 2,0 u #6;c 甲的快取^SQLite 0,1 d;;a>c 1;a>p 2;p>g 3;p>m 4;m>b 4;b>p 5",
+"pubg":"u 玩家 0,0 u;l 大廳^WebSocket 1,0;m 配對服務 2,0;e EKS^各區域 2,1;s 對戰伺服器^UDP 1,1 * #5;d 戰績資料庫 1,2 d;;u<>l 1;l>m 2;m>e 3;e>s 3;u>s 4;s>u 5;s>d 6",
+"brawl-stars":"a 遊戲_App^本地預測 0,0 u #3;m 配對服務 1,0;s 對戰伺服器 1,1 *;o 其他五位玩家 2,1 u;f CloudFront^地圖與設定 0,1 x;d 資料庫 1,2 d;e 事件串流^分析 2,2;;a>m 1;m>s 1;f>a 2;a>s 3;s~a 4;s>o 4;s>d 5;s.>e 5",
+"aov":"a 你的手機 0,0 u;n UDP_上報^操作與幀號 1,0;s 對戰伺服器^收集_10_人操作 2,0 * #2;b 廣播一幀操作 2,1;l 確定性邏輯^定點數 1,1;v 畫面插值 0,1;k 狀態比對^重新同步 1,2;;a>n 1;n>s 1;s>b 3;b>l 4;l>v 5;l>k 5",
+"minecraft":"p 玩家 0,0 u;s 伺服器^需要哪些區塊 1,0 * #1;w 世界存檔 2,0 d;g 地形產生^種子 2,1;m 網格合成 0,1;u GPU 0,2;;p>s 1;s<>w 2;s<>g 2;s~p 3;p>m 4;m>u 5",
+"fortnite":"c 用戶端 0,0 u;m 配對 1,0;b 後端^個人資料 2,0;s 遊戲伺服器^Unreal 1,1 *;o 其他玩家 0,1 u;d MongoDB 2,1 d;;c>m 1;m>b 2;m>s 3;c>s 4;o>s 4;s~o 5;s>d 6",
+"genshin":"c 遊戲用戶端 0,0 u;s 伺服器^帳號與進度 1,0 x;r 釋放舊區域 0,1;l 地圖串流^依優先順序 1,1 *;a 本機資源檔 2,1 d;w 低細節版本 0,2;h 高細節版本^背景補上 2,2;;c<>s 1;c>r 2;r>l 3;a>l 3;l>w 4;l.>h 5",
+"roblox":"c 用戶端 0,0 u;p 平台^核心資料中心 1,0;m 配對 2,0;g 遊戲伺服器^執行_Luau 2,1 *;a 素材^物件儲存 0,1 d;o 其他玩家 1,1 u;;c>p 1;p>m 2;m>g 3;a>c 4;g>c 5;g>o 5",
+"steam":"d 開發者 0,0 u;p SteamPipe^切塊與雜湊 1,0 * #2;o 上一版的區塊 2,0 d;n CDN 1,1 x;m 清單 2,1 d;c 用戶端^解密並組合 0,1 u #4;f 本機檔案 0,2 d;;d>p 1;p<>o 3;p>n 3;p>m 3;c>f 4;n>c 5",
+"lichess":"a 瀏覽器^先顯示移動 0,0 u;w lila-ws^WebSocket 1,0;r Redis 2,0 d;l lila^檢查與計時 2,1 * #3;d MongoDB 1,1 d;o 對手與觀眾 0,1 u;;a>w 1;w>r 2;r>l 2;l~r 4;r~w 4;w>o 4;l.>d 5",
+"tra":"u 旅客 0,0 u #1;g 驗證碼^流量控制 1,0;b 訂票服務 2,0 *;s 智慧配座^拼接座位 2,1;d 座位資料庫^交易鎖定 1,1 d;p 付款 0,1;;u>g 2;g>b 2;b>d 3;b>s 4;s>d 5;u>p 6;p>d 6",
+"thsr":"a T-EX_App 0,0 u;q 查詢系統^離線資料 1,0;m 大型主機^訂位核心 1,1 *;p 付款與_QR_Code 0,1;g 車站閘門 0,2 x;f AFCS_系統 1,2;;a>q 1;q~a 2;a>m 3;m>p 4;a>p 5;p>g 6;g>f 6",
+"r12306":"u 旅客 0,0 u;c 餘票快取 1,0 d;o 下單排隊^依車次與日期 1,1;s 席位庫^扣重疊區間 2,1 * d;t 訂單與電子客票 2,2;w 候補訂單 0,1;;u>c 1;u>o 2;o>c 2;o>s 3;s>t 4;u>w 6;w>o 6;t>o 5",
+"jreast":"u えきねっと 0,0 u;m MARS^指定席 1,0 d;b 票券綁定^Suica_卡號 0,1;c 中央伺服器 1,1 *;k Suica_卡片 0,2 u;g 改札機 1,2 x;;u>m 1;u>b 2;b>c 2;k>g 3;g>c 4;c~g 5",
+"korail":"u 使用者 0,0 u;n NetFunnel^排隊 1,0 * #3;h 節日預購伺服器 2,0;d 訂位資料庫 2,1 d;p 付款 1,1;;u>n 1;n~u 2;n>h 3;h>d 4;h>p 5;p>d 5",
+"irctc":"u 使用者^先填乘客資料 0,0 u #1;c CDN^靜態內容 1,0 x;b 機器人防護 2,0;n NGeT_應用層 2,1 *;g GemFire^記憶體 1,1 d;p PRS^訂位系統 2,2;y 付款閘道 2,3 x;w 候補名單 1,2 d;;u>c 2;c>b 3;b>n 3;n>g 4;n>p 4;p>y 5;p>w 5",
+"dbnav":"a DB_Navigator 0,0 u;j 旅程查詢 1,0 *;r 列車即時資料 2,0 x;p 票價服務 1,1;o 訂單^有期限的報價 0,1;t 電子車票 0,2 d;n 月台與誤點通知 2,1;;a>j 1;j>r 2;j>p 3;a>o 4;p>o 4;o>t 5;r>n 6",
+"sncf":"a App_與網站 0,0 u;b BFF^Kotlin 1,0 *;s 搜尋與訂單 2,0;k Kubernetes^自動增加 2,1 #1;m MongoDB 1,1 d;w 手機錢包^離線出示 0,1 u;;a>b 2;b>s 2;s>k 3;s>m 4;m>w 5",
+"trainline":"u 使用者 0,0 u;c 價格快取 1,0 d;m 模型^挑選拆法 2,0 *;l 速率限制 2,1;p 鐵路業者_API 1,1 x;o 訂單^DynamoDB 1,2 d;f Lambda^更新狀態 2,2;;u>c 1;c>m 2;m>l 3;l>p 3;u>p 4;p>o 5;o>f 5",
+"googlemaps":"u App 0,0 u;g 地址轉座標 1,0;r 道路圖^找候選路線 2,0 d;s Supersegment^切段 2,1;m GNN^預測每段時間 1,1 *;t 歷史與即時路況 1,2 d;o 排序後的路線 0,1;;u>g 1;g>r 2;r>s 3;s>m 4;t>m 4;m>o 5;o>u 5;t>o 6",
+"amap":"v 車輛軌跡 0,0 x;t 路段速度 1,0;w 道路權重^受影響區塊 2,0 d;s 區塊捷徑 2,1 d;r 路線規劃 1,1 *;u 使用者_App 0,1 u;c 比較新舊路線 1,2;;v>t 1;t>w 2;w>s 3;u>r 4;s>r 4;r>c 5;c>u 5",
+"navermap":"a 起點 0,0 u;b 終點 2,0 u;m 雙向搜尋^收集會合點 1,0 * #2;c 候選路線 1,1;g 重疊程度分群 1,2;o 每群最低成本 0,2;u 三條路線 0,1 u;;a>m 1;b>m 1;m>c 3;c>g 4;g>o 5;o>u 5",
+"osm":"e 編輯器 0,0 u;a API^檢查版本號 1,0 * #3;p PostgreSQL 2,0 d;d 每分鐘差異檔 2,1 d;t 圖磚伺服器^PostGIS 1,1;c Fastly_CDN 0,1 x;v 瀏覽的人 0,2 u;;a~e 1;e>a 2;a>p 3;p>d 4;d>t 5;t>c 6;c>v 6",
+"strava":"p 手機或手錶 0,0 u;r Rails^上傳_API 1,0;s S3_原始檔 2,0 d;w 背景工作^解析軌跡 2,1 * #3;g 路段比對 2,2;k Kafka 1,2;l 排行榜服務 1,1;n 追蹤者 0,1 u;;p>r 1;r>s 2;r.>w 3;s>w 3;w>g 4;g>k 5;k>l 5;l>n 6",
+"garminconnect":"w 手錶^FIT_檔 0,0 u #1;p 手機藍牙^或_Wi-Fi 1,0;c Garmin_雲端^計算摘要 2,0 * #3;h Webhook_通知 2,1;x 合作平台^先回應_200 1,1 x;b 背景下載與處理 0,1;;w>p 2;p>c 2;c>h 4;h>x 4;x.>b 5;x~h 5",
+"zwift":"t 訓練台 0,0 x;b 藍牙_FTMS^或_ANT+ 1,0;a Zwift_App^算速度 1,1 * #2;s 世界伺服器 2,1;o 附近玩家 2,2 u;r 成績與活動檔 1,2 d;;t<>b 1;b>a 1;a<>s 3;s<>o 3;a~b 4;a>r 5",
+"aws":"u API／SDK 0,0 u;i 簽章與權限 1,0;c 控制面^挑可用區與主機 2,0 *;n Nitro_控制器^網路與磁碟 2,1;h Nitro^Hypervisor 1,1;v 虛擬機器 0,1;l 負載平衡器 0,2;;u>i 1;i>c 2;c>n 3;n>h 4;h>v 4;v>l 5",
+"azure":"u 使用者 0,0 u;a ARM_API 1,0;c 控制面^檢查與編譯 2,0 *;f 少數節點 2,1;h 健康觀察 1,1;g 全球其他地點 1,2;l 最後正常版本 0,2 d;;u>a 1;a>c 2;c>f 3;f>h 3;h>g 4;g>l 5",
+"gcp":"a 應用程式 0,0 u;l 領導副本^Spanner 1,0 *;k 鎖 2,0 d;r1 副本_A 0,1 d;r2 副本_B 1,1 d;r3 副本_C^稍後補上 2,1 d;;a>l 1;l>k 2;l>r1 3;l>r2 3;r2~l 4;l~a 5;l.>r3 5",
+"aliyun":"o 虛擬機器^NVMe_硬碟 0,0 u;c CIPU 1,0 *;n RDMA_網路 2,0;a 盤古副本_1 0,1 d;b 盤古副本_2 1,1 d;d 盤古副本_3 2,1 d;;o>c 1;c>n 2;n>d 3;n>b 4;n>a 4;c~o 5",
+"google-search":"u 使用者 0,0 u;g GWS^前端伺服器 1,0;q 查詢理解^意圖、地點、錯字 2,0 #2;i1 索引分片_A 0,1 d;i2 索引分片_B 1,1 d;i3 索引分片_C 2,1 d;r 排名與合併 1,2 *;s 天氣卡片 2,2 x;p 結果頁 0,2;;u>g 1;g>q 2;q>i3 3;q>i2 3;g>i1 3;i1>r 4;i2>r 4;s>r 4;r>p 5",
+"cloudflare":"u 瀏覽器 0,0 u;d DNS^Anycast_IP 1,0;e Cloudflare^節點與_TLS 0,1;w DDoS_與_WAF 1,1 *;l 本地快取 2,1 d;t 上層快取 2,2 d;p Pingora 1,2;o 原站 0,2 x;;u>d 1;u>e 2;e>w 3;w>l 4;l>t 4;t>p 5;p>o 5;t~l 6;l~w 6",
+"ps5":"g 遊戲 0,0 u #1;s 自訂_SSD 1,0 d;x 專用解壓縮 2,0;m GDDR6^共用_16_GB 2,1 * d;c Zen_2_CPU^遊戲邏輯 1,1;r RDNA_GPU^繪製畫面 2,2;h HDMI 1,2;t 電視 0,2 x;;g>s 1;s>x 2;x>m 3;m<>c 4;m<>r 4;r>h 5;h<>t 5",
+"switch2":"p 手持模式 0,0 u;d 底座^USB-C 1,0;h HDMI_電視 2,0 x;s NVIDIA_晶片^提高時脈 1,1 * #3;g 遊戲^調整解析度 0,1;j 控制器^無線 0,2 u;;p<>d 1;d>h 2;d>s 3;s>g 4;j<>g 5",
+"xbox":"d 開發者 0,0 u;g 一個遊戲專案 1,0 #2;s 商店 2,0;x Series_X^完整貼圖 1,1 *;y Series_S^較低解析度 2,1 #5;c 讀取機型^選畫質 1,2;;d>g 1;g>s 2;s>x 3;s>y 3;x>c 4;y>c 4",
+"steamdeck":"s Steam^Windows_版本 0,0 u;p Proton^獨立環境 1,0 *;w Wine^Windows_API 2,0;v DirectX^轉成_Vulkan 2,1;a AMD_APU 1,1;g SteamOS^Gamescope 0,1;d 螢幕 0,2 x;;s>p 1;p>w 2;w>v 3;v>a 4;a>g 5;g>d 5",
+"applewatch":"l LED_與^光電二極體 0,0;m 加速度計 0,1;c S11^算出心率 1,0 *;h 健康資料庫 2,0 d;b 藍牙同步 2,1;p iPhone_App^圖表 1,1 u;;l>c 1;m>c 2;c>h 3;h>b 4;b>p 5",
+"galaxywatch":"a 運動_App 0,0 u;h Health^Services 1,0 *;s GPS_與心率 2,0;l 低功耗處理器 2,1;d 健康資料 1,1 d;p 手機 0,1 u;;a>h 1;h>s 2;s>l 3;l>h 4;h>a 4;a>d 5;d>p 5",
+"garminwatch":"p 手機或電腦^路線與地圖 0,0 u;w 手錶 1,0 *;g 多頻_GNSS 2,0;h 心率帶^ANT+ 2,1 x;q SatIQ^省電 2,2;f FIT_檔 1,1 d;c 雲端 0,1 x;;p>w 1;g>w 2;h>w 2;w>f 3;w>q 4;f>c 5",
+"miband":"s 更新伺服器 0,0 x;p 手機_App^檢查雜湊 1,0 u #2;k 手環^藍牙晶片 2,0 *;b 備用區^新版本 2,1 d;v 驗證簽章 1,1;o 失敗時^退回舊版本 0,1 d;;s>p 1;p>k 3;k>b 3;b>v 4;v>o 5",
+"echo":"u 使用者 0,0 u;w 本機晶片^喚醒詞 1,0 * #2;s 語音辨識^雲端 2,0;i 理解意圖^Alexa+ 2,1;d 裝置清單 1,1 d;h 智慧家庭中樞 1,2;l 客廳燈 0,2 x;;u>w 1;w>s 2;s>i 3;i>d 4;d>h 5;h>l 5;w~u 5",
+"googlehome":"p 手機 0,0 u;n 區域網路^尋找_Cast 1,0;s 音箱 1,1 *;m 音樂服務 2,1 x;r 繼續播放 1,2;;p>n 1;p>s 2;m>s 3;p<>s 4;s>r 5",
+"homepod":"p 手機 1,0 u;a 客廳音箱 0,1 *;b 臥室音箱 2,1 *;c 時鐘校正 1,1;x 緩衝_A 0,2 d;y 緩衝_B 2,2 d;o 同時播放 1,2;;p>a 1;p>b 1;c<>a 2;c<>b 2;p>c 3;a>x 4;b>y 4;x>o 5;y>o 5",
+"lgtv":"m App_管理員 0,0;a 網頁_App^Chromium 1,0;s 串流伺服器 2,0 x;d 媒體服務^解密與解碼 1,1;p α11_處理器^HDR 2,1 *;o OLED_面板 2,2 x;b 聲霸^eARC 1,2 x;;m>a 1;a<>s 2;a>d 3;d>p 4;p>o 4;d>b 5",
+"samsungtv":"v Tizen_Studio^建立專案 0,0 u #1;e 模擬器^方向鍵 1,0;c 開發者憑證 2,0;t 實機電視 2,1 *;g 選擇年份^與機型 1,1;s TV_App_Store 0,1 x;;v>e 2;e>c 3;c>t 3;t>g 4;g>s 5",
+"sonytv":"g 遊戲主機 0,0 x;c HDMI-CEC 1,0;i 切換輸入來源 2,0;e 交換規格^解析度與_HDR 1,1;l 低延遲模式 0,1;x XR_Processor 1,2 *;p 面板 2,2 x;;g>c 1;c>i 2;i>e 3;e<>g 3;g>l 4;l>x 5;x>p 5",
+"appletv":"a App 0,0 u;h HLS_播放清單 1,0 x;q 選擇影像品質 2,0;d 硬體解碼^A19 2,1 *;t tvOS^切換更新率 1,1;v 電視^QMS 0,1 x;;a>h 1;h>q 2;q>d 3;d>t 4;t>v 5",
+"googletvstreamer":"p 手機 0,0 u;m mDNS_尋找 1,0;b 盒子^加密連線 1,1 *;r 接收端_App 0,1;s 影片服務 0,2 x;t 電視 1,2 x;;p>m 1;m>b 1;p>b 2;b>r 3;s>r 4;p<>r 5;r>t 4",
+"firetv":"a Android^電視_App 0,0 u;l Android^專屬功能 1,0 #1;j JavaScript^商業邏輯 2,0;r React_Native^重寫畫面 2,1 *;d 實機^1_GB_記憶體 1,1;f Fire_OS_版 0,2;v Vega_OS_版 1,2;;a>l 1;l>j 2;j>r 3;r>d 4;d>v 5;d>f 5",
+"airpods":"n 引擎聲 0,0 x;o 向外麥克風 1,0;h H2_晶片^預測波形 2,0 * #2;s 單體^反相聲波 2,1;e 耳膜 1,1 u;i 向內麥克風 1,2;a 依配戴情況^調整 2,2;;n>o 1;o>h 2;h>s 3;s>e 3;e>i 4;i>a 5;a>s 5",
+"sonyxm":"p 手機 0,0 u;n 交換支援格式 1,0;q 音質或穩定^設定 2,0;c 壓縮音訊^LDAC_等 2,1 *;h 耳機^緩衝與解碼 1,1;b 降低位元率 1,2;;p<>n 1;n>q 2;q>c 3;c>h 4;h>b 5;b>c 5",
+"galaxybuds":"t 平板 0,0 u #3;b 耳機 1,0 *;p 手機 2,0 u;a 三星帳號^裝置狀態 1,1 d;c 來電 2,1 x;;t>b 1;c>p 2;p>a 2;a>t 3;p>b 4;t<>b 5",
+"esp32":"r 低功耗計時器 0,0;c ESP32 1,0 * #5;s 溫度感測器^I²C 2,0 x;w Wi-Fi_與_TLS 1,1;m MQTT_伺服器 0,1 x;;r>c 1;c<>s 2;c>w 3;w>m 4;c>r 5",
+"raspberrypi":"i 系統映像 0,0 d;s microSD^或_SSD 1,0 d;p Raspberry_Pi^SSH_與網路 2,0 * #2;d Docker^服務 2,1;f 防火牆^與自動更新 1,1;b 備份與監控 1,2;u 家中裝置 0,1 u;;i>s 1;s>p 2;p>d 3;d>f 4;f<>u 4;d>b 5",
+"jetson":"c 攝影機 0,0 x;g GPU^縮放與轉色 1,0;t TensorRT^量化模型 2,0 *;f 排除低可信度 2,1;a 機械手臂^GPIO 1,1 x;u 雲端^只傳統計 2,2 x;;c>g 1;g>t 2;t>f 3;f>a 4;f>a 5;f>u 5",
+"unoq":"c 攝影機 0,0 x;l Linux_端^QRB2210 1,0;p Python^小型模型 2,0;r RPC 2,1;m 微控制器^STM32U585 1,1 * #5;o 馬達 0,1 x;;c>l 1;l>p 2;p>r 3;r>m 3;m>o 4"};
 RM.versions = [
+{ v: "3.16.0", day: "2026-12-28", pr: 15, t: "重畫 123 張架構圖，新增 207 張圖解與實物照片",
+ s: "這一版的重點是把架構圖畫清楚，並為還沒有圖的頁面補上圖片。每個系統架構主題都有一張新的架構圖，看得出誰連到誰、先後順序，以及哪些是資料、哪些是外部系統；專有名詞和接口頁也各自有圖解。",
+ add: [
+  ["123 張新的架構圖", "系統架構的每個主題都有一張。方塊依角色分成使用者、核心元件、一般元件、資料與儲存、外部系統，圖下方附有圖例；箭頭上的數字就是實例流程的步驟。", "arch"],
+  ["點步驟看路徑", "點架構圖下方的任一步驟，圖上只留下那一步經過的元件與箭頭，再點一次恢復。手機上會自動捲回圖的位置。", "arch-line"],
+  ["179 張專有名詞圖解", "資料庫、並行、網路、資安、工程流程等名詞頁，原本只有文字，現在各有一張流程圖。", "terms"],
+  ["28 張接口與協定圖解", "USB、HDMI、PCIe、藍牙、Zigbee、Matter、I²C 等頁面，用圖說明兩端怎麼連接、傳什麼。圖解總覽也新增「接口與協定」分類。", "ifs"],
+  ["6 張實物照片", "新增NVIDIA Jetson Nano、顯示卡、ECC 記憶體、NVMe 固態硬碟、硬碟內部、Steam Deck的照片，來自 Wikimedia Commons，每張下方都標示作者與授權。", "hws"],
+  ["起步組合的圖示與標誌", "50 組各有一個領域圖示，語言與框架名稱前面加上標誌，比較容易找到自己認得的技術。", "start"],
+  ["各國產品與裝置售價的圖片", "產品名稱前面加上標誌；有照片的裝置會顯示小照片。", "world"]
+ ],
+ chg: [
+  ["分層組成改成表格", "原本的「分層架構圖」在每一層之間都畫了雙向箭頭，看起來像逐層呼叫，實際上不一定。現在左邊是層的名稱、右邊是元件，箭頭全部移到新的架構圖。", "arch-instagram"],
+  ["實例流程移到架構圖下方", "步驟文字和圖放在一起，可以邊看圖邊讀，不用上下來回捲動。"],
+  ["移除不夠貼切的示意圖", "產品頁原本借用同領域的通用示意圖，和該產品的架構沒有直接關係，所以拿掉。"],
+  ["清單使用小尺寸照片", "清單只載入 176 像素的小圖，內頁才載入大圖，減少手機流量。"]
+ ],
+ fix: [
+  ["架構藍圖的資料流排版", "兩段同名的樣式互相影響，手機上的箭頭與方塊排得歪斜。現在固定由上到下，一步一列。", "bp-next-fullstack"]
+ ],
+ note: [
+  ["架構圖的資料範圍", "圖依照該頁的分層、步驟與來源整理。公司沒有公開全部細節，所以產品頁的圖是說明用途，不保證和實際系統相同。"],
+  ["部分硬體仍只有繪圖", "還有一些硬體與裝置沒有找到授權合適、內容正確的照片，會在後續版本補上。"]
+ ] },
 { v: "3.15.0", day: "2026-12-27", pr: 14, t: "重新設計導覽列、起步組合增加到 50 組",
  s: "這一版的重點是找東西更快、畫面留給內容。手機頁首固定成一列，分類改成展開選單，頁面依用途分組；「想做什麼，就從這組開始」也從 8 組增加到 50 組，並有自己的頁面。",
  add: [
@@ -22128,7 +22489,8 @@ const xCount = (pre, list) => list.filter(x => XK(pre + x.id) === 2).length;
 const CF = { lang: "", fwc: "", fwl: "", fwt: "", fwq: "", pat: "" };
 
 /* 起步組合：語言頁與「起步組合」頁共用 */
-const comboRows = l => l.map(c => `<tr><td data-l="目標"><b>${esc(c[0])}</b></td><td data-l="語言">${c[1].map(langA).join("、")}</td><td data-l="框架與工具">${c[2].map(fwA).join("、") || `<span class="muted">先不用</span>`}</td><td data-l="先懂的模式">${c[3].map(patA).join("、") || `<span class="muted">先不用</span>`}</td><td data-l="第一個作品">${esc(c[4])}</td><td data-l="接著看">${c[6].map(h => LOC["#" + h]).filter(Boolean).map(a => `<a href="${a.x.h}">${esc(a.x.l)}</a>${a.x === a.p ? "" : `<small class="muted">（${esc(a.p.l)}）</small>`}`).join("、")}</td></tr>`).join("");
+const lgA = (k, a) => logoURL(k) ? `<span class="lga">${logoIMG(k, "", "xs").replace(/alt="[^"]*"/, 'alt=""')}${a}</span>` : a;
+const comboRows = l => l.map(c => `<tr><td data-l="目標"><span class="cbh">${artSVG("d-" + RM.artMap.combo[RM.combos.indexOf(c)], "", "ic sm")}<b>${esc(c[0])}</b></span></td><td data-l="語言">${c[1].map(i => lgA("lang-" + i, langA(i))).join("、")}</td><td data-l="框架與工具">${c[2].map(i => lgA("fw-" + i, fwA(i))).join("、") || `<span class="muted">先不用</span>`}</td><td data-l="先懂的模式">${c[3].map(patA).join("、") || `<span class="muted">先不用</span>`}</td><td data-l="第一個作品">${esc(c[4])}</td><td data-l="接著看">${c[6].map(h => LOC["#" + h]).filter(Boolean).map(a => `<a href="${a.x.h}">${esc(a.x.l)}</a>${a.x === a.p ? "" : `<small class="muted">（${esc(a.p.l)}）</small>`}`).join("、")}</td></tr>`).join("");
 const comboTxt = c => [c[0], c[4], ...c[1].map(i => LG[i].t), ...c[2].map(i => FW[i].t), ...c[3].map(i => PT[i].t), RM.comboG[c[5]]].join(" ").toLowerCase();
 const comboPick = (g, q = "") => { const ts = q.toLowerCase().split(/\s+/).filter(Boolean); return (g === "hot" ? RM.combos.slice(0, RM.comboHot) : RM.combos.filter(c => !g || c[5] === g)).filter(c => ts.every(t => comboTxt(c).includes(t))); };
 const comboUI = g => `<div class="cats" role="group" aria-label="想做的事">${[["hot", "熱門"], ["", "全部"], ...Object.entries(RM.comboG)].map(([k, t]) => `<button type="button" data-cb="${k}" aria-pressed="${k === g}">${t}</button>`).join("")}</div>
@@ -22401,8 +22763,56 @@ function archQuiz(a) {
   }).join("") + `<div class="row">${st.done ? `<button class="btn" type="button" id="aq-re">重新測驗（換選項順序）</button>` : `<button class="btn pri" type="submit">對答案</button>`}</div></form>`;
 }
 function archDiagram(a) {
-  return `<div class="adiag" role="img" aria-label="${esc(a.t)}分層架構圖：${esc(a.layers.map(l => l[0] + "（" + l[1].join("、") + "）").join("；"))}">${a.layers.map((l, i) => `<div class="arow"><div class="alab">${esc(l[0])}</div><div class="aboxes">${l[1].map(b => `<span class="abox">${esc(b)}</span>`).join("")}</div></div>${i < a.layers.length - 1 ? `<div class="aarrow" aria-hidden="true">↕</div>` : ""}`).join("")}</div>`;
+  return `<ol class="alay" aria-label="${esc(a.t)}的分層組成">${a.layers.map(l => `<li><b>${esc(l[0])}</b><ul>${l[1].map(b => `<li>${esc(b)}</li>`).join("")}</ul></li>`).join("")}</ol>`;
 }
+/* 架構圖：方塊是元件，箭頭上的數字是實例流程的步驟 */
+const AMK = { u: "使用者或用戶端", c: "核心元件", s: "一般元件", d: "資料與儲存", x: "外部系統或裝置" };
+function archMapSVG(a) {
+  const [ns, es] = RM.archMap[a.id].split(";;"), N = {}, W = 100, H = 48, PX = 140, PY = 94, kinds = new Set(); let mr = 0, bx = "", ln = "", bd = "";
+  const badge = (x, y, n) => { const t = n.join("·"), w = Math.max(18, 8 + t.length * 7); return `<g class="nb" data-s="${n.join(" ")}"><rect x="${(x - w / 2).toFixed(1)}" y="${(y - 9).toFixed(1)}" width="${w}" height="18" rx="9"/><text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-size="12">${t}</text></g>`; };
+  const plain = s => s.replace(/__/g, "\u0001").replace(/_/g, " ").replace(/\u0001/g, "_");
+  /* 字太長時縮小到放得進方塊 */
+  const label = (x, y, t, c) => t.split("^").map((v, i, l) => { const z = plain(v), n = [...z].reduce((w, h) => w + (h > "\u2e7f" ? 1 : .6), 0), f = Math.min(i ? 11.5 : 13, 95 / n); return `<text x="${x}" y="${(y + (i - (l.length - 1) / 2) * 16 + 4.7).toFixed(1)}" font-size="${f.toFixed(1)}" class="${c}">${esc(z)}</text>`; }).join("");
+  ns.split(";").forEach(s => {
+    const [id, t, p, ...r] = s.trim().split(" "), [cx, cy] = p.split(",").map(Number), st = r.find(z => z[0] === "#"), c = r.filter(z => z[0] !== "#").join("");
+    N[id] = { x: cx * PX + W / 2, y: cy * PY + H / 2 + 8, t, c, st: st && st.slice(1), k: c.includes("*") ? "c" : c || "s" };
+    kinds.add(N[id].k); if (c.includes("d")) kinds.add("d"); mr = Math.max(mr, cy);
+  });
+  const E = new Map();
+  es.split(";").forEach(s => { const m = s.trim().match(/^(\w+)(<>|\.>|>|~)(\w+) (\d+)$/), k = m[1] + " " + m[3], h = E.get(k) || (E.get(m[3] + " " + m[1]) || {}).o === "<>" && E.get(m[3] + " " + m[1]); if (h) { if (!h.n.includes(m[4])) h.n.push(m[4]); if (m[2] === "<>") h.o = "<>"; } else E.set(k, { a: m[1], b: m[3], o: m[2], n: [m[4]] }); });
+  const L = [...E.values()];
+  L.forEach(e => {
+    const a = N[e.a], b = N[e.b], two = L.some(f => f !== e && (f.a === e.b && f.b === e.a)), dx = b.x - a.x, dy = b.y - a.y, q = Math.hypot(dx, dy), ux = dx / q, uy = dy / q, off = two ? 11 : 0, ox = -uy * off, oy = ux * off;
+    const out = (vx, vy, x, y) => Math.min(Math.abs(vx) > .01 ? (W / 2 + 1 - Math.sign(vx) * x) / Math.abs(vx) : 1e9, Math.abs(vy) > .01 ? (H / 2 + 1 - Math.sign(vy) * y) / Math.abs(vy) : 1e9);
+    const k1 = out(ux, uy, ox, oy), k2 = out(-ux, -uy, ox, oy) + 2, x1 = a.x + ox + ux * k1, y1 = a.y + oy + uy * k1, x2 = b.x + ox - ux * k2, y2 = b.y + oy - uy * k2;
+    const A = Math.atan2(uy, ux), len = Math.hypot(x2 - x1, y2 - y1), at = e.o === "<>" ? len / 2 : len < 60 ? 13 + (e.n.length - 1) * 4 : len * .42;
+    ln += `<g class="ed" data-s="${e.n.join(" ")}"><path class="ln${e.o === ".>" ? " da" : ""}" d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${(x2 - ux * 6).toFixed(1)} ${(y2 - uy * 6).toFixed(1)}"/>${artTip(x2, y2, A, "tip")}${e.o === "<>" ? artTip(x1, y1, A + Math.PI, "tip") : ""}</g>`;
+    bd += badge(x1 + ux * at, y1 + uy * at, e.n);
+  });
+  Object.entries(N).forEach(([id, n]) => {
+    const x = n.x - W / 2, y = n.y - H / 2, cl = `am-${n.k}`, d = n.c.includes("d"), on = [...new Set(L.filter(e => e.a === id || e.b === id).flatMap(e => e.n).concat(n.st ? n.st.split(",") : []))];
+    bx += `<g class="bn" data-s="${on.join(" ")}">` + (d ? `<path class="${cl}" d="M${x} ${y + 5}a50 6 0 0 1 ${W} 0v${H - 10}a50 6 0 0 1 -${W} 0zM${x} ${y + 5}a50 6 0 0 0 ${W} 0"/>` : `<rect class="${cl}" x="${x}" y="${y}" width="${W}" height="${H}" rx="${n.k === "u" ? 14 : 0}"/>`) + label(n.x, n.y + (d ? 5 : 0), n.t, n.k === "u" || n.k === "c" ? "on" : "") + "</g>";
+    if (n.st) bd += badge(x + W - 6, y - 1, n.st.split(","));
+  });
+  const h = mr * PY + H + 16, name = i => plain(N[i].t.replace(/\^/g, " "));
+  return { kinds, svg: `<svg class="art amap" viewBox="-2 -2 ${2 * PX + W + 4} ${h}" role="img" aria-label="${esc(a.t)}架構圖：${esc(L.map(e => `步驟 ${e.n.join("、")}，${name(e.a)}${e.o === "<>" ? "與" : "到"}${name(e.b)}`).join("；"))}">${ln}${bx}${bd}</svg>` };
+}
+function archMapSec(a) {
+  const m = archMapSVG(a);
+  return `<div class="dsec"><h3>架構圖</h3><p class="amt"><b>${esc(a.flow.t)}</b></p><p class="muted" style="font-size:14px">箭頭上的數字對應下方步驟。點一個步驟，只看那一步經過的元件。${a.dim || a.conf !== "official" ? "圖與步驟是為了說明而整理的，細節不一定和實際系統相同。" : ""}</p>
+  <div class="amw">${m.svg}<ul class="amk" aria-label="圖例">${Object.keys(AMK).filter(k => m.kinds.has(k)).map(k => `<li><i class="k-${k}"></i>${AMK[k]}</li>`).join("")}${RM.archMap[a.id].includes(".>") ? `<li><i class="k-da"></i>背景或稍後進行</li>` : ""}</ul></div>
+  <ol class="amst">${a.flow.steps.map((x, i) => `<li><button type="button" data-am="${i + 1}" aria-pressed="false"><span class="n" aria-hidden="true">${i + 1}</span><span>${esc(x)}</span></button></li>`).join("")}</ol></div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-am]"); if (!b) return;
+  const on = b.getAttribute("aria-pressed") !== "true", sec = b.closest(".dsec"), svg = $(".amap", sec);
+  $$("[data-am]", sec).forEach(x => x.setAttribute("aria-pressed", String(on && x === b)));
+  svg.classList.toggle("sel", on);
+  $$("[data-s]", svg).forEach(g => g.classList.toggle("hit", on && g.dataset.s.split(" ").includes(b.dataset.am)));
+  if (!on) return;
+  const r = svg.getBoundingClientRect(), t = Math.max($(".top").getBoundingClientRect().bottom, 0);
+  if (r.top < t || r.bottom > innerHeight) scrollBy({ top: r.top - t - 12, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+});
 /* ---------------- 產品分類、技術面向與比較 ---------------- */
 const ACAT = {}; RM.archCat.forEach(c => c.ids.forEach(id => (ACAT[id] = c)));
 const dimS = s => { const i = s.indexOf("|"); return [+s.slice(0, i), s.slice(i + 1)]; };
@@ -22473,15 +22883,15 @@ const archIfs = a => !a.ifs ? "" : `<div class="dsec"><h3>使用的接口與協�
 
 function viewWorld() {
   const at = id => RM.worldR.find(r => r[1].includes(ABY[id].r));
-  const apps = RM.arch.filter(a => a.r), li = a => `<a href="#arch-${a.id}">${esc(a.t)}</a>`;
+  const apps = RM.arch.filter(a => a.r), li = a => `<a href="#arch-${a.id}">${esc(a.t)}</a>`, lp = a => { const k = "arch-" + a.id; return logoURL(k) ? lgA(k, li(a)) : photoOf(k) ? `<span class="lga">${thumb(k, "xs")}${li(a)}</span>` : li(a); };
   return `<h2>各國產品對照</h2>
   <p class="lead">同一件事，各國的做法可能完全不同。先看六個主題的對照，再依國家或地區找產品。</p>
   <nav class="cats" aria-label="主題與地區">${RM.world.map(w => `<a href="#world" data-jump="${w.id}">${esc(w.t)}</a>`).join("")}<a href="#world" data-jump="w-region">依地區查看</a></nav>
   <p class="muted" style="font-size:14px">內容整理自各產品頁，出處列在產品頁中；沒有出處的部分是本站的整理。</p>
-  ${RM.world.map(w => `<div class="sec acat" id="${w.id}"><h3>${esc(w.t)}</h3><dl class="dimt">${w.rows.map(([id, s]) => `<div><dt>${li(ABY[id])}<br><span class="muted" style="font-weight:400;font-size:14px">${esc(ABY[id].r)}</span></dt><dd>${esc(s)}</dd></div>`).join("")}</dl>
+  ${RM.world.map(w => `<div class="sec acat" id="${w.id}"><h3>${esc(w.t)}</h3><dl class="dimt">${w.rows.map(([id, s]) => `<div><dt>${lp(ABY[id])}<br><span class="muted" style="font-weight:400;font-size:14px">${esc(ABY[id].r)}</span></dt><dd>${esc(s)}</dd></div>`).join("")}</dl>
   <div class="note"><b>開發時的重點：</b>${esc(w.s)}</div><p><a class="btn" href="${cmpHref(w.cmp)}">比較${w.cmp.map(x => esc(ABY[x].t)).join("、")}</a></p></div>`).join("")}
   <div class="sec acat" id="w-region"><h3>依地區查看</h3><p class="muted">以產品的起源地或主要市場分類，共 ${apps.length} 個服務與裝置。</p>
-  ${RM.worldR.map(([t]) => { const l = apps.filter(a => at(a.id) && at(a.id)[0] === t); return `<h4>${esc(t)}（${l.length}）</h4><dl class="dimt">${RM.archCat.filter(c => l.some(a => ACAT[a.id] === c)).map(c => `<div><dt>${esc(c.t)}</dt><dd>${l.filter(a => ACAT[a.id] === c).map(li).join("、")}</dd></div>`).join("")}</dl>`; }).join("")}</div>`;
+  ${RM.worldR.map(([t]) => { const l = apps.filter(a => at(a.id) && at(a.id)[0] === t); return `<h4>${esc(t)}（${l.length}）</h4><dl class="dimt">${RM.archCat.filter(c => l.some(a => ACAT[a.id] === c)).map(c => `<div><dt>${esc(c.t)}</dt><dd>${l.filter(a => ACAT[a.id] === c).map(lp).join("、")}</dd></div>`).join("")}</dl>`; }).join("")}</div>`;
 }
 
 function viewPrices() {
@@ -22490,7 +22900,7 @@ function viewPrices() {
   <p class="lead">遊戲機、手錶、音箱、電視、耳機與開發板在各地的定價。查詢日期：${RM.priceDay}。</p>
   <nav class="cats" aria-label="裝置分類">${cs.map(c => `<a href="#prices" data-jump="pr-${c.id}">${esc(c.t)}</a>`).join("")}</nav>
   <div class="note">美國的標價通常不含銷售稅，台灣、日本與歐洲的標價通常已經含稅，所以不能只用匯率比較。售價會變動，購買前請點「出處」確認。</div>
-  ${cs.map(c => `<div class="sec acat" id="pr-${c.id}"><div class="row" style="justify-content:space-between"><h3>${esc(c.t)}</h3><a href="${cmpHref(c.ids)}">比較規格</a></div>${c.ids.filter(id => ABY[id].price).map(id => `<h4><a href="#arch-${id}">${esc(ABY[id].t)}</a></h4>${priceList(ABY[id])}`).join("")}</div>`).join("")}`;
+  ${cs.map(c => `<div class="sec acat" id="pr-${c.id}"><div class="row" style="justify-content:space-between"><h3>${esc(c.t)}</h3><a href="${cmpHref(c.ids)}">比較規格</a></div>${c.ids.filter(id => ABY[id].price).map(id => `<h4>${thumb("arch-" + id)}<a href="#arch-${id}">${esc(ABY[id].t)}</a></h4>${priceList(ABY[id])}`).join("")}</div>`).join("")}`;
 }
 
 function viewIfs(id) {
@@ -22518,7 +22928,7 @@ function viewArch(aid) {
   const nav = `<nav class="anav" aria-label="系統與架構主題">${Object.entries(AG).map(([g, v]) => `<h3>${esc(v[0])}</h3>${g === "app" || g === "dev" ? RM.archCat.filter(c => c.g === g).map(c => `<h4>${esc(c.t)}</h4><ol>${c.ids.map(id => archNavLi(ABY[id], a)).join("")}</ol>`).join("") : `<ol>${list.filter(x => x.g === g).map(x => archNavLi(x, a)).join("")}</ol>`}`).join("")}</nav>`;
   if (!a) {
     return `<h2>系統與架構</h2>
-    <p class="lead">${list.length} 個主題，拆解作業系統、硬體與知名產品的架構原理：每個主題都有分層架構圖、元件說明、一步一步的實例流程、關鍵原理、公開數據與來源、動手練習和自我檢查。</p>
+    <p class="lead">${list.length} 個主題，拆解作業系統、硬體與知名產品的架構原理：每個主題都有標示步驟的架構圖、分層組成、元件說明、關鍵原理、公開數據與來源、動手練習和自我檢查。</p>
     <p class="row"><a class="btn" href="#arch" data-jump="ac-im">直接看產品</a><a class="btn" href="#arch" data-jump="ac-console">直接看裝置</a><a class="btn pri" href="#cmp">比較同類產品</a><a class="btn" href="#world">各國產品</a><a class="btn" href="#ifs">接口與協定</a><a class="btn" href="#prices">裝置售價</a></p>
     ${hbar("已讀", list.length ? readN / list.length : 0, `${readN}/${list.length}`)}${hbar("自我檢查全對", list.length ? passN / list.length : 0, `${passN}/${list.length}`)}
     <div class="note">每個主題都標示資料可信度：<b>官方文件</b>、<b>公開工程資料</b>（公司自己發表的文章、論文、演講，可能有年份差）、<b>部分公開</b>（標「推論」的段落是業界常見做法，不代表該公司實作）。</div>
@@ -22533,10 +22943,10 @@ function viewArch(aid) {
     <p class="lead">${esc(a.s)}</p>
     ${a.conf !== "official" ? `<p class="muted" style="font-size:14px">${esc(CONF[a.conf][1])}。</p>` : ""}
     ${archCmpLink(a)}
-    <div class="dsec"><h3>分層架構圖</h3>${archDiagram(a)}</div>
+    ${archMapSec(a)}
+    <div class="dsec"><h3>分層組成</h3><p class="muted" style="font-size:14px">依職責分層。上下位置不代表呼叫順序，實際往來請看架構圖。</p>${archDiagram(a)}</div>
     ${archDims(a)}
     <div class="dsec"><h3>主要元件</h3><dl class="adl">${a.parts.map(x => `<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl></div>
-    <div class="dsec"><h3>${esc(a.flow.t)}</h3>${a.dim ? `<p class="muted" style="font-size:14px">為了說明而整理的步驟，細節不一定和實際系統相同。</p>` : ""}<ol class="aflow">${a.flow.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>
     <div class="dsec"><h3>關鍵原理</h3><dl class="adl">${a.keys.map(x => `<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl></div>
     <div class="dsec"><h3>公開數據與出處</h3><ul>${a.facts.map(f => `<li>${esc(f[0])}<br><span class="muted" style="font-size:14px">出處：<a href="${esc(f[2])}" target="_blank" rel="noopener">${esc(f[1])}</a></span></li>`).join("")}</ul></div>
     <div class="dsec"><h3>動手練習</h3>${a.labs.map((x, k) => `<label class="opt"><input type="checkbox" data-alab="${k}" ${labs[k] ? "checked" : ""}> ${esc(x)}</label>`).join("")}</div>
@@ -22936,7 +23346,7 @@ function viewBp(id) {
   <div class="ehead"><div><h2>${esc(b.t)}</h2><p class="muted">${esc(b.en)} · 難度 ${lvDots(b.lv, 3)}</p></div></div>
   <p class="lead">${esc(b.s)}</p>
   <div class="two"><div class="card"><h3>適用</h3><p>${esc(b.use)}</p></div><div class="card"><h3>避免</h3><p>${esc(b.no)}</p></div></div>
-  <div class="sec"><h3>資料流</h3><ol class="flow">${b.flow.map(x => `<li><span>${esc(x)}</span></li>`).join("")}</ol></div>
+  <div class="sec"><h3>資料流</h3><ol class="bpfl">${b.flow.map(x => `<li><span>${esc(x)}</span></li>`).join("")}</ol></div>
   <div class="sec"><div class="row" style="justify-content:space-between"><h3>檔案樹</h3><div class="row"><button class="btn" type="button" data-bpfold="1">全部展開</button><button class="btn" type="button" data-bpfold="0">全部收合</button><button class="btn" type="button" data-bpcopy="${b.id}">複製檔案樹</button></div></div>${bpTree(b)}<p class="muted">名稱是範例，請換成自己的功能。</p></div>
   <div class="sec"><h3>放檔案的規則</h3><ul>${b.rules.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>
   <div class="sec"><h3>延伸</h3><p>常搭配：${b.libs.map(l => MNAME[l] ? `<a href="#mind-${MNAME[l].id}">${esc(l)}</a>` : esc(l)).join("、")}</p><p>相關設計模式：${b.pats.map(patA).join("、")}</p><p>參考：${b.src.map(s => `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])} ↗</a>`).join("、")}</p></div>
@@ -24756,7 +25166,7 @@ const logoURL = k => RM.logos[k] ? "images/logo/" + RM.logos[k] : "";
 const logoIMG = (k, name, cls = "") => logoURL(k) ? `<img class="lg ${cls}" src="${logoURL(k)}" alt="${esc(name)} 標誌" width="40" height="40" loading="lazy" decoding="async">` : "";
 document.addEventListener("error", e => { const t = e.target; if (t.matches && t.matches("img.lg,img.ph")) (t.closest("figure") || t).remove(); }, true);
 const artName = {};
-{ const add = (p, l, f = x => x.t) => l.forEach(x => (artName[p + x.id] = f(x))); add("pat-", RM.pats); add("dsa-", RM.dsa); add("sec-", RM.sec); add("hw-", RM.hws.items); add("term-", RM.terms); add("d-", RM.domains, x => x.zh); }
+{ const add = (p, l, f = x => x.t) => l.forEach(x => (artName[p + x.id] = f(x))); add("pat-", RM.pats); add("dsa-", RM.dsa); add("sec-", RM.sec); add("hw-", RM.hws.items); add("term-", RM.terms); add("d-", RM.domains, x => x.zh); add("if-", RM.ifs); }
 /* 卡片用哪一張小圖：先找標誌，再找圖解，最後用所屬領域的圖示 */
 const dOf = n => n && byId[n] ? "d-" + byId[n].d : "";
 const PICD = {
@@ -24771,11 +25181,15 @@ function picFor(id) {
   let [p, ...r] = id.split("-"); const x = r.join("-"); p = PICA[p] || p; const k = p + "-" + x;
   if (logoURL(k)) return logoIMG(k, (artName[k] || (FW[x] || LG[x] || {}).t || x));
   if (/^(pat|hw|dsa|sec|d)$/.test(p) && hasArt(k)) return artSVG(k, "", "th");
+  if (p === "arch" && photoOf(k)) return thumb(k);
+  if (p === "if" && hasArt(k)) return photoOf(k) ? thumb(k) : artSVG(k, "", "th");
   const d = PICD[p] && PICD[p](x); if (d && hasArt(d)) return artSVG(d, "", "th ic");
   return p === "arch" && ABY[x] ? `<span class="lg mono" aria-hidden="true">${esc([...ABY[x].t][0])}</span>` : "";
 }
 const figure = (k, name, note = "本站繪製") => `<figure class="fig" data-pic>${artSVG(k, artAlt(k, name))}<figcaption>${esc(name)}${/[!-~]$/.test(name) ? " " : ""}示意圖。${note}</figcaption></figure>`;
 const photoOf = k => (RM.photos || {})[k];
+/* 清單用的小張照片；作者與授權標在內頁與圖解總覽 */
+const thumb = (k, cls = "") => photoOf(k) ? `<img class="lg pt ${cls}" src="images/photo/t/${photoOf(k).f}" alt="" width="96" height="96" loading="lazy" decoding="async">` : "";
 const photo = k => { const p = photoOf(k); return p ? `<figure class="fig" data-pic><img class="ph" src="images/photo/${p.f}" alt="${esc(p.alt)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"><figcaption>${esc(p.alt)}。攝影：${esc(p.by)}，<a href="${esc(p.lu)}" target="_blank" rel="noopener">${esc(p.lic)}</a>，<a href="${esc(p.url)}" target="_blank" rel="noopener">來源 ↗</a></figcaption></figure>` : ""; };
 /* 一個節點相關的圖解：設計模式、演算法、資安與硬體 */
 const PICSRC = [["dsa-", RM.dsa, x => x.nodes], ["pat-", RM.pats, x => x.nodes], ["sec-", RM.sec, x => x.nodes], ["hw-", RM.hws.items, x => x.nodes], ["term-", RM.terms, x => RM.termNodes[x.c] || []]];
@@ -24805,7 +25219,8 @@ function pics() {
     const k = p === "dsa" ? "dsa-" + ((RM.dsa.find(x => x.id === id) || RM.dsa[0]).id) : "sec-" + ((RM.sec.find(x => x.id === id) || RM.sec[0]).id), d = $("article .dsec", root);
     if (d && hasArt(k)) d.insertAdjacentHTML("beforebegin", figure(k, artName[k]));
   }
-  if (p === "arch" && id && !$(".fig", root)) { const k = RM.artMap.arch[id], d = $(".adoc .dsec", root); if (d && k) d.insertAdjacentHTML("beforebegin", (hasArt(k) && ABY[id].g !== "dev" ? figure(k, ABY[id].t) : "") + photo("arch-" + id)); }
+  if (p === "arch" && id && !$(".fig", root)) { const k = RM.artMap.arch[id], d = $(".adoc .dsec", root); if (d && k) d.insertAdjacentHTML("beforebegin", photo("arch-" + id)); }
+  if (p === "if" && IFS[id] && !$(".fig", root)) { const d = $(".entry .dsec", root); if (d) d.insertAdjacentHTML("beforebegin", photo(v) + (hasArt(v) ? figure(v, IFS[id].t) : "")); }
 }
 /* 名稱對標誌：技術對比的選項用 */
 const NAMEK = {}; Object.keys(RM.logos).forEach(k => { const [p, ...r] = k.split("-"), x = r.join("-"), t = p === "fw" ? FW[x] : p === "lang" ? LG[x] : p === "skill" ? RM.skills.find(y => y.id === x) : p === "os" || p === "gh" ? null : p === "std" ? RM.stds.find(y => y.id === x) : null; if (t && !NAMEK[t.t.toLowerCase()]) NAMEK[t.t.toLowerCase()] = k; });
@@ -24817,7 +25232,7 @@ function drawerPics(id) {
   const at = $("#dn-sub"); if (at && l.length && !$("#dn-pic")) at.insertAdjacentHTML("beforebegin", `<div class="dsec" id="dn-pic"><h3>相關圖解</h3><div class="pics row1">${l.map(([p, x]) => picCard(p + x.id)).join("")}</div></div>`);
 }
 /* 圖解總覽 */
-const PICG = [["pat-", "設計模式", "pats"], ["dsa-", "演算法與資料結構", "dsa"], ["sec-", "資訊安全", "security"], ["term-", "專有名詞", "terms"], ["hw-", "硬體", "hws"], ["d-", "知識領域", "map"]];
+const PICG = [["pat-", "設計模式", "pats"], ["dsa-", "演算法與資料結構", "dsa"], ["sec-", "資訊安全", "security"], ["term-", "專有名詞", "terms"], ["hw-", "硬體", "hws"], ["if-", "接口與協定", "ifs"], ["d-", "知識領域", "map"]];
 function viewPics() {
   const all = [...Object.keys(RM.artF), ...Object.keys(RM.artD)].filter(k => artName[k]), n = Object.keys(RM.logos).length, C = RM.logoSrc;
   return `<h2>圖解總覽</h2><p class="lead">${all.length} 張圖解，用一張圖看懂一個觀念。點圖可以看完整說明。</p>
